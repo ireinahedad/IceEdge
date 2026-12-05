@@ -5,94 +5,117 @@
       {
         "edge": 0.01,
         "n_bets": 8872,
-        "n_push": 742,
-        "hit_rate": 49.94,
-        "roi_flat_pct": -2.95,
+        "n_push": 739,
+        "hit_rate": 50.26,
+        "roi_flat_pct": -2.38,
         "roi_se_pct": 0.99,
-        "z": -2.98
+        "z": -2.41
       },
       {
         "edge": 0.02,
-        "n_bets": 7937,
+        "n_bets": 7943,
         "n_push": 726,
-        "hit_rate": 50.23,
-        "roi_flat_pct": -2.23,
+        "hit_rate": 50.39,
+        "roi_flat_pct": -1.99,
         "roi_se_pct": 1.04,
-        "z": -2.13
+        "z": -1.9
       },
       {
         "edge": 0.03,
-        "n_bets": 7055,
-        "n_push": 708,
-        "hit_rate": 50.18,
-        "roi_flat_pct": -2.16,
+        "n_bets": 7097,
+        "n_push": 709,
+        "hit_rate": 50.13,
+        "roi_flat_pct": -2.28,
         "roi_se_pct": 1.1,
-        "z": -1.96
+        "z": -2.07
       },
       {
         "edge": 0.04,
-        "n_bets": 6293,
-        "n_push": 693,
-        "hit_rate": 49.84,
-        "roi_flat_pct": -2.47,
-        "roi_se_pct": 1.17,
-        "z": -2.12
+        "n_bets": 6306,
+        "n_push": 687,
+        "hit_rate": 50.03,
+        "roi_flat_pct": -2.19,
+        "roi_se_pct": 1.16,
+        "z": -1.88
       },
       {
         "edge": 0.05,
-        "n_bets": 5553,
-        "n_push": 669,
-        "hit_rate": 49.73,
-        "roi_flat_pct": -2.4,
+        "n_bets": 5528,
+        "n_push": 658,
+        "hit_rate": 50.02,
+        "roi_flat_pct": -1.92,
         "roi_se_pct": 1.24,
-        "z": -1.94
+        "z": -1.55
       }
     ],
+    "total [oddsapi:live]": [
+      {
+        "edge": 0.01,
+        "n_bets": 34,
+        "n_push": 0,
+        "hit_rate": 67.65,
+        "roi_flat_pct": 31.21,
+        "roi_se_pct": 15.92,
+        "z": 1.96
+      }
+    ],
+    "total [oddsapi:live]_diagnostics": {
+      "threshold": 0.01,
+      "by_season": [
+        {
+          "season": 2026,
+          "n": 34,
+          "roi_pct": 31.21
+        }
+      ],
+      "by_leg": {},
+      "dissection": null
+    },
     "puckline [sbro]": [
       {
         "edge": 0.01,
-        "n_bets": 8266,
+        "n_bets": 8250,
         "n_push": 0,
-        "hit_rate": 58.41,
-        "roi_flat_pct": 0.18,
-        "roi_se_pct": 1.03,
-        "z": 0.18
+        "hit_rate": 58.04,
+        "roi_flat_pct": 0.07,
+        "roi_se_pct": 1.04,
+        "z": 0.07
       },
       {
         "edge": 0.02,
-        "n_bets": 6739,
+        "n_bets": 6761,
         "n_push": 0,
-        "hit_rate": 59.34,
-        "roi_flat_pct": 0.75,
+        "hit_rate": 59.15,
+        "roi_flat_pct": 0.7,
         "roi_se_pct": 1.12,
-        "z": 0.67
+        "z": 0.62
       },
       {
         "edge": 0.03,
-        "n_bets": 5353,
+        "n_bets": 5405,
         "n_push": 0,
-        "hit_rate": 59.95,
-        "roi_flat_pct": 1.04,
+        "hit_rate": 60.31,
+        "roi_flat_pct": 1.87,
         "roi_se_pct": 1.23,
-        "z": 0.84
+        "z": 1.52
       },
       {
         "edge": 0.04,
-        "n_bets": 4110,
+        "n_bets": 4152,
         "n_push": 0,
-        "hit_rate": 60.73,
-        "roi_flat_pct": 1.96,
-        "roi_se_pct": 1.38,
-        "z": 1.42
+        "hit_rate": 60.65,
+        "roi_flat_pct": 2.31,
+        "roi_se_pct": 1.39,
+        "z": 1.67
       },
       {
         "edge": 0.05,
-        "n_bets": 3081,
+        "n_bets": 3187,
         "n_push": 0,
-        "hit_rate": 61.02,
-        "roi_flat_pct": 3.28,
-        "roi_se_pct": 1.6,
-        "z": 2.05
+        "hit_rate": 60.43,
+        "roi_flat_pct": 2.74,
+        "roi_se_pct": 1.58,
+        "z": 1.73
       }
     ],
     "puckline [sbro]_diagnostics": {
@@ -100,208 +123,208 @@
       "by_season": [
         {
           "season": 2014,
-          "n": 391,
-          "roi_pct": 4.52
+          "n": 384,
+          "roi_pct": 4.18
         },
         {
           "season": 2015,
-          "n": 243,
-          "roi_pct": 14.44
+          "n": 284,
+          "roi_pct": 9.92
         },
         {
           "season": 2016,
-          "n": 239,
-          "roi_pct": -4.23
+          "n": 271,
+          "roi_pct": -2.06
         },
         {
           "season": 2017,
-          "n": 316,
-          "roi_pct": 4.48
+          "n": 314,
+          "roi_pct": 10.33
         },
         {
           "season": 2018,
-          "n": 439,
-          "roi_pct": 1.5
+          "n": 445,
+          "roi_pct": -2.99
         },
         {
           "season": 2019,
-          "n": 482,
-          "roi_pct": 3.96
+          "n": 508,
+          "roi_pct": 2.38
         },
         {
           "season": 2020,
-          "n": 340,
-          "roi_pct": 7.75
+          "n": 359,
+          "roi_pct": 9.69
         },
         {
           "season": 2021,
-          "n": 545,
-          "roi_pct": 1.48
+          "n": 528,
+          "roi_pct": 0.48
         },
         {
           "season": 2022,
-          "n": 86,
-          "roi_pct": -18.39
+          "n": 94,
+          "roi_pct": -21.07
         }
       ],
       "by_leg": {
         "+1.5": {
-          "n": 2699,
-          "roi_pct": 1.2,
-          "z": 0.79
+          "n": 2754,
+          "roi_pct": 0.62,
+          "z": 0.41
         },
         "-1.5": {
-          "n": 382,
-          "roi_pct": 18.0,
-          "z": 2.51
+          "n": 433,
+          "roi_pct": 16.27,
+          "z": 2.42
         }
       },
       "dissection": {
         "leg": "-1.5",
-        "n": 382,
-        "roi_pct": 18.0,
-        "roi_se_pct": 7.17,
-        "z": 2.51,
-        "profit_share": 0.68,
-        "bet_share": 0.124,
+        "n": 433,
+        "roi_pct": 16.27,
+        "roi_se_pct": 6.72,
+        "z": 2.42,
+        "profit_share": 0.805,
+        "bet_share": 0.136,
         "by_season": [
           {
             "season": 2014,
-            "n": 30,
-            "roi_pct": 7.87
+            "n": 26,
+            "roi_pct": 14.42
           },
           {
             "season": 2015,
-            "n": 74,
-            "roi_pct": 40.81
+            "n": 91,
+            "roi_pct": 23.79
           },
           {
             "season": 2016,
-            "n": 51,
-            "roi_pct": 4.96
+            "n": 64,
+            "roi_pct": 2.55
           },
           {
             "season": 2017,
-            "n": 98,
-            "roi_pct": 21.42
+            "n": 96,
+            "roi_pct": 36.22
           },
           {
             "season": 2018,
-            "n": 32,
-            "roi_pct": 14.01
+            "n": 42,
+            "roi_pct": -1.73
           },
           {
             "season": 2019,
-            "n": 24,
-            "roi_pct": -9.38
+            "n": 32,
+            "roi_pct": -1.5
           },
           {
             "season": 2020,
-            "n": 23,
-            "roi_pct": 27.87
+            "n": 31,
+            "roi_pct": 39.06
           },
           {
             "season": 2021,
-            "n": 30,
-            "roi_pct": 36.5
+            "n": 28,
+            "roi_pct": 28.39
           },
           {
             "season": 2022,
-            "n": 20,
-            "roi_pct": -34.5
+            "n": 23,
+            "roi_pct": -44.35
           }
         ],
-        "seasons_positive": "7/9",
+        "seasons_positive": "6/9",
         "jackknife_season": {
-          "worst_season": 2015,
-          "roi_without_pct": 12.52,
+          "worst_season": 2017,
+          "roi_without_pct": 10.59,
           "stays_positive": true
         },
         "by_odds": [
           {
             "lo": 1.7407,
             "hi": 2.65,
-            "n": 126,
-            "roi_pct": 13.22,
-            "z": 1.23
+            "n": 144,
+            "roi_pct": 15.72,
+            "z": 1.57
           },
           {
             "lo": 2.65,
             "hi": 3.0,
-            "n": 120,
-            "roi_pct": 23.82,
-            "z": 1.86
+            "n": 132,
+            "roi_pct": 16.92,
+            "z": 1.4
           },
           {
             "lo": 3.0,
             "hi": 3.75,
-            "n": 136,
-            "roi_pct": 17.31,
-            "z": 1.28
+            "n": 157,
+            "roi_pct": 16.23,
+            "z": 1.3
           }
         ],
         "by_edge": [
           {
             "lo": 0.05,
-            "hi": 0.0586,
-            "n": 127,
-            "roi_pct": 17.98,
-            "z": 1.43
+            "hi": 0.0594,
+            "n": 144,
+            "roi_pct": 20.19,
+            "z": 1.69
           },
           {
-            "lo": 0.0586,
-            "hi": 0.074,
-            "n": 127,
-            "roi_pct": 10.43,
-            "z": 0.86
+            "lo": 0.0594,
+            "hi": 0.0733,
+            "n": 144,
+            "roi_pct": 4.57,
+            "z": 0.41
           },
           {
-            "lo": 0.074,
-            "hi": 0.1857,
-            "n": 128,
-            "roi_pct": 25.55,
-            "z": 2.02
+            "lo": 0.0733,
+            "hi": 0.2201,
+            "n": 145,
+            "roi_pct": 24.0,
+            "z": 2.03
           }
         ],
         "by_team_top": [
           {
-            "team": "CHI",
-            "n": 8,
-            "gross_units": 13.35
+            "team": "WPG",
+            "n": 15,
+            "gross_units": 16.2
           },
           {
             "team": "DAL",
-            "n": 21,
-            "gross_units": 12.75
+            "n": 23,
+            "gross_units": 13.8
           },
           {
             "team": "TBL",
-            "n": 13,
-            "gross_units": 11.68
+            "n": 15,
+            "gross_units": 12.08
           },
           {
-            "team": "WPG",
-            "n": 14,
-            "gross_units": 9.05
+            "team": "CHI",
+            "n": 6,
+            "gross_units": 11.55
           },
           {
-            "team": "STL",
-            "n": 14,
-            "gross_units": 8.7
+            "team": "CGY",
+            "n": 19,
+            "gross_units": 11.08
           }
         ],
-        "top3_teams_share": 0.39,
-        "top3_teams_share_null_median": 0.371,
-        "top3_teams_p": 0.367,
-        "wins_to_flip": 29,
-        "wins_to_flip_share": 0.0759,
-        "roi_drop_top1_pct": 17.37,
-        "roi_drop_top3_pct": 16.09,
-        "roi_drop_top5_pct": 14.86,
+        "top3_teams_share": 0.405,
+        "top3_teams_share_null_median": 0.365,
+        "top3_teams_p": 0.243,
+        "wins_to_flip": 30,
+        "wins_to_flip_share": 0.0693,
+        "roi_drop_top1_pct": 15.71,
+        "roi_drop_top3_pct": 14.57,
+        "roi_drop_top5_pct": 13.47,
         "bootstrap_p_positive": 0.995,
         "bootstrap_ci95_pct": [
-          4.09,
-          32.51
+          3.26,
+          29.34
         ],
         "blocking": [],
         "warnings": [],
@@ -311,214 +334,288 @@
     "puckline [oddsapi:draftkings]": [
       {
         "edge": 0.01,
-        "n_bets": 3329,
+        "n_bets": 4159,
         "n_push": 0,
-        "hit_rate": 54.7,
-        "roi_flat_pct": -2.16,
-        "roi_se_pct": 1.66,
-        "z": -1.3
+        "hit_rate": 54.65,
+        "roi_flat_pct": -1.79,
+        "roi_se_pct": 1.49,
+        "z": -1.2
       },
       {
         "edge": 0.02,
-        "n_bets": 2713,
+        "n_bets": 3358,
         "n_push": 0,
-        "hit_rate": 55.73,
-        "roi_flat_pct": -1.04,
-        "roi_se_pct": 1.82,
-        "z": -0.57
+        "hit_rate": 55.93,
+        "roi_flat_pct": -0.49,
+        "roi_se_pct": 1.64,
+        "z": -0.3
       },
       {
         "edge": 0.03,
-        "n_bets": 2109,
+        "n_bets": 2648,
         "n_push": 0,
-        "hit_rate": 57.33,
-        "roi_flat_pct": 1.99,
-        "roi_se_pct": 2.06,
-        "z": 0.96
+        "hit_rate": 56.84,
+        "roi_flat_pct": 0.79,
+        "roi_se_pct": 1.83,
+        "z": 0.43
       },
       {
         "edge": 0.04,
-        "n_bets": 1613,
+        "n_bets": 2033,
         "n_push": 0,
-        "hit_rate": 57.59,
-        "roi_flat_pct": 1.62,
-        "roi_se_pct": 2.32,
-        "z": 0.7
+        "hit_rate": 56.52,
+        "roi_flat_pct": 1.26,
+        "roi_se_pct": 2.1,
+        "z": 0.6
       },
       {
         "edge": 0.05,
-        "n_bets": 1175,
+        "n_bets": 1531,
         "n_push": 0,
-        "hit_rate": 57.53,
-        "roi_flat_pct": 1.87,
-        "roi_se_pct": 2.71,
-        "z": 0.69
+        "hit_rate": 55.39,
+        "roi_flat_pct": -0.82,
+        "roi_se_pct": 2.41,
+        "z": -0.34
       }
     ],
     "puckline [oddsapi:draftkings]_diagnostics": {
-      "threshold": 0.03,
+      "threshold": 0.04,
       "by_season": [
         {
+          "season": 2022,
+          "n": 448,
+          "roi_pct": -2.19
+        },
+        {
           "season": 2023,
-          "n": 750,
-          "roi_pct": -3.09
+          "n": 577,
+          "roi_pct": -5.61
         },
         {
           "season": 2024,
-          "n": 722,
-          "roi_pct": 3.94
+          "n": 545,
+          "roi_pct": 4.2
         },
         {
           "season": 2025,
-          "n": 582,
-          "roi_pct": 6.09
+          "n": 420,
+          "roi_pct": 10.53
         },
         {
           "season": 2026,
-          "n": 55,
-          "roi_pct": 2.31
+          "n": 43,
+          "roi_pct": 1.74
         }
       ],
       "by_leg": {
         "+1.5": {
-          "n": 1633,
-          "roi_pct": -1.14,
-          "z": -0.58
+          "n": 1643,
+          "roi_pct": -2.3,
+          "z": -1.12
         },
         "-1.5": {
-          "n": 476,
-          "roi_pct": 12.74,
-          "z": 2.09
+          "n": 390,
+          "roi_pct": 16.27,
+          "z": 2.43
         }
       },
       "dissection": {
         "leg": "-1.5",
-        "n": 476,
-        "roi_pct": 12.74,
-        "roi_se_pct": 6.1,
-        "z": 2.09,
-        "profit_share": 1.443,
-        "bet_share": 0.226,
+        "n": 390,
+        "roi_pct": 16.27,
+        "roi_se_pct": 6.7,
+        "z": 2.43,
+        "profit_share": 2.472,
+        "bet_share": 0.192,
         "by_season": [
           {
+            "season": 2022,
+            "n": 78,
+            "roi_pct": -2.82
+          },
+          {
             "season": 2023,
-            "n": 175,
-            "roi_pct": -5.14
+            "n": 98,
+            "roi_pct": 2.36
           },
           {
             "season": 2024,
-            "n": 109,
-            "roi_pct": 37.06
+            "n": 70,
+            "roi_pct": 40.8
           },
           {
             "season": 2025,
-            "n": 177,
-            "roi_pct": 15.46
+            "n": 130,
+            "roi_pct": 25.25
           },
           {
             "season": 2026,
-            "n": 15,
-            "roi_pct": 12.4
+            "n": 14,
+            "roi_pct": 13.93
           }
         ],
-        "seasons_positive": "3/4",
+        "seasons_positive": "4/5",
         "jackknife_season": {
           "worst_season": 2024,
-          "roi_without_pct": 5.51,
+          "roi_without_pct": 10.9,
           "stays_positive": true
         },
         "by_odds": [
           {
-            "lo": 1.89,
-            "hi": 2.5133,
-            "n": 159,
-            "roi_pct": 1.34,
-            "z": 0.15
+            "lo": 1.67,
+            "hi": 2.5,
+            "n": 124,
+            "roi_pct": 13.23,
+            "z": 1.29
           },
           {
-            "lo": 2.5133,
+            "lo": 2.5,
             "hi": 2.8,
-            "n": 125,
-            "roi_pct": 10.75,
-            "z": 0.93
+            "n": 118,
+            "roi_pct": 7.83,
+            "z": 0.66
           },
           {
             "lo": 2.8,
-            "hi": 3.35,
-            "n": 192,
-            "roi_pct": 23.46,
-            "z": 2.19
+            "hi": 3.3,
+            "n": 148,
+            "roi_pct": 25.54,
+            "z": 2.09
           }
         ],
         "by_edge": [
           {
-            "lo": 0.03,
-            "hi": 0.0397,
-            "n": 159,
-            "roi_pct": 17.55,
-            "z": 1.62
+            "lo": 0.04,
+            "hi": 0.0491,
+            "n": 130,
+            "roi_pct": 24.91,
+            "z": 2.12
           },
           {
-            "lo": 0.0397,
-            "hi": 0.0547,
-            "n": 158,
-            "roi_pct": 6.81,
-            "z": 0.65
+            "lo": 0.0491,
+            "hi": 0.0649,
+            "n": 130,
+            "roi_pct": 14.08,
+            "z": 1.21
           },
           {
-            "lo": 0.0547,
-            "hi": 0.1293,
-            "n": 159,
-            "roi_pct": 13.81,
-            "z": 1.32
+            "lo": 0.0649,
+            "hi": 0.1584,
+            "n": 130,
+            "roi_pct": 9.82,
+            "z": 0.86
           }
         ],
         "by_team_top": [
           {
             "team": "TBL",
-            "n": 35,
-            "gross_units": 13.5
+            "n": 27,
+            "gross_units": 16.99
           },
           {
             "team": "EDM",
-            "n": 22,
-            "gross_units": 10.85
+            "n": 19,
+            "gross_units": 12.0
+          },
+          {
+            "team": "NYR",
+            "n": 12,
+            "gross_units": 7.54
           },
           {
             "team": "WPG",
-            "n": 31,
-            "gross_units": 10.74
-          },
-          {
-            "team": "PIT",
-            "n": 20,
-            "gross_units": 10.19
+            "n": 28,
+            "gross_units": 5.78
           },
           {
             "team": "COL",
-            "n": 19,
-            "gross_units": 9.87
+            "n": 21,
+            "gross_units": 5.56
           }
         ],
-        "top3_teams_share": 0.331,
-        "top3_teams_share_null_median": 0.377,
-        "top3_teams_p": 0.847,
-        "wins_to_flip": 29,
-        "wins_to_flip_share": 0.0609,
-        "roi_drop_top1_pct": 12.28,
-        "roi_drop_top3_pct": 11.37,
-        "roi_drop_top5_pct": 10.47,
-        "bootstrap_p_positive": 0.98,
+        "top3_teams_share": 0.423,
+        "top3_teams_share_null_median": 0.378,
+        "top3_teams_p": 0.22,
+        "wins_to_flip": 31,
+        "wins_to_flip_share": 0.0795,
+        "roi_drop_top1_pct": 15.72,
+        "roi_drop_top3_pct": 14.63,
+        "roi_drop_top5_pct": 13.56,
+        "bootstrap_p_positive": 0.99,
         "bootstrap_ci95_pct": [
-          0.72,
-          24.69
+          2.72,
+          28.89
         ],
         "blocking": [],
         "warnings": [],
         "verdict": "r\u00e9parti sur tous les axes \u2014 non r\u00e9fut\u00e9. \u00c0 confirmer hors \u00e9chantillon avant toute mise."
       }
     },
-    "puckline [oddsapi:live]": []
+    "puckline [oddsapi:live]": [
+      {
+        "edge": 0.01,
+        "n_bets": 226,
+        "n_push": 0,
+        "hit_rate": 56.64,
+        "roi_flat_pct": 1.02,
+        "roi_se_pct": 6.48,
+        "z": 0.16
+      },
+      {
+        "edge": 0.02,
+        "n_bets": 182,
+        "n_push": 0,
+        "hit_rate": 58.79,
+        "roi_flat_pct": 3.61,
+        "roi_se_pct": 7.08,
+        "z": 0.51
+      },
+      {
+        "edge": 0.03,
+        "n_bets": 120,
+        "n_push": 0,
+        "hit_rate": 60.83,
+        "roi_flat_pct": 8.58,
+        "roi_se_pct": 8.78,
+        "z": 0.98
+      },
+      {
+        "edge": 0.04,
+        "n_bets": 83,
+        "n_push": 0,
+        "hit_rate": 61.45,
+        "roi_flat_pct": 5.77,
+        "roi_se_pct": 10.22,
+        "z": 0.56
+      },
+      {
+        "edge": 0.05,
+        "n_bets": 49,
+        "n_push": 0,
+        "hit_rate": 69.39,
+        "roi_flat_pct": 22.41,
+        "roi_se_pct": 13.44,
+        "z": 1.67
+      }
+    ],
+    "puckline [oddsapi:live]_diagnostics": {
+      "threshold": 0.05,
+      "by_season": [
+        {
+          "season": 2026,
+          "n": 49,
+          "roi_pct": 22.41
+        }
+      ],
+      "by_leg": {
+        "+1.5": {
+          "n": 34,
+          "roi_pct": 13.68,
+          "z": 1.23
+        }
+      },
+      "dissection": null
+    }
   },
   "split": "par source de prix (cle '<marche> [<source>]')"
 }

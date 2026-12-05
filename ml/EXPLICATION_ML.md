@@ -126,8 +126,8 @@ Toutes dans `ml/data/` (les gros CSV ne sont pas versionnés dans git).
 | `mp_team_games.csv` | MoneyPuck `all_teams.csv` | Par équipe et par match, pour chaque situation (`all`, `5on5`, `5on4`, `4on5`) : temps de glace, buts, xG, tentatives de tir, tirs cadrés, xG « haute dangerosité ». |
 | `mp_goalie_games.csv` | MoneyPuck (zips par saison) | Par gardien et par match : temps de glace, xG subis, buts encaissés, tirs cadrés. |
 | `mp_skater_games.csv` | MoneyPuck (zips par saison) | Par patineur et par match : temps de glace, xG individuel, points, buts, tirs, position. |
-| `odds.csv` | SBRO (2007 → 27 nov. 2022, archive figée) + The Odds API / DraftKings (2024-25 et 2025-26 faites ; 2023-24 et fin 2022-23 de nov. 2026 à févr. 2027, `REFACTOR_PLAN.md` §A1) | Cotes d'ouverture et de clôture moneyline, ligne et prix des totaux, puck line. **Payées, irremplaçables, jamais écrasées.** |
-| `odds_snapshots_hist.csv` | The Odds API (backfill payé, DraftKings, mêmes saisons que ci-dessus) | Série horodatée des cotes (plusieurs observations par match) : ouverture du matin et clôture, pour le CLV. |
+| `odds.csv` | SBRO (2007 → 27 nov. 2022, archive figée) + The Odds API / DraftKings (28 nov. 2022 → 2025-26, backfill **terminé le 2026-12-05** ; 14 matchs des 25-26 janv. 2023 manquent : DraftKings absent de l'archive du fournisseur ces deux jours) + collecte live 2026-27 | Cotes d'ouverture et de clôture moneyline, ligne et prix des totaux, puck line. **Payées, irremplaçables, jamais écrasées.** |
+| `odds_snapshots_hist.csv` | The Odds API (backfill payé, DraftKings, 28 nov. 2022 → 2025-26) | Série horodatée des cotes (plusieurs observations par match) : ouverture du matin et clôture, pour le CLV. |
 | `odds_snapshots_live.csv` | Collecte du serveur (`npm run odds:export-snapshots`) | Même format, depuis la table `odds_snapshots` : le livre de collecte (DraftKings, prolonge la série) **et les livres collectés en parallèle** (BET99 depuis le 2026-10-04), chacun avec sa `source`. |
 | `arenas.json` | Saisie | Latitude/longitude, fuseau, altitude de chaque aréna (+ déménagements datés). |
 
@@ -1093,7 +1093,9 @@ restent au produit, et `assumesIndependence` le signale. Mesure : §4.4,
 | Classifieur, même test | `training_report.json` | log-loss 0,6644 ; ELO seul 0,6704 |
 | Contre le marché, même test (2 628 matchs cotés) | `training_report.json`, `score_report.json` | marché 0,6705 ; modèle de score 0,6714 ; classifieur ⊕ marché 0,6722 → **le marché reste légèrement meilleur** |
 | Walk-forward moneyline (classifieur ⊕ marché, cotes de clôture) | `backtest_walkforward_report.json` | log-loss modèle 0,6689 vs marché 0,6677 ; ROI flat SBRO ≈ −1,5 à 0 % ; DraftKings 2025 +1 à +3 % sur 300-600 paris (non significatif) |
-| CLV (ouverture vs clôture, DraftKings) | `backtest_clv_report.json` | les paris à edge ≥ 2 % prennent en moyenne +0,35 point de probabilité à la clôture (t ≈ 7,9), mais ROI à l'ouverture ≈ 0 ± 2,7 % |
+| CLV moneyline (ouverture vs clôture, DraftKings 28 nov. 2022 → 2026-27, 2026-12-05) | `backtest_clv_report.json` | edge ≥ 2 % : 3 405 paris, +0,37 point de probabilité à la clôture, **CLV net du placebo +0,0054 (z 14,5)** ; ROI à l'ouverture −1,39 % ± 1,93 ; ROI que la clôture attribue à ces paris **−3,38 %** |
+| Règle A2 (puck line −1.5, edge ≥ 4 %), même période | `backtest_clv_report.json → a2_rule` | 474 paris, ROI +8,79 % ± 6,00 (z 1,47) ; CLV net +0,0063 (z 6,9) ; clôture **−1,46 %**. Par saison : 2022-23 −5,4 % (96), 2023-24 −14,8 % (114), 2024-25 +38,0 % (86), 2025-26 +18,2 % (142), 2026-27 +14,4 % (36) |
+| Règles des value bets servies, DraftKings | `served_value_bets_report.json` | moneyline (edge 2-6 %) : 2 252 paris, ROI +1,49 % ± 1,99, CLV net z 13,6, clôture −3,14 % ; puck line −1.5 (edge ≥ 4 %) : 811 paris, ROI +9,08 % ± 4,34 (z 2,09), CLV net z 8,1, clôture −1,76 %. Verdict du protocole « CONFIRMÉE » = le CLV net bat le placebo, **pas** « rentable » |
 | Modèle joueur, chaque été | `python train_player.py --recent` | Réentraîne passes, points, tirs, mises en échec, tirs bloqués et points en AN jusqu'à la saison qui vient de finir (buts et pénalités ne bougent pas), puis le recalage. Committer `models/player/` et `player_report.json`. |
 | Couche de correction | `correction_report.json` | log-loss −0,0026 (z −3,9), 12 saisons sur 12 meilleures ; jeu égal avec la clôture |
 | Recalage de niveau des buts | `level_report.json` | déviance du total −0,0032 (z −3,2), 8 saisons sur 11 ; P(> 5,5) 2023-26 58,4 % → 55,8 % (observé 56,0 %) |
@@ -1111,9 +1113,19 @@ barres d'erreur rappellent qu'un décile, c'est environ 1 300 matchs : un écart
 de 2 points y reste du bruit.
 
 **En clair :** le modèle est bien calibré (quand il dit 60 %, c'est ~60 %) et
-nettement meilleur que des règles simples, mais **il ne bat pas encore la cote
-de clôture** du marché sur le moneyline. Les value bets restent donc à
-considérer comme un pari sur un petit avantage non prouvé.
+nettement meilleur que des règles simples, mais **il ne bat pas la cote de
+clôture** du marché. Avec quatre saisons DraftKings complètes (2022-23 →
+2025-26) et le début de 2026-27, la mesure est maintenant nette : le modèle
+**anticipe le sens du mouvement des cotes** (CLV net du placebo positif sur la
+moneyline comme sur la puck line, z de 7 à 14), mais ce mouvement est plus
+petit que la marge du livre. La clôture attribue −3 % aux value bets
+moneyline et −1,5 à −1,8 % à la puck line −1.5. Les ROI positifs réalisés
+(+1,5 % moneyline, +9 % puck line servie) dépassent de 1,5 à 2,5 σ ce que la
+clôture justifie : la variance est l'explication la plus probable, et le
+ROI à l'ouverture (moneyline et puck line) repasse sous zéro sans la saison
+2025-26. Ajouter 2022-23 a fait baisser
+tous les ROI (−4,5 % moneyline, −5,4 % règle A2 sur cette saison). Les value
+bets restent donc un pari sur un petit avantage non prouvé.
 
 ---
 

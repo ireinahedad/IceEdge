@@ -7,653 +7,4331 @@
   "close_max_lead_min": 75.0,
   "snapshots": {
     "file": "odds_snapshots_hist.csv + odds_snapshots_live.csv",
-    "games": 4131,
-    "ml_pairs": 4053,
-    "pl_pairs": 4027,
-    "single_snapshot": 24,
-    "close_too_early": 54,
+    "games": 7679,
+    "ml_pairs": 6996,
+    "pl_pairs": 6912,
+    "single_snapshot": 29,
+    "close_too_early": 654,
     "sources": {
-      "oddsapi:bet99_ca_on": 14,
-      "oddsapi:draftkings": 4098,
-      "oddsapi:live": 28
+      "oddsapi:bet99_ca_on": 45,
+      "oddsapi:betmgm": 244,
+      "oddsapi:betonlineag": 243,
+      "oddsapi:draftkings": 5423,
+      "oddsapi:fanduel": 244,
+      "oddsapi:kalshi": 244,
+      "oddsapi:live": 28,
+      "oddsapi:novig": 244,
+      "oddsapi:pinnacle": 243,
+      "oddsapi:polymarket": 244,
+      "oddsapi:prophetx": 242,
+      "oddsapi:williamhill_us": 244
     }
   },
-  "totals_line_moved": 1738,
+  "totals_line_moved": 1742,
   "puckline_line_moved": {
-    "oddsapi:draftkings": 103,
-    "oddsapi:bet99_ca_on": 1
+    "oddsapi:draftkings": 133,
+    "oddsapi:bet99_ca_on": 5,
+    "oddsapi:betonlineag": 9,
+    "oddsapi:polymarket": 7,
+    "oddsapi:pinnacle": 9,
+    "oddsapi:kalshi": 10,
+    "oddsapi:williamhill_us": 8,
+    "oddsapi:betmgm": 13,
+    "oddsapi:prophetx": 9,
+    "oddsapi:novig": 9,
+    "oddsapi:fanduel": 7
   },
   "puckline_sbro": "CLV non mesurable sur SBRO \u2014 un seul prix de puck line par match. Mesure sur les sources API.",
   "by_source": {
     "oddsapi:bet99_ca_on": {
       "n_bets_possible": {
-        "moneyline": 4,
-        "puckline": 4
+        "moneyline": 56,
+        "puckline": 56
       },
       "markets": {
         "moneyline": [],
         "puckline": []
       }
     },
-    "oddsapi:draftkings": {
+    "oddsapi:betmgm": {
       "n_bets_possible": {
-        "moneyline": 8052,
-        "puckline": 8000
+        "moneyline": 234,
+        "puckline": 228
       },
       "markets": {
         "moneyline": [
           {
             "edge": 0.01,
-            "n_bets": 3329,
+            "n_bets": 94,
             "n_push": 0,
-            "hit_rate": 47.16,
-            "roi_open_pct": -1.96,
-            "roi_se_pct": 1.9,
-            "z": -1.03,
+            "hit_rate": 47.87,
+            "roi_open_pct": -5.5,
+            "roi_se_pct": 10.53,
+            "z": -0.52,
             "clv": {
-              "n": 3329,
-              "mean": 0.002804,
-              "sd": 0.017616,
-              "se": 0.000305,
-              "t": 9.184344,
-              "share_positive": 0.413037
+              "n": 94,
+              "mean": -5.1e-05,
+              "sd": 0.018138,
+              "se": 0.001871,
+              "t": -0.027409,
+              "share_positive": 0.414894
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 3329,
-              "mean": -0.001284,
-              "sd": 0.000183,
-              "max": -0.000906
+              "n_target": 94,
+              "mean": -0.003213,
+              "sd": 0.001716,
+              "max": -0.000679
             },
-            "clv_net": 0.004088,
-            "clv_net_z": 11.49,
-            "roi_implied_by_close_pct": -3.65,
-            "gap_vs_close_sigma": 0.89
+            "clv_net": 0.003162,
+            "clv_net_z": 1.25,
+            "roi_implied_by_close_pct": -4.66,
+            "gap_vs_close_sigma": -0.08
           },
           {
             "edge": 0.02,
-            "n_bets": 2639,
+            "n_bets": 62,
             "n_push": 0,
-            "hit_rate": 46.8,
-            "roi_open_pct": -1.11,
-            "roi_se_pct": 2.17,
-            "z": -0.51,
+            "hit_rate": 53.23,
+            "roi_open_pct": 3.56,
+            "roi_se_pct": 12.73,
+            "z": 0.28,
             "clv": {
-              "n": 2639,
-              "mean": 0.003222,
-              "sd": 0.017812,
-              "se": 0.000347,
-              "t": 9.292538,
-              "share_positive": 0.416825
+              "n": 62,
+              "mean": 0.000848,
+              "sd": 0.01833,
+              "se": 0.002328,
+              "t": 0.364387,
+              "share_positive": 0.483871
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 2639,
-              "mean": -0.001523,
-              "sd": 0.000223,
-              "max": -0.001212
+              "n_target": 62,
+              "mean": -0.004224,
+              "sd": 0.001941,
+              "max": -0.000698
             },
-            "clv_net": 0.004745,
-            "clv_net_z": 11.52,
-            "roi_implied_by_close_pct": -3.55,
-            "gap_vs_close_sigma": 1.12
+            "clv_net": 0.005072,
+            "clv_net_z": 1.67,
+            "roi_implied_by_close_pct": -4.53,
+            "gap_vs_close_sigma": 0.64
           },
           {
             "edge": 0.03,
-            "n_bets": 2047,
+            "n_bets": 39,
             "n_push": 0,
-            "hit_rate": 46.41,
-            "roi_open_pct": -0.21,
-            "roi_se_pct": 2.51,
-            "z": -0.08,
+            "hit_rate": 48.72,
+            "roi_open_pct": -10.56,
+            "roi_se_pct": 15.2,
+            "z": -0.69,
             "clv": {
-              "n": 2047,
-              "mean": 0.003549,
-              "sd": 0.01795,
-              "se": 0.000397,
-              "t": 8.946208,
-              "share_positive": 0.421593
+              "n": 39,
+              "mean": 0.003822,
+              "sd": 0.015889,
+              "se": 0.002544,
+              "t": 1.502102,
+              "share_positive": 0.512821
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 2047,
-              "mean": -0.001818,
-              "sd": 0.000278,
-              "max": -0.001239
+              "n_target": 39,
+              "mean": -0.00606,
+              "sd": 0.001839,
+              "max": -0.002613
             },
-            "clv_net": 0.005367,
-            "clv_net_z": 11.08,
-            "roi_implied_by_close_pct": -3.48,
-            "gap_vs_close_sigma": 1.3
-          },
-          {
-            "edge": 0.04,
-            "n_bets": 1529,
-            "n_push": 0,
-            "hit_rate": 44.87,
-            "roi_open_pct": -1.39,
-            "roi_se_pct": 2.96,
-            "z": -0.47,
-            "clv": {
-              "n": 1529,
-              "mean": 0.003936,
-              "sd": 0.018572,
-              "se": 0.000475,
-              "t": 8.286285,
-              "share_positive": 0.42446
-            },
-            "clv_placebo": {
-              "n_shuffles": 20,
-              "n_target": 1529,
-              "mean": -0.00206,
-              "sd": 0.000321,
-              "max": -0.001467
-            },
-            "clv_net": 0.005996,
-            "clv_net_z": 10.46,
-            "roi_implied_by_close_pct": -3.39,
-            "gap_vs_close_sigma": 0.68
-          },
-          {
-            "edge": 0.05,
-            "n_bets": 1102,
-            "n_push": 0,
-            "hit_rate": 45.28,
-            "roi_open_pct": 2.24,
-            "roi_se_pct": 3.6,
-            "z": 0.62,
-            "clv": {
-              "n": 1102,
-              "mean": 0.003973,
-              "sd": 0.018804,
-              "se": 0.000566,
-              "t": 7.013328,
-              "share_positive": 0.42922
-            },
-            "clv_placebo": {
-              "n_shuffles": 20,
-              "n_target": 1102,
-              "mean": -0.002337,
-              "sd": 0.000366,
-              "max": -0.001589
-            },
-            "clv_net": 0.00631,
-            "clv_net_z": 9.35,
-            "roi_implied_by_close_pct": -3.37,
-            "gap_vs_close_sigma": 1.56
+            "clv_net": 0.009882,
+            "clv_net_z": 3.15,
+            "roi_implied_by_close_pct": -4.03,
+            "gap_vs_close_sigma": -0.43
           }
         ],
         "moneyline_dissection": {
-          "leg": "moneyline@open[oddsapi:draftkings]",
-          "n": 1102,
-          "roi_pct": 2.24,
-          "roi_se_pct": 3.6,
-          "z": 0.62,
+          "leg": "moneyline@open[oddsapi:betmgm]",
+          "n": 62,
+          "roi_pct": 3.56,
+          "roi_se_pct": 12.73,
+          "z": 0.28,
           "profit_share": 1.0,
-          "bet_share": 0.137,
+          "bet_share": 0.265,
           "by_season": [
             {
-              "season": 2023,
-              "n": 409,
-              "roi_pct": -1.97
-            },
-            {
-              "season": 2024,
-              "n": 392,
-              "roi_pct": 2.47
-            },
-            {
-              "season": 2025,
-              "n": 265,
-              "roi_pct": 7.54
-            },
-            {
               "season": 2026,
-              "n": 30,
-              "roi_pct": 18.8
+              "n": 62,
+              "roi_pct": 3.56
             }
           ],
-          "seasons_positive": "3/4",
-          "jackknife_season": {
-            "worst_season": 2025,
-            "roi_without_pct": 0.56,
-            "stays_positive": true
-          },
+          "seasons_positive": "1/1",
           "by_odds": [
             {
-              "lo": 1.37,
-              "hi": 2.02,
-              "n": 362,
-              "roi_pct": 2.03,
-              "z": 0.44
+              "lo": 1.24,
+              "hi": 1.9233,
+              "n": 21,
+              "roi_pct": 21.81,
+              "z": 1.24
             },
             {
-              "lo": 2.02,
-              "hi": 2.6,
-              "n": 357,
-              "roi_pct": -4.27,
-              "z": -0.73
+              "lo": 1.9233,
+              "hi": 2.1,
+              "n": 16,
+              "roi_pct": 13.62,
+              "z": 0.53
             },
             {
-              "lo": 2.6,
-              "hi": 5.25,
-              "n": 383,
-              "roi_pct": 8.51,
-              "z": 1.11
+              "lo": 2.1,
+              "hi": 3.3,
+              "n": 25,
+              "roi_pct": -18.2,
+              "z": -0.81
             }
           ],
           "by_edge": [
             {
-              "lo": 0.0501,
-              "hi": 0.061,
-              "n": 367,
-              "roi_pct": -1.36,
-              "z": -0.23
+              "lo": 0.0203,
+              "hi": 0.0286,
+              "n": 21,
+              "roi_pct": 29.43,
+              "z": 1.27
             },
             {
-              "lo": 0.061,
-              "hi": 0.0779,
-              "n": 367,
-              "roi_pct": -1.28,
-              "z": -0.21
+              "lo": 0.0286,
+              "hi": 0.0406,
+              "n": 20,
+              "roi_pct": -11.25,
+              "z": -0.54
             },
             {
-              "lo": 0.0779,
-              "hi": 0.1971,
-              "n": 368,
-              "roi_pct": 9.34,
-              "z": 1.38
+              "lo": 0.0406,
+              "hi": 0.0858,
+              "n": 21,
+              "roi_pct": -8.19,
+              "z": -0.38
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "DAL",
+              "n": 4,
+              "gross_units": 3.77
+            },
+            {
+              "team": "OTT",
+              "n": 3,
+              "gross_units": 3.08
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.88
+            },
+            {
+              "team": "PHI",
+              "n": 5,
+              "gross_units": 1.7
+            },
+            {
+              "team": "NJD",
+              "n": 2,
+              "gross_units": 1.52
+            }
+          ],
+          "top3_teams_share": 0.47,
+          "top3_teams_share_null_median": 0.421,
+          "top3_teams_p": 0.247,
+          "wins_to_flip": 2,
+          "wins_to_flip_share": 0.0323,
+          "roi_drop_top1_pct": 1.08,
+          "roi_drop_top3_pct": -3.97,
+          "roi_drop_top5_pct": -8.49,
+          "bootstrap_p_positive": 0.597,
+          "bootstrap_ci95_pct": [
+            -21.63,
+            28.7
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.597)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.597)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 93,
+            "n_push": 0,
+            "hit_rate": 63.44,
+            "roi_open_pct": 1.89,
+            "roi_se_pct": 8.49,
+            "z": 0.22,
+            "clv": {
+              "n": 85,
+              "mean": 0.006086,
+              "sd": 0.015605,
+              "se": 0.001693,
+              "t": 3.595736,
+              "share_positive": 0.623529
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 85,
+              "mean": 0.002215,
+              "sd": 0.001082,
+              "max": 0.003943
+            },
+            "clv_net": 0.003872,
+            "clv_net_z": 1.93,
+            "roi_implied_by_close_pct": -3.4,
+            "gap_vs_close_sigma": 0.56
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 80,
+            "n_push": 0,
+            "hit_rate": 66.25,
+            "roi_open_pct": 3.75,
+            "roi_se_pct": 8.65,
+            "z": 0.43,
+            "clv": {
+              "n": 73,
+              "mean": 0.008049,
+              "sd": 0.015542,
+              "se": 0.001819,
+              "t": 4.424735,
+              "share_positive": 0.69863
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 73,
+              "mean": 0.002414,
+              "sd": 0.001256,
+              "max": 0.004785
+            },
+            "clv_net": 0.005636,
+            "clv_net_z": 2.55,
+            "roi_implied_by_close_pct": -3.05,
+            "gap_vs_close_sigma": 0.79
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 58,
+            "n_push": 0,
+            "hit_rate": 67.24,
+            "roi_open_pct": 2.12,
+            "roi_se_pct": 9.55,
+            "z": 0.22,
+            "clv": {
+              "n": 53,
+              "mean": 0.009239,
+              "sd": 0.014928,
+              "se": 0.002051,
+              "t": 4.505341,
+              "share_positive": 0.698113
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 53,
+              "mean": 0.001982,
+              "sd": 0.001371,
+              "max": 0.00567
+            },
+            "clv_net": 0.007256,
+            "clv_net_z": 2.94,
+            "roi_implied_by_close_pct": -2.92,
+            "gap_vs_close_sigma": 0.67
+          },
+          {
+            "edge": 0.04,
+            "n_bets": 39,
+            "n_push": 0,
+            "hit_rate": 66.67,
+            "roi_open_pct": -0.21,
+            "roi_se_pct": 11.55,
+            "z": -0.02,
+            "clv": {
+              "n": 37,
+              "mean": 0.010259,
+              "sd": 0.014244,
+              "se": 0.002342,
+              "t": 4.381142,
+              "share_positive": 0.72973
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 37,
+              "mean": 0.001951,
+              "sd": 0.001932,
+              "max": 0.005494
+            },
+            "clv_net": 0.008308,
+            "clv_net_z": 2.74,
+            "roi_implied_by_close_pct": -2.77,
+            "gap_vs_close_sigma": 0.03
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:betmgm]",
+          "n": 80,
+          "roi_pct": 3.75,
+          "roi_se_pct": 8.65,
+          "z": 0.43,
+          "profit_share": 1.0,
+          "bet_share": 0.351,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 80,
+              "roi_pct": 3.75
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.36,
+              "hi": 1.48,
+              "n": 24,
+              "roi_pct": 12.29,
+              "z": 1.02
+            },
+            {
+              "lo": 1.48,
+              "hi": 1.59,
+              "n": 25,
+              "roi_pct": 20.48,
+              "z": 1.66
+            },
+            {
+              "lo": 1.59,
+              "hi": 3.25,
+              "n": 31,
+              "roi_pct": -16.35,
+              "z": -0.94
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0203,
+              "hi": 0.0324,
+              "n": 27,
+              "roi_pct": 5.59,
+              "z": 0.33
+            },
+            {
+              "lo": 0.0324,
+              "hi": 0.0471,
+              "n": 26,
+              "roi_pct": 13.73,
+              "z": 0.97
+            },
+            {
+              "lo": 0.0471,
+              "hi": 0.1012,
+              "n": 27,
+              "roi_pct": -7.7,
+              "z": -0.55
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "DAL",
+              "n": 4,
+              "gross_units": 2.89
+            },
+            {
+              "team": "MTL",
+              "n": 4,
+              "gross_units": 1.91
+            },
+            {
+              "team": "NJD",
+              "n": 1,
+              "gross_units": 1.65
+            },
+            {
+              "team": "WPG",
+              "n": 3,
+              "gross_units": 1.56
+            },
+            {
+              "team": "MIN",
+              "n": 2,
+              "gross_units": 1.46
+            }
+          ],
+          "top3_teams_share": 0.331,
+          "top3_teams_share_null_median": 0.389,
+          "top3_teams_p": 0.85,
+          "wins_to_flip": 2,
+          "wins_to_flip_share": 0.025,
+          "roi_drop_top1_pct": 1.71,
+          "roi_drop_top3_pct": -1.69,
+          "roi_drop_top5_pct": -4.35,
+          "bootstrap_p_positive": 0.666,
+          "bootstrap_ci95_pct": [
+            -13.55,
+            19.94
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.666)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.666)"
+        }
+      },
+      "convergence": {
+        "n_bets": 62,
+        "sd_return": 1.0021675213644885,
+        "sd_clv": 0.018329529158210005,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 10043.397408778425,
+        "n_needed_clv": 53.75546226586732
+      }
+    },
+    "oddsapi:betonlineag": {
+      "n_bets_possible": {
+        "moneyline": 234,
+        "puckline": 234
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 87,
+            "n_push": 0,
+            "hit_rate": 48.28,
+            "roi_open_pct": -0.95,
+            "roi_se_pct": 11.4,
+            "z": -0.08,
+            "clv": {
+              "n": 87,
+              "mean": 0.000779,
+              "sd": 0.022112,
+              "se": 0.002371,
+              "t": 0.328782,
+              "share_positive": 0.425287
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 87,
+              "mean": -0.002864,
+              "sd": 0.00193,
+              "max": 5.6e-05
+            },
+            "clv_net": 0.003643,
+            "clv_net_z": 1.19,
+            "roi_implied_by_close_pct": -2.99,
+            "gap_vs_close_sigma": 0.18
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 62,
+            "n_push": 0,
+            "hit_rate": 51.61,
+            "roi_open_pct": 2.21,
+            "roi_se_pct": 12.99,
+            "z": 0.17,
+            "clv": {
+              "n": 62,
+              "mean": 0.001604,
+              "sd": 0.021637,
+              "se": 0.002748,
+              "t": 0.583763,
+              "share_positive": 0.467742
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 62,
+              "mean": -0.003219,
+              "sd": 0.001973,
+              "max": 1.7e-05
+            },
+            "clv_net": 0.004823,
+            "clv_net_z": 1.43,
+            "roi_implied_by_close_pct": -2.87,
+            "gap_vs_close_sigma": 0.39
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 38,
+            "n_push": 0,
+            "hit_rate": 44.74,
+            "roi_open_pct": -12.87,
+            "roi_se_pct": 16.12,
+            "z": -0.8,
+            "clv": {
+              "n": 38,
+              "mean": 0.004968,
+              "sd": 0.019312,
+              "se": 0.003133,
+              "t": 1.585737,
+              "share_positive": 0.526316
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 38,
+              "mean": -0.00616,
+              "sd": 0.002079,
+              "max": -0.002365
+            },
+            "clv_net": 0.011127,
+            "clv_net_z": 2.96,
+            "roi_implied_by_close_pct": -2.24,
+            "gap_vs_close_sigma": -0.66
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:betonlineag]",
+          "n": 62,
+          "roi_pct": 2.21,
+          "roi_se_pct": 12.99,
+          "z": 0.17,
+          "profit_share": 1.0,
+          "bet_share": 0.265,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 62,
+              "roi_pct": 2.21
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.25,
+              "hi": 1.9767,
+              "n": 21,
+              "roi_pct": 14.48,
+              "z": 0.78
+            },
+            {
+              "lo": 1.9767,
+              "hi": 2.1767,
+              "n": 20,
+              "roi_pct": 24.35,
+              "z": 1.04
+            },
+            {
+              "lo": 2.1767,
+              "hi": 3.76,
+              "n": 21,
+              "roi_pct": -31.14,
+              "z": -1.27
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0205,
+              "hi": 0.0272,
+              "n": 21,
+              "roi_pct": 38.14,
+              "z": 1.68
+            },
+            {
+              "lo": 0.0272,
+              "hi": 0.0404,
+              "n": 20,
+              "roi_pct": -17.75,
+              "z": -0.82
+            },
+            {
+              "lo": 0.0404,
+              "hi": 0.0874,
+              "n": 21,
+              "roi_pct": -14.71,
+              "z": -0.67
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "DAL",
+              "n": 5,
+              "gross_units": 4.7
+            },
+            {
+              "team": "OTT",
+              "n": 3,
+              "gross_units": 3.21
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.94
+            },
+            {
+              "team": "PHI",
+              "n": 5,
+              "gross_units": 1.79
+            },
+            {
+              "team": "NJD",
+              "n": 2,
+              "gross_units": 1.56
+            }
+          ],
+          "top3_teams_share": 0.508,
+          "top3_teams_share_null_median": 0.424,
+          "top3_teams_p": 0.093,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0161,
+          "roi_drop_top1_pct": -0.41,
+          "roi_drop_top3_pct": -5.69,
+          "roi_drop_top5_pct": -10.37,
+          "bootstrap_p_positive": 0.58,
+          "bootstrap_ci95_pct": [
+            -23.39,
+            28.11
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.58)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.58)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 92,
+            "n_push": 0,
+            "hit_rate": 58.7,
+            "roi_open_pct": -0.39,
+            "roi_se_pct": 9.64,
+            "z": -0.04,
+            "clv": {
+              "n": 85,
+              "mean": -0.000193,
+              "sd": 0.017227,
+              "se": 0.001869,
+              "t": -0.103114,
+              "share_positive": 0.435294
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 85,
+              "mean": -0.001405,
+              "sd": 0.001056,
+              "max": 0.000243
+            },
+            "clv_net": 0.001212,
+            "clv_net_z": 0.56,
+            "roi_implied_by_close_pct": -3.26,
+            "gap_vs_close_sigma": 0.6
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 67,
+            "n_push": 0,
+            "hit_rate": 56.72,
+            "roi_open_pct": -4.0,
+            "roi_se_pct": 11.29,
+            "z": -0.35,
+            "clv": {
+              "n": 63,
+              "mean": 1.2e-05,
+              "sd": 0.017152,
+              "se": 0.002161,
+              "t": 0.005555,
+              "share_positive": 0.444444
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 63,
+              "mean": -0.001432,
+              "sd": 0.001574,
+              "max": 0.001506
+            },
+            "clv_net": 0.001444,
+            "clv_net_z": 0.54,
+            "roi_implied_by_close_pct": -3.3,
+            "gap_vs_close_sigma": 0.28
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 41,
+            "n_push": 0,
+            "hit_rate": 56.1,
+            "roi_open_pct": -2.22,
+            "roi_se_pct": 15.12,
+            "z": -0.15,
+            "clv": {
+              "n": 37,
+              "mean": 0.001151,
+              "sd": 0.01911,
+              "se": 0.003142,
+              "t": 0.36649,
+              "share_positive": 0.459459
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 37,
+              "mean": -0.002435,
+              "sd": 0.001879,
+              "max": 0.001371
+            },
+            "clv_net": 0.003587,
+            "clv_net_z": 0.98,
+            "roi_implied_by_close_pct": -2.97,
+            "gap_vs_close_sigma": 0.48
+          }
+        ]
+      },
+      "convergence": {
+        "n_bets": 62,
+        "sd_return": 1.0224739158110654,
+        "sd_clv": 0.021637392864291127,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 10454.529085140137,
+        "n_needed_clv": 74.90828319418824
+      }
+    },
+    "oddsapi:draftkings": {
+      "n_bets_possible": {
+        "moneyline": 10414,
+        "puckline": 10352
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 4291,
+            "n_push": 0,
+            "hit_rate": 46.91,
+            "roi_open_pct": -1.92,
+            "roi_se_pct": 1.69,
+            "z": -1.13,
+            "clv": {
+              "n": 4291,
+              "mean": 0.003214,
+              "sd": 0.017937,
+              "se": 0.000274,
+              "t": 11.735994,
+              "share_positive": 0.41925
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 4291,
+              "mean": -0.001386,
+              "sd": 0.000144,
+              "max": -0.001139
+            },
+            "clv_net": 0.004599,
+            "clv_net_z": 14.86,
+            "roi_implied_by_close_pct": -3.49,
+            "gap_vs_close_sigma": 0.93
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 3405,
+            "n_push": 0,
+            "hit_rate": 46.4,
+            "roi_open_pct": -1.39,
+            "roi_se_pct": 1.93,
+            "z": -0.72,
+            "clv": {
+              "n": 3405,
+              "mean": 0.003731,
+              "sd": 0.018046,
+              "se": 0.000309,
+              "t": 12.063448,
+              "share_positive": 0.427606
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 3405,
+              "mean": -0.001641,
+              "sd": 0.000204,
+              "max": -0.001313
+            },
+            "clv_net": 0.005372,
+            "clv_net_z": 14.49,
+            "roi_implied_by_close_pct": -3.38,
+            "gap_vs_close_sigma": 1.03
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 2654,
+            "n_push": 0,
+            "hit_rate": 46.19,
+            "roi_open_pct": 0.14,
+            "roi_se_pct": 2.23,
+            "z": 0.06,
+            "clv": {
+              "n": 2654,
+              "mean": 0.004317,
+              "sd": 0.018387,
+              "se": 0.000357,
+              "t": 12.094831,
+              "share_positive": 0.438206
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 2654,
+              "mean": -0.001917,
+              "sd": 0.000269,
+              "max": -0.00111
+            },
+            "clv_net": 0.006234,
+            "clv_net_z": 13.94,
+            "roi_implied_by_close_pct": -3.26,
+            "gap_vs_close_sigma": 1.52
+          },
+          {
+            "edge": 0.04,
+            "n_bets": 2011,
+            "n_push": 0,
+            "hit_rate": 44.41,
+            "roi_open_pct": -1.47,
+            "roi_se_pct": 2.62,
+            "z": -0.56,
+            "clv": {
+              "n": 2011,
+              "mean": 0.004698,
+              "sd": 0.018766,
+              "se": 0.000418,
+              "t": 11.225529,
+              "share_positive": 0.441571
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 2011,
+              "mean": -0.002226,
+              "sd": 0.000301,
+              "max": -0.001327
+            },
+            "clv_net": 0.006923,
+            "clv_net_z": 13.43,
+            "roi_implied_by_close_pct": -3.17,
+            "gap_vs_close_sigma": 0.65
+          },
+          {
+            "edge": 0.05,
+            "n_bets": 1493,
+            "n_push": 0,
+            "hit_rate": 43.6,
+            "roi_open_pct": -1.11,
+            "roi_se_pct": 3.11,
+            "z": -0.36,
+            "clv": {
+              "n": 1493,
+              "mean": 0.005369,
+              "sd": 0.019338,
+              "se": 0.0005,
+              "t": 10.726987,
+              "share_positive": 0.449431
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 1493,
+              "mean": -0.002507,
+              "sd": 0.000341,
+              "max": -0.001628
+            },
+            "clv_net": 0.007876,
+            "clv_net_z": 13.0,
+            "roi_implied_by_close_pct": -3.01,
+            "gap_vs_close_sigma": 0.61
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:draftkings]",
+          "n": 2654,
+          "roi_pct": 0.14,
+          "roi_se_pct": 2.23,
+          "z": 0.06,
+          "profit_share": 1.0,
+          "bet_share": 0.255,
+          "by_season": [
+            {
+              "season": 2022,
+              "n": 541,
+              "roi_pct": -4.5
+            },
+            {
+              "season": 2023,
+              "n": 704,
+              "roi_pct": -0.49
+            },
+            {
+              "season": 2024,
+              "n": 659,
+              "roi_pct": 0.85
+            },
+            {
+              "season": 2025,
+              "n": 610,
+              "roi_pct": 4.62
+            },
+            {
+              "season": 2026,
+              "n": 132,
+              "roi_pct": 1.73
+            }
+          ],
+          "seasons_positive": "3/5",
+          "jackknife_season": {
+            "worst_season": 2025,
+            "roi_without_pct": -1.2,
+            "stays_positive": false
+          },
+          "by_odds": [
+            {
+              "lo": 1.24,
+              "hi": 1.95,
+              "n": 872,
+              "roi_pct": 4.23,
+              "z": 1.49
+            },
+            {
+              "lo": 1.95,
+              "hi": 2.45,
+              "n": 857,
+              "roi_pct": -4.16,
+              "z": -1.13
+            },
+            {
+              "lo": 2.45,
+              "hi": 5.25,
+              "n": 925,
+              "roi_pct": 0.26,
+              "z": 0.05
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.03,
+              "hi": 0.0442,
+              "n": 885,
+              "roi_pct": 1.94,
+              "z": 0.54
+            },
+            {
+              "lo": 0.0442,
+              "hi": 0.0648,
+              "n": 884,
+              "roi_pct": -3.74,
+              "z": -0.98
+            },
+            {
+              "lo": 0.0648,
+              "hi": 0.1795,
+              "n": 885,
+              "roi_pct": 2.21,
+              "z": 0.53
             }
           ],
           "by_team_top": [
             {
               "team": "CBJ",
-              "n": 54,
-              "gross_units": 15.47
+              "n": 130,
+              "gross_units": 15.63
+            },
+            {
+              "team": "BUF",
+              "n": 73,
+              "gross_units": 14.57
+            },
+            {
+              "team": "DET",
+              "n": 84,
+              "gross_units": 13.57
             },
             {
               "team": "WSH",
-              "n": 39,
-              "gross_units": 11.45
+              "n": 86,
+              "gross_units": 12.62
             },
             {
-              "team": "PIT",
-              "n": 51,
-              "gross_units": 10.11
-            },
-            {
-              "team": "OTT",
-              "n": 25,
-              "gross_units": 9.97
-            },
-            {
-              "team": "MTL",
-              "n": 44,
-              "gross_units": 8.57
+              "team": "TBL",
+              "n": 76,
+              "gross_units": 11.63
             }
           ],
-          "top3_teams_share": 0.342,
-          "top3_teams_share_null_median": 0.402,
-          "top3_teams_p": 0.88,
-          "wins_to_flip": 8,
-          "wins_to_flip_share": 0.0073,
-          "roi_drop_top1_pct": 1.88,
-          "roi_drop_top3_pct": 1.25,
-          "roi_drop_top5_pct": 0.66,
-          "bootstrap_p_positive": 0.735,
+          "top3_teams_share": 0.338,
+          "top3_teams_share_null_median": 0.421,
+          "top3_teams_p": 0.94,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0004,
+          "roi_drop_top1_pct": -0.01,
+          "roi_drop_top3_pct": -0.3,
+          "roi_drop_top5_pct": -0.57,
+          "bootstrap_p_positive": 0.529,
           "bootstrap_ci95_pct": [
-            -4.96,
-            9.19
+            -4.26,
+            4.74
           ],
           "blocking": [
-            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.735)"
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.529)",
+            "bascule sans la saison 2025"
           ],
           "warnings": [],
-          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.735)"
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.529) ; bascule sans la saison 2025"
         },
         "puckline": [
           {
             "edge": 0.01,
-            "n_bets": 3293,
+            "n_bets": 4309,
             "n_push": 0,
-            "hit_rate": 54.87,
-            "roi_open_pct": -0.98,
-            "roi_se_pct": 1.69,
-            "z": -0.58,
+            "hit_rate": 55.09,
+            "roi_open_pct": -0.3,
+            "roi_se_pct": 1.48,
+            "z": -0.2,
             "clv": {
-              "n": 3210,
-              "mean": 0.001166,
-              "sd": 0.014743,
-              "se": 0.00026,
-              "t": 4.479206,
-              "share_positive": 0.364174
+              "n": 4204,
+              "mean": 0.001711,
+              "sd": 0.015108,
+              "se": 0.000233,
+              "t": 7.342353,
+              "share_positive": 0.382017
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 3210,
-              "mean": -0.000131,
-              "sd": 0.000192,
-              "max": 0.000164
+              "n_target": 4204,
+              "mean": -0.000302,
+              "sd": 0.000215,
+              "max": 7.9e-05
             },
-            "clv_net": 0.001297,
-            "clv_net_z": 4.01,
-            "roi_implied_by_close_pct": -3.7,
-            "gap_vs_close_sigma": 1.41
+            "clv_net": 0.002013,
+            "clv_net_z": 6.35,
+            "roi_implied_by_close_pct": -3.52,
+            "gap_vs_close_sigma": 1.99
           },
           {
             "edge": 0.02,
-            "n_bets": 2675,
+            "n_bets": 3477,
             "n_push": 0,
-            "hit_rate": 55.93,
-            "roi_open_pct": 0.47,
-            "roi_se_pct": 1.87,
-            "z": 0.25,
+            "hit_rate": 55.88,
+            "roi_open_pct": 0.39,
+            "roi_se_pct": 1.63,
+            "z": 0.24,
             "clv": {
-              "n": 2614,
-              "mean": 0.001198,
-              "sd": 0.014832,
-              "se": 0.00029,
-              "t": 4.130707,
-              "share_positive": 0.360367
+              "n": 3395,
+              "mean": 0.001863,
+              "sd": 0.015156,
+              "se": 0.00026,
+              "t": 7.160896,
+              "share_positive": 0.383211
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 2614,
-              "mean": -0.000181,
-              "sd": 0.000199,
-              "max": 0.000208
+              "n_target": 3395,
+              "mean": -0.000431,
+              "sd": 0.000201,
+              "max": 9e-06
             },
-            "clv_net": 0.001379,
-            "clv_net_z": 3.92,
-            "roi_implied_by_close_pct": -3.69,
-            "gap_vs_close_sigma": 1.97
+            "clv_net": 0.002293,
+            "clv_net_z": 6.98,
+            "roi_implied_by_close_pct": -3.5,
+            "gap_vs_close_sigma": 2.14
           },
           {
             "edge": 0.03,
-            "n_bets": 2085,
+            "n_bets": 2723,
             "n_push": 0,
-            "hit_rate": 56.98,
-            "roi_open_pct": 1.87,
-            "roi_se_pct": 2.09,
-            "z": 0.89,
+            "hit_rate": 56.04,
+            "roi_open_pct": 0.12,
+            "roi_se_pct": 1.82,
+            "z": 0.06,
             "clv": {
-              "n": 2036,
-              "mean": 0.001509,
-              "sd": 0.015227,
-              "se": 0.000337,
-              "t": 4.472284,
-              "share_positive": 0.368369
+              "n": 2662,
+              "mean": 0.002195,
+              "sd": 0.015487,
+              "se": 0.0003,
+              "t": 7.312981,
+              "share_positive": 0.388805
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 2036,
-              "mean": -0.000252,
-              "sd": 0.000228,
-              "max": 7.5e-05
+              "n_target": 2662,
+              "mean": -0.000564,
+              "sd": 0.00024,
+              "max": -0.00016
             },
-            "clv_net": 0.001761,
-            "clv_net_z": 4.32,
-            "roi_implied_by_close_pct": -3.65,
-            "gap_vs_close_sigma": 2.36
+            "clv_net": 0.002759,
+            "clv_net_z": 7.18,
+            "roi_implied_by_close_pct": -3.44,
+            "gap_vs_close_sigma": 1.84
           },
           {
             "edge": 0.04,
-            "n_bets": 1573,
+            "n_bets": 2092,
             "n_push": 0,
-            "hit_rate": 57.47,
-            "roi_open_pct": 2.68,
-            "roi_se_pct": 2.4,
-            "z": 1.12,
+            "hit_rate": 56.12,
+            "roi_open_pct": 0.63,
+            "roi_se_pct": 2.08,
+            "z": 0.3,
             "clv": {
-              "n": 1534,
-              "mean": 0.001578,
-              "sd": 0.014968,
-              "se": 0.000382,
-              "t": 4.127738,
-              "share_positive": 0.372881
+              "n": 2040,
+              "mean": 0.002419,
+              "sd": 0.015828,
+              "se": 0.00035,
+              "t": 6.903215,
+              "share_positive": 0.395588
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 1534,
-              "mean": -0.000371,
-              "sd": 0.000255,
-              "max": -6e-06
+              "n_target": 2040,
+              "mean": -0.000692,
+              "sd": 0.00026,
+              "max": -0.000272
             },
-            "clv_net": 0.001949,
-            "clv_net_z": 4.24,
-            "roi_implied_by_close_pct": -3.67,
-            "gap_vs_close_sigma": 2.54
+            "clv_net": 0.003111,
+            "clv_net_z": 7.13,
+            "roi_implied_by_close_pct": -3.42,
+            "gap_vs_close_sigma": 1.91
           },
           {
             "edge": 0.05,
-            "n_bets": 1128,
+            "n_bets": 1574,
             "n_push": 0,
-            "hit_rate": 58.33,
-            "roi_open_pct": 3.69,
-            "roi_se_pct": 2.79,
-            "z": 1.32,
+            "hit_rate": 55.46,
+            "roi_open_pct": -0.09,
+            "roi_se_pct": 2.41,
+            "z": -0.04,
             "clv": {
-              "n": 1103,
-              "mean": 0.001709,
-              "sd": 0.015589,
-              "se": 0.000469,
-              "t": 3.641472,
-              "share_positive": 0.376247
+              "n": 1536,
+              "mean": 0.002446,
+              "sd": 0.016074,
+              "se": 0.00041,
+              "t": 5.965199,
+              "share_positive": 0.391927
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 1103,
-              "mean": -0.000582,
-              "sd": 0.000319,
-              "max": -0.000109
+              "n_target": 1536,
+              "mean": -0.000958,
+              "sd": 0.000379,
+              "max": -0.000124
             },
-            "clv_net": 0.002292,
-            "clv_net_z": 4.04,
-            "roi_implied_by_close_pct": -3.66,
-            "gap_vs_close_sigma": 2.71
+            "clv_net": 0.003405,
+            "clv_net_z": 6.1,
+            "roi_implied_by_close_pct": -3.45,
+            "gap_vs_close_sigma": 1.53
           }
         ],
         "puckline_dissection": {
           "leg": "puckline@open[oddsapi:draftkings]",
-          "n": 1128,
-          "roi_pct": 3.69,
-          "roi_se_pct": 2.79,
-          "z": 1.32,
+          "n": 2092,
+          "roi_pct": 0.63,
+          "roi_se_pct": 2.08,
+          "z": 0.3,
           "profit_share": 1.0,
-          "bet_share": 0.141,
+          "bet_share": 0.202,
           "by_season": [
             {
+              "season": 2022,
+              "n": 454,
+              "roi_pct": -4.49
+            },
+            {
               "season": 2023,
-              "n": 449,
-              "roi_pct": -4.64
+              "n": 574,
+              "roi_pct": -5.99
             },
             {
               "season": 2024,
-              "n": 375,
-              "roi_pct": 7.52
+              "n": 525,
+              "roi_pct": 4.26
             },
             {
               "season": 2025,
-              "n": 269,
-              "roi_pct": 11.52
+              "n": 422,
+              "roi_pct": 10.91
             },
             {
               "season": 2026,
-              "n": 35,
-              "roi_pct": 9.23
+              "n": 117,
+              "roi_pct": -0.38
             }
           ],
-          "seasons_positive": "3/4",
+          "seasons_positive": "2/5",
           "jackknife_season": {
             "worst_season": 2025,
-            "roi_without_pct": 1.23,
-            "stays_positive": true
+            "roi_without_pct": -1.97,
+            "stays_positive": false
           },
           "by_odds": [
             {
               "lo": 1.35,
               "hi": 1.54,
-              "n": 363,
-              "roi_pct": 0.63,
-              "z": 0.18
+              "n": 684,
+              "roi_pct": -1.67,
+              "z": -0.65
             },
             {
               "lo": 1.54,
-              "hi": 1.91,
-              "n": 388,
-              "roi_pct": 3.95,
-              "z": 0.94
+              "hi": 1.93,
+              "n": 700,
+              "roi_pct": -1.64,
+              "z": -0.51
             },
             {
-              "lo": 1.91,
-              "hi": 3.4,
-              "n": 377,
-              "roi_pct": 6.36,
-              "z": 1.01
+              "lo": 1.93,
+              "hi": 3.5,
+              "n": 708,
+              "roi_pct": 5.1,
+              "z": 1.09
             }
           ],
           "by_edge": [
             {
-              "lo": 0.05,
-              "hi": 0.0616,
-              "n": 376,
-              "roi_pct": 7.24,
-              "z": 1.49
+              "lo": 0.04,
+              "hi": 0.0544,
+              "n": 697,
+              "roi_pct": -0.7,
+              "z": -0.19
             },
             {
-              "lo": 0.0616,
-              "hi": 0.0796,
-              "n": 376,
-              "roi_pct": -4.83,
-              "z": -1.02
+              "lo": 0.0544,
+              "hi": 0.0733,
+              "n": 697,
+              "roi_pct": 3.67,
+              "z": 1.01
             },
             {
-              "lo": 0.0796,
-              "hi": 0.2351,
-              "n": 376,
-              "roi_pct": 8.64,
-              "z": 1.77
+              "lo": 0.0733,
+              "hi": 0.2095,
+              "n": 698,
+              "roi_pct": -1.08,
+              "z": -0.3
             }
           ],
           "by_team_top": [
             {
               "team": "TBL",
-              "n": 37,
-              "gross_units": 15.31
+              "n": 60,
+              "gross_units": 19.94
             },
             {
-              "team": "MTL",
-              "n": 45,
-              "gross_units": 9.46
+              "team": "COL",
+              "n": 36,
+              "gross_units": 11.68
+            },
+            {
+              "team": "EDM",
+              "n": 28,
+              "gross_units": 10.79
+            },
+            {
+              "team": "OTT",
+              "n": 60,
+              "gross_units": 8.82
             },
             {
               "team": "SJS",
-              "n": 112,
-              "gross_units": 8.77
-            },
-            {
-              "team": "PIT",
-              "n": 46,
-              "gross_units": 8.41
-            },
-            {
-              "team": "CBJ",
-              "n": 63,
-              "gross_units": 8.24
+              "n": 141,
+              "gross_units": 7.38
             }
           ],
-          "top3_teams_share": 0.35,
-          "top3_teams_share_null_median": 0.378,
-          "top3_teams_p": 0.663,
-          "wins_to_flip": 21,
-          "wins_to_flip_share": 0.0186,
-          "roi_drop_top1_pct": 3.49,
-          "roi_drop_top3_pct": 3.1,
-          "roi_drop_top5_pct": 2.73,
-          "bootstrap_p_positive": 0.902,
+          "top3_teams_share": 0.45,
+          "top3_teams_share_null_median": 0.406,
+          "top3_teams_p": 0.283,
+          "wins_to_flip": 6,
+          "wins_to_flip_share": 0.0029,
+          "roi_drop_top1_pct": 0.52,
+          "roi_drop_top3_pct": 0.3,
+          "roi_drop_top5_pct": 0.08,
+          "bootstrap_p_positive": 0.625,
           "bootstrap_ci95_pct": [
-            -1.82,
-            9.05
+            -3.45,
+            4.53
           ],
           "blocking": [
-            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.902)"
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.625)",
+            "bascule sans la saison 2025"
           ],
-          "warnings": [],
-          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.902)"
+          "warnings": [
+            "positif sur 2/5 saisons seulement",
+            "concentr\u00e9 sur une plage de cotes"
+          ],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.625) ; bascule sans la saison 2025"
         }
       },
       "a2_rule": {
         "leg": "-1.5",
         "edge_min": 0.04,
-        "n_bets": 363,
+        "n_bets": 474,
         "n_push": 0,
-        "hit_rate": 42.7,
-        "roi_open_pct": 12.64,
-        "roi_se_pct": 6.95,
-        "z": 1.82,
+        "hit_rate": 41.77,
+        "roi_open_pct": 8.79,
+        "roi_se_pct": 6.0,
+        "z": 1.47,
         "clv": {
-          "n": 357,
-          "mean": 0.00711,
-          "sd": 0.013382,
-          "se": 0.000708,
-          "t": 10.038629,
-          "share_positive": 0.526611
+          "n": 468,
+          "mean": 0.009452,
+          "sd": 0.015504,
+          "se": 0.000717,
+          "t": 13.188821,
+          "share_positive": 0.576923
         },
         "clv_placebo": {
           "n_shuffles": 20,
-          "n_target": 357,
-          "mean": 0.003749,
-          "sd": 0.000693,
-          "max": 0.004775
+          "n_target": 468,
+          "mean": 0.003164,
+          "sd": 0.000556,
+          "max": 0.004164
         },
-        "clv_net": 0.003361,
-        "clv_net_z": 3.39,
-        "roi_implied_by_close_pct": -2.15,
-        "gap_vs_close_sigma": 2.01,
+        "clv_net": 0.006288,
+        "clv_net_z": 6.93,
+        "roi_implied_by_close_pct": -1.46,
+        "gap_vs_close_sigma": 1.71,
         "by_season": [
           {
+            "season": 2022,
+            "n": 96,
+            "roi_open_pct": -5.39,
+            "clv_mean": 0.011441
+          },
+          {
             "season": 2023,
-            "n": 133,
-            "roi_open_pct": -3.17,
-            "clv_mean": 0.006933
+            "n": 114,
+            "roi_open_pct": -14.78,
+            "clv_mean": 0.008259
           },
           {
             "season": 2024,
-            "n": 92,
-            "roi_open_pct": 38.47,
-            "clv_mean": 0.008802
+            "n": 86,
+            "roi_open_pct": 38.02,
+            "clv_mean": 0.009632
           },
           {
             "season": 2025,
-            "n": 123,
-            "roi_open_pct": 10.3,
-            "clv_mean": 0.00587
+            "n": 142,
+            "roi_open_pct": 18.17,
+            "clv_mean": 0.007682
           },
           {
             "season": 2026,
-            "n": 15,
-            "roi_open_pct": 13.73,
-            "clv_mean": 0.009165
+            "n": 36,
+            "roi_open_pct": 14.44,
+            "clv_mean": 0.014699
           }
         ],
-        "verdict": "CLV net z = +3.39 : au-dessus du placebo \u2014 a lire avec le ROI que la cloture attribue a ces paris"
+        "verdict": "CLV net z = +6.93 : au-dessus du placebo \u2014 a lire avec le ROI que la cloture attribue a ces paris"
       },
       "convergence": {
-        "n_bets": 2639,
-        "sd_return": 1.1165010570348635,
-        "sd_clv": 0.01781237785096934,
+        "n_bets": 3405,
+        "sd_return": 1.1260592125786306,
+        "sd_clv": 0.018045927269178873,
         "roi_effect_ref": 0.02,
         "clv_effect_ref": 0.005,
-        "n_needed_roi": 12465.746103599675,
-        "n_needed_clv": 50.7649287529125
+        "n_needed_roi": 12680.093502332056,
+        "n_needed_clv": 52.104878560718994
+      }
+    },
+    "oddsapi:fanduel": {
+      "n_bets_possible": {
+        "moneyline": 234,
+        "puckline": 234
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 96,
+            "n_push": 0,
+            "hit_rate": 48.96,
+            "roi_open_pct": -1.65,
+            "roi_se_pct": 10.62,
+            "z": -0.15,
+            "clv": {
+              "n": 96,
+              "mean": 0.000634,
+              "sd": 0.020755,
+              "se": 0.002118,
+              "t": 0.299395,
+              "share_positive": 0.447917
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 96,
+              "mean": -0.001617,
+              "sd": 0.001664,
+              "max": 0.001499
+            },
+            "clv_net": 0.002251,
+            "clv_net_z": 0.84,
+            "roi_implied_by_close_pct": -4.31,
+            "gap_vs_close_sigma": 0.25
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 60,
+            "n_push": 0,
+            "hit_rate": 53.33,
+            "roi_open_pct": 4.58,
+            "roi_se_pct": 13.07,
+            "z": 0.35,
+            "clv": {
+              "n": 60,
+              "mean": 0.0037,
+              "sd": 0.019648,
+              "se": 0.002536,
+              "t": 1.458748,
+              "share_positive": 0.516667
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 60,
+              "mean": -0.002563,
+              "sd": 0.001966,
+              "max": 0.001429
+            },
+            "clv_net": 0.006263,
+            "clv_net_z": 1.95,
+            "roi_implied_by_close_pct": -3.76,
+            "gap_vs_close_sigma": 0.64
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 42,
+            "n_push": 0,
+            "hit_rate": 47.62,
+            "roi_open_pct": -9.88,
+            "roi_se_pct": 15.01,
+            "z": -0.66,
+            "clv": {
+              "n": 42,
+              "mean": 0.00689,
+              "sd": 0.01881,
+              "se": 0.002903,
+              "t": 2.373657,
+              "share_positive": 0.571429
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 42,
+              "mean": -0.003961,
+              "sd": 0.002252,
+              "max": -0.000545
+            },
+            "clv_net": 0.010851,
+            "clv_net_z": 2.95,
+            "roi_implied_by_close_pct": -3.21,
+            "gap_vs_close_sigma": -0.44
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:fanduel]",
+          "n": 60,
+          "roi_pct": 4.58,
+          "roi_se_pct": 13.07,
+          "z": 0.35,
+          "profit_share": 1.0,
+          "bet_share": 0.256,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 60,
+              "roi_pct": 4.58
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.24,
+              "hi": 1.94,
+              "n": 19,
+              "roi_pct": 24.74,
+              "z": 1.37
+            },
+            {
+              "lo": 1.94,
+              "hi": 2.14,
+              "n": 20,
+              "roi_pct": 12.6,
+              "z": 0.54
+            },
+            {
+              "lo": 2.14,
+              "hi": 3.1,
+              "n": 21,
+              "roi_pct": -21.29,
+              "z": -0.85
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0206,
+              "hi": 0.0328,
+              "n": 20,
+              "roi_pct": 44.95,
+              "z": 1.98
+            },
+            {
+              "lo": 0.0328,
+              "hi": 0.048,
+              "n": 20,
+              "roi_pct": -18.75,
+              "z": -0.88
+            },
+            {
+              "lo": 0.048,
+              "hi": 0.0764,
+              "n": 20,
+              "roi_pct": -12.45,
+              "z": -0.56
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "OTT",
+              "n": 3,
+              "gross_units": 3.04
+            },
+            {
+              "team": "DAL",
+              "n": 3,
+              "gross_units": 2.78
+            },
+            {
+              "team": "NSH",
+              "n": 4,
+              "gross_units": 2.58
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.9
+            },
+            {
+              "team": "PHI",
+              "n": 5,
+              "gross_units": 1.7
+            }
+          ],
+          "top3_teams_share": 0.467,
+          "top3_teams_share_null_median": 0.442,
+          "top3_teams_p": 0.34,
+          "wins_to_flip": 2,
+          "wins_to_flip_share": 0.0333,
+          "roi_drop_top1_pct": 1.95,
+          "roi_drop_top3_pct": -3.33,
+          "roi_drop_top5_pct": -8.16,
+          "bootstrap_p_positive": 0.659,
+          "bootstrap_ci95_pct": [
+            -20.25,
+            29.93
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.659)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.659)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 99,
+            "n_push": 0,
+            "hit_rate": 63.64,
+            "roi_open_pct": 4.38,
+            "roi_se_pct": 8.61,
+            "z": 0.51,
+            "clv": {
+              "n": 93,
+              "mean": 0.001839,
+              "sd": 0.019851,
+              "se": 0.002058,
+              "t": 0.893417,
+              "share_positive": 0.526882
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 93,
+              "mean": -8.4e-05,
+              "sd": 0.001025,
+              "max": 0.00151
+            },
+            "clv_net": 0.001923,
+            "clv_net_z": 0.84,
+            "roi_implied_by_close_pct": -4.38,
+            "gap_vs_close_sigma": 1.23
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 77,
+            "n_push": 0,
+            "hit_rate": 62.34,
+            "roi_open_pct": -2.26,
+            "roi_se_pct": 9.25,
+            "z": -0.24,
+            "clv": {
+              "n": 71,
+              "mean": 0.003,
+              "sd": 0.019409,
+              "se": 0.002303,
+              "t": 1.302319,
+              "share_positive": 0.521127
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 71,
+              "mean": -0.000428,
+              "sd": 0.00156,
+              "max": 0.002496
+            },
+            "clv_net": 0.003427,
+            "clv_net_z": 1.23,
+            "roi_implied_by_close_pct": -4.2,
+            "gap_vs_close_sigma": 0.44
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 53,
+            "n_push": 0,
+            "hit_rate": 62.26,
+            "roi_open_pct": -1.53,
+            "roi_se_pct": 11.33,
+            "z": -0.13,
+            "clv": {
+              "n": 49,
+              "mean": 0.003902,
+              "sd": 0.017383,
+              "se": 0.002483,
+              "t": 1.571484,
+              "share_positive": 0.530612
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 49,
+              "mean": -0.001832,
+              "sd": 0.001932,
+              "max": 0.003561
+            },
+            "clv_net": 0.005735,
+            "clv_net_z": 1.82,
+            "roi_implied_by_close_pct": -4.02,
+            "gap_vs_close_sigma": 0.4
+          },
+          {
+            "edge": 0.04,
+            "n_bets": 34,
+            "n_push": 0,
+            "hit_rate": 61.76,
+            "roi_open_pct": -3.79,
+            "roi_se_pct": 14.04,
+            "z": -0.27,
+            "clv": {
+              "n": 30,
+              "mean": 0.006263,
+              "sd": 0.017719,
+              "se": 0.003235,
+              "t": 1.93602,
+              "share_positive": 0.6
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 30,
+              "mean": -0.004692,
+              "sd": 0.002428,
+              "max": -0.00058
+            },
+            "clv_net": 0.010956,
+            "clv_net_z": 2.71,
+            "roi_implied_by_close_pct": -3.56,
+            "gap_vs_close_sigma": 0.21
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:fanduel]",
+          "n": 99,
+          "roi_pct": 4.38,
+          "roi_se_pct": 8.61,
+          "z": 0.51,
+          "profit_share": 1.0,
+          "bet_share": 0.423,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 99,
+              "roi_pct": 4.38
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.33,
+              "hi": 1.45,
+              "n": 30,
+              "roi_pct": 3.07,
+              "z": 0.27
+            },
+            {
+              "lo": 1.45,
+              "hi": 1.6033,
+              "n": 36,
+              "roi_pct": 4.97,
+              "z": 0.42
+            },
+            {
+              "lo": 1.6033,
+              "hi": 3.2,
+              "n": 33,
+              "roi_pct": 4.94,
+              "z": 0.25
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0107,
+              "hi": 0.026,
+              "n": 33,
+              "roi_pct": 16.21,
+              "z": 1.02
+            },
+            {
+              "lo": 0.026,
+              "hi": 0.0418,
+              "n": 33,
+              "roi_pct": -2.18,
+              "z": -0.15
+            },
+            {
+              "lo": 0.0418,
+              "hi": 0.0922,
+              "n": 33,
+              "roi_pct": -0.88,
+              "z": -0.06
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "NJD",
+              "n": 2,
+              "gross_units": 3.58
+            },
+            {
+              "team": "MIN",
+              "n": 3,
+              "gross_units": 2.67
+            },
+            {
+              "team": "BOS",
+              "n": 4,
+              "gross_units": 1.95
+            },
+            {
+              "team": "ANA",
+              "n": 3,
+              "gross_units": 1.7
+            },
+            {
+              "team": "DET",
+              "n": 6,
+              "gross_units": 1.56
+            }
+          ],
+          "top3_teams_share": 0.421,
+          "top3_teams_share_null_median": 0.419,
+          "top3_teams_p": 0.493,
+          "wins_to_flip": 3,
+          "wins_to_flip_share": 0.0303,
+          "roi_drop_top1_pct": 2.29,
+          "roi_drop_top3_pct": -1.52,
+          "roi_drop_top5_pct": -5.13,
+          "bootstrap_p_positive": 0.681,
+          "bootstrap_ci95_pct": [
+            -11.93,
+            21.2
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.681)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.681)"
+        }
+      },
+      "convergence": {
+        "n_bets": 60,
+        "sd_return": 1.0123078041759237,
+        "sd_clv": 0.01964760084327569,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 10247.670903954802,
+        "n_needed_clv": 61.76451502347002
+      }
+    },
+    "oddsapi:kalshi": {
+      "n_bets_possible": {
+        "moneyline": 214,
+        "puckline": 228
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 86,
+            "n_push": 0,
+            "hit_rate": 50.0,
+            "roi_open_pct": 3.62,
+            "roi_se_pct": 11.67,
+            "z": 0.31,
+            "clv": {
+              "n": 86,
+              "mean": 0.005123,
+              "sd": 0.020941,
+              "se": 0.002258,
+              "t": 2.268831,
+              "share_positive": 0.523256
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 86,
+              "mean": -0.001741,
+              "sd": 0.001893,
+              "max": 0.001187
+            },
+            "clv_net": 0.006864,
+            "clv_net_z": 2.33,
+            "roi_implied_by_close_pct": -0.5,
+            "gap_vs_close_sigma": 0.35
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 63,
+            "n_push": 0,
+            "hit_rate": 47.62,
+            "roi_open_pct": 0.4,
+            "roi_se_pct": 13.86,
+            "z": 0.03,
+            "clv": {
+              "n": 63,
+              "mean": 0.005577,
+              "sd": 0.022549,
+              "se": 0.002841,
+              "t": 1.963273,
+              "share_positive": 0.555556
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 63,
+              "mean": -0.002748,
+              "sd": 0.002707,
+              "max": 0.002156
+            },
+            "clv_net": 0.008325,
+            "clv_net_z": 2.12,
+            "roi_implied_by_close_pct": -0.5,
+            "gap_vs_close_sigma": 0.06
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 43,
+            "n_push": 0,
+            "hit_rate": 51.16,
+            "roi_open_pct": 10.37,
+            "roi_se_pct": 17.34,
+            "z": 0.6,
+            "clv": {
+              "n": 43,
+              "mean": 0.009027,
+              "sd": 0.023713,
+              "se": 0.003616,
+              "t": 2.496281,
+              "share_positive": 0.55814
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 43,
+              "mean": -0.003838,
+              "sd": 0.003169,
+              "max": 0.000667
+            },
+            "clv_net": 0.012865,
+            "clv_net_z": 2.68,
+            "roi_implied_by_close_pct": 0.19,
+            "gap_vs_close_sigma": 0.59
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:kalshi]",
+          "n": 43,
+          "roi_pct": 10.37,
+          "roi_se_pct": 17.34,
+          "z": 0.6,
+          "profit_share": 1.0,
+          "bet_share": 0.201,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 43,
+              "roi_pct": 10.37
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.3,
+              "hi": 2.08,
+              "n": 14,
+              "roi_pct": 33.57,
+              "z": 1.4
+            },
+            {
+              "lo": 2.08,
+              "hi": 2.38,
+              "n": 14,
+              "roi_pct": 23.5,
+              "z": 0.79
+            },
+            {
+              "lo": 2.38,
+              "hi": 3.7,
+              "n": 15,
+              "roi_pct": -23.53,
+              "z": -0.68
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0318,
+              "hi": 0.0394,
+              "n": 14,
+              "roi_pct": 10.5,
+              "z": 0.29
+            },
+            {
+              "lo": 0.0394,
+              "hi": 0.0493,
+              "n": 14,
+              "roi_pct": 12.5,
+              "z": 0.45
+            },
+            {
+              "lo": 0.0493,
+              "hi": 0.0925,
+              "n": 15,
+              "roi_pct": 8.27,
+              "z": 0.3
+            }
+          ],
+          "wins_to_flip": 3,
+          "wins_to_flip_share": 0.0698,
+          "roi_drop_top1_pct": 4.19,
+          "roi_drop_top3_pct": -3.92,
+          "roi_drop_top5_pct": -11.13,
+          "bootstrap_p_positive": 0.725,
+          "bootstrap_ci95_pct": [
+            -22.0,
+            45.87
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.725)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.725)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 91,
+            "n_push": 0,
+            "hit_rate": 58.24,
+            "roi_open_pct": 1.75,
+            "roi_se_pct": 9.94,
+            "z": 0.18,
+            "clv": {
+              "n": 84,
+              "mean": 0.002505,
+              "sd": 0.018,
+              "se": 0.001964,
+              "t": 1.275479,
+              "share_positive": 0.5
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 84,
+              "mean": 0.001504,
+              "sd": 0.001254,
+              "max": 0.003479
+            },
+            "clv_net": 0.001001,
+            "clv_net_z": 0.43,
+            "roi_implied_by_close_pct": -1.3,
+            "gap_vs_close_sigma": 0.61
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 64,
+            "n_push": 0,
+            "hit_rate": 60.94,
+            "roi_open_pct": 5.78,
+            "roi_se_pct": 11.82,
+            "z": 0.49,
+            "clv": {
+              "n": 57,
+              "mean": 0.003982,
+              "sd": 0.017333,
+              "se": 0.002296,
+              "t": 1.734488,
+              "share_positive": 0.54386
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 57,
+              "mean": 0.001575,
+              "sd": 0.001372,
+              "max": 0.004733
+            },
+            "clv_net": 0.002407,
+            "clv_net_z": 0.9,
+            "roi_implied_by_close_pct": -0.93,
+            "gap_vs_close_sigma": 0.96
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 43,
+            "n_push": 0,
+            "hit_rate": 65.12,
+            "roi_open_pct": 15.21,
+            "roi_se_pct": 14.6,
+            "z": 1.04,
+            "clv": {
+              "n": 38,
+              "mean": 0.004576,
+              "sd": 0.018306,
+              "se": 0.00297,
+              "t": 1.540862,
+              "share_positive": 0.552632
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 38,
+              "mean": 0.000681,
+              "sd": 0.001864,
+              "max": 0.005487
+            },
+            "clv_net": 0.003895,
+            "clv_net_z": 1.11,
+            "roi_implied_by_close_pct": -0.81,
+            "gap_vs_close_sigma": 1.51
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:kalshi]",
+          "n": 43,
+          "roi_pct": 15.21,
+          "roi_se_pct": 14.6,
+          "z": 1.04,
+          "profit_share": 1.0,
+          "bet_share": 0.189,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 43,
+              "roi_pct": 15.21
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.39,
+              "hi": 1.47,
+              "n": 14,
+              "roi_pct": 1.57,
+              "z": 0.09
+            },
+            {
+              "lo": 1.47,
+              "hi": 1.67,
+              "n": 14,
+              "roi_pct": -1.14,
+              "z": -0.06
+            },
+            {
+              "lo": 1.67,
+              "hi": 3.23,
+              "n": 15,
+              "roi_pct": 43.2,
+              "z": 1.3
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0306,
+              "hi": 0.0392,
+              "n": 14,
+              "roi_pct": 72.14,
+              "z": 2.74
+            },
+            {
+              "lo": 0.0392,
+              "hi": 0.0493,
+              "n": 14,
+              "roi_pct": -2.07,
+              "z": -0.09
+            },
+            {
+              "lo": 0.0493,
+              "hi": 0.0941,
+              "n": 15,
+              "roi_pct": -21.8,
+              "z": -1.11
+            }
+          ],
+          "wins_to_flip": 4,
+          "wins_to_flip_share": 0.093,
+          "roi_drop_top1_pct": 10.26,
+          "roi_drop_top3_pct": 0.83,
+          "roi_drop_top5_pct": -6.39,
+          "bootstrap_p_positive": 0.855,
+          "bootstrap_ci95_pct": [
+            -11.68,
+            42.89
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.855)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.855)"
+        }
+      },
+      "convergence": {
+        "n_bets": 63,
+        "sd_return": 1.1002808141305003,
+        "sd_clv": 0.022548837740077952,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 12106.178699436767,
+        "n_needed_clv": 81.3520133485382
       }
     },
     "oddsapi:live": {
       "n_bets_possible": {
-        "moneyline": 4
+        "moneyline": 564,
+        "total": 82
       },
       "markets": {
-        "moneyline": []
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 222,
+            "n_push": 0,
+            "hit_rate": 45.5,
+            "roi_open_pct": -10.13,
+            "roi_se_pct": 6.94,
+            "z": -1.46,
+            "clv": {
+              "n": 222,
+              "mean": 0.001617,
+              "sd": 0.015267,
+              "se": 0.001025,
+              "t": 1.577704,
+              "share_positive": 0.283784
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 222,
+              "mean": -0.000565,
+              "sd": 0.000993,
+              "max": 0.001213
+            },
+            "clv_net": 0.002181,
+            "clv_net_z": 1.53,
+            "roi_implied_by_close_pct": -3.84,
+            "gap_vs_close_sigma": -0.91
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 162,
+            "n_push": 0,
+            "hit_rate": 51.85,
+            "roi_open_pct": 2.38,
+            "roi_se_pct": 8.18,
+            "z": 0.29,
+            "clv": {
+              "n": 162,
+              "mean": 0.001932,
+              "sd": 0.014253,
+              "se": 0.00112,
+              "t": 1.725547,
+              "share_positive": 0.296296
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 162,
+              "mean": -0.000716,
+              "sd": 0.001136,
+              "max": 0.000938
+            },
+            "clv_net": 0.002648,
+            "clv_net_z": 1.66,
+            "roi_implied_by_close_pct": -3.78,
+            "gap_vs_close_sigma": 0.75
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 111,
+            "n_push": 0,
+            "hit_rate": 52.25,
+            "roi_open_pct": 3.68,
+            "roi_se_pct": 9.97,
+            "z": 0.37,
+            "clv": {
+              "n": 111,
+              "mean": 0.002165,
+              "sd": 0.013253,
+              "se": 0.001258,
+              "t": 1.721349,
+              "share_positive": 0.306306
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 111,
+              "mean": -0.001041,
+              "sd": 0.001278,
+              "max": 0.000555
+            },
+            "clv_net": 0.003206,
+            "clv_net_z": 1.79,
+            "roi_implied_by_close_pct": -3.7,
+            "gap_vs_close_sigma": 0.74
+          },
+          {
+            "edge": 0.04,
+            "n_bets": 65,
+            "n_push": 0,
+            "hit_rate": 43.08,
+            "roi_open_pct": -18.72,
+            "roi_se_pct": 11.89,
+            "z": -1.57,
+            "clv": {
+              "n": 65,
+              "mean": 0.00183,
+              "sd": 0.012837,
+              "se": 0.001592,
+              "t": 1.149248,
+              "share_positive": 0.292308
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 65,
+              "mean": -0.001079,
+              "sd": 0.001528,
+              "max": 0.001174
+            },
+            "clv_net": 0.002908,
+            "clv_net_z": 1.32,
+            "roi_implied_by_close_pct": -3.78,
+            "gap_vs_close_sigma": -1.26
+          },
+          {
+            "edge": 0.05,
+            "n_bets": 39,
+            "n_push": 0,
+            "hit_rate": 46.15,
+            "roi_open_pct": -11.82,
+            "roi_se_pct": 15.66,
+            "z": -0.76,
+            "clv": {
+              "n": 39,
+              "mean": 0.004019,
+              "sd": 0.012332,
+              "se": 0.001975,
+              "t": 2.035428,
+              "share_positive": 0.307692
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 39,
+              "mean": -0.001216,
+              "sd": 0.001922,
+              "max": 0.002158
+            },
+            "clv_net": 0.005235,
+            "clv_net_z": 1.9,
+            "roi_implied_by_close_pct": -3.32,
+            "gap_vs_close_sigma": -0.54
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:live]",
+          "n": 111,
+          "roi_pct": 3.68,
+          "roi_se_pct": 9.97,
+          "z": 0.37,
+          "profit_share": 1.0,
+          "bet_share": 0.197,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 111,
+              "roi_pct": 3.68
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.34,
+              "hi": 1.83,
+              "n": 36,
+              "roi_pct": 3.86,
+              "z": 0.29
+            },
+            {
+              "lo": 1.83,
+              "hi": 2.1,
+              "n": 32,
+              "roi_pct": 9.72,
+              "z": 0.56
+            },
+            {
+              "lo": 2.1,
+              "hi": 4.3,
+              "n": 43,
+              "roi_pct": -0.98,
+              "z": -0.05
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0301,
+              "hi": 0.038,
+              "n": 37,
+              "roi_pct": 28.95,
+              "z": 1.71
+            },
+            {
+              "lo": 0.038,
+              "hi": 0.0521,
+              "n": 37,
+              "roi_pct": -10.86,
+              "z": -0.59
+            },
+            {
+              "lo": 0.0521,
+              "hi": 0.104,
+              "n": 37,
+              "roi_pct": -7.05,
+              "z": -0.44
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "OTT",
+              "n": 6,
+              "gross_units": 3.82
+            },
+            {
+              "team": "NSH",
+              "n": 4,
+              "gross_units": 3.33
+            },
+            {
+              "team": "SJS",
+              "n": 2,
+              "gross_units": 2.9
+            },
+            {
+              "team": "NJD",
+              "n": 4,
+              "gross_units": 2.9
+            },
+            {
+              "team": "MTL",
+              "n": 4,
+              "gross_units": 1.87
+            }
+          ],
+          "top3_teams_share": 0.453,
+          "top3_teams_share_null_median": 0.433,
+          "top3_teams_p": 0.38,
+          "wins_to_flip": 2,
+          "wins_to_flip_share": 0.018,
+          "roi_drop_top1_pct": 0.8,
+          "roi_drop_top3_pct": -2.8,
+          "roi_drop_top5_pct": -6.0,
+          "bootstrap_p_positive": 0.635,
+          "bootstrap_ci95_pct": [
+            -15.98,
+            22.58
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.635)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.635)"
+        },
+        "total": [
+          {
+            "edge": 0.01,
+            "n_bets": 36,
+            "n_push": 0,
+            "hit_rate": 61.11,
+            "roi_open_pct": 18.33,
+            "roi_se_pct": 16.07,
+            "z": 1.14,
+            "clv": {
+              "n": 32,
+              "mean": 4.2e-05,
+              "sd": 0.014243,
+              "se": 0.002518,
+              "t": 0.016647,
+              "share_positive": 0.28125
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 32,
+              "mean": 0.002414,
+              "sd": 0.00221,
+              "max": 0.00619
+            },
+            "clv_net": -0.002372,
+            "clv_net_z": -0.71,
+            "roi_implied_by_close_pct": -4.15,
+            "gap_vs_close_sigma": 1.9
+          }
+        ],
+        "total_dissection": {
+          "leg": "total@open[oddsapi:live]",
+          "n": 36,
+          "roi_pct": 18.33,
+          "roi_se_pct": 16.07,
+          "z": 1.14,
+          "profit_share": 1.0,
+          "bet_share": 0.439,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 36,
+              "roi_pct": 18.33
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.8,
+              "hi": 1.98,
+              "n": 15,
+              "roi_pct": -2.33,
+              "z": -0.1
+            },
+            {
+              "lo": 1.98,
+              "hi": 2.14,
+              "n": 14,
+              "roi_pct": 62.36,
+              "z": 2.65
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0123,
+              "hi": 0.0279,
+              "n": 12,
+              "roi_pct": -18.17,
+              "z": -0.62
+            },
+            {
+              "lo": 0.0279,
+              "hi": 0.0663,
+              "n": 12,
+              "roi_pct": -7.08,
+              "z": -0.25
+            },
+            {
+              "lo": 0.0663,
+              "hi": 0.1088,
+              "n": 12,
+              "roi_pct": 80.25,
+              "z": 4.75
+            }
+          ],
+          "wins_to_flip": 6,
+          "wins_to_flip_share": 0.1667,
+          "roi_drop_top1_pct": 15.6,
+          "roi_drop_top3_pct": 9.64,
+          "roi_drop_top5_pct": 3.16,
+          "bootstrap_p_positive": 0.866,
+          "bootstrap_ci95_pct": [
+            -14.2,
+            48.48
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.866)"
+          ],
+          "warnings": [
+            "concentr\u00e9 sur une plage de cotes"
+          ],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.866)"
+        }
+      },
+      "convergence": {
+        "n_bets": 162,
+        "sd_return": 1.0414097083573748,
+        "sd_clv": 0.014253424854883744,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 10845.341806609924,
+        "n_needed_clv": 32.50561921501083
+      }
+    },
+    "oddsapi:novig": {
+      "n_bets_possible": {
+        "moneyline": 234,
+        "puckline": 186
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 93,
+            "n_push": 0,
+            "hit_rate": 46.24,
+            "roi_open_pct": -4.88,
+            "roi_se_pct": 11.05,
+            "z": -0.44,
+            "clv": {
+              "n": 93,
+              "mean": 0.000449,
+              "sd": 0.020425,
+              "se": 0.002118,
+              "t": 0.211856,
+              "share_positive": 0.397849
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 93,
+              "mean": -0.003898,
+              "sd": 0.001451,
+              "max": -0.001396
+            },
+            "clv_net": 0.004346,
+            "clv_net_z": 1.69,
+            "roi_implied_by_close_pct": -1.91,
+            "gap_vs_close_sigma": -0.27
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 67,
+            "n_push": 0,
+            "hit_rate": 47.76,
+            "roi_open_pct": 0.76,
+            "roi_se_pct": 13.39,
+            "z": 0.06,
+            "clv": {
+              "n": 67,
+              "mean": 0.000381,
+              "sd": 0.021263,
+              "se": 0.002598,
+              "t": 0.146713,
+              "share_positive": 0.38806
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 67,
+              "mean": -0.00477,
+              "sd": 0.001826,
+              "max": -0.000224
+            },
+            "clv_net": 0.005151,
+            "clv_net_z": 1.62,
+            "roi_implied_by_close_pct": -2.04,
+            "gap_vs_close_sigma": 0.21
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 41,
+            "n_push": 0,
+            "hit_rate": 48.78,
+            "roi_open_pct": 2.27,
+            "roi_se_pct": 17.32,
+            "z": 0.13,
+            "clv": {
+              "n": 41,
+              "mean": 0.002928,
+              "sd": 0.021202,
+              "se": 0.003311,
+              "t": 0.884223,
+              "share_positive": 0.414634
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 41,
+              "mean": -0.006845,
+              "sd": 0.001968,
+              "max": -0.002913
+            },
+            "clv_net": 0.009773,
+            "clv_net_z": 2.54,
+            "roi_implied_by_close_pct": -1.57,
+            "gap_vs_close_sigma": 0.22
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:novig]",
+          "n": 41,
+          "roi_pct": 2.27,
+          "roi_se_pct": 17.32,
+          "z": 0.13,
+          "profit_share": 1.0,
+          "bet_share": 0.175,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 41,
+              "roi_pct": 2.27
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.28,
+              "hi": 2.0267,
+              "n": 14,
+              "roi_pct": 14.5,
+              "z": 0.6
+            },
+            {
+              "lo": 2.0267,
+              "hi": 2.31,
+              "n": 13,
+              "roi_pct": 31.92,
+              "z": 1.06
+            },
+            {
+              "lo": 2.31,
+              "hi": 3.64,
+              "n": 14,
+              "roi_pct": -37.5,
+              "z": -1.11
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0311,
+              "hi": 0.0388,
+              "n": 14,
+              "roi_pct": -5.5,
+              "z": -0.17
+            },
+            {
+              "lo": 0.0388,
+              "hi": 0.0499,
+              "n": 13,
+              "roi_pct": 8.38,
+              "z": 0.28
+            },
+            {
+              "lo": 0.0499,
+              "hi": 0.0855,
+              "n": 14,
+              "roi_pct": 4.36,
+              "z": 0.15
+            }
+          ],
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0244,
+          "roi_drop_top1_pct": -4.28,
+          "roi_drop_top3_pct": -12.68,
+          "roi_drop_top5_pct": -20.25,
+          "bootstrap_p_positive": 0.546,
+          "bootstrap_ci95_pct": [
+            -32.01,
+            34.66
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.546)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.546)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 75,
+            "n_push": 0,
+            "hit_rate": 62.67,
+            "roi_open_pct": 4.69,
+            "roi_se_pct": 10.41,
+            "z": 0.45,
+            "clv": {
+              "n": 67,
+              "mean": -0.000328,
+              "sd": 0.015918,
+              "se": 0.001945,
+              "t": -0.168839,
+              "share_positive": 0.462687
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 67,
+              "mean": -0.000941,
+              "sd": 0.00164,
+              "max": 0.002063
+            },
+            "clv_net": 0.000613,
+            "clv_net_z": 0.24,
+            "roi_implied_by_close_pct": -2.65,
+            "gap_vs_close_sigma": 0.4
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 54,
+            "n_push": 0,
+            "hit_rate": 62.96,
+            "roi_open_pct": 6.09,
+            "roi_se_pct": 12.22,
+            "z": 0.5,
+            "clv": {
+              "n": 48,
+              "mean": 0.00232,
+              "sd": 0.015166,
+              "se": 0.002189,
+              "t": 1.059965,
+              "share_positive": 0.520833
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 48,
+              "mean": -0.001658,
+              "sd": 0.002018,
+              "max": 0.002697
+            },
+            "clv_net": 0.003978,
+            "clv_net_z": 1.34,
+            "roi_implied_by_close_pct": -2.33,
+            "gap_vs_close_sigma": 0.78
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 33,
+            "n_push": 0,
+            "hit_rate": 69.7,
+            "roi_open_pct": 19.09,
+            "roi_se_pct": 15.51,
+            "z": 1.23,
+            "clv": {
+              "n": 29,
+              "mean": 0.003964,
+              "sd": 0.016293,
+              "se": 0.003026,
+              "t": 1.310086,
+              "share_positive": 0.551724
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 29,
+              "mean": -0.002331,
+              "sd": 0.001831,
+              "max": 0.001056
+            },
+            "clv_net": 0.006295,
+            "clv_net_z": 1.78,
+            "roi_implied_by_close_pct": -1.92,
+            "gap_vs_close_sigma": 1.37
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:novig]",
+          "n": 33,
+          "roi_pct": 19.09,
+          "roi_se_pct": 15.51,
+          "z": 1.23,
+          "profit_share": 1.0,
+          "bet_share": 0.177,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 33,
+              "roi_pct": 19.09
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.3,
+              "hi": 1.46,
+              "n": 10,
+              "roi_pct": 11.2,
+              "z": 0.6
+            },
+            {
+              "lo": 1.46,
+              "hi": 1.6233,
+              "n": 12,
+              "roi_pct": -0.25,
+              "z": -0.01
+            },
+            {
+              "lo": 1.6233,
+              "hi": 2.99,
+              "n": 11,
+              "roi_pct": 47.36,
+              "z": 1.29
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0309,
+              "hi": 0.0424,
+              "n": 11,
+              "roi_pct": 35.18,
+              "z": 1.19
+            },
+            {
+              "lo": 0.0424,
+              "hi": 0.0571,
+              "n": 11,
+              "roi_pct": 17.64,
+              "z": 0.57
+            },
+            {
+              "lo": 0.0571,
+              "hi": 0.0834,
+              "n": 11,
+              "roi_pct": 4.45,
+              "z": 0.22
+            }
+          ],
+          "wins_to_flip": 4,
+          "wins_to_flip_share": 0.1212,
+          "roi_drop_top1_pct": 13.62,
+          "roi_drop_top3_pct": 3.3,
+          "roi_drop_top5_pct": -4.29,
+          "bootstrap_p_positive": 0.898,
+          "bootstrap_ci95_pct": [
+            -11.64,
+            48.67
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.898)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.898)"
+        }
+      },
+      "convergence": {
+        "n_bets": 67,
+        "sd_return": 1.0956112028151488,
+        "sd_clv": 0.021263369302292574,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 12003.63907734057,
+        "n_needed_clv": 72.3409398537085
+      }
+    },
+    "oddsapi:pinnacle": {
+      "n_bets_possible": {
+        "moneyline": 232,
+        "puckline": 226
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 90,
+            "n_push": 0,
+            "hit_rate": 46.67,
+            "roi_open_pct": -6.04,
+            "roi_se_pct": 10.98,
+            "z": -0.55,
+            "clv": {
+              "n": 90,
+              "mean": -0.000747,
+              "sd": 0.018075,
+              "se": 0.001905,
+              "t": -0.391974,
+              "share_positive": 0.522222
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 90,
+              "mean": -0.003446,
+              "sd": 0.001798,
+              "max": -4.4e-05
+            },
+            "clv_net": 0.002699,
+            "clv_net_z": 1.03,
+            "roi_implied_by_close_pct": -3.24,
+            "gap_vs_close_sigma": -0.26
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 63,
+            "n_push": 0,
+            "hit_rate": 50.79,
+            "roi_open_pct": 0.29,
+            "roi_se_pct": 12.85,
+            "z": 0.02,
+            "clv": {
+              "n": 63,
+              "mean": 0.00134,
+              "sd": 0.018808,
+              "se": 0.00237,
+              "t": 0.565573,
+              "share_positive": 0.555556
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 63,
+              "mean": -0.004471,
+              "sd": 0.001568,
+              "max": -0.001827
+            },
+            "clv_net": 0.005811,
+            "clv_net_z": 2.05,
+            "roi_implied_by_close_pct": -2.79,
+            "gap_vs_close_sigma": 0.24
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 40,
+            "n_push": 0,
+            "hit_rate": 47.5,
+            "roi_open_pct": -7.45,
+            "roi_se_pct": 15.85,
+            "z": -0.47,
+            "clv": {
+              "n": 40,
+              "mean": 0.001857,
+              "sd": 0.018975,
+              "se": 0.003,
+              "t": 0.619084,
+              "share_positive": 0.55
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 40,
+              "mean": -0.005693,
+              "sd": 0.002263,
+              "max": -0.001698
+            },
+            "clv_net": 0.00755,
+            "clv_net_z": 2.01,
+            "roi_implied_by_close_pct": -2.72,
+            "gap_vs_close_sigma": -0.3
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:pinnacle]",
+          "n": 63,
+          "roi_pct": 0.29,
+          "roi_se_pct": 12.85,
+          "z": 0.02,
+          "profit_share": 1.0,
+          "bet_share": 0.272,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 63,
+              "roi_pct": 0.29
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.26,
+              "hi": 1.96,
+              "n": 19,
+              "roi_pct": 25.74,
+              "z": 1.41
+            },
+            {
+              "lo": 1.96,
+              "hi": 2.21,
+              "n": 23,
+              "roi_pct": 27.0,
+              "z": 1.24
+            },
+            {
+              "lo": 2.21,
+              "hi": 3.83,
+              "n": 21,
+              "roi_pct": -52.0,
+              "z": -2.35
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0211,
+              "hi": 0.0296,
+              "n": 21,
+              "roi_pct": 12.19,
+              "z": 0.54
+            },
+            {
+              "lo": 0.0296,
+              "hi": 0.0406,
+              "n": 21,
+              "roi_pct": -6.19,
+              "z": -0.27
+            },
+            {
+              "lo": 0.0406,
+              "hi": 0.0814,
+              "n": 21,
+              "roi_pct": -5.14,
+              "z": -0.23
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "DAL",
+              "n": 5,
+              "gross_units": 4.74
+            },
+            {
+              "team": "OTT",
+              "n": 3,
+              "gross_units": 3.2
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.9
+            },
+            {
+              "team": "NJD",
+              "n": 2,
+              "gross_units": 1.58
+            },
+            {
+              "team": "NSH",
+              "n": 3,
+              "gross_units": 1.4
+            }
+          ],
+          "top3_teams_share": 0.519,
+          "top3_teams_share_null_median": 0.427,
+          "top3_teams_p": 0.067,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0159,
+          "roi_drop_top1_pct": -2.34,
+          "roi_drop_top3_pct": -7.68,
+          "roi_drop_top5_pct": -12.22,
+          "bootstrap_p_positive": 0.504,
+          "bootstrap_ci95_pct": [
+            -22.98,
+            25.49
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.504)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.504)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 83,
+            "n_push": 0,
+            "hit_rate": 59.04,
+            "roi_open_pct": 0.58,
+            "roi_se_pct": 10.16,
+            "z": 0.06,
+            "clv": {
+              "n": 76,
+              "mean": -0.001458,
+              "sd": 0.013873,
+              "se": 0.001591,
+              "t": -0.916048,
+              "share_positive": 0.421053
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 76,
+              "mean": -0.002127,
+              "sd": 0.001016,
+              "max": 0.000254
+            },
+            "clv_net": 0.00067,
+            "clv_net_z": 0.35,
+            "roi_implied_by_close_pct": -3.45,
+            "gap_vs_close_sigma": 0.56
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 62,
+            "n_push": 0,
+            "hit_rate": 56.45,
+            "roi_open_pct": -2.4,
+            "roi_se_pct": 12.15,
+            "z": -0.2,
+            "clv": {
+              "n": 56,
+              "mean": -0.000292,
+              "sd": 0.013704,
+              "se": 0.001831,
+              "t": -0.159186,
+              "share_positive": 0.446429
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 56,
+              "mean": -0.002768,
+              "sd": 0.001656,
+              "max": 0.000146
+            },
+            "clv_net": 0.002476,
+            "clv_net_z": 1.0,
+            "roi_implied_by_close_pct": -3.19,
+            "gap_vs_close_sigma": 0.3
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 37,
+            "n_push": 0,
+            "hit_rate": 56.76,
+            "roi_open_pct": -0.16,
+            "roi_se_pct": 16.19,
+            "z": -0.01,
+            "clv": {
+              "n": 31,
+              "mean": 0.000561,
+              "sd": 0.015657,
+              "se": 0.002812,
+              "t": 0.199417,
+              "share_positive": 0.483871
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 31,
+              "mean": -0.004469,
+              "sd": 0.002717,
+              "max": -0.000367
+            },
+            "clv_net": 0.005029,
+            "clv_net_z": 1.29,
+            "roi_implied_by_close_pct": -2.97,
+            "gap_vs_close_sigma": 0.49
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:pinnacle]",
+          "n": 83,
+          "roi_pct": 0.58,
+          "roi_se_pct": 10.16,
+          "z": 0.06,
+          "profit_share": 1.0,
+          "bet_share": 0.367,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 83,
+              "roi_pct": 0.58
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.35,
+              "hi": 1.4533,
+              "n": 28,
+              "roi_pct": 0.46,
+              "z": 0.04
+            },
+            {
+              "lo": 1.4533,
+              "hi": 1.7067,
+              "n": 27,
+              "roi_pct": 1.33,
+              "z": 0.09
+            },
+            {
+              "lo": 1.7067,
+              "hi": 3.35,
+              "n": 28,
+              "roi_pct": -0.04,
+              "z": -0.0
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0102,
+              "hi": 0.0221,
+              "n": 28,
+              "roi_pct": -1.79,
+              "z": -0.11
+            },
+            {
+              "lo": 0.0221,
+              "hi": 0.0356,
+              "n": 27,
+              "roi_pct": 2.56,
+              "z": 0.13
+            },
+            {
+              "lo": 0.0356,
+              "hi": 0.0827,
+              "n": 28,
+              "roi_pct": 1.04,
+              "z": 0.06
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "NJD",
+              "n": 3,
+              "gross_units": 2.89
+            },
+            {
+              "team": "EDM",
+              "n": 2,
+              "gross_units": 2.18
+            },
+            {
+              "team": "MIN",
+              "n": 2,
+              "gross_units": 1.55
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.49
+            },
+            {
+              "team": "BOS",
+              "n": 3,
+              "gross_units": 1.35
+            }
+          ],
+          "top3_teams_share": 0.444,
+          "top3_teams_share_null_median": 0.447,
+          "top3_teams_p": 0.517,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.012,
+          "roi_drop_top1_pct": -2.04,
+          "roi_drop_top3_pct": -6.91,
+          "roi_drop_top5_pct": -11.6,
+          "bootstrap_p_positive": 0.524,
+          "bootstrap_ci95_pct": [
+            -19.51,
+            20.58
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.524)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.524)"
+        }
+      },
+      "convergence": {
+        "n_bets": 63,
+        "sd_return": 1.0197919278151137,
+        "sd_clv": 0.01880784132407326,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 10399.755760368662,
+        "n_needed_clv": 56.59758324344285
+      }
+    },
+    "oddsapi:polymarket": {
+      "n_bets_possible": {
+        "moneyline": 234,
+        "puckline": 218
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 84,
+            "n_push": 0,
+            "hit_rate": 48.81,
+            "roi_open_pct": -0.12,
+            "roi_se_pct": 11.62,
+            "z": -0.01,
+            "clv": {
+              "n": 84,
+              "mean": 0.002621,
+              "sd": 0.022043,
+              "se": 0.002405,
+              "t": 1.089854,
+              "share_positive": 0.380952
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 84,
+              "mean": -0.004744,
+              "sd": 0.001797,
+              "max": -0.0016
+            },
+            "clv_net": 0.007366,
+            "clv_net_z": 2.45,
+            "roi_implied_by_close_pct": -0.88,
+            "gap_vs_close_sigma": 0.07
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 62,
+            "n_push": 0,
+            "hit_rate": 53.23,
+            "roi_open_pct": 10.19,
+            "roi_se_pct": 13.75,
+            "z": 0.74,
+            "clv": {
+              "n": 62,
+              "mean": 0.004576,
+              "sd": 0.022171,
+              "se": 0.002816,
+              "t": 1.625227,
+              "share_positive": 0.403226
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 62,
+              "mean": -0.00572,
+              "sd": 0.002039,
+              "max": -0.002395
+            },
+            "clv_net": 0.010296,
+            "clv_net_z": 2.96,
+            "roi_implied_by_close_pct": -0.44,
+            "gap_vs_close_sigma": 0.77
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 47,
+            "n_push": 0,
+            "hit_rate": 55.32,
+            "roi_open_pct": 12.06,
+            "roi_se_pct": 15.2,
+            "z": 0.79,
+            "clv": {
+              "n": 47,
+              "mean": 0.005486,
+              "sd": 0.02371,
+              "se": 0.003458,
+              "t": 1.586333,
+              "share_positive": 0.425532
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 47,
+              "mean": -0.006897,
+              "sd": 0.002466,
+              "max": -0.00253
+            },
+            "clv_net": 0.012383,
+            "clv_net_z": 2.92,
+            "roi_implied_by_close_pct": -0.32,
+            "gap_vs_close_sigma": 0.81
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:polymarket]",
+          "n": 47,
+          "roi_pct": 12.06,
+          "roi_se_pct": 15.2,
+          "z": 0.79,
+          "profit_share": 1.0,
+          "bet_share": 0.201,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 47,
+              "roi_pct": 12.06
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.32,
+              "hi": 2.04,
+              "n": 13,
+              "roi_pct": 34.46,
+              "z": 1.57
+            },
+            {
+              "lo": 2.04,
+              "hi": 2.27,
+              "n": 17,
+              "roi_pct": 49.47,
+              "z": 2.05
+            },
+            {
+              "lo": 2.27,
+              "hi": 4.0,
+              "n": 17,
+              "roi_pct": -42.47,
+              "z": -1.63
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0312,
+              "hi": 0.0387,
+              "n": 16,
+              "roi_pct": 24.87,
+              "z": 0.97
+            },
+            {
+              "lo": 0.0387,
+              "hi": 0.0492,
+              "n": 15,
+              "roi_pct": -33.27,
+              "z": -1.31
+            },
+            {
+              "lo": 0.0492,
+              "hi": 0.0925,
+              "n": 16,
+              "roi_pct": 41.75,
+              "z": 1.62
+            }
+          ],
+          "wins_to_flip": 4,
+          "wins_to_flip_share": 0.0851,
+          "roi_drop_top1_pct": 8.28,
+          "roi_drop_top3_pct": 2.64,
+          "roi_drop_top5_pct": -3.17,
+          "bootstrap_p_positive": 0.789,
+          "bootstrap_ci95_pct": [
+            -17.55,
+            42.83
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.789)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.789)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 85,
+            "n_push": 0,
+            "hit_rate": 51.76,
+            "roi_open_pct": -9.47,
+            "roi_se_pct": 10.45,
+            "z": -0.91,
+            "clv": {
+              "n": 79,
+              "mean": 0.000346,
+              "sd": 0.017804,
+              "se": 0.002003,
+              "t": 0.172733,
+              "share_positive": 0.417722
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 79,
+              "mean": -0.000229,
+              "sd": 0.001665,
+              "max": 0.003915
+            },
+            "clv_net": 0.000575,
+            "clv_net_z": 0.22,
+            "roi_implied_by_close_pct": -1.11,
+            "gap_vs_close_sigma": -0.46
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 59,
+            "n_push": 0,
+            "hit_rate": 55.93,
+            "roi_open_pct": -3.0,
+            "roi_se_pct": 12.47,
+            "z": -0.24,
+            "clv": {
+              "n": 55,
+              "mean": -9.1e-05,
+              "sd": 0.018715,
+              "se": 0.002524,
+              "t": -0.036253,
+              "share_positive": 0.381818
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 55,
+              "mean": -0.000694,
+              "sd": 0.002084,
+              "max": 0.003971
+            },
+            "clv_net": 0.000603,
+            "clv_net_z": 0.18,
+            "roi_implied_by_close_pct": -1.18,
+            "gap_vs_close_sigma": 0.21
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 37,
+            "n_push": 0,
+            "hit_rate": 56.76,
+            "roi_open_pct": 1.38,
+            "roi_se_pct": 16.52,
+            "z": 0.08,
+            "clv": {
+              "n": 34,
+              "mean": 0.004525,
+              "sd": 0.020174,
+              "se": 0.00346,
+              "t": 1.307993,
+              "share_positive": 0.470588
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 34,
+              "mean": -0.002218,
+              "sd": 0.002819,
+              "max": 0.003233
+            },
+            "clv_net": 0.006743,
+            "clv_net_z": 1.51,
+            "roi_implied_by_close_pct": -0.02,
+            "gap_vs_close_sigma": 0.6
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:polymarket]",
+          "n": 37,
+          "roi_pct": 1.38,
+          "roi_se_pct": 16.52,
+          "z": 0.08,
+          "profit_share": 1.0,
+          "bet_share": 0.17,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 37,
+              "roi_pct": 1.38
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.39,
+              "hi": 1.49,
+              "n": 12,
+              "roi_pct": 7.08,
+              "z": 0.38
+            },
+            {
+              "lo": 1.49,
+              "hi": 2.08,
+              "n": 12,
+              "roi_pct": -10.42,
+              "z": -0.46
+            },
+            {
+              "lo": 2.08,
+              "hi": 3.57,
+              "n": 13,
+              "roi_pct": 7.0,
+              "z": 0.18
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0301,
+              "hi": 0.0373,
+              "n": 12,
+              "roi_pct": -26.5,
+              "z": -1.19
+            },
+            {
+              "lo": 0.0373,
+              "hi": 0.0471,
+              "n": 12,
+              "roi_pct": 12.0,
+              "z": 0.32
+            },
+            {
+              "lo": 0.0471,
+              "hi": 0.087,
+              "n": 13,
+              "roi_pct": 17.31,
+              "z": 0.68
+            }
+          ],
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.027,
+          "roi_drop_top1_pct": -5.06,
+          "roi_drop_top3_pct": -16.53,
+          "roi_drop_top5_pct": -26.25,
+          "bootstrap_p_positive": 0.557,
+          "bootstrap_ci95_pct": [
+            -29.22,
+            35.22
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.557)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.557)"
+        }
+      },
+      "convergence": {
+        "n_bets": 62,
+        "sd_return": 1.0826997808448866,
+        "sd_clv": 0.022171242830877423,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 11722.388154415654,
+        "n_needed_clv": 78.65024138651737
+      }
+    },
+    "oddsapi:prophetx": {
+      "n_bets_possible": {
+        "moneyline": 232,
+        "puckline": 234
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 88,
+            "n_push": 0,
+            "hit_rate": 46.59,
+            "roi_open_pct": -4.58,
+            "roi_se_pct": 11.32,
+            "z": -0.4,
+            "clv": {
+              "n": 88,
+              "mean": 0.000933,
+              "sd": 0.022251,
+              "se": 0.002372,
+              "t": 0.393291,
+              "share_positive": 0.386364
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 88,
+              "mean": -0.002938,
+              "sd": 0.001868,
+              "max": -0.000411
+            },
+            "clv_net": 0.003871,
+            "clv_net_z": 1.28,
+            "roi_implied_by_close_pct": -1.91,
+            "gap_vs_close_sigma": -0.24
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 66,
+            "n_push": 0,
+            "hit_rate": 45.45,
+            "roi_open_pct": -4.95,
+            "roi_se_pct": 13.36,
+            "z": -0.37,
+            "clv": {
+              "n": 66,
+              "mean": 0.002291,
+              "sd": 0.022722,
+              "se": 0.002797,
+              "t": 0.819087,
+              "share_positive": 0.393939
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 66,
+              "mean": -0.003923,
+              "sd": 0.001922,
+              "max": -3e-06
+            },
+            "clv_net": 0.006214,
+            "clv_net_z": 1.83,
+            "roi_implied_by_close_pct": -1.63,
+            "gap_vs_close_sigma": -0.25
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 48,
+            "n_push": 0,
+            "hit_rate": 45.83,
+            "roi_open_pct": -4.08,
+            "roi_se_pct": 15.49,
+            "z": -0.26,
+            "clv": {
+              "n": 48,
+              "mean": 0.002489,
+              "sd": 0.022132,
+              "se": 0.003194,
+              "t": 0.779159,
+              "share_positive": 0.416667
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 48,
+              "mean": -0.004964,
+              "sd": 0.002265,
+              "max": 0.001218
+            },
+            "clv_net": 0.007453,
+            "clv_net_z": 1.9,
+            "roi_implied_by_close_pct": -1.57,
+            "gap_vs_close_sigma": -0.16
+          }
+        ],
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 95,
+            "n_push": 0,
+            "hit_rate": 60.0,
+            "roi_open_pct": 5.75,
+            "roi_se_pct": 9.94,
+            "z": 0.58,
+            "clv": {
+              "n": 89,
+              "mean": 0.001557,
+              "sd": 0.016958,
+              "se": 0.001798,
+              "t": 0.866464,
+              "share_positive": 0.449438
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 89,
+              "mean": -0.000716,
+              "sd": 0.001057,
+              "max": 0.001486
+            },
+            "clv_net": 0.002274,
+            "clv_net_z": 1.09,
+            "roi_implied_by_close_pct": -2.27,
+            "gap_vs_close_sigma": 1.01
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 70,
+            "n_push": 0,
+            "hit_rate": 62.86,
+            "roi_open_pct": 5.56,
+            "roi_se_pct": 10.81,
+            "z": 0.51,
+            "clv": {
+              "n": 66,
+              "mean": 0.002885,
+              "sd": 0.016851,
+              "se": 0.002074,
+              "t": 1.390873,
+              "share_positive": 0.454545
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 66,
+              "mean": -0.001245,
+              "sd": 0.001575,
+              "max": 0.002017
+            },
+            "clv_net": 0.00413,
+            "clv_net_z": 1.59,
+            "roi_implied_by_close_pct": -2.12,
+            "gap_vs_close_sigma": 0.89
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 45,
+            "n_push": 0,
+            "hit_rate": 62.22,
+            "roi_open_pct": 8.4,
+            "roi_se_pct": 14.24,
+            "z": 0.59,
+            "clv": {
+              "n": 42,
+              "mean": 0.005978,
+              "sd": 0.018255,
+              "se": 0.002817,
+              "t": 2.122257,
+              "share_positive": 0.47619
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 42,
+              "mean": -0.001311,
+              "sd": 0.00225,
+              "max": 0.002795
+            },
+            "clv_net": 0.007289,
+            "clv_net_z": 2.02,
+            "roi_implied_by_close_pct": -1.58,
+            "gap_vs_close_sigma": 0.99
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:prophetx]",
+          "n": 45,
+          "roi_pct": 8.4,
+          "roi_se_pct": 14.24,
+          "z": 0.59,
+          "profit_share": 1.0,
+          "bet_share": 0.192,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 45,
+              "roi_pct": 8.4
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.32,
+              "hi": 1.45,
+              "n": 14,
+              "roi_pct": -0.21,
+              "z": -0.01
+            },
+            {
+              "lo": 1.45,
+              "hi": 1.81,
+              "n": 16,
+              "roi_pct": 5.44,
+              "z": 0.3
+            },
+            {
+              "lo": 1.81,
+              "hi": 3.3,
+              "n": 15,
+              "roi_pct": 19.6,
+              "z": 0.56
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0307,
+              "hi": 0.0387,
+              "n": 15,
+              "roi_pct": 3.0,
+              "z": 0.12
+            },
+            {
+              "lo": 0.0387,
+              "hi": 0.0503,
+              "n": 15,
+              "roi_pct": 36.47,
+              "z": 1.23
+            },
+            {
+              "lo": 0.0503,
+              "hi": 0.0993,
+              "n": 15,
+              "roi_pct": -14.27,
+              "z": -0.76
+            }
+          ],
+          "wins_to_flip": 2,
+          "wins_to_flip_share": 0.0444,
+          "roi_drop_top1_pct": 3.36,
+          "roi_drop_top3_pct": -5.57,
+          "roi_drop_top5_pct": -12.75,
+          "bootstrap_p_positive": 0.715,
+          "bootstrap_ci95_pct": [
+            -19.93,
+            35.89
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.715)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.715)"
+        }
+      },
+      "convergence": {
+        "n_bets": 66,
+        "sd_return": 1.0855504549350943,
+        "sd_clv": 0.02272179333318001,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 11784.197902097902,
+        "n_needed_clv": 82.60478276411895
+      }
+    },
+    "oddsapi:williamhill_us": {
+      "n_bets_possible": {
+        "moneyline": 234,
+        "puckline": 232
+      },
+      "markets": {
+        "moneyline": [
+          {
+            "edge": 0.01,
+            "n_bets": 88,
+            "n_push": 0,
+            "hit_rate": 51.14,
+            "roi_open_pct": 1.93,
+            "roi_se_pct": 11.05,
+            "z": 0.17,
+            "clv": {
+              "n": 88,
+              "mean": 0.000666,
+              "sd": 0.021375,
+              "se": 0.002279,
+              "t": 0.292441,
+              "share_positive": 0.409091
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 88,
+              "mean": -0.004924,
+              "sd": 0.002141,
+              "max": -0.000977
+            },
+            "clv_net": 0.005591,
+            "clv_net_z": 1.79,
+            "roi_implied_by_close_pct": -4.03,
+            "gap_vs_close_sigma": 0.54
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 61,
+            "n_push": 0,
+            "hit_rate": 52.46,
+            "roi_open_pct": 0.59,
+            "roi_se_pct": 12.61,
+            "z": 0.05,
+            "clv": {
+              "n": 61,
+              "mean": 0.001991,
+              "sd": 0.020791,
+              "se": 0.002662,
+              "t": 0.747998,
+              "share_positive": 0.442623
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 61,
+              "mean": -0.006151,
+              "sd": 0.002474,
+              "max": -0.00182
+            },
+            "clv_net": 0.008142,
+            "clv_net_z": 2.24,
+            "roi_implied_by_close_pct": -3.73,
+            "gap_vs_close_sigma": 0.34
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 40,
+            "n_push": 0,
+            "hit_rate": 45.0,
+            "roi_open_pct": -16.23,
+            "roi_se_pct": 15.08,
+            "z": -1.08,
+            "clv": {
+              "n": 40,
+              "mean": 0.006264,
+              "sd": 0.018265,
+              "se": 0.002888,
+              "t": 2.16909,
+              "share_positive": 0.475
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 40,
+              "mean": -0.007929,
+              "sd": 0.002699,
+              "max": -0.003922
+            },
+            "clv_net": 0.014193,
+            "clv_net_z": 3.59,
+            "roi_implied_by_close_pct": -2.88,
+            "gap_vs_close_sigma": -0.89
+          }
+        ],
+        "moneyline_dissection": {
+          "leg": "moneyline@open[oddsapi:williamhill_us]",
+          "n": 88,
+          "roi_pct": 1.93,
+          "roi_se_pct": 11.05,
+          "z": 0.17,
+          "profit_share": 1.0,
+          "bet_share": 0.376,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 88,
+              "roi_pct": 1.93
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.26,
+              "hi": 1.93,
+              "n": 28,
+              "roi_pct": 7.39,
+              "z": 0.47
+            },
+            {
+              "lo": 1.93,
+              "hi": 2.17,
+              "n": 29,
+              "roi_pct": 12.38,
+              "z": 0.65
+            },
+            {
+              "lo": 2.17,
+              "hi": 3.5,
+              "n": 31,
+              "roi_pct": -12.77,
+              "z": -0.59
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0101,
+              "hi": 0.0204,
+              "n": 29,
+              "roi_pct": 12.28,
+              "z": 0.57
+            },
+            {
+              "lo": 0.0204,
+              "hi": 0.0335,
+              "n": 29,
+              "roi_pct": 14.31,
+              "z": 0.78
+            },
+            {
+              "lo": 0.0335,
+              "hi": 0.0853,
+              "n": 30,
+              "roi_pct": -20.03,
+              "z": -1.16
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "NSH",
+              "n": 6,
+              "gross_units": 5.22
+            },
+            {
+              "team": "DAL",
+              "n": 5,
+              "gross_units": 4.62
+            },
+            {
+              "team": "OTT",
+              "n": 3,
+              "gross_units": 3.09
+            },
+            {
+              "team": "LAK",
+              "n": 4,
+              "gross_units": 1.87
+            },
+            {
+              "team": "MTL",
+              "n": 3,
+              "gross_units": 1.08
+            }
+          ],
+          "top3_teams_share": 0.563,
+          "top3_teams_share_null_median": 0.409,
+          "top3_teams_p": 0.007,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0114,
+          "roi_drop_top1_pct": -0.69,
+          "roi_drop_top3_pct": -4.41,
+          "roi_drop_top5_pct": -8.18,
+          "bootstrap_p_positive": 0.57,
+          "bootstrap_ci95_pct": [
+            -19.09,
+            23.42
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.57)"
+          ],
+          "warnings": [
+            "concentr\u00e9 sur quelques \u00e9quipes (p = 0.007)"
+          ],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.57)"
+        },
+        "puckline": [
+          {
+            "edge": 0.01,
+            "n_bets": 98,
+            "n_push": 0,
+            "hit_rate": 60.2,
+            "roi_open_pct": 1.85,
+            "roi_se_pct": 9.16,
+            "z": 0.2,
+            "clv": {
+              "n": 92,
+              "mean": -0.001962,
+              "sd": 0.018755,
+              "se": 0.001955,
+              "t": -1.003331,
+              "share_positive": 0.380435
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 92,
+              "mean": -0.001307,
+              "sd": 0.001743,
+              "max": 0.002468
+            },
+            "clv_net": -0.000655,
+            "clv_net_z": -0.25,
+            "roi_implied_by_close_pct": -4.04,
+            "gap_vs_close_sigma": 1.0
+          },
+          {
+            "edge": 0.02,
+            "n_bets": 66,
+            "n_push": 0,
+            "hit_rate": 59.09,
+            "roi_open_pct": -2.92,
+            "roi_se_pct": 10.71,
+            "z": -0.27,
+            "clv": {
+              "n": 61,
+              "mean": -0.000232,
+              "sd": 0.020232,
+              "se": 0.00259,
+              "t": -0.089562,
+              "share_positive": 0.42623
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 61,
+              "mean": -0.001698,
+              "sd": 0.002231,
+              "max": 0.003765
+            },
+            "clv_net": 0.001466,
+            "clv_net_z": 0.43,
+            "roi_implied_by_close_pct": -3.74,
+            "gap_vs_close_sigma": 0.37
+          },
+          {
+            "edge": 0.03,
+            "n_bets": 40,
+            "n_push": 0,
+            "hit_rate": 57.5,
+            "roi_open_pct": -11.05,
+            "roi_se_pct": 12.72,
+            "z": -0.87,
+            "clv": {
+              "n": 37,
+              "mean": 0.001964,
+              "sd": 0.018065,
+              "se": 0.00297,
+              "t": 0.661276,
+              "share_positive": 0.459459
+            },
+            "clv_placebo": {
+              "n_shuffles": 20,
+              "n_target": 37,
+              "mean": -0.002738,
+              "sd": 0.002779,
+              "max": 0.002232
+            },
+            "clv_net": 0.004702,
+            "clv_net_z": 1.16,
+            "roi_implied_by_close_pct": -3.48,
+            "gap_vs_close_sigma": -0.32
+          }
+        ],
+        "puckline_dissection": {
+          "leg": "puckline@open[oddsapi:williamhill_us]",
+          "n": 98,
+          "roi_pct": 1.85,
+          "roi_se_pct": 9.16,
+          "z": 0.2,
+          "profit_share": 1.0,
+          "bet_share": 0.422,
+          "by_season": [
+            {
+              "season": 2026,
+              "n": 98,
+              "roi_pct": 1.85
+            }
+          ],
+          "seasons_positive": "1/1",
+          "by_odds": [
+            {
+              "lo": 1.36,
+              "hi": 1.46,
+              "n": 31,
+              "roi_pct": -4.45,
+              "z": -0.37
+            },
+            {
+              "lo": 1.46,
+              "hi": 1.6267,
+              "n": 34,
+              "roi_pct": 2.82,
+              "z": 0.23
+            },
+            {
+              "lo": 1.6267,
+              "hi": 3.2,
+              "n": 33,
+              "roi_pct": 6.76,
+              "z": 0.31
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.0102,
+              "hi": 0.0206,
+              "n": 33,
+              "roi_pct": 8.3,
+              "z": 0.48
+            },
+            {
+              "lo": 0.0206,
+              "hi": 0.0364,
+              "n": 32,
+              "roi_pct": 16.56,
+              "z": 0.99
+            },
+            {
+              "lo": 0.0364,
+              "hi": 0.097,
+              "n": 33,
+              "roi_pct": -18.88,
+              "z": -1.43
+            }
+          ],
+          "by_team_top": [
+            {
+              "team": "OTT",
+              "n": 4,
+              "gross_units": 3.26
+            },
+            {
+              "team": "NJD",
+              "n": 3,
+              "gross_units": 2.65
+            },
+            {
+              "team": "WPG",
+              "n": 3,
+              "gross_units": 1.48
+            },
+            {
+              "team": "MIN",
+              "n": 2,
+              "gross_units": 1.47
+            },
+            {
+              "team": "BOS",
+              "n": 3,
+              "gross_units": 1.37
+            }
+          ],
+          "top3_teams_share": 0.404,
+          "top3_teams_share_null_median": 0.424,
+          "top3_teams_p": 0.607,
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0102,
+          "roi_drop_top1_pct": -0.18,
+          "roi_drop_top3_pct": -4.31,
+          "roi_drop_top5_pct": -8.19,
+          "bootstrap_p_positive": 0.579,
+          "bootstrap_ci95_pct": [
+            -15.48,
+            20.14
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.579)"
+          ],
+          "warnings": [],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.579)"
+        }
+      },
+      "convergence": {
+        "n_bets": 61,
+        "sd_return": 0.9846139294992401,
+        "sd_clv": 0.0207906613119157,
+        "roi_effect_ref": 0.02,
+        "clv_effect_ref": 0.005,
+        "n_needed_roi": 9694.645901639344,
+        "n_needed_clv": 69.16025564588612
       }
     },
     "sbro": {
@@ -665,291 +4343,291 @@
         "moneyline": [
           {
             "edge": 0.01,
-            "n_bets": 8186,
+            "n_bets": 8225,
             "n_push": 0,
-            "hit_rate": 46.98,
-            "roi_open_pct": 0.09,
+            "hit_rate": 47.33,
+            "roi_open_pct": 0.37,
             "roi_se_pct": 1.24,
-            "z": 0.07,
+            "z": 0.3,
             "clv": {
-              "n": 8186,
-              "mean": 0.009775,
-              "sd": 0.031008,
-              "se": 0.000343,
-              "t": 28.523299,
-              "share_positive": 0.599927
+              "n": 8225,
+              "mean": 0.009788,
+              "sd": 0.030747,
+              "se": 0.000339,
+              "t": 28.87105,
+              "share_positive": 0.599878
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 8186,
-              "mean": 0.000249,
-              "sd": 0.000223,
-              "max": 0.000669
+              "n_target": 8225,
+              "mean": 0.000146,
+              "sd": 0.000219,
+              "max": 0.00044
             },
-            "clv_net": 0.009527,
-            "clv_net_z": 23.29,
+            "clv_net": 0.009642,
+            "clv_net_z": 23.89,
             "roi_implied_by_close_pct": -1.52,
-            "gap_vs_close_sigma": 1.3
+            "gap_vs_close_sigma": 1.53
           },
           {
             "edge": 0.02,
-            "n_bets": 6626,
+            "n_bets": 6694,
             "n_push": 0,
-            "hit_rate": 47.15,
-            "roi_open_pct": 2.19,
-            "roi_se_pct": 1.41,
-            "z": 1.55,
+            "hit_rate": 47.28,
+            "roi_open_pct": 1.79,
+            "roi_se_pct": 1.4,
+            "z": 1.28,
             "clv": {
-              "n": 6626,
-              "mean": 0.011234,
-              "sd": 0.031731,
-              "se": 0.00039,
-              "t": 28.818393,
-              "share_positive": 0.618473
+              "n": 6694,
+              "mean": 0.011277,
+              "sd": 0.031638,
+              "se": 0.000387,
+              "t": 29.163792,
+              "share_positive": 0.6219
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 6626,
-              "mean": 0.000222,
-              "sd": 0.000179,
-              "max": 0.00054
+              "n_target": 6694,
+              "mean": 0.000195,
+              "sd": 0.000273,
+              "max": 0.000794
             },
-            "clv_net": 0.011012,
-            "clv_net_z": 25.67,
+            "clv_net": 0.011082,
+            "clv_net_z": 23.4,
             "roi_implied_by_close_pct": -1.11,
-            "gap_vs_close_sigma": 2.34
+            "gap_vs_close_sigma": 2.08
           },
           {
             "edge": 0.03,
-            "n_bets": 5222,
+            "n_bets": 5295,
             "n_push": 0,
-            "hit_rate": 46.9,
+            "hit_rate": 47.21,
             "roi_open_pct": 3.26,
-            "roi_se_pct": 1.62,
-            "z": 2.01,
+            "roi_se_pct": 1.6,
+            "z": 2.03,
             "clv": {
-              "n": 5222,
-              "mean": 0.013019,
-              "sd": 0.033075,
-              "se": 0.000458,
-              "t": 28.445066,
-              "share_positive": 0.641325
+              "n": 5295,
+              "mean": 0.012916,
+              "sd": 0.032987,
+              "se": 0.000453,
+              "t": 28.492294,
+              "share_positive": 0.641171
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 5222,
-              "mean": 0.000246,
-              "sd": 0.000228,
-              "max": 0.00087
+              "n_target": 5295,
+              "mean": 0.000211,
+              "sd": 0.000309,
+              "max": 0.000825
             },
-            "clv_net": 0.012773,
-            "clv_net_z": 24.98,
-            "roi_implied_by_close_pct": -0.61,
-            "gap_vs_close_sigma": 2.38
+            "clv_net": 0.012706,
+            "clv_net_z": 23.16,
+            "roi_implied_by_close_pct": -0.65,
+            "gap_vs_close_sigma": 2.44
           },
           {
             "edge": 0.04,
-            "n_bets": 4035,
+            "n_bets": 4128,
             "n_push": 0,
-            "hit_rate": 47.06,
-            "roi_open_pct": 5.7,
-            "roi_se_pct": 1.9,
-            "z": 3.01,
+            "hit_rate": 46.95,
+            "roi_open_pct": 4.75,
+            "roi_se_pct": 1.86,
+            "z": 2.55,
             "clv": {
-              "n": 4035,
-              "mean": 0.014755,
-              "sd": 0.034462,
-              "se": 0.000543,
-              "t": 27.197342,
-              "share_positive": 0.660719
+              "n": 4128,
+              "mean": 0.014549,
+              "sd": 0.034619,
+              "se": 0.000539,
+              "t": 27.001294,
+              "share_positive": 0.656734
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 4035,
-              "mean": 0.000307,
-              "sd": 0.0003,
-              "max": 0.000902
+              "n_target": 4128,
+              "mean": 0.000282,
+              "sd": 0.00028,
+              "max": 0.000736
             },
-            "clv_net": 0.014449,
-            "clv_net_z": 23.3,
-            "roi_implied_by_close_pct": -0.05,
-            "gap_vs_close_sigma": 3.04
+            "clv_net": 0.014267,
+            "clv_net_z": 23.5,
+            "roi_implied_by_close_pct": -0.12,
+            "gap_vs_close_sigma": 2.61
           },
           {
             "edge": 0.05,
-            "n_bets": 3035,
+            "n_bets": 3101,
             "n_push": 0,
-            "hit_rate": 46.66,
-            "roi_open_pct": 6.78,
-            "roi_se_pct": 2.24,
-            "z": 3.02,
+            "hit_rate": 47.08,
+            "roi_open_pct": 7.29,
+            "roi_se_pct": 2.21,
+            "z": 3.3,
             "clv": {
-              "n": 3035,
-              "mean": 0.016635,
-              "sd": 0.036865,
-              "se": 0.000669,
-              "t": 24.859255,
-              "share_positive": 0.67117
+              "n": 3101,
+              "mean": 0.016356,
+              "sd": 0.036749,
+              "se": 0.00066,
+              "t": 24.784844,
+              "share_positive": 0.667527
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 3035,
-              "mean": 0.000305,
-              "sd": 0.000365,
-              "max": 0.000904
+              "n_target": 3101,
+              "mean": 0.000239,
+              "sd": 0.000298,
+              "max": 0.000819
             },
-            "clv_net": 0.016329,
-            "clv_net_z": 21.42,
-            "roi_implied_by_close_pct": 0.61,
-            "gap_vs_close_sigma": 2.75
+            "clv_net": 0.016117,
+            "clv_net_z": 22.25,
+            "roi_implied_by_close_pct": 0.52,
+            "gap_vs_close_sigma": 3.06
           }
         ],
         "moneyline_dissection": {
           "leg": "moneyline@open[sbro]",
-          "n": 3035,
-          "roi_pct": 6.78,
-          "roi_se_pct": 2.24,
-          "z": 3.02,
+          "n": 3101,
+          "roi_pct": 7.29,
+          "roi_se_pct": 2.21,
+          "z": 3.3,
           "profit_share": 1.0,
-          "bet_share": 0.155,
+          "bet_share": 0.158,
           "by_season": [
             {
               "season": 2014,
-              "n": 410,
-              "roi_pct": 9.63
+              "n": 402,
+              "roi_pct": 13.13
             },
             {
               "season": 2015,
-              "n": 317,
-              "roi_pct": 8.99
+              "n": 331,
+              "roi_pct": 11.22
             },
             {
               "season": 2016,
-              "n": 343,
-              "roi_pct": 0.8
+              "n": 354,
+              "roi_pct": 3.84
             },
             {
               "season": 2017,
-              "n": 359,
-              "roi_pct": 5.14
+              "n": 376,
+              "roi_pct": 0.79
             },
             {
               "season": 2018,
-              "n": 384,
-              "roi_pct": 12.53
+              "n": 402,
+              "roi_pct": 12.34
             },
             {
               "season": 2019,
-              "n": 371,
-              "roi_pct": 10.07
+              "n": 378,
+              "roi_pct": 7.02
             },
             {
               "season": 2020,
-              "n": 303,
-              "roi_pct": 1.66
+              "n": 305,
+              "roi_pct": 3.51
             },
             {
               "season": 2021,
               "n": 457,
-              "roi_pct": 5.89
+              "roi_pct": 6.94
             },
             {
               "season": 2022,
-              "n": 91,
-              "roi_pct": -1.1
+              "n": 96,
+              "roi_pct": 1.23
             }
           ],
-          "seasons_positive": "8/9",
+          "seasons_positive": "9/9",
           "jackknife_season": {
-            "worst_season": 2018,
-            "roi_without_pct": 5.94,
+            "worst_season": 2014,
+            "roi_without_pct": 6.43,
             "stays_positive": true
           },
           "by_odds": [
             {
               "lo": 1.3333,
               "hi": 2.1,
-              "n": 940,
-              "roi_pct": 10.54,
-              "z": 3.64
+              "n": 982,
+              "roi_pct": 9.31,
+              "z": 3.29
             },
             {
               "lo": 2.1,
               "hi": 2.55,
-              "n": 1035,
-              "roi_pct": 7.51,
-              "z": 2.1
+              "n": 1052,
+              "roi_pct": 9.74,
+              "z": 2.76
             },
             {
               "lo": 2.55,
               "hi": 11.86,
-              "n": 1060,
-              "roi_pct": 2.72,
-              "z": 0.57
+              "n": 1067,
+              "roi_pct": 3.03,
+              "z": 0.64
             }
           ],
           "by_edge": [
             {
               "lo": 0.05,
-              "hi": 0.0631,
-              "n": 1012,
-              "roi_pct": 0.44,
-              "z": 0.13
+              "hi": 0.0632,
+              "n": 1034,
+              "roi_pct": -1.62,
+              "z": -0.47
             },
             {
-              "lo": 0.0631,
-              "hi": 0.0823,
-              "n": 1011,
-              "roi_pct": 5.19,
-              "z": 1.42
+              "lo": 0.0632,
+              "hi": 0.0829,
+              "n": 1033,
+              "roi_pct": 6.11,
+              "z": 1.7
             },
             {
-              "lo": 0.0823,
-              "hi": 0.406,
-              "n": 1012,
-              "roi_pct": 14.7,
-              "z": 3.3
+              "lo": 0.0829,
+              "hi": 0.4095,
+              "n": 1034,
+              "roi_pct": 17.39,
+              "z": 3.98
             }
           ],
           "by_team_top": [
             {
               "team": "CBJ",
-              "n": 112,
-              "gross_units": 41.19
+              "n": 124,
+              "gross_units": 48.04
+            },
+            {
+              "team": "WPG",
+              "n": 98,
+              "gross_units": 32.32
             },
             {
               "team": "UTA",
               "n": 137,
-              "gross_units": 27.8
-            },
-            {
-              "team": "WPG",
-              "n": 85,
-              "gross_units": 26.72
+              "gross_units": 24.5
             },
             {
               "team": "OTT",
-              "n": 202,
-              "gross_units": 20.1
+              "n": 205,
+              "gross_units": 23.66
             },
             {
-              "team": "STL",
-              "n": 51,
-              "gross_units": 18.27
+              "team": "FLA",
+              "n": 92,
+              "gross_units": 18.84
             }
           ],
-          "top3_teams_share": 0.345,
-          "top3_teams_share_null_median": 0.319,
-          "top3_teams_p": 0.273,
-          "wins_to_flip": 63,
-          "wins_to_flip_share": 0.0208,
-          "roi_drop_top1_pct": 6.42,
-          "roi_drop_top3_pct": 5.92,
-          "roi_drop_top5_pct": 5.45,
-          "bootstrap_p_positive": 0.998,
+          "top3_teams_share": 0.348,
+          "top3_teams_share_null_median": 0.313,
+          "top3_teams_p": 0.223,
+          "wins_to_flip": 71,
+          "wins_to_flip_share": 0.0229,
+          "roi_drop_top1_pct": 6.95,
+          "roi_drop_top3_pct": 6.45,
+          "roi_drop_top5_pct": 5.99,
+          "bootstrap_p_positive": 1.0,
           "bootstrap_ci95_pct": [
-            2.36,
-            11.02
+            3.02,
+            11.59
           ],
           "blocking": [],
           "warnings": [],
@@ -958,154 +4636,280 @@
         "total": [
           {
             "edge": 0.01,
-            "n_bets": 8937,
-            "n_push": 764,
-            "hit_rate": 51.35,
-            "roi_open_pct": -0.87,
+            "n_bets": 8939,
+            "n_push": 758,
+            "hit_rate": 51.4,
+            "roi_open_pct": -0.83,
             "roi_se_pct": 0.98,
-            "z": -0.89,
+            "z": -0.84,
             "clv": {
-              "n": 7324,
-              "mean": 0.005184,
-              "sd": 0.024952,
-              "se": 0.000292,
-              "t": 17.779566,
-              "share_positive": 0.480339
+              "n": 7328,
+              "mean": 0.005257,
+              "sd": 0.024945,
+              "se": 0.000291,
+              "t": 18.040986,
+              "share_positive": 0.480895
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 7324,
-              "mean": 0.002738,
-              "sd": 0.000252,
-              "max": 0.003357
+              "n_target": 7328,
+              "mean": 0.0028,
+              "sd": 0.000181,
+              "max": 0.003051
             },
-            "clv_net": 0.002446,
-            "clv_net_z": 6.34,
-            "roi_implied_by_close_pct": -3.31,
-            "gap_vs_close_sigma": 1.94
+            "clv_net": 0.002457,
+            "clv_net_z": 7.16,
+            "roi_implied_by_close_pct": -3.29,
+            "gap_vs_close_sigma": 2.07
           },
           {
             "edge": 0.02,
-            "n_bets": 8135,
-            "n_push": 746,
-            "hit_rate": 51.48,
-            "roi_open_pct": -0.56,
+            "n_bets": 8115,
+            "n_push": 745,
+            "hit_rate": 51.59,
+            "roi_open_pct": -0.41,
             "roi_se_pct": 1.02,
-            "z": -0.55,
+            "z": -0.4,
             "clv": {
-              "n": 6659,
-              "mean": 0.005534,
-              "sd": 0.025059,
+              "n": 6646,
+              "mean": 0.005564,
+              "sd": 0.02506,
               "se": 0.000307,
-              "t": 18.020907,
-              "share_positive": 0.484908
+              "t": 18.099462,
+              "share_positive": 0.486759
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 6659,
-              "mean": 0.002989,
-              "sd": 0.000236,
-              "max": 0.003598
+              "n_target": 6646,
+              "mean": 0.003029,
+              "sd": 0.000211,
+              "max": 0.003431
             },
-            "clv_net": 0.002545,
-            "clv_net_z": 6.57,
-            "roi_implied_by_close_pct": -3.24,
-            "gap_vs_close_sigma": 2.01
+            "clv_net": 0.002535,
+            "clv_net_z": 6.8,
+            "roi_implied_by_close_pct": -3.23,
+            "gap_vs_close_sigma": 2.39
           },
           {
             "edge": 0.03,
-            "n_bets": 7298,
-            "n_push": 720,
-            "hit_rate": 51.44,
-            "roi_open_pct": -0.52,
+            "n_bets": 7297,
+            "n_push": 723,
+            "hit_rate": 51.48,
+            "roi_open_pct": -0.49,
             "roi_se_pct": 1.08,
-            "z": -0.49,
+            "z": -0.46,
             "clv": {
-              "n": 5973,
-              "mean": 0.005927,
-              "sd": 0.025268,
-              "se": 0.000327,
-              "t": 18.127557,
-              "share_positive": 0.488699
+              "n": 5948,
+              "mean": 0.005864,
+              "sd": 0.025149,
+              "se": 0.000326,
+              "t": 17.983651,
+              "share_positive": 0.489072
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 5973,
-              "mean": 0.003234,
-              "sd": 0.000249,
-              "max": 0.003849
+              "n_target": 5948,
+              "mean": 0.003252,
+              "sd": 0.000191,
+              "max": 0.003612
             },
-            "clv_net": 0.002693,
-            "clv_net_z": 6.55,
-            "roi_implied_by_close_pct": -3.16,
-            "gap_vs_close_sigma": 1.85
+            "clv_net": 0.002613,
+            "clv_net_z": 6.92,
+            "roi_implied_by_close_pct": -3.17,
+            "gap_vs_close_sigma": 2.01
           },
           {
             "edge": 0.04,
-            "n_bets": 6528,
-            "n_push": 706,
-            "hit_rate": 51.46,
-            "roi_open_pct": -0.38,
-            "roi_se_pct": 1.13,
-            "z": -0.34,
+            "n_bets": 6489,
+            "n_push": 702,
+            "hit_rate": 51.68,
+            "roi_open_pct": 0.01,
+            "roi_se_pct": 1.14,
+            "z": 0.01,
             "clv": {
-              "n": 5349,
-              "mean": 0.006118,
-              "sd": 0.025153,
-              "se": 0.000344,
-              "t": 17.788855,
-              "share_positive": 0.489624
+              "n": 5306,
+              "mean": 0.006175,
+              "sd": 0.025106,
+              "se": 0.000345,
+              "t": 17.916774,
+              "share_positive": 0.492838
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 5349,
-              "mean": 0.003412,
-              "sd": 0.000242,
-              "max": 0.003958
+              "n_target": 5306,
+              "mean": 0.00343,
+              "sd": 0.000195,
+              "max": 0.003729
             },
-            "clv_net": 0.002706,
-            "clv_net_z": 6.43,
-            "roi_implied_by_close_pct": -3.12,
-            "gap_vs_close_sigma": 1.64
+            "clv_net": 0.002745,
+            "clv_net_z": 6.93,
+            "roi_implied_by_close_pct": -3.11,
+            "gap_vs_close_sigma": 2.1
           },
           {
             "edge": 0.05,
-            "n_bets": 5772,
-            "n_push": 672,
-            "hit_rate": 51.29,
-            "roi_open_pct": -0.49,
+            "n_bets": 5778,
+            "n_push": 670,
+            "hit_rate": 51.43,
+            "roi_open_pct": -0.25,
             "roi_se_pct": 1.2,
-            "z": -0.41,
+            "z": -0.21,
             "clv": {
-              "n": 4715,
-              "mean": 0.006569,
-              "sd": 0.025035,
-              "se": 0.000365,
-              "t": 18.016804,
-              "share_positive": 0.497349
+              "n": 4713,
+              "mean": 0.006474,
+              "sd": 0.025128,
+              "se": 0.000366,
+              "t": 17.687302,
+              "share_positive": 0.497772
             },
             "clv_placebo": {
               "n_shuffles": 20,
-              "n_target": 4715,
-              "mean": 0.003533,
-              "sd": 0.000249,
-              "max": 0.004046
+              "n_target": 4713,
+              "mean": 0.003551,
+              "sd": 0.000226,
+              "max": 0.004032
             },
-            "clv_net": 0.003036,
-            "clv_net_z": 6.87,
-            "roi_implied_by_close_pct": -3.03,
-            "gap_vs_close_sigma": 1.25
+            "clv_net": 0.002923,
+            "clv_net_z": 6.79,
+            "roi_implied_by_close_pct": -3.04,
+            "gap_vs_close_sigma": 1.65
           }
-        ]
+        ],
+        "total_dissection": {
+          "leg": "total@open[sbro]",
+          "n": 6489,
+          "roi_pct": 0.01,
+          "roi_se_pct": 1.14,
+          "z": 0.01,
+          "profit_share": 1.0,
+          "bet_share": 0.33,
+          "by_season": [
+            {
+              "season": 2014,
+              "n": 831,
+              "roi_pct": -1.9
+            },
+            {
+              "season": 2015,
+              "n": 897,
+              "roi_pct": -5.39
+            },
+            {
+              "season": 2016,
+              "n": 832,
+              "roi_pct": 6.35
+            },
+            {
+              "season": 2017,
+              "n": 746,
+              "roi_pct": -3.01
+            },
+            {
+              "season": 2018,
+              "n": 919,
+              "roi_pct": 0.64
+            },
+            {
+              "season": 2019,
+              "n": 853,
+              "roi_pct": -0.4
+            },
+            {
+              "season": 2020,
+              "n": 571,
+              "roi_pct": -0.33
+            },
+            {
+              "season": 2021,
+              "n": 686,
+              "roi_pct": 3.01
+            },
+            {
+              "season": 2022,
+              "n": 154,
+              "roi_pct": 8.65
+            }
+          ],
+          "seasons_positive": "4/9",
+          "jackknife_season": {
+            "worst_season": 2016,
+            "roi_without_pct": -0.92,
+            "stays_positive": false
+          },
+          "by_odds": [
+            {
+              "lo": 1.6897,
+              "hi": 1.9091,
+              "n": 1330,
+              "roi_pct": 2.81,
+              "z": 1.18
+            },
+            {
+              "lo": 1.9091,
+              "hi": 1.9524,
+              "n": 2800,
+              "roi_pct": 0.26,
+              "z": 0.15
+            },
+            {
+              "lo": 1.9524,
+              "hi": 5.0,
+              "n": 2359,
+              "roi_pct": -1.86,
+              "z": -0.97
+            }
+          ],
+          "by_edge": [
+            {
+              "lo": 0.04,
+              "hi": 0.0713,
+              "n": 2163,
+              "roi_pct": 0.25,
+              "z": 0.12
+            },
+            {
+              "lo": 0.0713,
+              "hi": 0.1082,
+              "n": 2163,
+              "roi_pct": -0.16,
+              "z": -0.08
+            },
+            {
+              "lo": 0.1082,
+              "hi": 0.3331,
+              "n": 2163,
+              "roi_pct": -0.05,
+              "z": -0.03
+            }
+          ],
+          "wins_to_flip": 1,
+          "wins_to_flip_share": 0.0002,
+          "roi_drop_top1_pct": -0.02,
+          "roi_drop_top3_pct": -0.06,
+          "roi_drop_top5_pct": -0.1,
+          "bootstrap_p_positive": 0.503,
+          "bootstrap_ci95_pct": [
+            -2.36,
+            2.2
+          ],
+          "blocking": [
+            "ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.503)",
+            "bascule sans la saison 2016"
+          ],
+          "warnings": [
+            "positif sur 4/9 saisons seulement"
+          ],
+          "verdict": "\u00e0 ne pas jouer \u2014 ROI non distinguable de z\u00e9ro (bootstrap P(ROI>0) = 0.503) ; bascule sans la saison 2016"
+        }
       },
       "convergence": {
-        "n_bets": 6626,
-        "sd_return": 1.1504318519821386,
-        "sd_clv": 0.03173148682800183,
+        "n_bets": 6694,
+        "sd_return": 1.1431904539093412,
+        "sd_clv": 0.031637655163835036,
         "roi_effect_ref": 0.02,
         "clv_effect_ref": 0.005,
-        "n_needed_roi": 13234.934460550534,
-        "n_needed_clv": 161.10196101050457
+        "n_needed_roi": 13068.844139094454,
+        "n_needed_clv": 160.15059588251805
       }
     }
   }
