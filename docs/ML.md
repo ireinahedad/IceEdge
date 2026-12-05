@@ -46,7 +46,7 @@ flowchart TD
 |---|---|---|
 | NHL Stats API | schedule, official final scores (the "spine") | regular season, 2008-09 → today |
 | MoneyPuck | per game: team stats by situation (all / 5v5 / 5v4 / 4v5), goalie and skater game logs, expected goals (xG) | same |
-| Historical odds | opening and closing moneyline, totals, puck line (SBRO archive to Nov 2022; The Odds API / DraftKings for recent seasons) | used **only** for benchmarking |
+| Historical odds | opening and closing moneyline, totals, puck line (SBRO archive to 27 Nov 2022; The Odds API / DraftKings from 28 Nov 2022 on, with no gap except 14 games on 25–26 Jan 2023 that DraftKings never priced) | used **only** for benchmarking |
 | Timestamped goals | used to measure in-game scoring rates and empty-net dynamics | recent seasons |
 
 Franchise moves are normalized (e.g. ATL→WPG, ARI→UTA), so rolling stats and ELO follow the franchise.
@@ -264,7 +264,9 @@ Cumulative log-loss −2.19% vs constant-rate baseline. 23 of 50 (question × ch
 |---|---|
 | Score model vs closing line (2,628 test games with odds) | 0.6714 vs **0.6705**: market slightly better |
 | Corrected model vs closing line (11,297 games, walk-forward) | Δ −0.0008, z = −1.0: even, not significantly better |
-| Value-bet rule replayed on DraftKings morning prices (1,121 bets) | CLV positive (t = 6.2, beats placebo), ROI −3.9% ± 3.2%: **no proven profit** |
+| Served value-bet rule, moneyline, DraftKings morning prices (2,252 bets, Nov 2022 → Dec 2026) | CLV beats placebo (z = 13.6), ROI +1.5% ± 2.0%, but the closing line values these bets at −3.1%: **no proven profit** |
+| Puck line rule A2 (−1.5, edge ≥ 4%), DraftKings (474 bets) | CLV beats placebo (z = 6.9), ROI +8.8% ± 6.0% (z = 1.5), closing line values them at −1.5%: **not validated** |
+| Plain walk-forward, 13 seasons (15,076 games) | model 0.6645 vs market **0.6641** log-loss; model better in 6 of 13 seasons |
 
 Source: `score_report.json`, `correction_report.json`, `served_value_bets_report.json`.
 

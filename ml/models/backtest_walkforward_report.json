@@ -14,144 +14,166 @@
     2025,
     2026
   ],
-  "n_games_with_odds": 13841,
+  "n_games_with_odds": 15076,
   "log_loss": {
-    "model": 0.666,
-    "market": 0.6655
+    "model": 0.6645,
+    "market": 0.6641
   },
   "roi": [
     {
       "edge": 0.01,
-      "n_bets": 6918,
-      "hit_rate": 52.56,
-      "roi_flat_pct": -0.16,
-      "roi_kelly_pct": 0.23
+      "n_bets": 6929,
+      "hit_rate": 52.35,
+      "roi_flat_pct": -0.6,
+      "roi_kelly_pct": -0.48
     },
     {
       "edge": 0.02,
-      "n_bets": 4509,
-      "hit_rate": 52.69,
-      "roi_flat_pct": 0.56,
-      "roi_kelly_pct": 0.27
+      "n_bets": 4395,
+      "hit_rate": 52.9,
+      "roi_flat_pct": 0.44,
+      "roi_kelly_pct": -0.25
     },
     {
       "edge": 0.03,
-      "n_bets": 2743,
-      "hit_rate": 52.64,
-      "roi_flat_pct": 1.66,
-      "roi_kelly_pct": 0.23
+      "n_bets": 2495,
+      "hit_rate": 53.63,
+      "roi_flat_pct": 2.99,
+      "roi_kelly_pct": 0.3
     },
     {
       "edge": 0.04,
-      "n_bets": 1569,
-      "hit_rate": 51.05,
-      "roi_flat_pct": 0.71,
-      "roi_kelly_pct": -0.7
+      "n_bets": 1332,
+      "hit_rate": 49.7,
+      "roi_flat_pct": -1.07,
+      "roi_kelly_pct": -2.29
     },
     {
       "edge": 0.05,
-      "n_bets": 871,
-      "hit_rate": 49.83,
-      "roi_flat_pct": 2.36,
-      "roi_kelly_pct": -0.31
+      "n_bets": 754,
+      "hit_rate": 48.41,
+      "roi_flat_pct": -0.19,
+      "roi_kelly_pct": -1.98
     },
     {
       "edge": 0.06,
-      "n_bets": 514,
-      "hit_rate": 47.08,
-      "roi_flat_pct": 1.94,
-      "roi_kelly_pct": -1.0
+      "n_bets": 453,
+      "hit_rate": 44.15,
+      "roi_flat_pct": -4.61,
+      "roi_kelly_pct": -4.75
     }
   ],
   "roi_by_source": {
     "sbro": [
       {
         "edge": 0.01,
-        "n_bets": 6918,
-        "hit_rate": 52.56,
-        "roi_flat_pct": -0.16,
-        "roi_kelly_pct": 0.23
+        "n_bets": 6929,
+        "hit_rate": 52.35,
+        "roi_flat_pct": -0.6,
+        "roi_kelly_pct": -0.48
       },
       {
         "edge": 0.02,
-        "n_bets": 4509,
-        "hit_rate": 52.69,
-        "roi_flat_pct": 0.56,
-        "roi_kelly_pct": 0.27
+        "n_bets": 4395,
+        "hit_rate": 52.9,
+        "roi_flat_pct": 0.44,
+        "roi_kelly_pct": -0.25
       },
       {
         "edge": 0.03,
-        "n_bets": 2743,
-        "hit_rate": 52.64,
-        "roi_flat_pct": 1.66,
-        "roi_kelly_pct": 0.23
+        "n_bets": 2495,
+        "hit_rate": 53.63,
+        "roi_flat_pct": 2.99,
+        "roi_kelly_pct": 0.3
       },
       {
         "edge": 0.04,
-        "n_bets": 1569,
-        "hit_rate": 51.05,
-        "roi_flat_pct": 0.71,
-        "roi_kelly_pct": -0.7
+        "n_bets": 1332,
+        "hit_rate": 49.7,
+        "roi_flat_pct": -1.07,
+        "roi_kelly_pct": -2.29
       },
       {
         "edge": 0.05,
-        "n_bets": 871,
-        "hit_rate": 49.83,
-        "roi_flat_pct": 2.36,
-        "roi_kelly_pct": -0.31
+        "n_bets": 754,
+        "hit_rate": 48.41,
+        "roi_flat_pct": -0.19,
+        "roi_kelly_pct": -1.98
       },
       {
         "edge": 0.06,
-        "n_bets": 514,
-        "hit_rate": 47.08,
-        "roi_flat_pct": 1.94,
-        "roi_kelly_pct": -1.0
+        "n_bets": 453,
+        "hit_rate": 44.15,
+        "roi_flat_pct": -4.61,
+        "roi_kelly_pct": -4.75
       }
     ],
     "oddsapi:draftkings": [
       {
         "edge": 0.01,
-        "n_bets": 2800,
-        "hit_rate": 57.18,
-        "roi_flat_pct": -3.36,
-        "roi_kelly_pct": -0.25
+        "n_bets": 3589,
+        "hit_rate": 58.09,
+        "roi_flat_pct": -3.1,
+        "roi_kelly_pct": 1.44
       },
       {
         "edge": 0.02,
-        "n_bets": 1660,
-        "hit_rate": 59.94,
-        "roi_flat_pct": -1.82,
-        "roi_kelly_pct": -0.23
+        "n_bets": 2361,
+        "hit_rate": 60.19,
+        "roi_flat_pct": -1.91,
+        "roi_kelly_pct": 1.5
       },
       {
         "edge": 0.03,
-        "n_bets": 788,
-        "hit_rate": 63.45,
-        "roi_flat_pct": 0.33,
-        "roi_kelly_pct": -0.02
+        "n_bets": 1361,
+        "hit_rate": 62.38,
+        "roi_flat_pct": -0.28,
+        "roi_kelly_pct": 1.77
       },
       {
         "edge": 0.04,
-        "n_bets": 332,
-        "hit_rate": 65.06,
-        "roi_flat_pct": -0.55,
-        "roi_kelly_pct": -1.02
+        "n_bets": 751,
+        "hit_rate": 64.58,
+        "roi_flat_pct": 2.62,
+        "roi_kelly_pct": 3.03
       },
       {
         "edge": 0.05,
-        "n_bets": 106,
-        "hit_rate": 65.09,
-        "roi_flat_pct": -1.5,
-        "roi_kelly_pct": -0.86
+        "n_bets": 402,
+        "hit_rate": 64.43,
+        "roi_flat_pct": 2.23,
+        "roi_kelly_pct": 3.05
       },
       {
         "edge": 0.06,
-        "n_bets": 32,
-        "hit_rate": 65.62,
-        "roi_flat_pct": -0.91,
-        "roi_kelly_pct": 2.88
+        "n_bets": 165,
+        "hit_rate": 61.21,
+        "roi_flat_pct": -2.08,
+        "roi_kelly_pct": 0.39
       }
     ],
-    "oddsapi:live": []
+    "oddsapi:live": [
+      {
+        "edge": 0.01,
+        "n_bets": 99,
+        "hit_rate": 56.57,
+        "roi_flat_pct": 0.71,
+        "roi_kelly_pct": 99.78
+      },
+      {
+        "edge": 0.02,
+        "n_bets": 11,
+        "hit_rate": 72.73,
+        "roi_flat_pct": 48.64,
+        "roi_kelly_pct": 123.57
+      },
+      {
+        "edge": 0.03,
+        "n_bets": 1,
+        "hit_rate": 100.0,
+        "roi_flat_pct": 42.0,
+        "roi_kelly_pct": 42.0
+      }
+    ]
   }
 }
