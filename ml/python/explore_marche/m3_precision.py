@@ -24,7 +24,8 @@ import backtest_walkforward as BW
 import train_score as TS
 from score_model import ScoreDistribution
 from m2_clv_matin import (OUT, VARIANTS, NEED, cache_path, load_data, clv_seasons,
-                          ATK_FULL, DEF_FULL)
+                          ATK_FULL, DEF_FULL, game_keys, keys_match, npz_keys,
+                          fold_ok)
 
 REPORT = f"{BW.MODELS}/clv_matin_precision.json"
 
@@ -49,13 +50,15 @@ def stage_pml(variant):
     reste = []
     for s in seasons:
         f = pml_path(variant, s)
-        if os.path.exists(f):
+        test_df = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
+        if os.path.exists(f) and keys_match(npz_keys(np.load(f, allow_pickle=True)), test_df):
             continue
         if time.time() - t0 > budget:
             reste.append(s); continue
+        if not fold_ok(cache_path(variant, s), test_df):
+            print(f"   fold {variant} {s} absent ou perime — lancer m2_clv_matin.py fit"); return
         with open(cache_path(variant, s), "rb") as fh:
             c = pickle.load(fh)
-        test_df = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
         s_te = TS.stack(test_df)
         lam_h = np.full(len(test_df), np.nan); lam_a = np.full(len(test_df), np.nan)
         rows, sides = s_te["_row"].values, s_te["_side"].values
@@ -64,6 +67,7 @@ def stage_pml(variant):
         p_ml = np.array([ScoreDistribution(h, a, c["p_ot"], c["tau"]).p_home_win()
                          for h, a in zip(lam_h, lam_a)])
         np.savez(f, p=p_ml, y=test_df["home_win"].to_numpy(float),
+                 keys=game_keys(test_df),
                  pk=(test_df["market_home_p_close"].to_numpy(float)
                      if "market_home_p_close" in test_df
                      else np.full(len(test_df), np.nan)),
@@ -90,6 +94,9 @@ def stage_compare():
             if not os.path.exists(f):
                 print(f"   manque {os.path.basename(f)}"); return
             z = np.load(f, allow_pickle=True)
+            cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
+            if not keys_match(npz_keys(z), cur):
+                print(f"   {os.path.basename(f)} perime — relancer « pml {v} »"); return
             parts.append(pd.DataFrame({"season": s, "p": z["p"], "y": z["y"],
                                        "pk": z["pk"], "po": z["po"],
                                        "src": z["src"].astype(str)}))

@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 import backtest_walkforward as BW
+from test_joueurs_cles import sort_games, keys_ok
 
 CKPT = f"{BW.MODELS}/key_players_test_ckpt.pkl"
 OUT = f"{BW.MODELS}/market_disagreement_report.json"
@@ -52,12 +53,15 @@ def paired(d):
 
 def main():
     P = pickle.load(open(CKPT, "rb"))
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     need = ["home_reg_score", "away_reg_score", "went_to_ot", "total_goals"]
     seasons = sorted({s for (s, v) in P if v == "A"})
     for s in seasons:  # la dernière saison n'a pas toujours son « meta » dans le point de reprise
         cur = df[df["season"] == s].dropna(subset=need).reset_index(drop=True)
+        if not keys_ok(P, s, cur):
+            raise SystemExit(f"   {CKPT} perime pour {s} (ordre ou liste des matchs "
+                             "change) : relancer test_joueurs_cles.py")
         P[(s, "meta")] = {"y": cur["home_win"].to_numpy(float),
                           "X": BW._correction_X(cur, BW.CORRECTION_FEATURES)}
 

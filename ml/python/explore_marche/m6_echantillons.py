@@ -36,6 +36,7 @@ os.chdir(os.path.dirname(HERE))
 
 import backtest as B
 import backtest_walkforward as BW
+from m2_clv_matin import sort_games, keys_match, npz_keys
 
 OUT = os.path.join(HERE, "out")
 REPORT = f"{BW.MODELS}/echantillons_report.json"
@@ -125,7 +126,7 @@ def echantillon_test():
 
 # ── Echantillon 2 : walk-forward, matchs cotes ──────────────────────────────
 def echantillon_walkforward():
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     seasons = [s for s in sorted(df["season"].unique())
                if s >= 2012 and (df["season"] < s).sum() >= 800
@@ -136,6 +137,9 @@ def echantillon_walkforward():
         if not os.path.exists(f):
             print(f"   manque {os.path.basename(f)} — lancer m1_melange.py"); return None
         z = np.load(f, allow_pickle=True)
+        cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
+        if not keys_match(npz_keys(z), cur):
+            print(f"   {os.path.basename(f)} perime — relancer m1_melange.py"); return None
         P[s] = {"p": z["p"], "y": z["y"], "X": z["X"], "pk": z["pk"],
                 "src": z["src"].astype(str)}
     ks = sorted(P)

@@ -33,7 +33,8 @@ import backtest_walkforward as BW
 import train_score as TS
 from score_model import ScoreDistribution
 from m2_clv_matin import (OUT, VARIANTS, NEED, cache_path, load_data, clv_seasons,
-                          ATK_FULL, DEF_FULL)
+                          ATK_FULL, DEF_FULL, game_keys, keys_match, npz_keys,
+                          fold_ok)
 
 REPORT = f"{BW.MODELS}/totaux_report.json"
 COLS = ["total_close", "market_over_p_close", "total_close_over", "total_close_under",
@@ -60,13 +61,15 @@ def stage_pov(variant="complet"):
     reste = []
     for s in seasons:
         f = pov_path(variant, s)
-        if os.path.exists(f):
+        cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
+        if os.path.exists(f) and keys_match(npz_keys(np.load(f, allow_pickle=True)), cur):
             continue
         if time.time() - t0 > budget:
             reste.append(s); continue
+        if not fold_ok(cache_path(variant, s), cur):
+            print(f"   fold {variant} {s} absent ou perime — lancer m2_clv_matin.py fit"); return
         with open(cache_path(variant, s), "rb") as fh:
             c = pickle.load(fh)
-        cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
         st = TS.stack(cur)
         lam_h = np.full(len(cur), np.nan); lam_a = np.full(len(cur), np.nan)
         rows, sides = st["_row"].values, st["_side"].values
@@ -84,6 +87,7 @@ def stage_pov(variant="complet"):
             if np.isfinite(lo[j]):
                 p_open[j] = d.p_over(float(lo[j]))
         out = {"p_close": p_close, "p_open": p_open, "p55": p55, "exp_total": exp_tot,
+               "keys": game_keys(cur),
                "total": cur["total_goals"].to_numpy(float),
                "src": (cur["source"].fillna("sbro").astype(str).to_numpy()
                        if "source" in cur else np.full(len(cur), "sbro"))}
@@ -103,7 +107,9 @@ def load_pov(variant, seasons):
         if not os.path.exists(f):
             print(f"   manque {os.path.basename(f)} — lancer « pov »"); return None
         z = np.load(f, allow_pickle=True)
-        d = {k: z[k] for k in z.files if k != "src"}
+        if "keys" not in z.files:
+            print(f"   {os.path.basename(f)} perime (sans cles) — relancer « pov »"); return None
+        d = {k: z[k] for k in z.files if k not in ("src", "keys")}
         d["src"] = z["src"].astype(str)
         d["season"] = np.full(len(d["total"]), s)
         parts.append(pd.DataFrame(d))

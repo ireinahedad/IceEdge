@@ -35,6 +35,7 @@ os.chdir(os.path.dirname(HERE))
 
 import backtest_walkforward as BW
 import train_score as TS
+from m2_clv_matin import sort_games, game_keys, keys_match, npz_keys
 
 OUT = os.path.join(HERE, "out")
 REPORT = f"{BW.MODELS}/melange_marche_report.json"
@@ -74,7 +75,7 @@ def season_stats(delta, seasons):
 
 
 def main():
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     need = ["home_reg_score", "away_reg_score", "went_to_ot", "total_goals"]
     seasons = [s for s in sorted(df["season"].unique())
@@ -93,8 +94,9 @@ def main():
     print(f"   {len(seasons)} saisons a predire (budget {budget:.0f}s)")
     for s in seasons:
         f = os.path.join(OUT, f"oos_{s}.npz")
-        if os.path.exists(f):
-            z = np.load(f, allow_pickle=True)
+        cur = df[df["season"] == s].dropna(subset=need).reset_index(drop=True)
+        z = np.load(f, allow_pickle=True) if os.path.exists(f) else None
+        if z is not None and keys_match(npz_keys(z), cur):
             P[s] = {"p": z["p"], "y": z["y"], "X": z["X"], "pk": z["pk"],
                     "src": z["src"].astype(str)}
             continue
@@ -120,7 +122,7 @@ def main():
                        else np.full(len(cur), np.nan)),
                 "src": (cur["source"].fillna("sbro").astype(str).to_numpy()
                         if "source" in cur else np.full(len(cur), "sbro"))}
-        np.savez(f, **P[s])
+        np.savez(f, keys=game_keys(cur), **P[s])
         n_mkt = int(np.isfinite(P[s]["pk"]).sum())
         print(f"   {s}-{str(s+1)[2:]:<2} {len(cur):>6} matchs, {n_mkt:>6} cotes "
               f"({time.time()-t0:.0f}s)", flush=True)

@@ -61,9 +61,49 @@ VARIANTS = {
 
 
 def load_data():
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     return df
+
+
+# ── Ordre des matchs et validite des caches de out/ ──────────────────────────
+# Les caches rangent leurs valeurs PAR POSITION dans la saison. Un tri par date
+# seul n'est pas stable : quand build_dataset.py reecrit le CSV, les matchs d'un
+# meme soir changent d'ordre et un cache s'applique aux mauvais matchs sans
+# aucune erreur (constate le 2026-12-05 : 65 % de concordance sur 2015, 2018 et
+# 2021, CLV SBRO divisee par quatre). D'ou un ordre fixe, et des cles de match
+# ecrites dans chaque cache et verifiees a la relecture.
+GAME_ORDER = ["date", "home_team", "away_team"]
+
+
+def sort_games(df):
+    return df.sort_values(GAME_ORDER, kind="mergesort").reset_index(drop=True)
+
+
+def game_keys(df):
+    return (df["date"].astype(str) + "|" + df["home_team"].astype(str) + "|"
+            + df["away_team"].astype(str)).to_numpy()
+
+
+def keys_match(stored, df):
+    """Vrai si un cache a ete ecrit pour exactement ces matchs, dans cet ordre.
+    Un cache sans cles (ecrit avant le 2026-12-05) est perime."""
+    if stored is None:
+        return False
+    stored = np.asarray(stored).astype(str)
+    return len(stored) == len(df) and bool((stored == game_keys(df)).all())
+
+
+def npz_keys(z):
+    return z["keys"] if "keys" in z.files else None
+
+
+def fold_ok(path, test_df):
+    """Le fold en cache existe et correspond aux matchs de `test_df`."""
+    if not os.path.exists(path):
+        return False
+    with open(path, "rb") as fh:
+        return keys_match(pickle.load(fh).get("keys"), test_df)
 
 
 def clv_seasons(df, snaps):
@@ -108,12 +148,12 @@ def stage_fit(only=None):
         params = BW.base_score_params(8)
         for s in seasons:
             f = cache_path(name, s)
-            if os.path.exists(f):
+            test_df = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
+            if fold_ok(f, test_df):
                 continue
             if time.time() - t0 > budget:
                 todo.append((name, s)); continue
             train_df = df[df["season"] < s].dropna(subset=NEED).reset_index(drop=True)
-            test_df = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
             if len(test_df) < 50 or len(train_df) < 800:
                 continue
             t1 = time.time()
@@ -125,6 +165,7 @@ def stage_fit(only=None):
             with open(f, "wb") as fh:
                 pickle.dump({"pred": np.asarray(pred, float), "tau": tau,
                              "p_ot": float(p_ot), "n_test": int(len(test_df)),
+                             "keys": game_keys(test_df),
                              "feats": feats}, fh)
             print(f"   [{name}] {s}-{str(s+1)[2:]:<2} {len(test_df):>6} matchs "
                   f"({time.time()-t1:.0f}s)", flush=True)
@@ -165,9 +206,11 @@ def stage_clv(variant):
     df = load_data()
     snaps, snap_stats = BW.load_snapshot_pairs()
     seasons = clv_seasons(df, snaps)
-    missing = [s for s in seasons if not os.path.exists(cache_path(variant, s))]
+    missing = [s for s in seasons
+               if not fold_ok(cache_path(variant, s),
+                              df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True))]
     if missing:
-        print(f"   folds manquants pour {variant} : {missing} — lancer « fit »"); return
+        print(f"   folds manquants ou perimes pour {variant} : {missing} — lancer « fit »"); return
     print(f"== variante {variant} : {len(TS.stacked_features())} variables, "
           f"{len(seasons)} saisons ==", flush=True)
     real = BW.fit_score_fold

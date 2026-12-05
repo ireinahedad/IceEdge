@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 os.chdir(os.path.dirname(HERE))
 
 import backtest_walkforward as BW
-from m2_clv_matin import OUT, VARIANTS, NEED, load_data, clv_seasons
+from m2_clv_matin import OUT, VARIANTS, NEED, load_data, clv_seasons, keys_match, npz_keys
 
 REPORT = f"{BW.MODELS}/bandes_matin_report.json"
 BANDS = [(0.0, 0.02), (0.02, 0.05), (0.05, 0.10), (0.10, 1.01)]
@@ -74,8 +74,8 @@ def frames_for(variant, df, seasons):
             return None
         z = np.load(f, allow_pickle=True)
         cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
-        if len(cur) != len(z["p"]):
-            print(f"   cache desaligne {variant} {s}"); return None
+        if not keys_match(npz_keys(z), cur):
+            print(f"   {os.path.basename(f)} perime — lancer m3_precision.py pml {variant}"); return None
         parts.append(pd.DataFrame({
             "season": s, "p": z["p"], "home_win": z["y"],
             "p_open": z["po"], "p_close": z["pk"], "source": z["src"].astype(str),

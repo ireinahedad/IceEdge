@@ -34,6 +34,7 @@ os.chdir(os.path.dirname(HERE))
 
 import backtest_walkforward as BW
 import train_score as TS
+from m2_clv_matin import sort_games, game_keys, keys_match, npz_keys
 
 OUT = os.path.join(HERE, "out")
 REPORT = f"{BW.MODELS}/desaccord_roi_report.json"
@@ -49,7 +50,7 @@ def ll(y, p):
 
 def build():
     """Reconstruit, saison par saison, les predictions servies et les prix."""
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     seasons = [s for s in sorted(df["season"].unique())
                if s >= 2012 and (df["season"] < s).sum() >= 800
@@ -61,8 +62,8 @@ def build():
             print(f"   manque {os.path.basename(f)} — lancer m1_melange.py"); return None
         z = np.load(f, allow_pickle=True)
         cur = df[df["season"] == s].dropna(subset=NEED).reset_index(drop=True)
-        if len(cur) != len(z["p"]):
-            print(f"   cache desaligne pour {s} : {len(cur)} contre {len(z['p'])}"); return None
+        if not keys_match(npz_keys(z), cur):
+            print(f"   {os.path.basename(f)} perime — relancer m1_melange.py"); return None
         P[s] = {"p": z["p"], "y": z["y"], "X": z["X"], "pk": z["pk"]}
         frames[s] = cur
     # couche de correction, walk-forward strict (identique a m1_melange)

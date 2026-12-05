@@ -56,6 +56,28 @@ import train_score as TS
 OUT = f"{BW.MODELS}/key_players_test_report.json"
 CKPT = f"{BW.MODELS}/key_players_test_ckpt.pkl"
 DROP_ATK = ["star_power", "stars_out_weight"]
+
+
+# Ordre FIXE des matchs et cles de match dans le point de reprise. Le pickle
+# range p_ml PAR POSITION dans la saison ; un tri par date seul n'est pas stable,
+# et quand build_dataset.py reecrit le CSV les matchs d'un meme soir changent
+# d'ordre. desaccord_marche.py appliquait alors les predictions aux mauvais
+# matchs sans erreur (constate le 2026-12-05). Une saison dont les cles ne
+# correspondent plus est refaite.
+GAME_ORDER = ["date", "home_team", "away_team"]
+
+
+def sort_games(df):
+    return df.sort_values(GAME_ORDER, kind="mergesort").reset_index(drop=True)
+
+
+def game_keys(df):
+    return np.asarray(df["date"].astype(str) + "|" + df["home_team"].astype(str) + "|"
+                      + df["away_team"].astype(str), dtype=str)
+
+
+def keys_ok(P, s, cur):
+    return np.array_equal(np.asarray(P.get((s, "keys"), []), dtype=str), game_keys(cur))
 Z_RETIRER = 2.64
 SHARE = 0.70
 CRITERION = {
@@ -70,7 +92,7 @@ CRITERION = {
 
 
 def main():
-    df = pd.read_csv(BW.DATA, low_memory=False).sort_values("date").reset_index(drop=True)
+    df = sort_games(pd.read_csv(BW.DATA, low_memory=False))
     df["season"] = df["date"].map(BW.season_of)
     need = ["home_reg_score", "away_reg_score", "went_to_ot", "total_goals"]
     seasons = [s for s in sorted(df["season"].unique())
@@ -85,6 +107,10 @@ def main():
         prior = df[df["season"] < s].dropna(subset=need).reset_index(drop=True)
         cur = df[df["season"] == s].dropna(subset=need).reset_index(drop=True)
         cut_p = int(len(prior) * 0.85)
+        if not keys_ok(P, s, cur):
+            for k in ("A", "B", "meta"):
+                P.pop((s, k), None)
+            P[(s, "keys")] = game_keys(cur)
         for v, atk in variants.items():
             if (s, v) in P:
                 continue
