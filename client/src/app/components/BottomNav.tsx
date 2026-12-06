@@ -1,25 +1,37 @@
 import { useNavigate, useLocation } from "react-router";
-import { Home, BarChart2, Target, Trophy, User } from "lucide-react";
+import { Home, BarChart2, Target, Ticket, Users } from "lucide-react";
 import { useBet } from "../context/BetContext";
 import { useAuth } from "../context/AuthContext";
 import { useAuthGate } from "../context/AuthGateContext";
 import { useI18n } from "../i18n";
 
-const navItems = [
-  { Icon: Home,      key: "nav.home",    path: "/" },
-  { Icon: BarChart2, key: "nav.stats",   path: "/stats" },
-  { Icon: Target,    key: "nav.slip",    path: "/bet" },
-  { Icon: Trophy,    key: "nav.league",  path: "/league" },
-  { Icon: User,      key: "nav.profile", path: "/profile" },
+/**
+ * Les 5 onglets (2026-12-06, décision du user) : Prédiction et Stats ont
+ * chacun leur onglet (ils partageaient « Stats » derrière un commutateur), et
+ * le Profil quitte la barre — il s'ouvre par l'avatar en haut à droite des
+ * écrans racines (`AccountButton`).
+ *
+ * `match` : les chemins qui allument l'onglet. Les URL n'ont pas changé (pages
+ * SEO, liens partagés) ; seul l'onglet allumé suit maintenant la section :
+ *   Prédiction  /stats (exact), /stats/prediction/*, /nhl-predictions
+ *   Stats       /stats/chart/*
+ *   Communauté  /league, /player/* (profils d'autres parieurs), /profile
+ */
+const navItems: { Icon: typeof Home; key: string; path: string; match: (p: string) => boolean }[] = [
+  { Icon: Home,      key: "nav.home",       path: "/",            match: (p) => p === "/" },
+  { Icon: Target,    key: "nav.prediction", path: "/stats",       match: (p) => p === "/stats" || p.startsWith("/stats/prediction") || p.startsWith("/nhl-predictions") },
+  { Icon: BarChart2, key: "nav.stats",      path: "/stats/chart", match: (p) => p.startsWith("/stats/chart") },
+  { Icon: Ticket,    key: "nav.slip",       path: "/bet",         match: (p) => p.startsWith("/bet") },
+  { Icon: Users,     key: "nav.league",     path: "/league",      match: (p) => p.startsWith("/league") || p.startsWith("/player/") || p.startsWith("/profile") },
 ];
 
 /**
  * Onglets réservés aux comptes (2026-11-25, demande du user). Pour un visiteur,
  * le toucher ouvre la fenêtre AuthGate (« Vous devez être connecté pour… »)
  * au lieu de l'envoyer sans explication sur /login ; « Annuler » le laisse sur
- * sa page. Après connexion, il arrive sur l'onglet voulu. Profil n'en fait pas
- * partie : pour un visiteur, c'est l'entrée naturelle de la connexion, il mène
- * donc droit à /login.
+ * sa page. Après connexion, il arrive sur l'onglet voulu. (Le Profil, entrée
+ * naturelle de la connexion pour un visiteur, est passé dans l'avatar du haut
+ * le 2026-12-06 : `AccountButton` mène le visiteur droit à /login.)
  */
 const GATED_TABS: Record<string, string> = {
   "/bet":    "gate.openSlip",
@@ -62,15 +74,10 @@ export function BottomNav() {
     if (!user && location.pathname !== "/login") {
       const gateKey = GATED_TABS[path];
       if (gateKey) { requireAuth(gateKey, path); return; }
-      if (path === "/profile") { navigate(`/login?returnTo=${encodeURIComponent(path)}`); return; }
     }
     navigate(path);
   };
 
-  const isActive = (path: string) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
-  };
 
   // La barre est `fixed` : sans `env(safe-area-inset-bottom)` elle se pose à
   // 12 px du bas et chevauche l'indicateur d'accueil de l'iPhone (34 pt) —
@@ -90,10 +97,9 @@ export function BottomNav() {
           "inset 0 0 16px rgba(255,255,255,0.18), inset 0 -6px 14px rgba(140,200,235,0.14), 0 6px 20px rgba(0,0,0,0.18)",
       }}
     >
-      {navItems.map(({ Icon, key, path }) => {
-        const active    = isActive(path);
+      {navItems.map(({ Icon, key, path, match }) => {
+        const active    = match(location.pathname);
         const showBadge = path === "/bet" && legs.length > 0;
-        const isProfile = path === "/profile";
         const label     = t(key);
 
         return (
@@ -105,26 +111,19 @@ export function BottomNav() {
             // onglets identiques et ne dit jamais où l'on se trouve. La couleur
             // et l'épaisseur du trait le disent à l'œil, à personne d'autre.
             aria-current={active ? "page" : undefined}
-            className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all relative"
+            // `flex-auto` : la place se partage selon la longueur du libellé —
+            // à parts égales, « Communauté » (70 px) était coupé à 360 px alors
+            // que les cinq libellés ne demandent que ~270 px sur 338 (mesuré,
+            // 2026-12-06). `truncate` reste en filet pour une police plus large.
+            className="flex-auto min-w-0 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-xl transition-all relative"
           >
             <div className="relative">
-              {isProfile && user?.avatar_url ? (
-                <img
-                  src={user.avatar_url}
-                  alt="avatar"
-                  className="w-5 h-5 rounded-full object-cover"
-                  // Le contour de l'avatar garde son `#283323` d'origine : il
-                  // borde une photo, il ne porte aucun texte, et l'éclaircir
-                  // dessinerait un anneau clair autour d'un onglet inactif.
-                  style={{ border: `1.5px solid ${active ? ACCENT : "#283323"}` }}
-                />
-              ) : (
-                <Icon
-                  size={19}
-                  strokeWidth={active ? 2.5 : 1.8}
-                  color={active ? ACCENT : INACTIVE}
-                />
-              )}
+              <Icon
+                size={19}
+                strokeWidth={active ? 2.5 : 1.8}
+                color={active ? ACCENT : INACTIVE}
+                aria-hidden
+              />
 
               {showBadge && (
                 <span
@@ -135,15 +134,9 @@ export function BottomNav() {
                 </span>
               )}
 
-              {isProfile && !user && (
-                <span
-                  className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full"
-                  style={{ background: ACCENT }}
-                />
-              )}
             </div>
 
-            <span className="text-[11px]" style={{ color: active ? ACCENT : INACTIVE }}>
+            <span className="text-caption max-w-full truncate" style={{ color: active ? ACCENT : INACTIVE }}>
               {label}
             </span>
           </button>

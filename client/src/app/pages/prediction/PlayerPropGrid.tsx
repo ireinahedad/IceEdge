@@ -25,14 +25,14 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import { nhlApiService, type BoxscoreLine, type GameBoxscoreResponse, type PlayerRatesResponse, type RateStat } from "../../services/nhlApiService";
 import type { MLPredictionResult } from "../../components/MLPredictionCard";
-import { RevealModeCtx } from "./predictionShared";
+import { PredSection, RevealModeCtx } from "./predictionShared";
+import { Button, SegmentedControl } from "../../ui";
 import { BELOW_FLOOR, dispersionFor, modelAtLeast, nbAtLeast, pimCompoundAtLeast, rateLabels } from "./rateMath";
 import { useI18n } from "../../i18n";
-import { nhlLogoUrl } from "../../data/teamEmoji";
 import { BetOption } from "./PredictionSheet";
 import type { BetOpt, MLProps } from "./gameMarkets";
 
-import { Check, ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
 import { useSectionFold } from "./foldAll";
 import { useRegisterTopBets } from "./topBetsRegistry";
 
@@ -738,79 +738,64 @@ export function PlayerPropGrid({ metric, sides, gameId, accent }: {
   const headers = shown[0]?.headers ?? spec.thresholds.map(k => `${k}+`);
 
   return (
-    <div className="bg-[#131A12] border border-white/20 rounded-2xl overflow-hidden">
-      <button
-        type="button"
-        onClick={toggleFold}
-        aria-expanded={!collapsed}
-        className={`w-full text-left px-4 pt-3 ${collapsed ? "pb-3" : "pb-2"} flex items-center gap-2`}
-      >
-        <span className="text-white text-sm font-medium">{t(spec.titleKey)}</span>
-        {/* La SAISON de ces chiffres. En avant-saison ce n'est pas l'année en
-            cours mais la dernière complète : « 32 buts » sans date, sur une
-            page qui parle du match de ce soir, se lit « 32 buts cette saison ».
-            Le serveur dit laquelle (`statsSeason`) ; on la montre toujours,
-            plutôt que seulement quand elle surprend — une date qui n'apparaît
-            que parfois se remarque moins qu'une date qui est toujours là. */}
+    // 2026-12-06 (refonte UX) : en-tête commun `PredSection`. La saison des
+    // chiffres reste TOUJOURS affichée (voir plus bas, `season`) : « 32 buts »
+    // sans date se lit « cette saison » alors qu'en avant-saison c'est la
+    // dernière complète.
+    <PredSection
+      title={t(spec.titleKey)}
+      fold={[collapsed, toggleFold]}
+      actions={<>
         {season && (
-          <span className="text-[#5c6f63] text-[10px] tabular-nums px-1.5 py-0.5 rounded border border-white/10">
-            {season}
-          </span>
+          <span className="text-fg-3 text-caption tabular-nums px-1.5 py-0.5 rounded border border-line">{season}</span>
         )}
         {isLive && (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-red-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+          <span className="flex items-center gap-1 text-caption font-semibold text-live">
+            <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse motion-reduce:animate-none" aria-hidden />
             {t("prop.live")}
           </span>
         )}
-        <span className="text-[#8a9ea6] text-[11px] ml-auto">
+        <span className="text-fg-3 text-caption hidden sm:inline">
           {goalieFilter
             ? t(goalieFilter.source === "probable" ? "prop.starterProbable" : "prop.starterConfirmed")
             : expanded ? t("prop.allPlayers") : t("prop.top5")}
         </span>
-        <ChevronDown
-          aria-hidden
-          size={14}
-          className={`text-[#3a5060] flex-shrink-0 transition-transform ${collapsed ? "" : "rotate-180"}`}
-        />
-      </button>
+      </>}
+    >
+      <>
 
-      {!collapsed && <>
-
-      {/* Sélecteur de club — seulement sur une page de match */}
+      {/* Sélecteur de club — seulement sur une page de match.
+          2026-12-06 : `ui/SegmentedControl` (flèches du clavier, aria-checked). */}
       {sides.length > 1 && (
-        <div className="px-4 pb-3">
-          <div className="flex gap-1.5 bg-[#0A0E0C] rounded-xl p-1">
-            {sides.map(o => (
-              <button
-                key={o.key}
-                onClick={() => setSideKey(o.key)}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all"
-                style={sideKey === o.key ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
-              >
-                <img src={nhlLogoUrl(o.abbr)} alt={o.abbr} className="w-4 h-4 object-contain" />
-                {o.abbr}
-              </button>
-            ))}
-          </div>
-        </div>
+        <SegmentedControl
+          label={t("prop.chooseTeam")}
+          size="md"
+          fullWidth
+          className="mb-3"
+          value={sideKey}
+          onChange={setSideKey}
+          options={sides.map(o => ({ value: o.key, label: o.abbr }))}
+        />
       )}
 
       {loading && rows.length === 0 ? (
-        <div className="px-4 pb-4 flex flex-col gap-2">
-          {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-10 bg-[#0A0E0C] rounded-lg animate-pulse" />)}
+        <div className="flex flex-col gap-2" aria-busy="true">
+          {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-10 bg-surface rounded-lg animate-pulse motion-reduce:animate-none" />)}
         </div>
       ) : rows.length === 0 ? (
-        <p className="text-[#8a9ea6] text-xs text-center py-6">{t("players.none", { abbr })}</p>
+        <p className="text-fg-3 text-label text-center py-6">{t("players.none", { abbr })}</p>
       ) : !hasData ? (
-        <p className="text-[#8a9ea6] text-xs text-center py-6 px-4">{t("prop.noStat")}</p>
+        <p className="text-fg-3 text-label text-center py-6">{t("prop.noStat")}</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-xs">
+          {/* Tableau sur fond plein (bg-page) : la colonne collante des noms
+              doit masquer les cases qui défilent dessous, ce qu'un fond
+              translucide (verre de la carte) ne fait pas. */}
+          <div className="overflow-x-auto rounded-xl bg-page">
+            <table className="w-full border-collapse text-label">
               <thead>
-                <tr className="text-[#8a9ea6]">
-                  <th className="text-left font-semibold px-2 sm:px-3 py-2 sticky left-0 z-10" style={{ background: "#131A12" }}>
+                <tr className="text-fg-3">
+                  <th className="text-left font-semibold px-2 sm:px-3 py-2 sticky left-0 z-10 bg-page">
                     {t("chart.player")}
                   </th>
                   {/* Colonne « ce soir » — uniquement pendant le match. Elle
@@ -818,7 +803,7 @@ export function PlayerPropGrid({ metric, sides, gameId, accent }: {
                       la lecture de toutes les cases qui suivent : « 2+ buts »
                       ne veut pas dire la même chose selon qu'il en a déjà un. */}
                   {inGame && (
-                    <th className="font-semibold px-1 sm:px-2 py-2 text-center whitespace-nowrap text-red-400">
+                    <th className="font-semibold px-1 sm:px-2 py-2 text-center whitespace-nowrap text-live">
                       {t("prop.tonight")}
                     </th>
                   )}
@@ -831,23 +816,23 @@ export function PlayerPropGrid({ metric, sides, gameId, accent }: {
               </thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.id} className="border-t border-white/[0.06]">
-                    <td className="px-2 sm:px-3 py-1.5 sticky left-0 z-10 whitespace-nowrap" style={{ background: "#131A12" }}>
+                  <tr key={r.id} className="border-t border-line">
+                    <td className="px-2 sm:px-3 py-1.5 sticky left-0 z-10 whitespace-nowrap bg-page">
                       {/* Mobile (Clarity, 2026-11-19) : le nom complet + la
                           position prenaient presque tout l'écran et cachaient
                           les chiffres. Sous 640 px : « C. McDavid », sans la
                           position. */}
-                      <span className="text-white font-medium sm:hidden">{shortName(r.name)}</span>
-                      <span className="text-white font-medium hidden sm:inline">{r.name}</span>
-                      <span className="text-[#5c6f63] ml-1.5 hidden sm:inline">{r.position}</span>
+                      <span className="text-fg font-medium sm:hidden">{shortName(r.name)}</span>
+                      <span className="text-fg font-medium hidden sm:inline">{r.name}</span>
+                      <span className="text-fg-3 ml-1.5 hidden sm:inline">{r.position}</span>
                       {/* Le total de saison situe le joueur : sans lui, deux
                           cases à 18 % se ressemblent alors que l'une repose sur
                           40 matchs et l'autre sur 3. */}
-                      <span className="text-[#5c6f63] ml-1 sm:ml-1.5 tabular-nums text-[10px] sm:text-xs">({r.total})</span>
+                      <span className="text-fg-3 ml-1 sm:ml-1.5 tabular-nums text-caption">({r.total})</span>
                     </td>
                     {inGame && (
                       <td className="px-1 sm:px-2 py-1.5 text-center tabular-nums font-bold"
-                          style={{ color: (r.liveCount ?? 0) > 0 ? "#f87171" : "#5c6f63" }}>
+                          style={{ color: (r.liveCount ?? 0) > 0 ? "var(--ui-danger)" : "var(--ui-fg-3)" }}>
                         {r.liveCount ?? "—"}
                       </td>
                     )}
@@ -864,12 +849,12 @@ export function PlayerPropGrid({ metric, sides, gameId, accent }: {
                       return (
                         <td key={o.id} className="px-0.5 sm:px-1 py-1.5 align-middle relative">
                           {perRowHeaders && (
-                            <div className="text-[#5c6f63] text-[9px] text-center leading-none mb-0.5 tabular-nums">
+                            <div className="text-fg-3 text-caption text-center leading-none mb-0.5 tabular-nums">
                               {r.headers[i]}
                             </div>
                           )}
                           {reached && (
-                            <div className="text-[#f87171] text-[9px] text-center leading-none mb-0.5 font-bold"
+                            <div className="text-danger text-center leading-none mb-0.5 font-bold"
                                  title={t("prop.reached")}>
                               <Check size={9} strokeWidth={3.5} className="mx-auto" />
                             </div>
@@ -885,19 +870,15 @@ export function PlayerPropGrid({ metric, sides, gameId, accent }: {
           </div>
 
           {rows.length > 5 && (
-            <button
-              onClick={() => setExpanded(v => !v)}
-              className="w-full py-2.5 text-[11px] font-semibold border-t border-white/[0.06] transition-colors"
-              style={{ color: accent }}
-            >
+            <Button variant="link" size="sm" fullWidth className="mt-2" aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>
               {expanded
                 ? t("prop.showLess")
                 : t("prop.showMore", { n: String(rows.length - 5) })}
-            </button>
+            </Button>
           )}
         </>
       )}
-      </>}
-    </div>
+      </>
+    </PredSection>
   );
 }

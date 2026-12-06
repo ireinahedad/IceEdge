@@ -536,25 +536,10 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.howProbBody":  { en: "Bets on different games are multiplied together. A duplicate — or a bet already contained in another — counts once, two bets that can't both happen drop the slip to 0, and bets on the same game are adjusted for their link. More bets means a lower combined chance but a higher potential reward.", fr: "Les sélections sur des matchs différents se multiplient. Un doublon — ou une sélection déjà contenue dans une autre — ne compte qu'une fois, deux sélections qui ne peuvent pas se réaliser ensemble ramènent le pari à 0, et les sélections d'un même match sont ajustées selon leur lien. Plus il y a de sélections, plus la chance combinée est faible, mais plus la récompense potentielle est élevée." },
 
   // ── Stats ──
-  "stats.title":       { en: "Stats & Predictions", fr: "Stats & prédiction" },
-  "stats.subtitle":    { en: "AI-powered predictions", fr: "Prédictions par IA" },
-  "stats.search":      { en: "Search team, player, game...", fr: "Cherchez une équipe, un joueur, un match..." },
-  "stats.teams":       { en: "teams",           fr: "équipes" },
   "stats.futures":     { en: "Season Futures",  fr: "Paris de saison" },
-  "stats.loadingTeams":{ en: "Loading team data...", fr: "Chargement des équipes..." },
-  "stats.noGames":     { en: "No games scheduled today", fr: "Aucun match aujourd'hui" },
-  "stats.byTeam":      { en: "By Team",   fr: "Par équipe" },
-  "stats.byGame":      { en: "By Game",   fr: "Par match" },
-  "stats.byPlayer":    { en: "By Player", fr: "Par joueur" },
   "stats.statistics":  { en: "Statistics", fr: "Statistiques" },
   "stats.tabPrediction": { en: "Prediction", fr: "Prédiction" },
-  "stats.loadingNHL":  { en: "Loading NHL data...", fr: "Chargement des données LNH..." },
-  "stats.matches":     { en: "{n} matches", fr: "{n} matchs" },
-  "stats.players":     { en: "Players",   fr: "Joueurs" },
-  "stats.loadingTeamsHint": { en: "The stats service is not responding. Try again in a moment.", fr: "Le service de statistiques ne répond pas. Réessayez dans un instant." },
-  "stats.noGamesHint": { en: "Check back on game nights, or explore season futures below", fr: "Revenez les soirs de match, ou explorez les paris de saison ci-dessous" },
   "stats.loadingStandings": { en: "Loading standings data...", fr: "Chargement du classement..." },
-  "stats.viewBets":    { en: "View bets ›", fr: "Voir les paris ›" },
   "stats.stanleyCup":  { en: "Stanley Cup", fr: "Coupe Stanley" },
   "stats.conference":  { en: "Conference", fr: "Conférence" },
   // Conférences et divisions — voir data/nhlDivisions.ts.
@@ -880,17 +865,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // `chart.game`, `chart.player`) — un bouton ne doit pas changer de nom
   // entre l'accueil et l'en-tête.
   "chart.home":              { en: "Statistics home",   fr: "Accueil statistiques" },
-  "chart.home.subtitle":     { en: "Pick where to start — then dig into a single club, game or player.",
-                               fr: "Choisissez par où commencer — puis entrez dans un club, un match ou un joueur." },
-  "chart.home.teamsDesc":    { en: "Standings, goal differential and special teams for all 32 clubs.",
-                               fr: "Classement, différentiel de buts et unités spéciales des 32 clubs." },
-  "chart.home.gamesDesc":    { en: "Results and upcoming games, with totals and margins.",
-                               fr: "Résultats et matchs à venir, avec totaux et écarts." },
-  "chart.home.playersDesc":  { en: "League leaders season by season, skaters and goalies.",
-                               fr: "Meneurs de la ligue saison par saison, patineurs et gardiens." },
-  "chart.home.pickTeam":     { en: "Or go straight into a club", fr: "Ou entrez directement dans un club" },
-  "chart.home.pickTeamNote": { en: "Its games and its players stay inside that club's colours.",
-                               fr: "Ses matchs et ses joueurs restent aux couleurs du club." },
 
   // ── Espace d'une équipe (/stats/chart/team/:abbr/…) ──
   "chart.teamSpace.games":   { en: "{team} · games",    fr: "{team} · matchs" },
@@ -915,7 +889,23 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.an.sol.stable": { en: "Stable estimate", fr: "Estimation stable" },
   "pred.an.sol.moderate": { en: "Moderate estimate", fr: "Estimation modérée" },
   "pred.an.sol.uncertain": { en: "Uncertain estimate", fr: "Estimation incertaine" },
-  "pred.markets":        { en: "Markets",               fr: "Marchés" },
+  // 2026-12-06 : « Marchés » → « Paris » (titre de la colonne des paris ;
+  // « Marchés » doublonnait l'onglet « Équipes / Match »).
+  "pred.betsLabel":      { en: "Bets",                  fr: "Paris" },
+  "pred.mlBadgeHint":    { en: "Percentages from the ML model", fr: "Pourcentages du modèle ML" },
+  "pred.confEast":       { en: "Eastern Conference",    fr: "Association de l'Est" },
+  "pred.confWest":       { en: "Western Conference",    fr: "Association de l'Ouest" },
+  "pred.stat.home":      { en: "Home",                  fr: "Domicile" },
+  "pred.stat.away":      { en: "Away",                  fr: "Étranger" },
+  "pred.stat.pp":        { en: "PP%",                   fr: "AN %" },
+  "pred.stat.pk":        { en: "PK%",                   fr: "IN %" },
+  "pred.stat.gp":        { en: "GP",                    fr: "MJ" },
+  "pred.stat.w":         { en: "W",                     fr: "V" },
+  "pred.stat.gaa":       { en: "GAA",                   fr: "MOY" },
+  "pred.stat.svPct":     { en: "SV%",                   fr: "% ARR" },
+  "pred.stat.g":         { en: "G",                     fr: "B" },
+  "pred.stat.a":         { en: "A",                     fr: "A" },
+  "pred.stat.pts":       { en: "PTS",                   fr: "PTS" },
   "pred.top90":          { en: "Top 90% +",             fr: "Top 90% +" },
   "pred.tabPlayers":     { en: "Players",               fr: "Joueurs" },
   "pred.tabMarkets":     { en: "Teams / Game",          fr: "Équipes / Match" },
@@ -933,7 +923,9 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.recommendedBet": { en: "Recommended Bet",       fr: "Pari recommandé" },
   "pred.goToBuilder":    { en: "Go to Bet Builder →",   fr: "Aller au créateur de pari →" },
   "pred.recentForm":     { en: "Recent Form",           fr: "Forme récente" },
-  "pred.h2hTitle":       { en: "Head-to-head",          fr: "Confrontations directes" },
+  // 2026-12-06 : « Face-à-face » — « Confrontations directes » ne tenait pas
+  // en titre de section (majuscules) à côté du bilan, sur téléphone.
+  "pred.h2hTitle":       { en: "Head-to-head",          fr: "Face-à-face" },
   "pred.h2hNone":        { en: "No meetings yet this season", fr: "Aucune confrontation cette saison" },
   "pred.h2hThisSeason":  { en: "This season",           fr: "Cette saison" },
   "pred.h2hPrev":        { en: "Last season",           fr: "Saison précédente" },
@@ -986,12 +978,19 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.playersTable":   { en: "Players",               fr: "Joueurs" },
   "pred.seasonStats":    { en: "Season stats",          fr: "Stats de la saison" },
   "pred.viewRoster":     { en: "View full roster stats →", fr: "Voir les stats de l'effectif →" },
-  "news.title":         { en: "Latest news",           fr: "Dernières nouvelles" },
+  // 2026-12-06 : titre et badge raccourcis — ils se coupaient en titre de
+  // section (majuscules) sur téléphone.
+  "news.title":         { en: "News",                  fr: "Nouvelles" },
   "news.flag.goalie":   { en: "Goalie",                fr: "Gardien" },
   "news.flag.lineup":   { en: "Lineup",                fr: "Alignement" },
-  "news.alerts":        { en: "{n} lineup/goalie",     fr: "{n} alignement/gardien" },
+  "news.alerts":        { en: "{n} alerts",            fr: "{n} alertes" },
+  "news.alertsHint":    { en: "Lineup or goalie news",  fr: "Nouvelles d'alignement ou de gardien" },
+  "news.more":          { en: "Show {n} more",         fr: "Voir les {n} autres" },
+  "news.less":          { en: "Show less",             fr: "Voir moins" },
   "news.sourceNote":    { en: "Links to the original posts by teams and reporters.", fr: "Liens vers les publications d'origine des équipes et journalistes." },
-  "pickem.title":       { en: "What users predict",    fr: "Ce que les utilisateurs prédisent" },
+  // 2026-12-06 : titre court, « Ce que les utilisateurs prédisent » se coupait
+  // en titre de section sur téléphone.
+  "pickem.title":       { en: "Crowd picks",           fr: "Vote du public" },
   "pickem.voters":      { en: "{n} voters",            fr: "{n} votants" },
   "pickem.closed":      { en: "Picks closed",          fr: "Votes fermés" },
   "pickem.yourPick":    { en: "Your pick",             fr: "Votre choix" },
@@ -1039,6 +1038,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
     en: "{name} scores in a game {any}% of the time. Roughly one goal in six is the game's first, so opening the scoring is far rarer than scoring at all. Season rate: {rate} goals/game.",
     fr: "{name} marque dans {any} % de ses matchs. Environ un but sur six est le premier du match, donc ouvrir le score est bien plus rare que marquer. Cadence de saison : {rate} but/match.",
   },
+  "prop.chooseTeam":    { en: "Choose a team",         fr: "Choisir une équipe" },
   "prop.top5":           { en: "Top 5",                 fr: "Top 5" },
   "prop.mlNote":         {
     en: "Adjusted rate {rate}/game (season shrunk toward the position average over {gp} GP, adjusted for the opponent), spread k={k} → P({label}) = {pct}%.",
@@ -1259,7 +1259,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "players.loading":     { en: "loading…",          fr: "chargement…" },
   "players.count":       { en: "{n} players",       fr: "{n} joueurs" },
   "players.none":        { en: "No players found for {abbr}", fr: "Aucun joueur trouvé pour {abbr}" },
-  "players.pickHint":    { en: "← Pick a team to see its players", fr: "← Choisissez une équipe pour voir ses joueurs" },
 
   // ── Share page ──
   // `share.title` / `heading` / `slipId` / `soon` retirées avec SharePage le
@@ -1478,7 +1477,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pro.b.scan.d":       { en: "Scan any bet slip and see each leg's chance, with no daily limit.", fr: "Scannez n'importe quel coupon et voyez les chances de chaque sélection, sans limite par jour." },
 
   // ── Schedule (calendrier des matchs) ──
-  "home.schedule":       { en: "Game calendar", fr: "Calendrier des matchs" },
   "schedule.title":      { en: "Schedule",      fr: "Calendrier" },
   "schedule.subtitle":   { en: "Every game of the season", fr: "Tous les matchs de la saison" },
   "schedule.loading":    { en: "Loading games…", fr: "Chargement des matchs…" },
@@ -1584,7 +1582,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "home.teamPrediction": { en: "Prediction", fr: "Prédiction" },
   "home.teamOptions":  { en: "Open {team}", fr: "Ouvrir {team}" },
   "home.noLiveGames":  { en: "No game in progress", fr: "Aucun match en cours" },
-  "home.scheduleCta":  { en: "View",           fr: "Voir" },
 
   // ── Home: refonte du 2026-09-27 (carrousel, tableau des matchs, Pro) ──
   "home.teamsPrev":    { en: "Previous teams", fr: "Équipes précédentes" },
@@ -1611,6 +1608,28 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "home.calendarLink": { en: "Schedule", fr: "Calendrier" },
   "home.marketLabel":  { en: "Market shown", fr: "Marché affiché" },
   "home.tierLabel":    { en: "Risk level", fr: "Niveau de risque" },
+  // Refonte Prédiction / Stats (2026-12-06).
+  "nav.prediction":    { en: "Prediction", fr: "Prédiction" },
+  "nav.signIn":        { en: "Sign in", fr: "Se connecter" },
+  "search.clear":      { en: "Clear search", fr: "Effacer la recherche" },
+  "search.noResultsFor": { en: "No results for “{q}”", fr: "Aucun résultat pour « {q} »" },
+  "stats.howItWorks":  { en: "How it works", fr: "Comment ça marche" },
+  "stats.filterLabel": { en: "Predict by", fr: "Prédire par" },
+  "stats.segGames":    { en: "Games", fr: "Matchs" },
+  "stats.segTeams":    { en: "Teams", fr: "Équipes" },
+  "stats.segPlayers":  { en: "Players", fr: "Joueurs" },
+  "stats.searchGame":  { en: "Search a team in tonight's games", fr: "Cherchez une équipe dans les matchs" },
+  "stats.searchTeam":  { en: "Search a team", fr: "Cherchez une équipe" },
+  "stats.searchPlayer": { en: "Search any NHL player", fr: "Cherchez un joueur de la LNH" },
+  "stats.openTeam":    { en: "Open {name} prediction", fr: "Ouvrir la prédiction de {name}" },
+  "stats.openPlayer":  { en: "Open {name} prediction", fr: "Ouvrir la prédiction de {name}" },
+  "stats.addBetOn":    { en: "Add a bet on {name}", fr: "Ajouter un pari sur {name}" },
+  "players.pickHintPlain": { en: "Pick a team to see its players, or search a player above.", fr: "Choisissez une équipe pour voir ses joueurs, ou cherchez un joueur plus haut." },
+  "players.goalsShort":   { en: "G", fr: "B" },
+  "players.assistsShort": { en: "A", fr: "A" },
+  "players.ptsShort":     { en: "PTS", fr: "PTS" },
+  "chart.viewLabel":   { en: "Statistics shown", fr: "Statistiques affichées" },
+  "chart.compareLabel": { en: "Compare", fr: "Comparer" },
   "home.noRealMoney":  { en: "No real money involved.", fr: "Aucun argent réel en jeu." },
   "home.noRealMoneyHint": { en: "ArakIce is an analytics tool: the bets in your slip are virtual, for fun and the leaderboard.", fr: "ArakIce est un outil d'analyse : les paris de votre coupon sont virtuels, pour le plaisir et le classement." },
   "home.proHeadline":  { en: "Go Pro",         fr: "Passez à Pro" },

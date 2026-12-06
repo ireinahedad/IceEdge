@@ -14,9 +14,13 @@
  *
  * L'onglet choisi est gardé en mémoire (`localStorage`, comme l'état plié des
  * sections), une clé par type de page. Stockage indisponible → « Joueurs ».
+ *
+ * 2026-12-06 (refonte UX) : le sélecteur est `ui/SegmentedControl` (flèches
+ * du clavier, `aria-checked`) au lieu de boutons teintés à la couleur `accent`.
  */
 import { useState, type ReactNode } from "react";
 import { useI18n } from "../../i18n";
+import { SegmentedControl } from "../../ui";
 
 export type BetTab = "players" | "markets";
 
@@ -31,10 +35,9 @@ function readTab(scope: string): BetTab {
   }
 }
 
-export function BetTabs({ scope, accent, players, markets }: {
+export function BetTabs({ scope, players, markets }: {
   /** Type de page (« game », « team ») : chacun garde son onglet. */
   scope: string;
-  accent: string;
   players: ReactNode;
   markets: ReactNode;
 }) {
@@ -45,39 +48,21 @@ export function BetTabs({ scope, accent, players, markets }: {
     try { localStorage.setItem(KEY + scope, next); } catch { /* stockage indisponible */ }
   };
 
-  const tabs: { id: BetTab; label: string }[] = [
-    { id: "players", label: t("pred.tabPlayers") },
-    { id: "markets", label: t("pred.tabMarkets") },
-  ];
-
   return (
     <>
-      <div
-        role="tablist"
-        className="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-white/10"
-        style={{ background: "#0A0E0C" }}
-      >
-        {tabs.map(x => {
-          const active = tab === x.id;
-          return (
-            <button
-              key={x.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => pick(x.id)}
-              className="py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors"
-              style={active
-                ? { background: accent + "22", color: accent, boxShadow: `inset 0 0 0 1px ${accent}55` }
-                : { color: "#8a9ea6" }}
-            >
-              {x.label}
-            </button>
-          );
-        })}
-      </div>
-      <div role="tabpanel" className={tab === "players" ? "flex flex-col gap-3" : "hidden"}>{players}</div>
-      <div role="tabpanel" className={tab === "markets" ? "flex flex-col gap-3" : "hidden"}>{markets}</div>
+      <SegmentedControl
+        label={t("pred.betsLabel")}
+        size="md"
+        fullWidth
+        value={tab}
+        onChange={pick}
+        options={[
+          { value: "players", label: t("pred.tabPlayers") },
+          { value: "markets", label: t("pred.tabMarkets") },
+        ]}
+      />
+      <div className={tab === "players" ? "flex flex-col gap-3" : "hidden"}>{players}</div>
+      <div className={tab === "markets" ? "flex flex-col gap-3" : "hidden"}>{markets}</div>
     </>
   );
 }

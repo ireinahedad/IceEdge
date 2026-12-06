@@ -48,6 +48,7 @@ import {
 } from "../../../../server/src/services/slipCommand";
 import { useBet } from "../context/BetContext";
 import { useI18n } from "../i18n";
+import { IconButton } from "../ui";
 import { useSlipCommandData } from "../hooks/useSlipCommandData";
 import { addIntents, type CommandLegResult } from "../services/slipCommandLegs";
 import { UPCOMING_DAYS } from "../pages/prediction/predictionShared";
@@ -371,26 +372,28 @@ export function SlipCommandSheet({ onClose }: { onClose: () => void }) {
  * « + Ajouter » ; `block` : pleine largeur (Stats, coupon vide).
  */
 /**
- * `chip` (2026-09-29) : même gabarit que « Comment ça marche » de la page
- * Prédiction, posé juste en dessous — même taille, même bordure accent.
+ * `icon` (2026-12-06) : bouton rond ✨ dans l'en-tête de l'onglet Prédiction
+ * (`ui/IconButton`), à la place de l'ancienne pastille `chip`.
  */
-const LAUNCHER_CLS: Record<"pill" | "block" | "chip", string> = {
+const LAUNCHER_CLS: Record<"pill" | "block", string> = {
   pill:  "tap-44 flex items-center gap-1 text-[#90C9F0] text-xs bg-[#90C9F0]/10 border border-[#90C9F0]/25 rounded-full px-3 py-1.5 active:scale-95 transition-transform",
   block: "tap-44 w-full text-[#86d1ea] text-sm font-bold bg-[#86d1ea]/10 border border-[#86d1ea]/30 rounded-2xl px-4 py-3 active:scale-95 transition-transform",
-  chip:  "tap-44 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-[#86d1ea] bg-[#86d1ea]/10 border border-[#86d1ea]/30 active:scale-95 transition-all",
 };
 
-export function SlipCommandLauncher({ variant }: { variant: "pill" | "block" | "chip" }) {
+export function SlipCommandLauncher({ variant }: { variant: "pill" | "block" | "icon" }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   // Pas prêt : le lanceur disparaît partout (Stats, coupon vide, « + Ajouter »).
   if (!features.aiBetBuilder) return null;
   return (
     <>
-      <button onClick={() => setOpen(true)} className={LAUNCHER_CLS[variant]}>
-        {variant === "chip" && <Sparkles size={13} />}
-        {t("cmd.open")}
-      </button>
+      {variant === "icon" ? (
+        <IconButton label={t("cmd.open")} icon={<Sparkles size={16} />} variant="action" onClick={() => setOpen(true)} />
+      ) : (
+        <button onClick={() => setOpen(true)} className={LAUNCHER_CLS[variant]}>
+          {t("cmd.open")}
+        </button>
+      )}
       {open && <SlipCommandSheet onClose={() => setOpen(false)} />}
     </>
   );

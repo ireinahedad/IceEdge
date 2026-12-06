@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { nhlApiService } from "../../services/nhlApiService";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
@@ -18,7 +18,8 @@ import { TopBetsSection } from "./topBets";
 import { BetTabs } from "./betTabs";
 import { BetOpt, MLProps, MktGroup, RuleFactor, mlBundleKey } from "./gameMarkets";
 import { fetchGameMlBundle, type GameMlBundle, type MLPredictionResult } from "../../components/MLPredictionCard";
-import { BetOddsCtx, GameSelector, LoadingSkeleton, NotFound, RevealMode, RevealModeCtx, ServerGroupsPending, StatsBanner, useGameOdds, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
+import { BetOddsCtx, GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, StatsBanner, SubjectHeader, useGameOdds, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
+import { Button } from "../../ui";
 
 
 /* ─── Team Prediction ─────────────────────────── */
@@ -26,7 +27,6 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
   const { theme } = useSport();
   const { t, lang } = useI18n();
   const fr = lang === "fr";
-  const navigate = useNavigate();
   const accent = theme.accent;
   const [data, setData] = useState<{
     name: string; abbr: string; logo: string; conf: string; pts: number;
@@ -107,6 +107,9 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
   // à la bascule en mode ML (`GET /api/predict/game/:id/bundle`, partagé avec
   // la page du match). Sans match choisi, il n'y a pas d'adversaire : aucune
   // tuile de match n'a de chiffre ML.
+  // Titre de la page : le club (2026-12-06). Avant les retours anticipés.
+  usePredictionTitle(data?.name);
+
   const [mlBundle, setMlBundle] = useState<GameMlBundle | null | undefined>(undefined);
   const bundleGameId = selectedGame?.id;
   useEffect(() => {
@@ -423,59 +426,49 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
     };
   });
 
-  return (
-    <div className="flex flex-col gap-3">
+  const sides = [{ key: "team", abbr: data.abbr, name: data.name }];
+  const context = (
+    <>
       {/* Which game these bets are for — next game by default */}
-      <GameSelector games={games} selected={selectedGame} onSelect={selectGame} accent={accent} />
+      <GameSelector games={games} selected={selectedGame} onSelect={selectGame} />
 
-      {/* Team header */}
-      <div className="bg-[#131A12] border border-white/20 rounded-2xl p-4">
-        <div className="flex items-center gap-3 mb-3">
-          <img src={data.logo} alt={data.name} className="w-12 h-12 object-contain" />
-          <div className="flex-1">
-            <p className="text-white font-bold text-base">{data.name}</p>
-            <p className="text-[#8a9ea6] text-xs">{fr ? (data.conf === "East" ? "Association de l'Est" : "Association de l'Ouest") : `${data.conf}ern`} · {data.pts} pts · {data.streak || "—"}</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-4 gap-2">
-          {[
-            { label: fr ? "Domicile" : "Home",   value: data.homeRecord || "—" },
-            { label: fr ? "Étranger" : "Away",   value: data.awayRecord  || "—" },
-            { label: fr ? "AN %" : "PP%",    value: data.ppPct ? data.ppPct.toFixed(1)+"%" : "—" },
-            { label: fr ? "IN %" : "PK%",    value: data.pkPct ? data.pkPct.toFixed(1)+"%" : "—" },
-          ].map(s => (
-            <div key={s.label} className="bg-[#0A0E0C] rounded-xl p-2 text-center">
-              <p className="text-white text-xs font-bold">{s.value}</p>
-              <p className="text-[#8a9ea6] text-[11px]">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      {/* Recent form — shown above the markets */}
+      {/* Team header — libellés passés par i18n le 2026-12-06. */}
+      <SubjectHeader
+        logo={data.logo}
+        name={data.name}
+        meta={`${t(data.conf === "East" ? "pred.confEast" : "pred.confWest")} · ${data.pts} pts · ${data.streak || "—"}`}
+      >
+        <StatCells cells={[
+          { label: t("pred.stat.home"), value: data.homeRecord || "—" },
+          { label: t("pred.stat.away"), value: data.awayRecord || "—" },
+          { label: t("pred.stat.pp"),   value: data.ppPct ? data.ppPct.toFixed(1) + "%" : "—" },
+          { label: t("pred.stat.pk"),   value: data.pkPct ? data.pkPct.toFixed(1) + "%" : "—" },
+        ]} />
+      </SubjectHeader>
 
-      {/* Market groups — reveal-all toggle */}
+      {/* Statistiques : bannière + bouton en bas, gardés tous les deux
+          (décision du user, 2026-12-06). */}
       <StatsBanner type="team" id={teamId} />
+    </>
+  );
+
+  const bets = (
+    <>
       <PredictionsRevealBar />
       <BetOddsCtx.Provider value={odds}>
         <RevealModeCtx.Provider value={revealMode}>
           {/* Les paris de la page à 90 % ML ou plus (2026-10-13). */}
           <TopBetsSection accent={accent} />
           {/* Paris en deux onglets (2026-10-14) : joueurs d'abord, puis
-              équipe / match. Le Top 90% + reste au-dessus : il couvre les deux. */}
+              équipe / match. Le Top 90% + reste au-dessus : il couvre les deux.
+              Grilles joueur du club : le match sélectionné les suit, pour
+              qu'elles se règlent sur cette affiche. Gardiens : grille « saves ». */}
           <BetTabs
             scope="team"
-            accent={accent}
             players={<>
-              {/* Paris joueur du club, en grille — le match sélectionné les suit,
-                  pour qu'ils se règlent sur cette affiche. */}
-              <PlayerPropGrid metric="goals"   sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              <PlayerPropGrid metric="points"  sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              <PlayerPropGrid metric="shots"   sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              <PlayerPropGrid metric="assists" sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              <PlayerPropGrid metric="blocks"  sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              <PlayerPropGrid metric="hits"    sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
-              {/* Gardiens — seule grille où ils apparaissent. */}
-              <PlayerPropGrid metric="saves"   sides={[{ key: "team", abbr: data.abbr, name: data.name }]} gameId={selectedGame?.id} accent={accent} />
+              {(["goals", "points", "shots", "assists", "blocks", "hits", "saves"] as const).map(metric => (
+                <PlayerPropGrid key={metric} metric={metric} sides={sides} gameId={selectedGame?.id} accent={accent} />
+              ))}
             </>}
             markets={<>
               {apiGroups == null
@@ -487,13 +480,11 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
       </BetOddsCtx.Provider>
 
       {/* Les lignes de saison complètes vivent sur la page Statistiques. */}
-      <button
-        onClick={() => navigate(`/stats/chart/team/${teamId}`)}
-        className="w-full py-3 rounded-2xl text-xs font-semibold border transition-transform active:scale-[0.98]"
-        style={{ background: accent + "14", color: accent, borderColor: accent + "44" }}
-      >
+      <Button variant="secondary" fullWidth to={`/stats/chart/team/${teamId}`}>
         {t("pred.viewRoster")}
-      </button>
-    </div>
+      </Button>
+    </>
   );
+
+  return <PredictionLayout context={context} bets={bets} />;
 }

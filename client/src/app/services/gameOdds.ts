@@ -177,6 +177,28 @@ export async function loadGameOdds(
   return { table, bookTitle: built?.title ?? extraBook?.title ?? null };
 }
 
+/**
+ * La ligne principale du total de buts (« 6.5 ») chez le livre, ou `null`.
+ *
+ * Seul le marché `totals` (pas `alternate_totals`) compte. S'il y a plusieurs
+ * lignes, la principale est celle dont l'over et l'under sont les plus proches
+ * l'un de l'autre. Ajouté le 2026-12-06 : l'en-tête de match affichait un
+ * « O/U 5.5 » écrit en dur, le même pour tous les matchs.
+ */
+export function mainTotalLine(table: OddsTable | null): number | null {
+  if (!table) return null;
+  let best: { line: number; gap: number } | null = null;
+  for (const [key, over] of table) {
+    const m = /^totals\|over\|(-?\d+(?:\.\d+)?)$/.exec(key);
+    if (!m) continue;
+    const under = table.get(`totals|under|${m[1]}`);
+    if (under == null) continue;
+    const gap = Math.abs(over - under);
+    if (!best || gap < best.gap) best = { line: Number(m[1]), gap };
+  }
+  return best?.line ?? null;
+}
+
 /* ─── Du pari au prix ────────────────────────────────────────────────────────
  *
  * La traduction est délibérément ÉTROITE : elle ne couvre que les marchés dont

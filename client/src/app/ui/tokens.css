@@ -124,6 +124,13 @@
   --text-display--line-height: 2.25rem;
 }
 
+/* ─── Police des titres de page ────────────────────────────────────────────
+ * Oswald en capitales : l'identité des titres d'ArakIce (`PageHeader`).
+ */
+@utility font-title {
+  font-family: 'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif;
+}
+
 /* ─── Focus clavier ────────────────────────────────────────────────────────
  * Un anneau visible au clavier SEULEMENT (`:focus-visible`), jamais au doigt
  * ni à la souris. En `@layer base` : une classe `outline-*` posée sur un

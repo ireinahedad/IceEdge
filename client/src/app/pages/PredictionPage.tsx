@@ -6,7 +6,7 @@
  * `export` ont été ajoutés. Il ne reste ici que l'aiguillage par type de sujet.
  *
  *   predictionShared.tsx   H2H, sélecteur de match, bannière Statistiques,
- *                          LoadingSkeleton, NotFound, RevealModeCtx
+ *                          squelettes, NotFound, RevealModeCtx, gabarit 2 colonnes
  *   gameMarkets.tsx        types de marché, construction des groupes, contexte LLM
  *   PredictionSheet.tsx    fiche de marché, BetOption, MarketGroup, alignements
  *   TeamPrediction · GamePrediction · PlayerPrediction
@@ -14,17 +14,25 @@
  * NGamesPrediction et PlayerPropPrediction ont été retirés le 2026-09-15 :
  * aucune route ne les rendait.
  *
+ * 2026-12-06 (refonte UX, skill arakice-ui-page) : en-tête `ui/PageHeader`.
+ * Le titre dit le SUJET (« MTL @ TOR », le club, le joueur) — chaque page le
+ * pose par `usePredictionTitle` une fois ses données reçues ; « Prédiction »
+ * passe en sous-titre. Retour : la page d'avant, ou l'onglet Prédiction si la
+ * page a été ouverte directement (lien partagé, moteur de recherche).
+ *
  * `PredictionPage` reste le seul export public : `routes.tsx` est inchangé.
  */
 
+import { useCallback, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { BottomNav } from "../components/BottomNav";
 import "../components/rink-theme.css";
 import { useI18n } from "../i18n";
+import { PageHeader } from "../ui";
 import { GamePrediction } from "./prediction/GamePrediction";
 import { PlayerPrediction } from "./prediction/PlayerPrediction";
 import { TeamPrediction } from "./prediction/TeamPrediction";
-import { NotFound, RevealModeCtx } from "./prediction/predictionShared";
+import { NotFound, PredictionTitleCtx, RevealModeCtx } from "./prediction/predictionShared";
 import { FoldAllProvider } from "./prediction/foldAll";
 import { TopBetsProvider } from "./prediction/topBetsRegistry";
 
@@ -33,6 +41,18 @@ export function PredictionPage() {
   const { type, id } = useParams<{ type: string; id: string }>();
   const navigate = useNavigate();
   const { t } = useI18n();
+  const key = `${type}:${id}`;
+  // Titre posé par la page du sujet ; ignoré s'il appartient au sujet d'avant.
+  const [title, setTitle] = useState<{ key: string; text: string } | null>(null);
+  const subjectTitle = title?.key === key ? title.text : null;
+  const setSubjectTitle = useCallback((text: string) => setTitle({ key, text }), [key]);
+
+  const goBack = () => {
+    // `idx` 0 = première page ouverte dans l'app : rien à quoi revenir.
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate("/stats");
+  };
 
   const renderContent = () => {
     if (!type || !id) return <NotFound />;
@@ -46,36 +66,27 @@ export function PredictionPage() {
 
   return (
     <RevealModeCtx.Provider value="ml">
-      <div className="flex flex-col min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full" style={{ background: "#0A0E0C" }}>
-        {/* Header */}
-        <div className="sticky top-0 z-40"
-          style={{ background: "rgba(10,14,12,0.92)", backdropFilter: "blur(16px)", paddingTop: "env(safe-area-inset-top, 0px)" }}>
-          <div className="px-4 pt-3 pb-3 flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="tap-44 text-[#3a5060] text-lg">←</button>
-            <h1 className="text-white text-base font-bold flex-1 uppercase" style={{ fontFamily: "'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif" }}>{t("pred.title")}</h1>
-            {/* Le raccourci vers les graphiques était ICI, en pastille serrée à
-                droite du titre. Il est descendu dans le contenu, en bannière
-                pleine largeur juste au-dessus des marchés (`StatsBanner`,
-                predictionShared.tsx) : sur un téléphone, la cible est bien plus
-                grande et elle se trouve là où on regarde déjà — juste avant de
-                lire les paris. Il s'appelle désormais « Statistiques »
-                (`stats.statistics`) et non plus « Graphique » : c'est le mot
-                qu'emploie déjà la même entrée sur la page Stats. */}
+      <PredictionTitleCtx.Provider value={setSubjectTitle}>
+        <div className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
+          <PageHeader
+            title={subjectTitle ?? t("pred.title")}
+            subtitle={subjectTitle ? t("pred.title") : undefined}
+            back={{ label: t("common.back"), onClick: goBack }}
+          />
+
+          <div className="flex-1 px-4 py-4">
+            {/* Registre du « Top 90% + » et ordre « tout plier » : propres à
+                CETTE page — la clé les remet à zéro d'un sujet à l'autre. */}
+            <FoldAllProvider key={key}>
+              <TopBetsProvider>
+                {renderContent()}
+              </TopBetsProvider>
+            </FoldAllProvider>
           </div>
-        </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4">
-          {/* Registre du « Top 90% + » et ordre « tout plier » : propres à
-              CETTE page — la clé les remet à zéro d'un sujet à l'autre. */}
-          <FoldAllProvider key={`${type}:${id}`}>
-            <TopBetsProvider>
-              {renderContent()}
-            </TopBetsProvider>
-          </FoldAllProvider>
+          <BottomNav />
         </div>
-
-        <BottomNav />
-      </div>
+      </PredictionTitleCtx.Provider>
     </RevealModeCtx.Provider>
   );
 }

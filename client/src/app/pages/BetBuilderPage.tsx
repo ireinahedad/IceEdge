@@ -12,6 +12,7 @@
  * `BetBuilderPage` reste le seul export public : `routes.tsx` est inchangé.
  */
 
+import { AccountButton } from "../components/AccountButton";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { Plus, Lightbulb, Trash2, Radio, CheckCircle2, X } from "lucide-react";
@@ -252,12 +253,16 @@ export function BetBuilderPage() {
                 : t("slip.lockedList")}
             </p>
           </div>
-          {tab === "build" && legs.length > 0 && (
-            <button onClick={() => setShowClearConfirm(true)}
-              className="tap-44 flex items-center gap-1.5 text-red-400 text-xs border border-red-400/30 rounded-xl px-3 py-1.5 active:bg-red-500/10 transition-colors">
-              <Trash2 size={11} /> Clear
-            </button>
-          )}
+          {/* L'avatar du compte, sur chaque écran racine (2026-12-06). */}
+          <div className="flex items-center gap-2 shrink-0">
+            {tab === "build" && legs.length > 0 && (
+              <button onClick={() => setShowClearConfirm(true)}
+                className="tap-44 flex items-center gap-1.5 text-red-400 text-xs border border-red-400/30 rounded-xl px-3 py-1.5 active:bg-red-500/10 transition-colors">
+                <Trash2 size={11} /> Clear
+              </button>
+            )}
+            <AccountButton />
+          </div>
         </div>
 
         {/* Commutateur — la rondelle patine d'un onglet à l'autre

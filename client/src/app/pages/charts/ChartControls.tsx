@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState, type ReactNode } from "react";
-import { Search, X } from "lucide-react";
+import { SearchField } from "../../ui";
 import { useI18n } from "../../i18n";
 import { nhlApiService } from "../../services/nhlApiService";
 import type { NHLTeamInfo, NHLPlayerInfo } from "../../types/bet";
@@ -123,25 +123,10 @@ export function SearchInput({
   onChange: (v: string) => void;
   placeholder: string;
 }) {
-  return (
-    <div
-      className="flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2"
-      style={{ background: BG_CELL }}
-    >
-      <Search size={14} className="text-[#8a9ea6] flex-shrink-0" />
-      <input
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="flex-1 bg-transparent text-white text-sm outline-none placeholder:text-[#5c6f63]"
-      />
-      {value && (
-        <button onClick={() => onChange("")} className="tap-44 text-[#8a9ea6] hover:text-white transition-colors">
-          <X size={13} />
-        </button>
-      )}
-    </div>
-  );
+  // 2026-12-06 : un seul champ de recherche dans l'app (`ui/SearchField`).
+  // Cette enveloppe garde la signature d'origine pour ses appelants.
+  const { t } = useI18n();
+  return <SearchField value={value} onChange={onChange} placeholder={placeholder} clearLabel={t("search.clear")} />;
 }
 
 /** Les six dernières saisons, en remontant depuis la saison courante. */

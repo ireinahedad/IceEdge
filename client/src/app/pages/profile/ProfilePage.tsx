@@ -19,7 +19,9 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { ChevronLeft } from "lucide-react";
+import { IconButton } from "../../ui";
 import { BottomNav } from "../../components/BottomNav";
 import { useAuth } from "../../context/AuthContext";
 import { profileApiService } from "./../../services/userService";
@@ -39,6 +41,11 @@ import { userErrorMessage } from "../../services/errors";
 
 export function ProfilePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // Le Profil n'est plus un onglet : on y arrive par l'avatar du haut
+  // (2026-12-06). Retour = la page d'avant ; ouvert par un lien direct (pas
+  // d'historique dans l'app), retour vers Communauté, son onglet.
+  const goBack = () => (location.key === "default" ? navigate("/league") : navigate(-1));
   const [searchParams] = useSearchParams();
   const { user, logout, updateUser } = useAuth();
   const { t, lang } = useI18n();
@@ -142,7 +149,8 @@ export function ProfilePage() {
         style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
       >
         <div className="px-4 pt-3 pb-3 flex items-center justify-between gap-2">
-          <div className="min-w-0">
+          <IconButton label={t("common.back")} icon={<ChevronLeft size={18} />} onClick={goBack} size="lg" />
+          <div className="min-w-0 flex-1">
             <h1
               className="text-white text-xl font-bold uppercase"
               style={{

@@ -6,7 +6,7 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { nhlApiService } from "../../services/nhlApiService";
 import { useSport } from "../../context/SportContext";
@@ -21,7 +21,9 @@ import { BetTabs } from "./betTabs";
 import { LiveGameView, MLProps, MktGroup, mlBundleKey } from "./gameMarkets";
 import { fetchGameMlBundle, fetchGameLive, type GameMlBundle } from "../../services/mlApi";
 import type { NHLGame } from "../../types/bet";
-import { BetOddsCtx, GameLiveCtx, HeadToHead, NotFound, RevealMode, RevealModeCtx, ServerGroupsPending, StatsBanner, useGameOdds, useServerGroups } from "./predictionShared";
+import { BetOddsCtx, GameLiveCtx, HeadToHead, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, SkeletonBlocks, StatsBanner, useGameOdds, usePredictionTitle, useServerGroups } from "./predictionShared";
+import { mainTotalLine } from "../../services/gameOdds";
+import { Button, Card } from "../../ui";
 
 /**
  * Rythme des rappels pendant un match : celui de la feuille de match côté
@@ -36,11 +38,14 @@ const ML_STALE_MS = 90_000;
 export function GamePrediction({ gameId }: { gameId: string }) {
   const { theme } = useSport();
   const { t } = useI18n();
+  // `navigate` ne sert plus qu'à la redirection d'un match terminé (2026-12-06).
   const navigate = useNavigate();
+  // ⚠️ `accent` reste passé aux tuiles (BetOption, grilles) : elles migreront
+  // avec la fiche, voir ui/LEGACY.md.
   const accent = theme.accent;
   // Carries the game along, so the team page opens on THIS match rather than
-  // defaulting to the club's next one.
-  const openTeam = (abbr: string) => navigate(`/stats/prediction/team/${abbr.toLowerCase()}?game=${gameId}`);
+  // defaulting to the club's next one. Un lien depuis le 2026-12-06.
+  const teamHref = (abbr: string) => `/stats/prediction/team/${abbr.toLowerCase()}?game=${gameId}`;
   const [gameView, setGameView] = useState<LiveGameView | null>(null);
   // Rythme annoncé par le serveur pour CE match (`refreshMs` de l'en-tête :
   // 30 s, 10 s en fin de match — `server/src/services/nhl/liveRefresh.ts`).
@@ -156,7 +161,6 @@ export function GamePrediction({ gameId }: { gameId: string }) {
           },
           period: nhlGame.period ? nhlGame.period + "P • " + nhlGame.clock : undefined,
           time: nhlGame.startTime,
-          overUnder: 5.5,
           status: nhlGame.status,
         });
       } catch (e) {
@@ -243,14 +247,12 @@ export function GamePrediction({ gameId }: { gameId: string }) {
     gameView ? { abbr: gameView.home.abbr, name: gameView.home.name } : undefined,
     gameView ? { abbr: gameView.away.abbr, name: gameView.away.name } : undefined,
   );
+  // Titre de la page : l'affiche (2026-12-06). Avant les retours anticipés.
+  usePredictionTitle(gameView ? `${gameView.away.abbr} @ ${gameView.home.abbr}` : null);
 
   // Match terminé : squelette le temps de la redirection (voir plus haut), au
   // lieu d'afficher une image des marchés pendant une fraction de seconde.
-  if (loading || isFinal) return (
-    <div className="flex flex-col gap-3">
-      {[1,2,3,4].map(i => <div key={i} className="h-16 bg-[#131A12] rounded-2xl animate-pulse" />)}
-    </div>
-  );
+  if (loading || isFinal) return <SkeletonBlocks count={4} className="h-16" />;
   if (!gameView) return <NotFound />;
 
   const { home, away } = gameView;
@@ -261,73 +263,78 @@ export function GamePrediction({ gameId }: { gameId: string }) {
     : (mlBundle.byKey[mlBundleKey("moneyline", null, null, true)]?.probability ?? null);
   const finalPct = mlHomeWin === undefined ? undefined
     : mlHomeWin == null ? null : Math.min(85, Math.max(15, mlHomeWin));
+  // Total de buts : la VRAIE ligne du livre réglé, ou rien (décision du user,
+  // 2026-12-06). Avant : « O/U 5.5 » écrit en dur, le même pour tous les matchs.
+  const ouLine = mainTotalLine(odds.table);
+  const sides = [{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }];
 
-  return (
-    <div className="flex flex-col gap-3">
+  /** Un club de l'en-tête : lien vers sa page de prédiction, sur CE match. */
+  const teamSide = (team: typeof home) => (
+    <Link
+      to={teamHref(team.abbr)}
+      className="flex flex-col items-center gap-1.5 flex-1 min-w-0 rounded-xl py-1 active:scale-95 transition-transform motion-reduce:transition-none"
+    >
+      <img src={team.logo} alt="" className="w-12 h-12 object-contain" />
+      <span className="text-fg text-title font-bold text-center leading-tight underline decoration-line-strong underline-offset-4">{team.name}</span>
+      {team.score !== undefined && <span className="text-fg text-display font-black tabular-nums">{team.score}</span>}
+    </Link>
+  );
+
+  const context = (
+    <>
       {/* Partie en cours : ce que veulent dire le blanc et le pâle. */}
       {isLive && (
-        <div className="rounded-2xl border border-white/20 bg-white/[0.04] px-3 py-2 flex items-start gap-2">
-          <span className="mt-1 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
-          <p className="text-[#c0cdd4] text-[11px] leading-relaxed">{t("pred.liveNote")}</p>
-        </div>
+        <Card padding="sm" className="flex items-start gap-2">
+          <span className="mt-1 w-1.5 h-1.5 rounded-full bg-live animate-pulse motion-reduce:animate-none flex-shrink-0" aria-hidden />
+          <p className="text-fg-2 text-caption leading-relaxed">{t("pred.liveNote")}</p>
+        </Card>
       )}
       {finalPct === null && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
-          <p className="text-amber-300 text-[11px] font-semibold">{t("pred.unavailable")}</p>
-          <p className="text-amber-200/70 text-[11px] mt-0.5">{t("pred.unavailableHint")}</p>
+        <div role="status" className="rounded-2xl border border-warn/30 bg-warn/10 px-3 py-2">
+          <p className="text-warn text-caption font-semibold">{t("pred.unavailable")}</p>
+          <p className="text-fg-2 text-caption mt-0.5">{t("pred.unavailableHint")}</p>
         </div>
       )}
       {/* ── Match header ── */}
-      <div className="bg-[#131A12] border border-white/20 rounded-2xl p-4">
+      <Card as="section">
         {isLive && (
           <div className="flex items-center justify-center gap-1.5 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-red-400 text-[11px] font-semibold uppercase tracking-widest">{gameView.period}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse motion-reduce:animate-none" aria-hidden />
+            <span className="text-live text-caption font-semibold uppercase tracking-widest">{gameView.period}</span>
           </div>
         )}
-        <div className="flex items-center justify-between">
-          <button
-            onClick={() => openTeam(home.abbr)}
-            className="flex flex-col items-center gap-1.5 flex-1 active:scale-95 transition-transform"
-            title={home.name}
-          >
-            <img src={home.logo} alt={home.name} className="w-12 h-12 object-contain" />
-            <span className="text-white text-sm font-bold underline decoration-white/20 underline-offset-4">{home.name}</span>
-            {home.score !== undefined && <span className="text-white text-3xl font-black">{home.score}</span>}
-          </button>
-          <div className="flex flex-col items-center gap-1 px-2">
-            {!isLive && <span className="text-[#8a9ea6] text-xs">
+        <div className="flex items-center justify-between gap-2">
+          {teamSide(away)}
+          <div className="flex flex-col items-center gap-1 px-1 flex-shrink-0">
+            {!isLive && <span className="text-fg-3 text-label">
               {gameView.status === "final" ? t("chart.gm.final") : gameView.time ?? t("pred.today")}
             </span>}
-            <span className="text-[#8a9ea6] font-bold text-base">VS</span>
-            <span className="text-[#4a6070] text-[11px]">O/U {gameView.overUnder}</span>
+            <span className="text-fg-3 font-bold text-title" aria-hidden>@</span>
+            {ouLine != null && (
+              <span className="text-fg-3 text-caption tabular-nums" title={odds.bookTitle ?? undefined}>O/U {ouLine}</span>
+            )}
           </div>
-          <button
-            onClick={() => openTeam(away.abbr)}
-            className="flex flex-col items-center gap-1.5 flex-1 active:scale-95 transition-transform"
-            title={away.name}
-          >
-            <img src={away.logo} alt={away.name} className="w-12 h-12 object-contain" />
-            <span className="text-white text-sm font-bold underline decoration-white/20 underline-offset-4">{away.name}</span>
-            {away.score !== undefined && <span className="text-white text-3xl font-black">{away.score}</span>}
-          </button>
+          {teamSide(home)}
         </div>
-      </div>
+      </Card>
 
-      {/* Head-to-head — the teams' recent meetings, shown above the markets */}
+      {/* Statistiques : bannière ici et bouton en bas des paris — les deux
+          gardés (décision du user, 2026-12-06), tous deux des liens. */}
+      <StatsBanner type="game" id={gameId} />
+
+      {/* Contexte d'avant-match, déplié (décision du user, 2026-12-06) :
+          confrontations, nouvelles, vote — même carte, même en-tête. */}
       <HeadToHead
         home={{ abbr: home.abbr, logo: home.logo }}
         away={{ abbr: away.abbr, logo: away.logo }}
       />
+      <MatchNews home={home.abbr} away={away.abbr} />
+      <MatchPickem gameId={gameId} home={home.abbr} away={away.abbr} />
+    </>
+  );
 
-      {/* Dernières nouvelles des deux équipes (absents, gardiens) — F1. */}
-      <MatchNews home={home.abbr} away={away.abbr} accent={accent} />
-
-      {/* Pick'em des utilisateurs — F3, session A. */}
-      <MatchPickem gameId={gameId} home={home.abbr} away={away.abbr} accent={accent} />
-
-      {/* ── Market groups ── */}
-      <StatsBanner type="game" id={gameId} />
+  const bets = (
+    <>
       <PredictionsRevealBar />
       <GameLiveCtx.Provider value={isLive}>
       <BetOddsCtx.Provider value={odds}>
@@ -335,64 +342,16 @@ export function GamePrediction({ gameId }: { gameId: string }) {
           {/* Les paris de la page à 90 % ML ou plus (2026-10-13). */}
           <TopBetsSection accent={accent} />
           {/* Paris en deux onglets (2026-10-14) : joueurs d'abord, puis
-              équipes / match. Le Top 90% + reste au-dessus : il couvre les deux. */}
+              équipes / match. Le Top 90% + reste au-dessus : il couvre les deux.
+              Grilles joueur : chaque case est le pari (elles ont remplacé le
+              tableau de stats qui fermait la page). Arrêts : SEULEMENT le
+              gardien qui joue ce match. */}
           <BetTabs
             scope="game"
-            accent={accent}
             players={<>
-              {/* ── Paris joueur, en grille ────────────────────────────────────
-                  Ils remplacent le tableau de statistiques qui fermait la page.
-                  Celui-ci ne montrait que des nombres à lire : pour miser sur les
-                  buts d'un joueur il fallait toucher sa ligne, ouvrir sa page,
-                  y retrouver le bon groupe — et la comparaison entre joueurs, qui
-                  est la raison de regarder un effectif, se perdait en chemin.
-                  Ici chaque case est le pari. */}
-              <PlayerPropGrid
-                metric="goals"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              {/* Passes — de retour sur la page d'un match, colonnes 1+ → 4+. */}
-              <PlayerPropGrid
-                metric="assists"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              <PlayerPropGrid
-                metric="points"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              <PlayerPropGrid
-                metric="shots"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              <PlayerPropGrid
-                metric="blocks"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              <PlayerPropGrid
-                metric="hits"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
-              {/* Arrêts — SEULEMENT le gardien qui joue ce match (feuille de
-                  match, sinon partant saisi, sinon le plus utilisé), avec trois
-                  colonnes calées sur sa moyenne. */}
-              <PlayerPropGrid
-                metric="saves"
-                sides={[{ key: "home", abbr: home.abbr, name: home.name }, { key: "away", abbr: away.abbr, name: away.name }]}
-                gameId={gameId}
-                accent={accent}
-              />
+              {(["goals", "assists", "points", "shots", "blocks", "hits", "saves"] as const).map(metric => (
+                <PlayerPropGrid key={metric} metric={metric} sides={sides} gameId={gameId} accent={accent} />
+              ))}
             </>}
             markets={<>
               {apiGroups == null
@@ -406,13 +365,11 @@ export function GamePrediction({ gameId }: { gameId: string }) {
 
       {/* Les lignes de saison complètes vivent sur la page Statistiques, qui
           est faite pour ça — pas un tableau de plus en bas des paris. */}
-      <button
-        onClick={() => navigate(`/stats/chart/game/${gameId}`)}
-        className="w-full py-3 rounded-2xl text-xs font-semibold border transition-transform active:scale-[0.98]"
-        style={{ background: accent + "14", color: accent, borderColor: accent + "44" }}
-      >
+      <Button variant="secondary" fullWidth to={`/stats/chart/game/${gameId}`}>
         {t("pred.viewRoster")}
-      </button>
-    </div>
+      </Button>
+    </>
   );
+
+  return <PredictionLayout context={context} bets={bets} />;
 }

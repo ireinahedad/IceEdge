@@ -13,6 +13,9 @@
  * deux clubs (les mêmes que dans le chat). Vote fermé : plus de boutons.
  *
  * 2026-10-25 : vote fermé avec moins de `minVotes` votes → bloc masqué.
+ *
+ * 2026-12-06 (refonte UX) : même carte et même en-tête que les autres sections
+ * de la page (`PredSection`), textes sur tokens. Le look sobre est gardé.
  */
 
 import { useEffect, useState } from "react";
@@ -23,6 +26,7 @@ import { useAuthGate } from "../../context/AuthGateContext";
 import { nhlLogoUrl } from "../../data/teamEmoji";
 import { sideColors } from "../../data/teamContrast";
 import { fetchPickem, castPickem, PickemError, type PickemState } from "../../services/pickemService";
+import { PredSection } from "./predictionShared";
 
 /** `accent` n'est plus utilisé (couleurs des clubs à la place) ; gardé pour l'appelant. */
 interface Props { gameId: string; home: string; away: string; accent?: string }
@@ -71,18 +75,19 @@ export function MatchPickem({ gameId, home, away }: Props) {
   const showPct = state.enough && state.home.pct != null && state.away.pct != null;
 
   return (
-    <div className="bg-[#111a1f] border border-white/10 rounded-2xl px-4 py-3 flex flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-white/90 text-[13px] font-semibold">{t("pickem.title")}</p>
-        <span className="text-[#8a9ea6] text-[11px]">
+    <PredSection
+      title={t("pickem.title")}
+      actions={
+        <span className="text-caption text-fg-3">
           {state.locked ? t("pickem.closed") : t("pickem.voters", { n: state.total })}
         </span>
-      </div>
-
+      }
+    >
+      <div className="flex flex-col gap-2.5">
       {state.locked ? (
         state.myVote && (
-          <p className="text-[11px] text-[#8a9ea6]">
-            {t("pickem.yourPick")} : <span className="font-semibold text-white/90">{state.myVote}</span>
+          <p className="text-caption text-fg-3">
+            {t("pickem.yourPick")} : <span className="font-semibold text-fg">{state.myVote}</span>
           </p>
         )
       ) : (
@@ -97,13 +102,13 @@ export function MatchPickem({ gameId, home, away }: Props) {
                 disabled={busy}
                 aria-pressed={mine}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] disabled:active:scale-100 ${
-                  mine ? "bg-white/[0.04] text-white" : "border-white/10 text-white/75"
+                  mine ? "bg-surface text-fg" : "border-line text-fg-2"
                 }`}
                 style={mine ? { borderColor: `${color}99` } : undefined}
               >
                 <img src={nhlLogoUrl(s.team)} alt="" className="w-5 h-5 object-contain" loading="lazy" />
-                <span className="text-[12px] font-semibold">{label}</span>
-                <span className="ml-auto flex items-center gap-1 text-[11px] text-white/45">
+                <span className="text-label font-semibold">{label}</span>
+                <span className="ml-auto flex items-center gap-1 text-caption text-fg-3">
                   {showPct && `${s.pct} %`}
                   {mine && <Check aria-label={t("pickem.yourPick")} className="w-3.5 h-3.5" style={{ color }} />}
                 </span>
@@ -115,24 +120,25 @@ export function MatchPickem({ gameId, home, away }: Props) {
 
       {showPct ? (
         <div className="flex flex-col gap-1">
-          <div className="flex h-1 rounded-full overflow-hidden bg-white/10" role="img"
+          <div className="flex h-1 rounded-full overflow-hidden bg-surface-2" role="img"
                aria-label={`${state.away.team} ${state.away.pct} % · ${state.home.team} ${state.home.pct} %`}>
             <div style={{ width: `${state.away.pct}%`, background: colors.away, opacity: 0.85 }} />
             <div className="flex-1" style={{ background: colors.home, opacity: 0.85 }} />
           </div>
           {state.locked && (
-            <div className="flex justify-between text-[11px] text-[#8a9ea6]">
+            <div className="flex justify-between text-caption text-fg-3">
               <span>{away} {state.away.pct} %</span>
               <span>{state.home.pct} % {home}</span>
             </div>
           )}
         </div>
       ) : (
-        <p className="text-[#8a9ea6] text-[11px]">{t("pickem.notEnough", { n: state.total, min: state.minVotes })}</p>
+        <p className="text-fg-3 text-caption">{t("pickem.notEnough", { n: state.total, min: state.minVotes })}</p>
       )}
 
-      <p className="text-[#4a6070] text-[10px]">{t("pickem.note")}</p>
-      {error && <p className="text-amber-300 text-[11px]">{error}</p>}
-    </div>
+      <p className="text-fg-3 text-caption">{t("pickem.note")}</p>
+      {error && <p role="alert" className="text-warn text-caption">{error}</p>}
+      </div>
+    </PredSection>
   );
 }

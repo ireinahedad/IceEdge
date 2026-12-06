@@ -19,13 +19,15 @@
  * ces pages sont `mlExternal` (chiffre fourni par leur conteneur), donc le Top
  * n'a aucun appel à faire. Les tuiles du Top sont les MÊMES `BetOption` :
  * fiche, coupon et prix du livre compris.
+ *
+ * 2026-12-06 (refonte UX) : en-tête commun `PredSection` (compteur dans la
+ * pastille du `SectionHeader`), plus de bordure à la couleur `accent`.
  */
 import { useContext, useMemo } from "react";
-import { ChevronDown } from "lucide-react";
 import { useI18n } from "../../i18n";
 import type { BetOpt } from "./gameMarkets";
 import { BetOption, isDecidedLive } from "./PredictionSheet";
-import { GameLiveCtx } from "./predictionShared";
+import { GameLiveCtx, PredSection } from "./predictionShared";
 import { useSectionFold } from "./foldAll";
 import { TopBetsDataCtx } from "./topBetsRegistry";
 
@@ -63,46 +65,22 @@ export function TopBetsSection({ accent }: { accent: string }) {
   }, [data, gameLive]);
 
   return (
-    <div
-      className="rounded-2xl overflow-hidden border"
-      style={{ background: "#0A0E0C", borderColor: accent + "55" }}
+    <PredSection
+      title={t("pred.top90")}
+      count={pending && top.length === 0 ? null : top.length}
+      description={t("pred.top90Hint")}
+      fold={[collapsed, toggle]}
+      padding="sm"
     >
-      <button
-        type="button"
-        onClick={toggle}
-        aria-expanded={!collapsed}
-        className="w-full flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3"
-        style={{ borderBottom: collapsed ? "none" : "1px solid rgba(255,255,255,0.06)" }}
-      >
-        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>
-          {t("pred.top90")}
-        </span>
-        <span
-          className="text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-full"
-          style={{ background: accent + "22", color: accent }}
-        >
-          {pending && top.length === 0 ? "…" : top.length}
-        </span>
-        <ChevronDown
-          size={14}
-          className="ml-auto text-[#3a5060] transition-transform"
-          style={{ transform: collapsed ? "rotate(0deg)" : "rotate(180deg)" }}
-        />
-      </button>
-      {!collapsed && (
-        <div className="p-2 sm:p-3 flex flex-col gap-1.5">
-          <p className="text-[#8a9ea6] text-[11px] px-0.5">{t("pred.top90Hint")}</p>
-          {top.length === 0 ? (
-            <p className="text-[#8a9ea6] text-xs text-center py-4">
-              {pending ? t("pred.top90Loading") : t("pred.top90Empty")}
-            </p>
-          ) : (
-            <div className="grid grid-cols-3 md:grid-cols-4 gap-1.5">
-              {top.map(({ opt }) => <BetOption key={opt.id} opt={opt} accent={accent} dense />)}
-            </div>
-          )}
+      {top.length === 0 ? (
+        <p className="text-fg-3 text-label text-center py-4">
+          {pending ? t("pred.top90Loading") : t("pred.top90Empty")}
+        </p>
+      ) : (
+        <div className="grid grid-cols-3 md:grid-cols-4 gap-1.5">
+          {top.map(({ opt }) => <BetOption key={opt.id} opt={opt} accent={accent} dense />)}
         </div>
       )}
-    </div>
+    </PredSection>
   );
 }

@@ -6,9 +6,10 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate, useSearchParams } from "react-router";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, createContext } from "react";
+import { useSearchParams } from "react-router";
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, createContext, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import { Button, Card, EmptyState, SectionHeader } from "../../ui";
 import { nhlApiService } from "../../services/nhlApiService";
 import { nhlLogoUrl } from "../../data/teamEmoji";
 import { useI18n } from "../../i18n";
@@ -149,23 +150,23 @@ function seasonLabel(id: string): string {
 function H2HRow({ m, locale, tags }: { m: H2HMeeting; locale: string; tags?: string[] }) {
   const homeWon = m.homeScore > m.awayScore;
   return (
-    <div className="flex items-center gap-3 text-xs bg-[#0A0E0C] rounded-lg px-3 py-2">
-      <span className="text-[#8a9ea6] w-14 flex-shrink-0 tabular-nums">
+    <div className="flex items-center gap-3 text-label bg-surface rounded-lg px-3 py-2">
+      <span className="text-fg-3 w-14 flex-shrink-0 tabular-nums">
         {new Date(`${m.date}T00:00:00`).toLocaleDateString(locale, { day: "numeric", month: "short" })}
       </span>
       <div className="flex-1 flex items-center justify-center gap-2">
-        <span className={`font-bold tabular-nums ${!homeWon ? "text-white" : "text-[#8a9ea6]"}`}>{m.awayAbbr}</span>
-        <span className="text-white font-black tabular-nums">{m.awayScore}</span>
-        <span className="text-[#4a6070]">–</span>
-        <span className="text-white font-black tabular-nums">{m.homeScore}</span>
-        <span className={`font-bold tabular-nums ${homeWon ? "text-white" : "text-[#8a9ea6]"}`}>{m.homeAbbr}</span>
+        <span className={`font-bold tabular-nums ${!homeWon ? "text-fg" : "text-fg-3"}`}>{m.awayAbbr}</span>
+        <span className="text-fg font-black tabular-nums">{m.awayScore}</span>
+        <span className="text-fg-3" aria-hidden>–</span>
+        <span className="text-fg font-black tabular-nums">{m.homeScore}</span>
+        <span className={`font-bold tabular-nums ${homeWon ? "text-fg" : "text-fg-3"}`}>{m.homeAbbr}</span>
       </div>
       {/* Colonne présente seulement quand on la demande, de même largeur que
           la date, pour que le score reste centré. */}
       {tags && (
         <span className="w-14 flex-shrink-0 flex flex-col items-end gap-0.5">
           {tags.map((tag) => (
-            <span key={tag} className="text-[10px] text-[#8a9ea6] border border-white/15 rounded px-1 leading-4">{tag}</span>
+            <span key={tag} className="text-caption text-fg-3 border border-line-strong rounded px-1 leading-4">{tag}</span>
           ))}
         </span>
       )}
@@ -176,7 +177,7 @@ function H2HRow({ m, locale, tags }: { m: H2HMeeting; locale: string; tags?: str
 function H2HSkeleton({ rows }: { rows: number }) {
   return (
     <div className="flex flex-col gap-2">
-      {Array.from({ length: rows }, (_, i) => <div key={i} className="h-9 bg-[#0A0E0C] rounded-lg animate-pulse" />)}
+      {Array.from({ length: rows }, (_, i) => <div key={i} className="h-9 bg-surface rounded-lg animate-pulse motion-reduce:animate-none" />)}
     </div>
   );
 }
@@ -254,6 +255,15 @@ export function HeadToHead({ home, away }: {
     return { away: winsOf(away.abbr), home: winsOf(home.abbr) };
   }, [prev, home.abbr, away.abbr]);
 
+  /** Victoires de chaque club cette saison (les 5 dernières rencontres au plus). */
+  const curRecord = useMemo(() => {
+    if (!Array.isArray(meetings) || meetings.length === 0) return null;
+    const winsOf = (abbr: string) => meetings.filter(
+      (m) => (m.homeScore > m.awayScore ? m.homeAbbr : m.awayAbbr) === abbr.toUpperCase(),
+    ).length;
+    return { away: winsOf(away.abbr), home: winsOf(home.abbr) };
+  }, [meetings, home.abbr, away.abbr]);
+
   const tagsOf = (m: H2HMeeting): string[] => {
     const out: string[] = [];
     if (m.playoffs) out.push(t("pred.h2hPlayoffs"));
@@ -262,39 +272,28 @@ export function HeadToHead({ home, away }: {
     return out;
   };
 
+  // 2026-12-06 : en-tête commun (`PredSection`). Le bilan de la saison
+  // (« MTL 2–1 TOR ») reste lisible section pliée : il répond déjà à la question.
   return (
-    <div className="bg-[#131A12] border border-white/20 rounded-2xl p-4">
-      <button
-        type="button"
-        onClick={toggleFold}
-        aria-expanded={!collapsed}
-        className={`w-full flex items-center justify-between gap-2 ${collapsed ? "" : "mb-3"}`}
-      >
-        <p className="text-white text-sm font-medium">{t("pred.h2hTitle")}</p>
-        <span className="flex items-center gap-2">
-          <span className="text-[#8a9ea6] text-[11px]">{t("pred.h2hThisSeason")}</span>
-          <ChevronDown
-            aria-hidden
-            className={`w-4 h-4 text-[#3a5060] transition-transform ${collapsed ? "" : "rotate-180"}`}
-          />
+    <PredSection
+      title={t("pred.h2hTitle")}
+      fold={[collapsed, toggleFold]}
+      description={t("pred.h2hThisSeason")}
+      actions={curRecord ? (
+        <span className="text-caption text-fg-2 font-semibold tabular-nums">
+          {away.abbr.toUpperCase()} {curRecord.away}–{curRecord.home} {home.abbr.toUpperCase()}
         </span>
-      </button>
-      {collapsed ? null : <>
+      ) : undefined}
+    >
       {meetings === null ? (
         <H2HSkeleton rows={3} />
       ) : meetings === "error" ? (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[#8a9ea6] text-xs">{t("pred.h2hError")}</p>
-          <button
-            type="button"
-            onClick={loadCurrent}
-            className="text-xs text-white border border-white/20 rounded-lg px-2 py-1 hover:bg-white/5"
-          >
-            {t("common.retry")}
-          </button>
+          <p className="text-fg-3 text-label">{t("pred.h2hError")}</p>
+          <Button variant="tertiary" size="sm" onClick={loadCurrent}>{t("common.retry")}</Button>
         </div>
       ) : meetings.length === 0 ? (
-        <p className="text-[#8a9ea6] text-xs">{t("pred.h2hNone")}</p>
+        <p className="text-fg-3 text-label">{t("pred.h2hNone")}</p>
       ) : (
         <div className="flex flex-col gap-2">
           {meetings.map((m, i) => <H2HRow key={i} m={m} locale={locale} tags={tagsOf(m)} />)}
@@ -302,13 +301,13 @@ export function HeadToHead({ home, away }: {
       )}
 
       {/* ── Saison précédente (dépliable) ── */}
-      <div className="mt-3 pt-3 border-t border-white/10">
+      <div className="mt-3 pt-3 border-t border-line">
         <button
           type="button"
           onClick={togglePrev}
           aria-expanded={prevOpen}
           aria-controls={prevPanelId}
-          className="w-full flex items-center justify-between gap-3 text-xs text-[#8a9ea6] hover:text-white transition-colors"
+          className="w-full min-h-8 flex items-center justify-between gap-3 text-label text-fg-3 hover:text-fg transition-colors"
         >
           <span className="font-medium">
             {t("pred.h2hPrev")}
@@ -316,13 +315,13 @@ export function HeadToHead({ home, away }: {
           </span>
           <span className="flex items-center gap-2">
             {prevRecord && (
-              <span className="tabular-nums text-white/80">
+              <span className="tabular-nums text-fg-2">
                 {away.abbr.toUpperCase()} {prevRecord.away}–{prevRecord.home} {home.abbr.toUpperCase()}
               </span>
             )}
             <ChevronDown
               aria-hidden
-              className={`w-4 h-4 transition-transform ${prevOpen ? "rotate-180" : ""}`}
+              className={`w-4 h-4 transition-transform motion-reduce:transition-none ${prevOpen ? "rotate-180" : ""}`}
             />
           </span>
         </button>
@@ -333,17 +332,11 @@ export function HeadToHead({ home, away }: {
               <H2HSkeleton rows={4} />
             ) : prev.status === "error" ? (
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[#8a9ea6] text-xs">{t("pred.h2hPrevError")}</p>
-                <button
-                  type="button"
-                  onClick={loadPrev}
-                  className="text-xs text-white border border-white/20 rounded-lg px-2 py-1 hover:bg-white/5"
-                >
-                  {t("common.retry")}
-                </button>
+                <p className="text-fg-3 text-label">{t("pred.h2hPrevError")}</p>
+                <Button variant="tertiary" size="sm" onClick={loadPrev}>{t("common.retry")}</Button>
               </div>
             ) : prev.meetings.length === 0 ? (
-              <p className="text-[#8a9ea6] text-xs">{t("pred.h2hPrevNone")}</p>
+              <p className="text-fg-3 text-label">{t("pred.h2hPrevNone")}</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {prev.meetings.map((m, i) => <H2HRow key={i} m={m} locale={locale} tags={tagsOf(m)} />)}
@@ -352,8 +345,7 @@ export function HeadToHead({ home, away }: {
           </div>
         )}
       </div>
-      </>}
-    </div>
+    </PredSection>
   );
 }
 
@@ -500,13 +492,11 @@ export function useSelectedGame(games: UpcomingGame[] | null) {
 }
 
 /** Header card: which game these bets are for, with a dropdown to switch. */
-export function GameSelector({ games, selected, onSelect, accent }: {
+export function GameSelector({ games, selected, onSelect }: {
   games: UpcomingGame[] | null;
   selected: UpcomingGame | null;
   onSelect: (gameId: string) => void;
-  accent: string;
 }) {
-  const navigate = useNavigate();
   const { t, lang } = useI18n();
   const locale = lang === "fr" ? "fr-CA" : "en-US";
 
@@ -518,35 +508,31 @@ export function GameSelector({ games, selected, onSelect, accent }: {
   };
 
   if (games === null) {
-    return <div className="h-16 bg-[#131A12] rounded-2xl animate-pulse" />;
+    return <SkeletonBlocks count={1} className="h-16" />;
   }
 
+  // 2026-12-06 : Card + tokens ; « Voir le match » devient un lien.
   return (
-    <div className="bg-[#131A12] border border-white/20 rounded-2xl px-4 py-3">
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-[#8a9ea6] text-[11px] uppercase tracking-wider font-semibold">{t("pred.forGame")}</span>
+    <Card padding="sm" className="px-4">
+      <div className="flex items-center gap-2 mb-2 min-h-8">
+        <span className="text-fg-3 text-caption uppercase tracking-wider font-semibold">{t("pred.forGame")}</span>
         {selected && (
-          <button
-            onClick={() => navigate(`/stats/prediction/game/${selected.id}`)}
-            className="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-md border transition-colors"
-            style={{ color: accent, borderColor: accent + "55", background: accent + "14" }}
-          >
+          <Button variant="link" size="sm" to={`/stats/prediction/game/${selected.id}`} className="ml-auto">
             {t("pred.viewGame")}
-          </button>
+          </Button>
         )}
       </div>
 
       {games.length === 0 || !selected ? (
-        <p className="text-[#8a9ea6] text-xs">{t("pred.noUpcoming")}</p>
+        <p className="text-fg-3 text-label">{t("pred.noUpcoming")}</p>
       ) : (
         <div className="flex items-center gap-2">
-          <img src={nhlLogoUrl(selected.opponentAbbr)} alt={selected.opponentAbbr} className="w-7 h-7 object-contain flex-shrink-0" />
+          <img src={nhlLogoUrl(selected.opponentAbbr)} alt="" className="w-7 h-7 object-contain flex-shrink-0" />
           <select
             value={selected.id}
             onChange={e => onSelect(e.target.value)}
             aria-label={t("pred.chooseGame")}
-            className="flex-1 min-w-0 rounded-xl border border-white/15 px-2.5 py-2 text-xs font-semibold text-white outline-none"
-            style={{ background: "#0A0E0C" }}
+            className="flex-1 min-w-0 rounded-xl border border-line-strong bg-page px-2.5 py-2 text-label font-semibold text-fg"
           >
             {games.map(g => (
               <option key={g.id} value={g.id}>{optionLabel(g)}</option>
@@ -554,15 +540,123 @@ export function GameSelector({ games, selected, onSelect, accent }: {
           </select>
         </div>
       )}
-    </div>
+    </Card>
+  );
+}
+
+
+/* ─── Section repliable ──────────────────────────────────────────────────────
+ *
+ * 2026-12-06 : les sections de la page (confrontations, nouvelles, marchés,
+ * grilles joueur, Top 90 %) avaient chacune leur en-tête repliable dessiné à la
+ * main, en trois styles (▲▼, chevron, chevron bleu). Une seule forme désormais :
+ * `Card` + `SectionHeader` repliable (titre = bouton, `aria-expanded`).
+ * `actions` reste visible section pliée (résumé, compteur d'alertes…).
+ */
+export function PredSection({ title, count, actions, description, fold, padding = "md", children }: {
+  title: ReactNode;
+  count?: number | null;
+  actions?: ReactNode;
+  description?: ReactNode;
+  /** `[collapsed, toggle]` de `useSectionFold` ; absent = section fixe. */
+  fold?: [boolean, () => void];
+  padding?: "sm" | "md";
+  children?: ReactNode;
+}) {
+  const { t } = useI18n();
+  const collapsed = fold?.[0] ?? false;
+  return (
+    <Card as="section" padding={padding}>
+      <SectionHeader
+        as="h2"
+        title={title}
+        count={count}
+        actions={actions}
+        description={description}
+        collapsible={fold ? { collapsed, onToggle: fold[1], showLabel: t("home.show"), hideLabel: t("home.hide") } : undefined}
+      />
+      {!collapsed && children}
+    </Card>
+  );
+}
+
+/* ─── En-tête d'un club ou d'un joueur ──────────────────────────────────────
+ * Logo, nom, une ligne d'infos, puis 4 cases de stats (2026-12-06 : était
+ * dessiné deux fois, avec des hex et des libellés `fr ? … : …`).
+ */
+export function SubjectHeader({ logo, name, meta, children }: {
+  logo: string; name: string; meta: string; children?: ReactNode;
+}) {
+  return (
+    <Card as="section">
+      <div className="flex items-center gap-3 mb-3">
+        <img src={logo} alt="" className="w-12 h-12 object-contain flex-shrink-0" />
+        <div className="flex-1 min-w-0">
+          <p className="text-fg font-bold text-emphasis leading-tight truncate">{name}</p>
+          <p className="text-fg-3 text-label truncate">{meta}</p>
+        </div>
+      </div>
+      {children}
+    </Card>
+  );
+}
+
+export function StatCells({ cells }: { cells: { label: string; value: string }[] }) {
+  return (
+    <dl className="grid grid-cols-4 gap-2">
+      {cells.map(c => (
+        <div key={c.label} className="bg-surface rounded-xl p-2 text-center flex flex-col-reverse">
+          <dt className="text-fg-3 text-caption">{c.label}</dt>
+          <dd className="text-fg text-title font-bold tabular-nums">{c.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 /* --- Loading skeleton --- */
-export function LoadingSkeleton() {
+/**
+ * Blocs gris pulsés, le seul squelette des pages de prédiction (2026-12-06 :
+ * il était recopié quatre fois avec un hex en dur).
+ */
+export function SkeletonBlocks({ count = 4, className = "h-20" }: { count?: number; className?: string }) {
   return (
-    <div className="flex flex-col gap-3">
-      {[1,2,3,4].map(i => <div key={i} className="h-20 bg-[#131A12] rounded-2xl animate-pulse" />)}
+    <div className="flex flex-col gap-3" aria-busy="true">
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className={`${className} bg-surface rounded-2xl animate-pulse motion-reduce:animate-none`} />
+      ))}
+    </div>
+  );
+}
+
+export function LoadingSkeleton() {
+  return <SkeletonBlocks count={4} />;
+}
+
+/* ─── Titre de la page ───────────────────────────────────────────────────────
+ *
+ * 2026-12-06 : le `h1` de la page disait « Prédiction » pour un match, un club
+ * ou un joueur. Chaque page pose maintenant son sujet (« MTL @ TOR », « Canadiens
+ * de Montréal », « Nick Suzuki ») une fois ses données reçues.
+ */
+export const PredictionTitleCtx = createContext<(title: string) => void>(() => {});
+
+export function usePredictionTitle(title: string | null | undefined) {
+  const set = useContext(PredictionTitleCtx);
+  useEffect(() => { if (title) set(title); }, [title, set]);
+}
+
+/* ─── Gabarit : contexte à gauche, paris à droite ────────────────────────────
+ *
+ * Décision du user, 2026-12-06 : sur ordinateur (md, 768 px et plus), le
+ * contexte (en-tête du sujet, confrontations, nouvelles, vote) va à gauche et
+ * les paris à droite. Sur téléphone : une colonne, contexte puis paris.
+ */
+export function PredictionLayout({ context, bets }: { context: ReactNode; bets: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-5 md:items-start">
+      <div className="flex flex-col gap-3 min-w-0">{context}</div>
+      <div className="flex flex-col gap-3 min-w-0">{bets}</div>
     </div>
   );
 }
@@ -585,14 +679,14 @@ export function LoadingSkeleton() {
  * La destination est inchangée : `/stats/chart/:type/:id`.
  */
 export function StatsBanner({ type, id }: { type: "team" | "player" | "game"; id: string }) {
-  const navigate = useNavigate();
   const { t } = useI18n();
   if (!id) return null;
+  // 2026-12-06 : un vrai lien (clic du milieu, nouvel onglet), plus un navigate().
   return (
     <FramedLabel
       className="framed-label--banner"
       text={t("stats.statistics")}
-      onClick={() => navigate(`/stats/chart/${type}/${id}`)}
+      to={`/stats/chart/${type}/${id}`}
     />
   );
 }
@@ -600,13 +694,15 @@ export function StatsBanner({ type, id }: { type: "team" | "player" | "game"; id
 /* ─── Main PredictionPage ──────────────────────────── */
 
 export function NotFound() {
-  const navigate = useNavigate();
   const { t } = useI18n();
+  // 2026-12-06 : EmptyState + lien vers l'onglet Prédiction. L'ancien « Retour »
+  // (navigate(-1)) ne menait nulle part sur une page ouverte depuis un lien.
   return (
-    <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
-      <p className="text-white font-bold text-lg mb-2">{t("pred.notFound")}</p>
-      <p className="text-[#8a9ea6] text-sm mb-6">{t("pred.notExist")}</p>
-      <button onClick={() => navigate(-1)} className="px-6 py-2 rounded-xl bg-[#86d1ea]/10 border border-[#86d1ea]/30 text-[#86d1ea] text-sm">{t("pred.goBack")}</button>
+    <div className="py-16">
+      <EmptyState
+        message={<><span className="block text-emphasis font-bold text-fg mb-1">{t("pred.notFound")}</span>{t("pred.notExist")}</>}
+        action={<Button variant="secondary" size="sm" to="/stats">{t("pred.goBack")}</Button>}
+      />
     </div>
   );
 }
@@ -702,9 +798,5 @@ export function ServerGroupsPending({ failed, onRetry }: { failed: boolean; onRe
   if (failed) {
     return <ErrorState onRetry={onRetry} title={t("pred.rulesUnavailable")} hint={t("pred.unavailableHint")} compact />;
   }
-  return (
-    <div className="flex flex-col gap-3" aria-busy="true">
-      {[1, 2, 3].map((i) => <div key={i} className="h-20 bg-[#131A12] rounded-2xl animate-pulse" />)}
-    </div>
-  );
+  return <SkeletonBlocks count={3} />;
 }

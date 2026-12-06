@@ -10,6 +10,8 @@ export { Button, buttonClasses, type ButtonVariant, type ButtonSize } from "./Bu
 export { IconButton, type IconButtonVariant } from "./IconButton";
 export { Card, CardAction } from "./Card";
 export { SectionHeader } from "./SectionHeader";
+export { PageHeader } from "./PageHeader";
+export { SearchField } from "./SearchField";
 export { SegmentedControl } from "./SegmentedControl";
 export { ChipTabs } from "./ChipTabs";
 export { EmptyState } from "./EmptyState";

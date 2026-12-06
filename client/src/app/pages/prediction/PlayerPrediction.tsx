@@ -18,7 +18,7 @@ import { nhlLogoUrl } from "../../data/teamEmoji";
 import { MarketGroup, PredictionsRevealBar } from "./PredictionSheet";
 import { TopBetsSection } from "./topBets";
 import { BetOpt, MktGroup, RuleFactor, mlBundleKey } from "./gameMarkets";
-import { GameSelector, LoadingSkeleton, NotFound, RevealMode, RevealModeCtx, ServerGroupsPending, StatsBanner, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
+import { GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, StatsBanner, SubjectHeader, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
 
 
 /* ─── Player Prediction ──────────────────────── */
@@ -119,6 +119,9 @@ export function PlayerPrediction({ playerId }: { playerId: string }) {
     fetchGameMlBundle(playerGameId).then(b => { if (alive) setBundle(b); });
     return () => { alive = false; };
   }, [revealMode, isGoaliePage, playerGameId]);
+
+  // Titre de la page : le joueur (2026-12-06). Avant les retours anticipés.
+  usePredictionTitle(data?.name);
 
   if (loading) return <LoadingSkeleton />;
   if (!data) return <NotFound />;
@@ -266,47 +269,40 @@ export function PlayerPrediction({ playerId }: { playerId: string }) {
     })),
   }));
 
-  return (
-    <div className="flex flex-col gap-3">
+  const context = (
+    <>
       {/* Which game these props are for — next game by default */}
-      <GameSelector games={games} selected={selectedGame} onSelect={selectGame} accent={accent} />
+      <GameSelector games={games} selected={selectedGame} onSelect={selectGame} />
 
-      {/* Player header */}
-      <div className="bg-[#131A12] border border-white/20 rounded-2xl p-4">
-        <div className="flex items-center gap-3 mb-3">
-          <img src={data.logo} alt={data.team} className="w-12 h-12 object-contain" />
-          <div className="flex-1 min-w-0">
-            <p className="text-white font-bold text-base truncate">{data.name}</p>
-            <p className="text-[#8a9ea6] text-xs">{data.team} · #{data.number} · {data.position}</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-4 gap-2">
-          {(data.position === "G"
-            // Gardien : ses stats à lui, pas celles d'un patineur (2026-10-05).
-            ? [
-                { label: fr ? "MJ" : "GP",  value: String(data.gamesPlayed) },
-                { label: fr ? "V" : "W",   value: data.wins == null ? "—" : String(data.wins) },
-                { label: fr ? "MOY" : "GAA", value: data.gaa == null ? "—" : data.gaa.toFixed(2) },
-                { label: fr ? "% ARR" : "SV%", value: data.savePct == null ? "—" : data.savePct.toFixed(3).replace(/^0/, "") },
-              ]
-            : [
-                { label: fr ? "B" : "G",    value: String(data.goals)   },
-                { label: "A",    value: String(data.assists)  },
-                { label: "PTS",  value: String(data.points)   },
-                { label: "+/-",  value: (data.plusMinus >= 0 ? "+" : "") + data.plusMinus },
-              ]
-          ).map(s => (
-            <div key={s.label} className="bg-[#0A0E0C] rounded-xl p-2 text-center">
-              <p className="text-white text-sm font-bold">{s.value}</p>
-              <p className="text-[#8a9ea6] text-[11px]">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      {/* Recent form — shown above the markets */}
+      {/* Player header — libellés passés par i18n le 2026-12-06. */}
+      <SubjectHeader
+        logo={data.logo}
+        name={data.name}
+        meta={`${data.team} · #${data.number} · ${data.position}`}
+      >
+        <StatCells cells={data.position === "G"
+          // Gardien : ses stats à lui, pas celles d'un patineur (2026-10-05).
+          ? [
+              { label: t("pred.stat.gp"),    value: String(data.gamesPlayed) },
+              { label: t("pred.stat.w"),     value: data.wins == null ? "—" : String(data.wins) },
+              { label: t("pred.stat.gaa"),   value: data.gaa == null ? "—" : data.gaa.toFixed(2) },
+              { label: t("pred.stat.svPct"), value: data.savePct == null ? "—" : data.savePct.toFixed(3).replace(/^0/, "") },
+            ]
+          : [
+              { label: t("pred.stat.g"),   value: String(data.goals) },
+              { label: t("pred.stat.a"),   value: String(data.assists) },
+              { label: t("pred.stat.pts"), value: String(data.points) },
+              { label: "+/-",              value: (data.plusMinus >= 0 ? "+" : "") + data.plusMinus },
+            ]} />
+      </SubjectHeader>
 
-      {/* Market groups — server options, with their ML and settlement markets (`TILE`) */}
       <StatsBanner type="player" id={playerId} />
+    </>
+  );
+
+  // Market groups — server options, with their ML and settlement markets (`TILE`)
+  const bets = (
+    <>
       <PredictionsRevealBar />
       <RevealModeCtx.Provider value={revealMode}>
         {/* Les paris de la page à 90 % ML ou plus (2026-10-13). */}
@@ -315,7 +311,8 @@ export function PlayerPrediction({ playerId }: { playerId: string }) {
           ? <ServerGroupsPending failed={apiFailed} onRetry={retryApi} />
           : playerGroupsG.map(g => <MarketGroup key={g.id} group={g} accent={accent} />)}
       </RevealModeCtx.Provider>
-
-    </div>
+    </>
   );
+
+  return <PredictionLayout context={context} bets={bets} />;
 }

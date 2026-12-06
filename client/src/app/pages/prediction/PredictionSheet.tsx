@@ -6,7 +6,8 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useEffect, useMemo, useState, useContext } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useContext } from "react";
+import { createPortal } from "react-dom";
 import { predictionApiService } from "../../services/predictionApiService";
 import { requestFromMLProps } from "../../services/predictionRequest";
 import { useI18n } from "../../i18n";
@@ -23,7 +24,8 @@ import { FramedLabel } from "../../components/brand/FramedLabel";
 import { BetOpt, MLProps, MktGroup, MktTable, RuleFactor, buildLLMDataContext, buildLLMExtraFacts, llmCacheId, loadLlmCache, saveLlmCache, scaledRulePct, settlementFields } from "./gameMarkets";
 import { pctColor } from "../../data/pctScale";
 import { blendFactors, getFamilyWeights } from "../../services/ruleWeightsService";
-import { BetOddsCtx, GameLiveCtx, RevealModeCtx } from "./predictionShared";
+import { BetOddsCtx, GameLiveCtx, PredSection, RevealModeCtx } from "./predictionShared";
+import { Button, SectionHeader } from "../../ui";
 import { priceForBet } from "../../services/gameOdds";
 import { useOddsFormat } from "../../context/OddsFormatContext";
 import { useBookmaker, minOddsFromPct } from "../../context/BookmakerContext";
@@ -158,6 +160,25 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
   const [llmFailed, setLlmFailed] = useState(false);
   const ruleColor = pctColor(rulePct);
   const gameLive = useContext(GameLiveCtx);
+
+  // ── Dialogue accessible (2026-12-06) ──────────────────────────────────────
+  // La fiche n'était pas déclarée comme dialogue : Échap ne la fermait pas et
+  // le focus restait derrière, sur la page. Elle prend le focus à l'ouverture,
+  // se ferme avec Échap, et rend le focus à la tuile qui l'a ouverte.
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onCloseRef.current(); };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, []);
 
   // Fall back to fetching the server prediction if the parent hasn't yet.
   const [ownServerPct, setOwnServerPct] = useState<number | undefined>(serverPct);
@@ -340,36 +361,42 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
       onClick={onClose}
     >
       <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         // `[&>*]:shrink-0` : dans une colonne flex à hauteur bornée, Safari iOS
         // comprimait les cartes (ML, Règles, réponse LLM — toutes en
         // `overflow-hidden`) au lieu de faire défiler : leur contenu débordait
         // et tout se superposait. Aucune carte ne rétrécit plus ; la fiche défile.
         // `dvh` plutôt que `vh` : 90vh dépasse l'écran visible sur iPhone.
-        className="bg-[#0A0E0C] rounded-t-3xl flex flex-col gap-3 max-h-[90dvh] overflow-y-auto overscroll-contain [&>*]:shrink-0"
+        className="bg-page rounded-t-3xl flex flex-col gap-3 max-h-[90dvh] overflow-y-auto overscroll-contain [&>*]:shrink-0 w-full max-w-[430px] md:max-w-lg mx-auto outline-none"
         style={{ padding: "20px 16px calc(6rem + env(safe-area-inset-bottom, 0px))", WebkitOverflowScrolling: "touch" }}
         onClick={e => e.stopPropagation()}
       >
         {/* Handle */}
-        <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-1 flex-shrink-0" />
+        <div className="w-10 h-1 bg-line-strong rounded-full mx-auto mb-1 flex-shrink-0" aria-hidden />
 
         {/* « + Pari » en grand, centré en haut (demande du user, 2026-09-29) :
             c'est l'action principale de la fiche, elle passe avant le titre.
             Réduit le 2026-10-01 (trop gros) : reste centré et en tête. */}
         {/* Sans match connu, le pari ne pourrait jamais être réglé : pas de bouton. */}
         {(inSlip || mlProps?.gameId) && (
-          <button
+          // 2026-12-06 : LE bouton principal de la fiche (ui/Button primary) ;
+          // dans le coupon, il passe à l'état « pressé » vert.
+          <Button
             onClick={handleSlip}
-            className="flex-shrink-0 self-center w-full max-w-[180px] flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold transition-all active:scale-95"
-            style={inSlip
-              ? { background: "#4ade8033", color: "#4ade80", border: "1.5px solid #4ade8066" }
-              : { background: accent + "26", color: accent, border: `1.5px solid ${accent}66` }}
+            pressed={inSlip}
+            icon={inSlip ? <Check size={14} strokeWidth={3} /> : undefined}
+            className="self-center w-full max-w-[180px]"
           >
-            {inSlip ? <span className="flex items-center gap-1.5"><Check size={14} strokeWidth={3} />{t("pred.slipShort")}</span> : t("pred.slipAddShort")}
-          </button>
+            {inSlip ? t("pred.slipShort") : t("pred.slipAddShort")}
+          </Button>
         )}
 
         {/* Title */}
-        <p className="text-white font-bold text-base leading-snug text-center flex-shrink-0">{shown}</p>
+        <h2 id={titleId} className="text-fg font-bold text-emphasis leading-snug text-center flex-shrink-0">{shown}</h2>
 
         {/* ── 💰 Le PRIX du livre, quand il en propose un ──────────────────
             Séparé de tout ce qui suit, et étiqueté du nom du livre : ce n'est
@@ -381,12 +408,12 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
             type="button"
             disabled={!bookmakerLinks}
             onClick={goBet}
-            className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#4ade80]/25 bg-[#4ade80]/[0.07] active:bg-[#4ade80]/15 transition-colors disabled:active:bg-[#4ade80]/[0.07]"
+            className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-ok/25 bg-ok/[0.07] active:bg-ok/15 transition-colors disabled:active:bg-ok/[0.07]"
           >
-            <span className="text-[#4ade80] text-[11px] font-semibold uppercase tracking-wider">
+            <span className="text-ok text-caption font-semibold uppercase tracking-wider">
               {bookTitle ?? t("pred.bookOdds")}
             </span>
-            <span className="ml-auto text-[#4ade80] text-lg font-black tabular-nums">
+            <span className="ml-auto text-ok text-lg font-black tabular-nums">
               {odds(bookPrice)}
             </span>
           </button>
@@ -398,10 +425,10 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
             className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-white/15 bg-white/[0.03]"
             title={t("home.oddsFairHint")}
           >
-            <span className="text-[#8a9ea6] text-[11px] font-semibold uppercase tracking-wider">
+            <span className="text-fg-3 text-caption font-semibold uppercase tracking-wider">
               {t("pred.fairOdds")}
             </span>
-            <span className="ml-auto text-[#bfc8cc] text-lg font-black tabular-nums">{odds(sheetFair)}</span>
+            <span className="ml-auto text-fg-2 text-lg font-black tabular-nums">{odds(sheetFair)}</span>
           </div>
         )}
 
@@ -428,32 +455,32 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
 
         {/* ── ⓘ Réserve sur le chiffre, quand il y en a une ── */}
         {caveat && (
-          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl border border-[#facc15]/25 bg-[#facc15]/[0.07]">
-            <span className="text-[#facc15] text-[11px] leading-none mt-0.5 flex-shrink-0">ⓘ</span>
-            <p className="text-[#c9b87a] text-[11px] leading-relaxed">{t(`ml.caveat.${caveat}`)}</p>
+          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl border border-warn/25 bg-warn/[0.07]">
+            <span className="text-warn text-caption leading-none mt-0.5 flex-shrink-0">ⓘ</span>
+            <p className="text-fg-2 text-caption leading-relaxed">{t(`ml.caveat.${caveat}`)}</p>
           </div>
         )}
 
         {prematch && (
-          <p className="text-[#8a9ea6] text-[11px] px-1">{t("pred.prematchValue")}</p>
+          <p className="text-fg-3 text-caption px-1">{t("pred.prematchValue")}</p>
         )}
 
         {/* ── 📐 Règles — éditeur de facteurs par pari, ou note simple ── */}
         {factors && factors.length > 0 && factorGroup ? (
           <RuleFactorEditor factors={factors} factorGroup={factorGroup} pctScale={pctScale} label={t("pred.rules")} betKey={`${mlProps?.gameId ?? ""}|${label}`} />
         ) : (
-          <div className="bg-[#0d1519] border border-white/[0.07] rounded-2xl overflow-hidden">
+          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
             <div className="flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.05]">
               <FramedLabel text={t("pred.rules")} />
               <div className="flex-1" />
               <span className="text-xl font-black flex-shrink-0" style={{ color: ruleColor }}>{rulePct}%</span>
             </div>
             <div className="px-4 py-3">
-              <div className="w-full bg-[#0A0E0C] rounded-full h-2 mb-2.5 overflow-hidden">
+              <div className="w-full bg-page rounded-full h-2 mb-2.5 overflow-hidden">
                 <div className="h-2 rounded-full transition-all duration-700"
                   style={{ width: `${rulePct}%`, backgroundColor: ruleColor }} />
               </div>
-              <p className="text-[#8a9ea6] text-[11px] leading-relaxed">{localizeRuleNote(ruleNote, lang)}</p>
+              <p className="text-fg-3 text-caption leading-relaxed">{localizeRuleNote(ruleNote, lang)}</p>
             </div>
           </div>
         )}
@@ -472,14 +499,14 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                       setTimeout(() => setCopied(false), 1500);
                     } catch { /* clipboard unavailable */ }
                   }}
-                  className="text-[11px] font-semibold px-2 py-1 rounded-md bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 transition-colors"
+                  className="text-caption font-semibold px-2 py-1 rounded-md bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 transition-colors"
                 >
                   {copied ? t("pred.copied") : t("pred.copy")}
                 </button>
               )}
               <button
                 onClick={() => setLlmOpen((v) => !v)}
-                className="text-[11px] text-purple-300 font-semibold px-2.5 py-1 rounded-lg border border-purple-400/30 hover:bg-purple-500/15"
+                className="text-caption text-purple-300 font-semibold px-2.5 py-1 rounded-lg border border-purple-400/30 hover:bg-purple-500/15"
               >
                 {llmOpen ? "▲" : t("pred.view") + " ▼"}
               </button>
@@ -487,7 +514,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
             {llmOpen && (
               llmAnalysis && !llmFailed
                 ? <AnalysisCard analysis={llmAnalysis} onPickQuestion={(q) => setQuestion(q.slice(0, FOLLOWUP_MAX_CHARS))} />
-                : <p className="text-[#bfc8cc] text-xs leading-relaxed whitespace-pre-line px-4 pb-4">{llmText}</p>
+                : <p className="text-fg-2 text-xs leading-relaxed whitespace-pre-line px-4 pb-4">{llmText}</p>
             )}
             {/* Questions de suivi — voir FOLLOWUP_* en tête de fichier. */}
             {llmOpen && !llmFailed && (
@@ -497,7 +524,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                     <p className="self-end max-w-[85%] bg-purple-500/20 text-purple-100 text-xs leading-relaxed rounded-2xl rounded-br-md px-3 py-2 whitespace-pre-line">
                       {f.q}
                     </p>
-                    <p className={`text-xs leading-relaxed whitespace-pre-line ${f.failed ? "text-amber-300" : "text-[#bfc8cc]"}`}>
+                    <p className={`text-xs leading-relaxed whitespace-pre-line ${f.failed ? "text-warn" : "text-fg-2"}`}>
                       {f.a}
                     </p>
                   </div>
@@ -508,7 +535,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                   onSubmit={(e) => { e.preventDefault(); void askFollowup(); }}
                 >
                   <input
-                    className="flex-1 min-w-0 bg-[#131A12] border border-purple-400/30 rounded-2xl px-3 py-2 text-white text-base outline-none placeholder:text-[#8a9ea6] disabled:opacity-60"
+                    className="flex-1 min-w-0 bg-surface border border-purple-400/30 rounded-2xl px-3 py-2 text-white text-base outline-none placeholder:text-fg-3 disabled:opacity-60"
                     placeholder={t("pred.followupPlaceholder")}
                     value={question}
                     maxLength={FOLLOWUP_MAX_CHARS}
@@ -521,7 +548,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                     type="submit"
                     disabled={asking || !question.trim()}
                     className="tap-44 flex-shrink-0 flex items-center justify-center px-4 py-2 rounded-2xl text-sm font-bold text-white disabled:opacity-50 active:scale-95 transition-transform"
-                    style={{ background: "linear-gradient(135deg,#7c3aed,#a855f7)" }}
+                    style={{ background: "var(--ui-ml)", color: "var(--ui-on-action)" }}
                   >
                     {asking
                       ? <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin inline-block" />
@@ -608,21 +635,20 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                 setLlmLoading(false);
               }
             }}
-            className="w-full py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-transform"
-            style={{ background: llmLoading ? "#1B2419" : "linear-gradient(135deg,#7c3aed,#a855f7)", color: "#fff", border: "1px solid rgba(168,85,247,0.3)" }}
+            // 2026-12-06 : action secondaire, aux couleurs du modèle (token
+            // `ml`) — plus un deuxième bouton « principal » en dégradé.
+            aria-busy={llmLoading || undefined}
+            className="w-full py-3 rounded-xl text-title font-bold flex items-center justify-center gap-2 border border-ml/35 bg-ml/10 text-ml hover:bg-ml/15 active:scale-[0.98] transition-[transform,background-color] disabled:opacity-60"
           >
             {llmLoading
-              ? <><span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin inline-block" /> {t("nhl.analyzing")}</>
+              ? <><span className="w-4 h-4 rounded-full border-2 border-ml/30 border-t-ml animate-spin motion-reduce:animate-none inline-block" aria-hidden /> {t("nhl.analyzing")}</>
               : <>{t("nhl.askLLM")}</>}
           </button>
         )}
 
-        <button
-          onClick={onClose}
-          className="w-full py-3 bg-[#131A12] border border-white/10 rounded-2xl text-[#8a9ea6] text-sm font-medium"
-        >
+        <Button variant="tertiary" fullWidth onClick={onClose}>
           {t("common.close")}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -637,22 +663,26 @@ export function PredictionsRevealBar() {
   const { t } = useI18n();
   // « Tout plier / Tout déplier » (2026-10-13) : un ordre pour toutes les
   // sections de la page — voir `foldAll.tsx`.
+  // 2026-12-06 : titre « Paris » (« Marchés » doublonnait l'onglet
+  // « Équipes / Match ») en `SectionHeader` ; c'est le titre de la colonne
+  // des paris sur ordinateur.
   const { allCollapsed, foldAll } = useFoldAll();
   return (
-    <div className="flex items-center justify-between gap-3 px-1">
-      <span className="text-[#4a6070] text-[11px] font-semibold uppercase tracking-wider">{t("pred.markets")}</span>
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
+    <SectionHeader
+      title={t("pred.betsLabel")}
+      className="mb-0!"
+      actions={<>
+        <Button
+          variant="tertiary"
+          size="sm"
           onClick={() => foldAll(!allCollapsed)}
-          className="flex items-center gap-1 text-[11px] font-semibold text-[#8a9ea6] hover:text-white transition-colors py-1"
+          icon={allCollapsed ? <ChevronsUpDown size={13} aria-hidden /> : <ChevronsDownUp size={13} aria-hidden />}
         >
-          {allCollapsed ? <ChevronsUpDown size={13} /> : <ChevronsDownUp size={13} />}
           {allCollapsed ? t("pred.unfoldAll") : t("pred.foldAll")}
-        </button>
-        <span className="text-[11px] font-semibold" style={{ color: "#a78bfa" }}>ML</span>
-      </div>
-    </div>
+        </Button>
+        <span className="text-caption font-bold text-ml" title={t("pred.mlBadgeHint")}>ML</span>
+      </>}
+    />
   );
 }
 
@@ -773,7 +803,7 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
   const shownPct    = mlMode ? (mlPct ?? rulePct) : rulePct;
   // Tuile sans chiffre : grise, pour qu'elle ne se lise pas comme une prédiction
   // faible (un « — » coloré en rouge dirait quelque chose, et on ne sait rien).
-  const shownColor  = mlMissing ? "#4a5a60" : pctColor(shownPct);
+  const shownColor  = mlMissing ? "var(--ui-fg-3)" : pctColor(shownPct);
   // « <3% » plutôt qu'un plancher qui rendrait tous les petits paris égaux.
   const below       = opt.belowFloor != null && shownPct < opt.belowFloor;
   const shownText   = below ? `<${opt.belowFloor}%` : `${shownPct}%`;
@@ -788,8 +818,8 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
   const liveStyle   = gameLive && fresh && !mlMissing;
   const paleStyle   = gameLive && !liveStyle;
   const pillStyle   = liveStyle
-    ? { background: "rgba(255,255,255,0.10)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.45)" }
-    : { background: shownColor + "22", color: shownColor, border: `1px solid ${shownColor}55` };
+    ? { background: "var(--ui-surface-2)", color: "var(--ui-fg)", border: "1px solid var(--ui-line-strong)" }
+    : { background: `color-mix(in srgb, ${shownColor} 13%, transparent)`, color: shownColor, border: `1px solid color-mix(in srgb, ${shownColor} 33%, transparent)` };
 
   // Cote juste (100 / %) sous la tuile quand le livre ne cote pas : vainqueur
   // et handicap seulement, et seulement avec un vrai chiffre ML.
@@ -813,15 +843,15 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
           // Vert franc et fond teinté : à côté d'une tuile ordinaire bordée de
           // la couleur du pourcentage, un vert pâle ne se lirait pas comme un
           // état mais comme une nuance de plus.
-          ? { minHeight: compact || dense ? 0 : 64, background: "#132116", borderColor: "#4ade80", borderWidth: 2 }
-          : { minHeight: compact || dense ? 0 : 64, background: "#131A12", borderColor: liveStyle ? "rgba(255,255,255,0.30)" : shownColor + "55" }}
+          ? { minHeight: compact || dense ? 0 : 64, background: "color-mix(in srgb, var(--ui-ok) 12%, var(--ui-page))", borderColor: "var(--ui-ok)", borderWidth: 2 }
+          : { minHeight: compact || dense ? 0 : 64, background: "var(--ui-page)", borderColor: liveStyle ? "var(--ui-line-strong)" : `color-mix(in srgb, ${shownColor} 33%, transparent)` }}
       >
         {/* La coche dit CE QUE le vert veut dire. Un liseré seul se devine ;
             une couleur seule ne se voit pas non plus en vision daltonienne. */}
         {inSlip && (
           <span
             aria-hidden
-            className="absolute top-1 right-1.5 text-[#4ade80] text-[10px] font-black leading-none"
+            className="absolute top-1 right-1.5 text-ok text-caption font-black leading-none"
           >
             <Check size={10} strokeWidth={3.5} />
           </span>
@@ -830,10 +860,10 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
             répéter dans chaque case rendrait le tableau illisible. Elle reste
             accessible par `aria-label` et l'infobulle. */}
         {!compact && (
-          <span className={`text-white font-medium text-center leading-tight ${dense ? "text-[9.5px] line-clamp-2" : "text-[11px]"}`}>{shownLabel}</span>
+          <span className={`text-white font-medium text-center leading-tight ${dense ? "text-caption line-clamp-2" : "text-caption"}`}>{shownLabel}</span>
         )}
         <span
-          className={`${compact ? "px-1 text-[11px] sm:text-xs" : dense ? "mt-1 px-1.5 text-[11px]" : "mt-2 px-3 text-xs"} py-0.5 rounded-full font-bold tabular-nums whitespace-nowrap ${paleStyle ? "opacity-40" : ""}`}
+          className={`${compact ? "px-1 text-caption sm:text-xs" : dense ? "mt-1 px-1.5 text-caption" : "mt-2 px-3 text-xs"} py-0.5 rounded-full font-bold tabular-nums whitespace-nowrap ${paleStyle ? "opacity-40" : ""}`}
           data-compact={compact || undefined}
           style={pillStyle}
           title={mlMissing ? t("ml.unavailable") : paleStyle ? t("pred.prematchValue") : undefined}
@@ -846,21 +876,24 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
             qui ferait croire à une donnée manquante alors que c'est l'état
             normal de la quasi-totalité des marchés. */}
         {bookPrice != null ? (
-          <span className={`mt-1 text-[#4ade80] text-[10px] font-bold tabular-nums leading-none ${gameLive ? "opacity-40" : ""}`}>
+          <span className={`mt-1 text-ok text-caption font-bold tabular-nums leading-none ${gameLive ? "opacity-40" : ""}`}>
             {odds(bookPrice)}
           </span>
         ) : showFair && fairOdds(shownPct) != null && (
           /* Vainqueur / handicap sans prix du livre : la cote juste du % ML,
              en gris — jamais confondue avec un prix (demande du user, 2026-10-02). */
           <span
-            className={`mt-1 text-[#8a9ea6] text-[10px] font-semibold tabular-nums leading-none ${paleStyle ? "opacity-40" : ""}`}
+            className={`mt-1 text-fg-3 text-caption font-semibold tabular-nums leading-none ${paleStyle ? "opacity-40" : ""}`}
             title={t("home.oddsFairHint")}
           >
             {odds(fairOdds(shownPct)!)}
           </span>
         )}
       </button>
-      {sheet && (
+      {/* Portail vers <body> (2026-12-06) : la tuile vit dans une `Card` en
+          verre givré, et un `backdrop-filter` devient le bloc conteneur des
+          éléments `fixed` — sans portail, la fiche s'ouvrait DANS la carte. */}
+      {sheet && createPortal(
         <PredictionSheet
           label={opt.label} rulePct={rulePct} ruleNote={opt.ruleNote} optId={opt.id}
           accent={accent} mlProps={opt.mlProps} factors={opt.factors} factorGroup={opt.factorGroup}
@@ -868,7 +901,8 @@ export function BetOption({ opt, accent, compact = false, dense = false }: { opt
           mlPreset={opt.mlPreset !== undefined ? opt.mlPreset : opt.mlExternal ? null : undefined}
           prematch={paleStyle}
           onClose={() => setSheet(false)}
-        />
+        />,
+        document.body,
       )}
     </>
   );
@@ -879,7 +913,6 @@ export function MarketGroup({ group, accent }: { group: MktGroup; accent: string
   const { lang } = useI18n();
   // Pliage mémorisé et soumis au « tout plier » de la page (2026-10-13).
   const [collapsed, toggle] = useSectionFold(`grp.${group.id}`);
-  const open = !collapsed;
   // Ses paris comptent pour le « Top 90% + », même groupe plié.
   useRegisterTopBets(`grp:${group.id}`, group.options);
   const gameLive = useContext(GameLiveCtx);
@@ -890,34 +923,26 @@ export function MarketGroup({ group, accent }: { group: MktGroup; accent: string
   const tables = gameLive
     ? (group.tables ?? []).filter(tb => tb.rows.some(r => r.cells.some(id => id && options.some(o => o.id === id))))
     : group.tables;
+  // 2026-12-06 : en-tête commun `PredSection` (était ▲▼ en texte).
   return (
-    <div className="bg-[#0A0E0C] border border-white/[0.07] rounded-2xl overflow-hidden">
-      <button
-        onClick={toggle}
-        aria-expanded={open}
-        className="w-full flex items-center justify-between px-4 py-3"
-        style={{ borderBottom: open ? "1px solid rgba(255,255,255,0.06)" : "none" }}
-      >
-        <span className="text-[#c0cdd4] text-xs font-semibold uppercase tracking-wider">{marketText(group.title, lang)}</span>
-        <span className="text-[#3a5060] text-xs">{open ? "▲" : "▼"}</span>
-      </button>
-      {open && (tables?.length ? (
-        <div className="p-3 flex flex-col gap-3">
+    <PredSection title={marketText(group.title, lang)} fold={[collapsed, toggle]} padding="sm">
+      {tables?.length ? (
+        <div className="flex flex-col gap-3">
           {tables.map((tb, i) => (
             <MarketTableView key={i} table={tb} options={group.options} accent={accent} />
           ))}
         </div>
       ) : (
         <div
-          className="p-3 grid gap-2"
-          style={{ gridTemplateColumns: `repeat(${group.cols}, 1fr)` }}
+          className="grid gap-2"
+          style={{ gridTemplateColumns: `repeat(${group.cols}, minmax(0, 1fr))` }}
         >
           {options.map(opt => (
             <BetOption key={opt.id} opt={opt} accent={accent} />
           ))}
         </div>
-      ))}
-    </div>
+      )}
+    </PredSection>
   );
 }
 
@@ -945,12 +970,12 @@ function MarketTableView({ table, options, accent }: { table: MktTable; options:
   return (
     <div>
       {table.title && (
-        <p className="text-[#8a9ea6] text-[10px] font-semibold uppercase tracking-wider mb-1.5 px-0.5">{marketText(table.title, lang)}</p>
+        <p className="text-fg-3 text-caption font-semibold uppercase tracking-wider mb-1.5 px-0.5">{marketText(table.title, lang)}</p>
       )}
       <table className="w-full border-collapse text-xs table-fixed">
         <thead>
           {table.columnGroups && (
-            <tr className="text-[#c0cdd4]">
+            <tr className="text-fg-2">
               {hasRowLabels && <th />}
               {table.columnGroups.map((g, i) => (
                 <th key={i} colSpan={g.span} className="font-bold px-1 pt-0.5 text-center border-b border-white/[0.06]">
@@ -959,7 +984,7 @@ function MarketTableView({ table, options, accent }: { table: MktTable; options:
               ))}
             </tr>
           )}
-          <tr className="text-[#8a9ea6]">
+          <tr className="text-fg-3">
             {hasRowLabels && (
               <th className="text-left font-semibold px-1 py-1.5 w-14">{marketText(table.rowHeader ?? "", lang)}</th>
             )}

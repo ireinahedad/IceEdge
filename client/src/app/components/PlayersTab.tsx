@@ -1,60 +1,59 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import { UITeam } from "../hooks/useNHLData";
 import { nhlApiService } from "../services/nhlApiService";
-import { nhlLogoUrl, teamColors } from "../data/teamEmoji";
+import { nhlLogoUrl } from "../data/teamEmoji";
 import { useI18n } from "../i18n";
+import { Card, EmptyState } from "../ui";
 
-export function PlayersTab({ teams, accent }: { teams: UITeam[]; accent: string }) {
-  const navigate = useNavigate();
+/**
+ * Joueurs par équipe (onglet Prédiction › Joueurs) : choisir un club, puis un
+ * joueur de son effectif. La recherche directe d'un joueur, elle, vit dans la
+ * page (`StatsPage`).
+ *
+ * 2026-12-06 (refonte UI) : tokens et `Card` ; chaque joueur est une carte-lien
+ * vers sa prédiction. Les tuiles de club gardent le logo mais plus le fond
+ * dégradé aux couleurs du club (illisible sur les clubs clairs sans voile).
+ */
+export function PlayersTab({ teams }: { teams: UITeam[] }) {
   const { t } = useI18n();
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- forme de l'effectif telle que renvoyée par l'API
   const [teamPlayers, setTeamPlayers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const selectedTeam = teams.find(t => t.id === selectedTeamId);
+  const selectedTeam = teams.find((tm) => tm.id === selectedTeamId);
 
   useEffect(() => {
     if (!selectedTeamId) { setTeamPlayers([]); return; }
     setLoading(true);
     setTeamPlayers([]);
     nhlApiService.getTeamRoster(selectedTeamId.toUpperCase())
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .then((roster: any[]) => setTeamPlayers(roster))
       .catch(() => setTeamPlayers([]))
       .finally(() => setLoading(false));
   }, [selectedTeamId]);
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Team picker */}
+    <div className="flex flex-col gap-5">
+      {/* Choix du club : une bascule par club (`aria-pressed`). */}
       <div className="flex flex-col gap-2">
-        <p className="text-[#8a9ea6] text-xs uppercase tracking-wider font-medium">{t("players.selectTeam")}</p>
-        {/* Picking a team is the first half of picking a player, so these carry
-            the club's colours the same way the team cards do — with a scrim, so
-            the white abbreviation survives the light clubs. Selection is an
-            accent ring plus full opacity; the unselected ones step back to 78%
-            rather than losing their colour, which is what identifies them. */}
+        <h2 className="text-caption font-bold uppercase tracking-wider text-fg-3">{t("players.selectTeam")}</h2>
         <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-          {teams.map(team => {
+          {teams.map((team) => {
             const selected = team.id === selectedTeamId;
-            const { primary, secondary } = teamColors(team.abbr);
             return (
               <button
                 key={team.id}
+                type="button"
                 onClick={() => setSelectedTeamId(selected ? null : team.id)}
                 aria-pressed={selected}
-                className="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl border text-[11px] font-bold transition-all active:scale-95"
-                style={{
-                  background:
-                    `linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.58) 100%),` +
-                    `linear-gradient(140deg, ${primary}, ${secondary})`,
-                  color: "#fff",
-                  borderColor: selected ? accent : "rgba(255,255,255,0.18)",
-                  boxShadow: selected ? `0 0 0 2px ${accent}, 0 6px 14px rgba(0,0,0,0.4)` : "none",
-                  opacity: selected ? 1 : 0.78,
-                }}
+                aria-label={team.name}
+                className={`flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl border text-caption font-bold transition-colors active:scale-95 ${
+                  selected ? "border-action bg-action/15 text-fg" : "border-line bg-surface text-fg-2 hover:bg-surface-2"
+                }`}
               >
-                <img src={team.logo} alt={team.abbr} className="w-6 h-6 object-contain" />
+                <img src={team.logo} alt="" className="w-6 h-6 object-contain" />
                 <span>{team.abbr}</span>
               </button>
             );
@@ -62,48 +61,42 @@ export function PlayersTab({ teams, accent }: { teams: UITeam[]; accent: string 
         </div>
       </div>
 
-      {/* Players list */}
-      {selectedTeam && (
+      {selectedTeam ? (
         <div className="flex flex-col gap-2">
-          <p className="text-[#8a9ea6] text-xs uppercase tracking-wider font-medium">
+          <h2 className="text-caption font-bold uppercase tracking-wider text-fg-3">
             {selectedTeam.name} · {loading ? t("players.loading") : t("players.count", { n: teamPlayers.length })}
-          </p>
+          </h2>
           {loading ? (
-            [1,2,3,4,5].map(i => <div key={i} className="h-16 bg-[#131A12] rounded-2xl animate-pulse" />)
+            [1, 2, 3, 4, 5].map((i) => <div key={i} className="h-16 icy-tile rounded-2xl animate-pulse" />)
           ) : teamPlayers.length === 0 ? (
-            <p className="text-[#8a9ea6] text-sm text-center py-8">{t("players.none", { abbr: selectedTeam.abbr })}</p>
+            <EmptyState message={t("players.none", { abbr: selectedTeam.abbr })} />
           ) : (
-            teamPlayers.map((p: any) => {
-              const id = String(p.id);
-              const name = p.name ?? p.fullName ?? `${p.firstName ?? ''} ${p.lastName ?? ''}`.trim();
-              const logo = nhlLogoUrl(selectedTeam.abbr);
-              const number = p.number ?? p.jerseyNumber ?? p.sweaterNumber ?? 0;
-              return (
-                <button
-                  key={id}
-                  onClick={() => navigate(`/stats/prediction/player/${id}`)}
-                  className="w-full bg-[#131A12]/70 border border-white/20 rounded-2xl p-4 flex items-center gap-3 active:scale-[0.98] transition-transform text-left"
-                >
-                  <img src={logo} alt={selectedTeam.abbr} className="w-11 h-11 object-contain flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{name}</p>
-                    <p className="text-[#8a9ea6] text-xs">{selectedTeam.abbr} · #{number} · {p.position ?? '—'}</p>
-                    <div className="flex items-center gap-3 mt-1">
-                      <span className="text-[#8a9ea6] text-[11px]">G: <span className="text-white">{p.goals ?? 0}</span></span>
-                      <span className="text-[#8a9ea6] text-[11px]">A: <span className="text-white">{p.assists ?? 0}</span></span>
-                      <span className="text-[11px] font-bold" style={{ color: accent }}>PTS: {p.points ?? 0}</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {teamPlayers.map((p) => {
+                const id = String(p.id);
+                const name = p.name ?? p.fullName ?? `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim();
+                const number = p.number ?? p.jerseyNumber ?? p.sweaterNumber ?? 0;
+                return (
+                  <Card key={id} to={`/stats/prediction/player/${id}`} label={t("stats.openPlayer", { name })} padding="sm">
+                    <div className="flex items-center gap-3">
+                      <img src={nhlLogoUrl(selectedTeam.abbr)} alt="" className="w-9 h-9 object-contain shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-fg text-title font-semibold truncate">{name}</p>
+                        <p className="text-fg-3 text-caption">{selectedTeam.abbr} · #{number} · {p.position ?? "—"}</p>
+                      </div>
+                      <div className="text-right shrink-0 tabular-nums">
+                        <p className="text-action text-label font-bold">{p.points ?? 0} {t("players.ptsShort")}</p>
+                        <p className="text-fg-3 text-caption">{p.goals ?? 0} {t("players.goalsShort")} · {p.assists ?? 0} {t("players.assistsShort")}</p>
+                      </div>
                     </div>
-                  </div>
-                  <span className="text-[#8a9ea6] text-base flex-shrink-0">›</span>
-                </button>
-              );
-            })
+                  </Card>
+                );
+              })}
+            </div>
           )}
         </div>
-      )}
-
-      {!selectedTeam && !loading && (
-        <p className="text-[#4a6070] text-sm text-center py-12">{t("players.pickHint")}</p>
+      ) : !loading && (
+        <EmptyState message={t("players.pickHintPlain")} />
       )}
     </div>
   );

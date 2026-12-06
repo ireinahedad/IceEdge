@@ -1,5 +1,6 @@
 // components/league/LeagueHeader.tsx
 
+import { AccountButton } from "../../components/AccountButton";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
 import "../../components/rink-theme.css";
@@ -58,6 +59,9 @@ export function LeagueHeader({
           </div>
           <p className="text-white/50 text-xs">{lang === "fr" ? "Classement et chat" : "Rankings & community"}</p>
         </div>
+        {/* L'avatar du compte : le Profil s'ouvre d'ici depuis que la barre du
+            bas a fusionné Communauté et Profil (2026-12-06). */}
+        <AccountButton />
       </div>
 
       {/* Même commutateur que la page Coupon : la rondelle patine d'un onglet

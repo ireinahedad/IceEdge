@@ -10,7 +10,7 @@
  *   chartsMetrics.ts    modèle de métrique + jeux de métriques joueur
  *   ChartControls.tsx   sélecteur d'adversaire, en-têtes triables, recherche
  *   ChartVisuals.tsx    courbes, barres empilées, camemberts, tables d'équipe
- *   ChartsHome.tsx      accueil de la section (les trois entrées)
+ *   ChartsHome.tsx      accueil de l'onglet Stats (Équipes | Matchs | Joueurs + Comparer)
  *   teamSpace.tsx       navigation à l'intérieur d'un club
  *   TeamCharts · PlayerCharts · GameCharts                  vues unitaires
  *   AllTeamsCharts · AllPlayersCharts · AllGamesCharts      vues ligue
@@ -50,7 +50,8 @@ import { PlayerCharts } from "./charts/PlayerCharts";
 import { TeamCharts } from "./charts/TeamCharts";
 import { TeamSpaceIdentity, TeamSpaceNav, teamSectionPath, toTeamSection, useTeamName } from "./charts/teamSpace";
 import { BG_HEADER, BG_PAGE } from "./charts/chartsTheme";
-import { StatsHubHeader } from "./StatsPage";
+import { PageHeader } from "../ui";
+import { AccountButton } from "../components/AccountButton";
 import "../components/rink-theme.css";
 import "./charts/charts-tables.css";
 
@@ -188,7 +189,10 @@ export function ChartPage() {
       {/* L'accueil de la section (`/stats/chart`) est l'onglet « Statistiques »
           de Stats & prédiction (2026-09-29) : même en-tête que /stats, titre et
           rondelle seulement. Les vues de détail gardent l'en-tête ci-dessous. */}
-      {!type ? <StatsHubHeader active={1} /> : (
+      {/* 2026-12-06 : l'accueil de la section est l'onglet « Stats » de la barre
+          du bas — un vrai titre et l'avatar du compte, plus de commutateur
+          Prédiction / Statistiques (chacun a son onglet). */}
+      {!type ? <PageHeader title={t("chart.title")} actions={<AccountButton />} /> : (
       <div
         className="sticky top-0 z-40"
         style={{

@@ -9,7 +9,9 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | `Button.tsx` | Tous les boutons avec du texte, et les liens qui ont l'air de boutons |
 | `IconButton.tsx` | Boutons ronds qui ne portent qu'une icône |
 | `Card.tsx` | Le bloc de contenu (verre givré), cliquable en entier avec `to` ; `CardAction` pour ses boutons |
-| `SectionHeader.tsx` | En-tête de section (titre, icône, compteur, repli, actions) |
+| `PageHeader.tsx` | En-tête collant d'une page : `h1`, retour (écrans de détail), actions (avatar sur les écrans racines) |
+| `SearchField.tsx` | LE champ de recherche |
+| `SectionHeader.tsx` | En-tête de section (titre, icône, compteur, repli, actions) — titres en majuscules : courts |
 | `SegmentedControl.tsx` | Choisir UNE vue parmi 2 à 4 (« Vainqueur \| Handicap ») |
 | `ChipTabs.tsx` | Rangée défilante de pastilles, une choisie (bande de dates) |
 | `EmptyState.tsx` | « Rien à afficher » (une erreur, c'est `components/ErrorState.tsx`) |

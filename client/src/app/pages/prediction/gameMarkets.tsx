@@ -21,7 +21,7 @@ export interface LiveGameView {
   // l'en-tête s'affiche sans l'attendre (PERF_PLAN.md, P2.2).
   home: { abbr: string; name: string; logo: string; score?: number; winPct: number | null | undefined };
   away: { abbr: string; name: string; logo: string; score?: number; winPct: number | null | undefined };
-  period?: string; time?: string; overUnder: number;
+  period?: string; time?: string;
   /** `scheduled` | `live` | `final` — c'est lui qui dit si le match est en cours, pas `period`. */
   status?: string;
 }

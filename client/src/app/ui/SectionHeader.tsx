@@ -49,7 +49,10 @@ export function SectionHeader({
               onClick={collapsible.onToggle}
               aria-expanded={!collapsible.collapsed}
               title={collapsible.collapsed ? collapsible.showLabel : collapsible.hideLabel}
-              className="min-h-8 flex items-center gap-2 min-w-0 select-none uppercase tracking-wider font-bold"
+              // `max-w-full` (2026-12-06) : un <button> se dimensionne sur son
+              // contenu ; sans plafond, un titre long débordait du h2 et passait
+              // SOUS les `actions` au lieu de se couper (« … »).
+              className="min-h-8 max-w-full flex items-center gap-2 min-w-0 select-none uppercase tracking-wider font-bold"
             >
               <ChevronRight
                 size={14}
