@@ -519,6 +519,9 @@
 }
 
 .jersey-choice {
+  /* Des liens <a> depuis le 2026-12-06 : bloc centré, comme l'ancien <button>. */
+  display: block;
+  text-align: center;
   width: 100%;
   padding: 3px 2px;
   border-radius: 7px;

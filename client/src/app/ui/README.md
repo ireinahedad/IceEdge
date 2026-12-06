@@ -1,0 +1,86 @@
+# ui/ — système de design d'ArakIce
+
+Tout ce qui fixe l'apparence et le comportement des éléments communs vit ici.
+Une page **assemble** ces composants ; elle ne redessine pas un bouton.
+
+| Fichier | Rôle |
+|---|---|
+| `tokens.css` | Couleurs (thème sombre + clair), échelle de texte, anneau de focus |
+| `Button.tsx` | Tous les boutons avec du texte, et les liens qui ont l'air de boutons |
+| `IconButton.tsx` | Boutons ronds qui ne portent qu'une icône |
+| `Card.tsx` | Le bloc de contenu (verre givré), cliquable en entier avec `to` ; `CardAction` pour ses boutons |
+| `SectionHeader.tsx` | En-tête de section (titre, icône, compteur, repli, actions) |
+| `SegmentedControl.tsx` | Choisir UNE vue parmi 2 à 4 (« Vainqueur \| Handicap ») |
+| `ChipTabs.tsx` | Rangée défilante de pastilles, une choisie (bande de dates) |
+| `EmptyState.tsx` | « Rien à afficher » (une erreur, c'est `components/ErrorState.tsx`) |
+| `Spinner.tsx` | Indicateur de chargement |
+| `LEGACY.md` | Ce qui reste à supprimer, et l'état de la migration page par page |
+
+## Boutons : lequel choisir
+
+| Besoin | Composant |
+|---|---|
+| L'action principale de l'écran (une seule visible à la fois) | `<Button variant="primary">` |
+| Une action utile, pas principale | `<Button variant="secondary">` |
+| Annuler, fermer, action discrète | `<Button variant="tertiary">` |
+| Supprimer, quitter, irréversible (toujours avec confirmation) | `<Button variant="destructive">` |
+| « Voir tout », lien dans du texte | `<Button variant="link">` |
+| Icône seule (flèche, +, ✕) | `<IconButton label="…">` |
+| Ajouter / retirer (bascule) | `pressed={true/false}` sur Button ou IconButton |
+
+**Règles**
+1. **Aller sur une page = un lien.** `<Button to="/schedule">`, jamais `onClick={() => navigate(...)}`.
+   Le clic du milieu et « ouvrir dans un onglet » doivent marcher.
+2. **Une action en cours se voit** : `loading` (indicateur + bouton inactif).
+3. **Une action réussie se confirme** : un `toast.success(...)` ou un changement d'état visible (`pressed`).
+4. **Un bouton inutilisable est `disabled`**, jamais un bouton qui ne fait rien.
+5. **Icône seule = `label` obligatoire.**
+6. **Pas de bouton dans une carte cliquable.** Une carte qui mène quelque part porte
+   un lien étiré (`absolute inset-0`) et ses boutons passent au-dessus (`relative z-[2]`).
+
+## Cartes et sélecteurs
+
+| Besoin | Composant |
+|---|---|
+| Un bloc de contenu | `<Card>` (padding `sm` / `md`, `tone="tile"` pour un bloc plus clair) |
+| Une carte qui mène à une page | `<Card to="…" label="Ouvrir …">` — jamais `onClick={navigate}` sur un `div` |
+| Un bouton dans une carte cliquable | l'envelopper dans `<CardAction>` |
+| Changer la vue affichée (2 à 4 choix) | `<SegmentedControl>` |
+| Choisir un élément dans une longue liste horizontale (jours, équipes) | `<ChipTabs>` |
+| Onglets de PAGE (changer d'URL) | `.puck-tabs` (la rondelle, identité de l'app) |
+| Titre de section | `<SectionHeader>` — jamais un `<h2>` stylé à la main |
+| Rien à afficher / erreur | `<EmptyState>` / `components/ErrorState` |
+
+## Couleurs : quel token
+
+| Rôle | Classe | Exemple |
+|---|---|---|
+| Texte principal / secondaire / légende | `text-fg` / `text-fg-2` / `text-fg-3` | titre / description / « 19:00 ET » |
+| Cliquable | `text-action`, `bg-action` | boutons, liens |
+| Modèle ML | `text-ml` | % du modèle |
+| Sélectionné, réussi, dans le coupon | `text-ok` | case choisie |
+| Avertissement / erreur | `text-warn` / `text-danger` | |
+| En direct | `text-live` | pastille LIVE |
+| Offre Pro | `text-pro` | couronne, cadenas |
+| Fond / bloc / bordure | `bg-page` / `bg-surface` / `border-line` | |
+
+Jamais de couleur hexadécimale dans un composant : si un rôle manque, on l'ajoute à `tokens.css`.
+
+## Texte : 6 tailles
+
+`text-caption` 11 px · `text-label` 12 px · `text-body` 13 px · `text-title` 14 px ·
+`text-emphasis` 17 px · `text-display` 30 px. Rien sous 11 px.
+Poids : `font-semibold` pour les valeurs, `font-bold` pour les titres et les boutons.
+
+## Thème clair
+
+`tokens.css` contient un bloc `[data-theme="light"]` aux valeurs **provisoires**.
+Il s'active par `applyTheme()` (`appearance.ts`), qui pose `data-theme` sur `<html>` ;
+tant que `LIGHT_MODE_ENABLED` vaut `false`, c'est toujours `dark`.
+Un composant qui n'utilise que les tokens bascule tout seul.
+
+## Migration
+
+`components/AppButton.tsx` est un adaptateur vers `Button` (même rendu qu'avant).
+Les nouveaux écrans importent `Button` depuis `ui/` ; les anciens migrent page par page.
+État page par page et code à supprimer : `ui/LEGACY.md`.

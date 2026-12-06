@@ -558,5 +558,21 @@
     "colsample_bytree": 0.6,
     "min_child_weight": 10,
     "reg_lambda": 1.0
+  },
+  "2010|2018|2010-02-08|8|6030f17a": {
+    "max_depth": 4,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 5,
+    "reg_lambda": 10.0
+  },
+  "2011|3064|2011-01-18|8|6030f17a": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 10,
+    "reg_lambda": 10.0
   }
 }

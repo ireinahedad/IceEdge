@@ -11,6 +11,7 @@ import { useNHLData } from "../hooks/useNHLData";
 // déclaré « aucun match » pour toute équipe qui ne joue pas ce soir.
 import { useUpcomingGames, type UpcomingGame } from "../pages/prediction/predictionShared";
 import { useI18n } from "../i18n";
+import { toast } from "../toast";
 import type { MarketDefinition } from "../data/betMarkets";
 
 import { X, Search } from "lucide-react";
@@ -191,6 +192,9 @@ export function MarketSelectorSheet({ onClose, preselectedSubject }: Props) {
     addLeg(result.leg);
     setAdded(true);
     setAdding(false);
+    // La feuille se ferme d'elle-même : le toast confirme l'ajout une fois
+    // qu'on ne la voit plus (audit UX de l'accueil, 2026-12-06).
+    toast.success(t("slip.addedToast"));
     setTimeout(onClose, 600);
   }
 

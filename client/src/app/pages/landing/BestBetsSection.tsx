@@ -7,13 +7,14 @@
  */
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { ChevronRight, Star, Check, Plus } from "lucide-react";
+import { Star, Check, Plus } from "lucide-react";
 import { useFoldState } from "../../hooks/useFoldState";
 import { predictionApiService, type ApiBestBet } from "../../services/predictionApiService";
 import type { BetLeg } from "../../types/bet";
 import { useBet } from "../../context/BetContext";
 import { ProLock } from "../../components/ProLock";
 import { useI18n } from "../../i18n";
+import { IconButton, SectionHeader, EmptyState, SegmentedControl } from "../../ui";
 import { nhlLogoUrl } from "../../data/teamEmoji";
 import { BookPricePill } from "../../components/BookPricePill";
 import { minOddsFromPct } from "../../context/BookmakerContext";
@@ -164,19 +165,19 @@ function BestBetRow({ bet, sortSource }: { bet: BestBet; sortSource: SortSource 
     <div className="flex items-center gap-2.5 icy-card rounded-xl px-3 py-2">
       {bet.logo?.startsWith("http")
         ? <img src={bet.logo} alt="" className="w-6 h-6 object-contain flex-shrink-0" />
-        : <span className="w-6 h-6 rounded-full bg-white/5 flex-shrink-0" />}
+        : <span className="w-6 h-6 rounded-full bg-surface flex-shrink-0" />}
 
       <div className="flex-1 min-w-0">
-        <div className="text-white text-[13px] font-semibold leading-tight">{bet.label}</div>
-        <div className="text-[#8a9ea6] text-[11px] truncate mt-0.5">
+        <div className="text-fg text-body font-semibold leading-tight">{bet.label}</div>
+        <div className="text-fg-3 text-caption truncate mt-0.5">
           {bet.context} · {bet.leg.marketLabel}
         </div>
       </div>
 
       <div className="flex flex-col items-end flex-shrink-0 leading-tight">
         <div className="tabular-nums" style={{ color: risk.color }}>
-          <span className="text-[15px] font-bold">{displayPct} %</span>
-          <span className="text-[10px] font-medium ml-1">{t("home.chance")}</span>
+          <span className="text-emphasis font-bold">{displayPct} %</span>
+          <span className="text-caption font-medium ml-1">{t("home.chance")}</span>
         </div>
         {bet.bookPrice != null ? (
           <span className="mt-0.5"><BookPricePill price={bet.bookPrice} ticket={{
@@ -184,22 +185,22 @@ function BestBetRow({ bet, sortSource }: { bet: BestBet; sortSource: SortSource 
             minOdds: minOddsFromPct(displayPct),
           }} /></span>
         ) : odds != null && (
-          <span title={t("home.oddsFairHint")} className="text-[11px] text-[#bfc8cc] tabular-nums">
+          <span title={t("home.oddsFairHint")} className="text-caption text-fg-2 tabular-nums">
             {t("home.odds", { odds: odds.toFixed(2) })}
           </span>
         )}
       </div>
 
-      <button
+      {/* Bascule ajouter / retirer : l'état se voit (vert ✓) et se défait sur
+          place. Le bouton n'avait aucun nom pour un lecteur d'écran. */}
+      <IconButton
+        variant="action"
+        size="sm"
+        pressed={inSlip}
+        label={inSlip ? t("home.bbRemove", { label: bet.label }) : t("home.bbAdd", { label: bet.label })}
+        icon={inSlip ? <Check size={14} strokeWidth={3} /> : <Plus size={14} strokeWidth={3} />}
         onClick={() => inSlip ? removeLeg(bet.id) : addLeg({ ...bet.leg, probability: displayPct })}
-        className={`tap-44 w-7 h-7 rounded-lg border flex items-center justify-center text-sm flex-shrink-0 transition-colors ${
-          inSlip
-            ? "bg-green-500/15 border-green-500/30 text-green-400"
-            : "bg-[#90C9F0]/10 border-[#90C9F0]/30 text-[#90C9F0] active:bg-[#90C9F0]/20"
-        }`}
-      >
-        {inSlip ? <Check size={14} strokeWidth={3} /> : <Plus size={14} strokeWidth={3} />}
-      </button>
+      />
     </div>
   );
 }
@@ -326,27 +327,24 @@ export function BestBetsSection({
   if (locked) {
     return (
       <section className="px-4 mb-6">
-        <div className="flex items-center gap-2 mb-3">
-          <Star size={13} style={{ color: accent }} />
-          <span className="text-white text-sm font-medium">{t("home.bestBets")}</span>
-        </div>
+        <SectionHeader icon={<Star size={14} style={{ color: accent }} aria-hidden />} title={t("home.bestBets")} />
         <ProLock locked title={t("home.bestBets")} description={t("home.bestBetsLockDesc")}>
           <div className="flex flex-col gap-1.5">
             {lockedPreview(t).map(({ label, context, pct }, i) => {
               const risk = riskLabel(pct);
               return (
                 <div key={i} className="flex items-center gap-2.5 icy-card rounded-xl px-3 py-2">
-                  <span className="w-6 h-6 rounded-full bg-white/5 flex-shrink-0" />
+                  <span className="w-6 h-6 rounded-full bg-surface flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <div className="text-white text-[13px] font-semibold leading-tight">{label}</div>
-                    <div className="text-[#8a9ea6] text-[11px] truncate mt-0.5">{context}</div>
+                    <div className="text-fg text-body font-semibold leading-tight">{label}</div>
+                    <div className="text-fg-3 text-caption truncate mt-0.5">{context}</div>
                   </div>
                   <div className="flex flex-col items-end flex-shrink-0 leading-tight">
                     <div className="tabular-nums" style={{ color: risk.color }}>
-                      <span className="text-[15px] font-bold">{pct} %</span>
-                      <span className="text-[10px] font-medium ml-1">{t("home.chance")}</span>
+                      <span className="text-emphasis font-bold">{pct} %</span>
+                      <span className="text-caption font-medium ml-1">{t("home.chance")}</span>
                     </div>
-                    <span className="text-[11px] text-[#bfc8cc] tabular-nums">
+                    <span className="text-caption text-fg-2 tabular-nums">
                       {t("home.odds", { odds: (100 / pct).toFixed(2) })}
                     </span>
                   </div>
@@ -363,50 +361,26 @@ export function BestBetsSection({
 
   return (
     <section className="px-4 mb-6">
-      <div className="flex items-center justify-between mb-3">
-        <button
-          onClick={toggleCollapsed}
-          className="flex items-center gap-2 select-none"
-          aria-expanded={!collapsed}
-          title={collapsed ? t("home.show") : t("home.hide")}
-        >
-          <ChevronRight
-            size={14}
-            className="text-[#8a9ea6] transition-transform"
-            style={{ transform: collapsed ? "rotate(0deg)" : "rotate(90deg)" }}
-          />
-          <Star size={13} style={{ color: accent }} />
-          <span className="text-white text-sm font-medium">{t("home.bestBets")}</span>
-          {!isLoading && <span className="text-[11px] text-[#bfc8cc] icy-tile px-1.5 py-0.5 rounded-full">{t("home.top", { n: sorted.length })}</span>}
-        </button>
-      </div>
+      <SectionHeader
+        icon={<Star size={14} style={{ color: accent }} aria-hidden />}
+        title={t("home.bestBets")}
+        count={isLoading ? null : sorted.length}
+        description={t("home.bbExplainMl")}
+        collapsible={{ collapsed, onToggle: toggleCollapsed, showLabel: t("home.show"), hideLabel: t("home.hide") }}
+      />
 
       {!collapsed && (
         <>
-          <p className="text-[#8a9ea6] text-[11px] mb-2">
-            {t("home.bbExplainMl")}
-          </p>
           {/* Sélecteur exclusif : un onglet actif à la fois. Ses couleurs sont
               celles des % sur les lignes — il sert aussi de légende. */}
-          <div role="tablist" className="flex icy-tile rounded-full p-0.5 gap-0.5 mb-3">
-            {([{ tier: "all" as const, key: "tier.all", color: "#ffffff" }, ...RISK_TIERS]).map(({ tier, key, color }) => {
-              const active = tierFilter === tier;
-              return (
-                <button
-                  key={tier}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTierFilter(tier)}
-                  className="flex-1 px-2 py-1 rounded-full text-[11px] font-semibold transition-all whitespace-nowrap"
-                  style={active
-                    ? { color, backgroundColor: `${color}22` }
-                    : { color: tier === "all" ? "#8a9ea6" : `${color}99` }}
-                >
-                  {t(key)}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            fullWidth
+            className="mb-3"
+            label={t("home.tierLabel")}
+            value={tierFilter}
+            onChange={setTierFilter}
+            options={([{ tier: "all" as const, key: "tier.all", color: undefined as string | undefined }, ...RISK_TIERS]).map(({ tier, key, color }) => ({ value: tier, label: t(key), color }))}
+          />
         </>
       )}
 
@@ -417,15 +391,13 @@ export function BestBetsSection({
       ) : sorted.length === 0 ? (
         // Onglet vide alors que la liste ne l'est pas : le dire, plutôt que
         // « aucun pari dans les 48 h », qui serait faux.
-        <div className="py-8 text-center text-[#bfc8cc] text-xs">
-          {sortSource === "ml" && bets.length > 0 && !mlAvailable ? (
-            <>
-              <p>{t("home.aiUnavailable")}</p>
-            </>
-          ) : activeTier && bets.length > 0
-            ? t("home.noBetsTier", { tier: t(activeTier.key) })
-            : t("home.noBets")}
-        </div>
+        <EmptyState
+          message={sortSource === "ml" && bets.length > 0 && !mlAvailable
+            ? t("home.aiUnavailable")
+            : activeTier && bets.length > 0
+              ? t("home.noBetsTier", { tier: t(activeTier.key) })
+              : t("home.noBets")}
+        />
       ) : (
         <div className="flex flex-col gap-1.5">
           {sorted.map(bet => <BestBetRow key={bet.id} bet={bet} sortSource={sortSource} />)}

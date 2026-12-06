@@ -1,24 +1,27 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Button } from "../ui";
 
 /**
- * Shared CTA button — replaces the many one-off hand-styled buttons that had
- * drifted to different accent colors/radii across pages (cyan, green, purple,
- * light-blue all used inconsistently for similar actions).
+ * @deprecated Utiliser `Button` de `ui/` (voir `ui/README.md`).
  *
- * Fixed palette:
- *   primary   → cyan  #86d1ea  (main call to action: sign in, submit, lock slip)
- *   secondary → green #3bc47a  (positive/confirm: create, save, join)
- *   tertiary  → purple #a78bfa (auxiliary/ML-flavoured actions, badges-as-buttons)
- *   ghost     → transparent, outlined — cancel / low-emphasis actions
+ * Adaptateur (2026-12-06) : AppButton ne dessine plus rien lui-même, il
+ * transmet à `ui/Button`, avec le MÊME rendu qu'avant pour les écrans qui
+ * l'utilisent encore (Login, Pro, coupon, chat, ErrorState…). On les migre
+ * page par page ; ce fichier disparaîtra avec le dernier appelant.
+ *
+ * Correspondance des anciennes variantes :
+ *   primary     → primary
+ *   ghost       → tertiary
+ *   destructive → destructive
+ *   secondary   → vert plein et tertiary → violet plein : couleurs historiques,
+ *                 qui n'existent pas dans le nouveau système. Gardées ici telles
+ *                 quelles, à remplacer lors de la migration de chaque écran.
  */
 type Variant = "primary" | "secondary" | "tertiary" | "ghost" | "destructive";
 
-const VARIANT_STYLE: Record<Variant, { background?: string; color: string; border?: string }> = {
-  primary:     { background: "#86d1ea", color: "#0A0E0C" },
-  secondary:   { background: "#3bc47a", color: "#072E49" },
-  tertiary:    { background: "#a78bfa", color: "#0A0E0C" },
-  ghost:       { color: "#bfc8cc", border: "1px solid rgba(255,255,255,0.15)" },
-  destructive: { color: "#f87171", border: "1px solid rgba(248,113,113,0.3)" },
+const LEGACY_FILL: Partial<Record<Variant, { background: string; color: string }>> = {
+  secondary: { background: "#3bc47a", color: "#072E49" },
+  tertiary:  { background: "#a78bfa", color: "#0A0E0C" },
 };
 
 export function AppButton({
@@ -26,9 +29,9 @@ export function AppButton({
   size = "md",
   fullWidth = false,
   loading = false,
-  disabled,
   children,
   className = "",
+  style,
   ...rest
 }: {
   variant?: Variant;
@@ -37,17 +40,19 @@ export function AppButton({
   loading?: boolean;
   children: ReactNode;
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
-  const style = VARIANT_STYLE[variant];
-  const sizeCls = size === "sm" ? "text-xs px-3 py-1.5" : size === "lg" ? "text-sm px-6 py-3.5" : "text-sm px-4 py-2.5";
-
+  const legacy = LEGACY_FILL[variant];
+  const mapped = variant === "ghost" ? "tertiary" : variant === "destructive" ? "destructive" : "primary";
   return (
-    <button
-      disabled={disabled || loading}
-      className={`rounded-xl font-bold transition-all active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 ${sizeCls} ${fullWidth ? "w-full" : ""} ${className}`}
-      style={{ background: style.background ?? "transparent", color: style.color, border: style.border }}
+    <Button
+      variant={mapped}
+      size={size}
+      fullWidth={fullWidth}
+      loading={loading}
+      className={className}
+      style={legacy ? { ...legacy, ...style } : style}
       {...rest}
     >
-      {loading ? "…" : children}
-    </button>
+      {children}
+    </Button>
   );
 }

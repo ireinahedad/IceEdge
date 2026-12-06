@@ -93,7 +93,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // ── Navigation ──
   "nav.home":    { en: "Home",    fr: "Accueil" },
   "nav.stats":   { en: "Stats",   fr: "Stats" },
-  "nav.slip":    { en: "Slip",    fr: "Pari" },
+  "nav.slip":    { en: "Slip",    fr: "Coupon" },
   "nav.league":  { en: "Community",  fr: "Communauté" },
   "nav.profile": { en: "Profile", fr: "Profil" },
 
@@ -575,7 +575,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── Home / landing ──
   "home.bestBets":       { en: "Best Bets",         fr: "Meilleurs paris" },
-  "home.top":            { en: "Top {n}",           fr: "Top {n}" },
   "home.show":           { en: "Show",              fr: "Afficher" },
   "home.hide":           { en: "Hide",              fr: "Masquer" },
   "home.rules":          { en: "Rules",             fr: "Règles" },
@@ -590,14 +589,11 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "home.chance":         { en: "chance",            fr: "de chance" },
   "home.odds":           { en: "odds {odds}",       fr: "cote {odds}" },
   "home.noBets":         { en: "No bets right now — the list covers games in the next 48 hours", fr: "Aucun pari pour le moment — la liste couvre les matchs des 48 prochaines heures" },
-  "home.prevDay":        { en: "Previous day",      fr: "Journée précédente" },
-  "home.nextDay":        { en: "Next day",          fr: "Journée suivante" },
   "home.liveNow":        { en: "Live Now",          fr: "En direct" },
   "home.live":           { en: "Live",              fr: "En direct" },
   "home.noGames":        { en: "No games scheduled", fr: "Aucun match prévu" },
   "home.upcomingMatches":{ en: "Upcoming Matches",  fr: "Matchs à venir" },
   "home.noMatches":      { en: "No matches scheduled", fr: "Aucun match prévu" },
-  "home.yesterdayGames": { en: "Yesterday's Games", fr: "Matchs d'hier" },
   "home.final":          { en: "Final",             fr: "Terminé" },
   "home.proTopTitle": { en: "Tonight's best bets", fr: "Les meilleurs paris de ce soir" },
   "home.proTopSub":   { en: "The model's top picks and value bets, with Pro.", fr: "Les meilleurs choix du modèle et les paris à valeur, avec Pro." },
@@ -608,9 +604,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "consent.accept":  { en: "Accept", fr: "Accepter" },
   "consent.refuse":  { en: "Refuse", fr: "Refuser" },
   "consent.manage":  { en: "Manage cookies", fr: "Gérer les témoins (cookies)" },
-  "home.tonightGames":   { en: "Tonight's Games",   fr: "Matchs de ce soir" },
-  "home.tomorrowGames":  { en: "Tomorrow's Games",  fr: "Matchs de demain" },
-  "home.gamesOn":        { en: "{date} Games",      fr: "Matchs du {date}" },
   // `home.add` / `home.added` / `home.addToSlip` / `home.addedSlip` retirés le
   // 2026-09-20 avec l'ajout rapide des cartes de l'accueil : on ajoute une
   // sélection depuis « Plus de paris », qui montre ce qu'on choisit.
@@ -1591,9 +1584,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "home.teamPrediction": { en: "Prediction", fr: "Prédiction" },
   "home.teamOptions":  { en: "Open {team}", fr: "Ouvrir {team}" },
   "home.noLiveGames":  { en: "No game in progress", fr: "Aucun match en cours" },
-  "home.predKicker":  { en: "Game, team and player", fr: "Match, équipe et joueur" },
-  "home.predLabel":   { en: "Machine Learning prediction (AI)", fr: "Prédiction Machine Learning (IA)" },
-  "home.predLabelShort": { en: "ML prediction (AI)", fr: "Prédiction ML (IA)" },
   "home.scheduleCta":  { en: "View",           fr: "Voir" },
 
   // ── Home: refonte du 2026-09-27 (carrousel, tableau des matchs, Pro) ──
@@ -1606,6 +1596,21 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "home.plPlus":       { en: "{abbr} +1.5 (doesn't lose by 2+)", fr: "{abbr} +1,5 (ne perd pas par 2 buts ou plus)" },
   "home.pickHint":     { en: "Tap to add to your slip, tap again to remove", fr: "Touchez pour ajouter au coupon, touchez encore pour retirer" },
   "home.homeTeam":     { en: "Home team", fr: "Équipe à domicile" },
+  // Audit UX de l'accueil (2026-12-06).
+  "home.pageTitle":    { en: "ArakIce — NHL games and predictions", fr: "ArakIce — matchs et prédictions NHL" },
+  "home.openGame":     { en: "Open game {matchup}", fr: "Ouvrir le match {matchup}" },
+  "home.addBet":       { en: "Add a bet on {matchup}", fr: "Ajouter un pari sur {matchup}" },
+  "slip.addedToast":   { en: "Added to your slip", fr: "Ajouté au coupon" },
+  "home.bbAdd":        { en: "Add “{label}” to your slip", fr: "Ajouter « {label} » au coupon" },
+  "home.bbRemove":     { en: "Remove “{label}” from your slip", fr: "Retirer « {label} » du coupon" },
+  "home.gamesTitle":   { en: "Games", fr: "Matchs" },
+  "home.dayPicker":    { en: "Game day", fr: "Journée de matchs" },
+  "home.chipYesterday": { en: "Yesterday", fr: "Hier" },
+  "home.chipTonight":  { en: "Tonight", fr: "Ce soir" },
+  "home.chipTomorrow": { en: "Tomorrow", fr: "Demain" },
+  "home.calendarLink": { en: "Schedule", fr: "Calendrier" },
+  "home.marketLabel":  { en: "Market shown", fr: "Marché affiché" },
+  "home.tierLabel":    { en: "Risk level", fr: "Niveau de risque" },
   "home.noRealMoney":  { en: "No real money involved.", fr: "Aucun argent réel en jeu." },
   "home.noRealMoneyHint": { en: "ArakIce is an analytics tool: the bets in your slip are virtual, for fun and the leaderboard.", fr: "ArakIce est un outil d'analyse : les paris de votre coupon sont virtuels, pour le plaisir et le classement." },
   "home.proHeadline":  { en: "Go Pro",         fr: "Passez à Pro" },

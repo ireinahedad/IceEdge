@@ -26,11 +26,12 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { nhlApiService } from "../../services/nhlApiService";
 import { nhlLogoUrl, teamColors } from "../../data/teamEmoji";
 import { useI18n } from "../../i18n";
+import { SectionHeader } from "../../ui";
 import type { NHLTeamInfo } from "../../types/bet";
 
 /** Vitesse du défilement automatique, en pixels par seconde. */
@@ -49,7 +50,6 @@ function TeamTile({
   isOpen: boolean;
   onToggle: () => void;
 }) {
-  const navigate = useNavigate();
   const { t } = useI18n();
   const [fallback, setFallback] = useState(false);
 
@@ -82,26 +82,21 @@ function TeamTile({
       {!fallback && <span className="jersey-abbr">{abbr}</span>}
 
       <div className="jersey-overlay">
-        <button
-          type="button"
+        {/* Des liens : ils mènent à une page (clic du milieu, nouvel onglet). */}
+        <Link
+          to={`/stats/chart/team/${slug}`}
           className="jersey-choice"
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/stats/chart/team/${slug}`);
-          }}
+          onClick={(e) => e.stopPropagation()}
         >
           {t("home.teamStats")}
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          to={`/stats/prediction/team/${slug}`}
           className="jersey-choice"
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/stats/prediction/team/${slug}`);
-          }}
+          onClick={(e) => e.stopPropagation()}
         >
           {t("home.teamPrediction")}
-        </button>
+        </Link>
       </div>
     </div>
   );
@@ -246,9 +241,7 @@ export function TeamCarousel() {
 
   return (
     <section aria-label={t("home.allTeams")}>
-      <h2 className="text-white text-sm font-bold uppercase tracking-wider mb-2">
-        {t("home.allTeams")}
-      </h2>
+      <SectionHeader title={t("home.allTeams")} className="!mb-2" />
       <div
         className="jersey-carousel"
         onMouseEnter={() => { hovering.current = true; }}

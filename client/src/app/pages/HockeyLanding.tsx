@@ -17,9 +17,10 @@
  */
 
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from "react";
-import { useNavigate, useNavigationType } from "react-router";
-import { ChevronLeft, ChevronRight, CalendarDays, Gamepad2, Brain } from "lucide-react";
+import { useNavigationType } from "react-router";
+import { ChevronRight, Gamepad2 } from "lucide-react";
 import { BottomNav } from "../components/BottomNav";
+import { Button, ChipTabs, EmptyState, SectionHeader, SegmentedControl } from "../ui";
 import { ErrorState } from "../components/ErrorState";
 import { nhlApiService } from "../services/nhlApiService";
 import { useSport } from "../context/SportContext";
@@ -32,10 +33,9 @@ import "../components/rink-theme.css";
 import { BestBetsSection } from "./landing/BestBetsSection";
 import { BestParlaySection } from "./landing/BestParlaySection";
 import { EvSection } from "./landing/EvSection";
-import { LiveGamesRow, SportSelector, UpcomingGameRow, gameIsoDay } from "./landing/LandingCards";
-import { dayHeading, groupByDay, homeWeek } from "../data/gameDay";
+import { LiveGamesRow, SportSelector, UpcomingGameRow, type HomeMarket } from "./landing/LandingCards";
+import { homeWeek } from "../data/gameDay";
 import { useFoldState } from "../hooks/useFoldState";
-import { TeamCarousel } from "./landing/TeamCarousel";
 import { ProUpsell } from "./landing/ProUpsell";
 import { ProTopCard } from "./landing/ProTopCard";
 import { useVariant } from "../experiments";
@@ -115,7 +115,6 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
 // ─── Main component ────────────────────────────────────────────────────────────
 
 export function HockeyLanding() {
-  const navigate = useNavigate();
   const { theme } = useSport();
   const { t, lang } = useI18n();
   const { isPro } = useSubscription();
@@ -171,7 +170,8 @@ export function HockeyLanding() {
    */
   const [loadError, setLoadError] = useState<unknown>(null);
   const [reloadKey, setReloadKey] = useState(0);
-  const [upcomingLabel, setUpcomingLabel] = useState(() => t("home.tonightGames"));
+  /** Marché affiché sur les cartes (commutateur « Vainqueur | Handicap », 2026-12-06). */
+  const [market, setMarket] = useState<HomeMarket>("winner");
 
   /**
    * Navigation par journée (demande du user, 2026-10-02) : deux flèches au
@@ -290,10 +290,11 @@ export function HockeyLanding() {
         const week = days.map(({ offset, d, dateStr }) => ({
           offset,
           dateStr,
-          label: offset === -1 ? t("home.yesterdayGames")
-            : offset === 0 ? t("home.tonightGames")
-            : offset === 1 ? t("home.tomorrowGames")
-            : t("home.gamesOn", { date: d.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" }) }),
+          // Libellé COURT de la pastille de la bande de dates (2026-12-06).
+          label: offset === -1 ? t("home.chipYesterday")
+            : offset === 0 ? t("home.chipTonight")
+            : offset === 1 ? t("home.chipTomorrow")
+            : d.toLocaleDateString(locale, { weekday: "short", day: "numeric" }),
           // Hier : les matchs terminés (avec leur score) ET ceux pas encore
           // joués (2026-11-20, demande du user) — depuis Bali, la soirée LNH
           // d'« hier » se joue le matin local : ses matchs restent à venir.
@@ -309,11 +310,10 @@ export function HockeyLanding() {
         // jamais sur hier : la veille ne se voit qu'en reculant d'un pas.
         const firstUpcoming = Math.max(0, week.findIndex((w) => w.offset >= 0));
         // Jamais hier à l'arrivée, même si c'était la dernière journée regardée
-        // (2026-11-18) : la veille ne se voit qu'avec la flèche de gauche.
+        // (2026-11-18) : la veille ne se voit qu'en touchant « Hier ».
         const savedIdx = week.findIndex((w) => w.dateStr === savedDay && w.offset >= 0);
         const startIdx = savedIdx >= 0 ? savedIdx : firstUpcoming;
         const scheduled = week[startIdx]?.games ?? [];
-        const label = week[startIdx]?.label ?? t("home.tonightGames");
         // Un match EN DIRECT figure dans les deux listes (`scheduled` garde le
         // statut "live" exprès, pour la liste du soir). Ses deux prédictions
         // (`POST /predict/single` moneyline + total, non cacheables) partaient
@@ -330,7 +330,6 @@ export function HockeyLanding() {
         setDayIdx(startIdx);
         setLiveGames(live.map((g) => displayed.get(g.id)!));
         setUpcomingGames(scheduled.map((g) => displayed.get(g.id)!));
-        setUpcomingLabel(label);
         fillMl([...unique.values()], gen);
       } catch (err) {
         if (cancelled) return;
@@ -352,7 +351,6 @@ export function HockeyLanding() {
     const target = gameDays[idx];
     if (!target || idx === dayIdx) return;
     setDayIdx(idx);
-    setUpcomingLabel(target.label);
     writeSavedDay(target.dateStr);
     const missing = target.games.filter((g) => !displayCache.current.has(g.id));
     for (const g of missing) displayCache.current.set(g.id, toDisplayGameBase(g));
@@ -381,11 +379,14 @@ export function HockeyLanding() {
   // la mesure de référence de l'app. L'accueil était la seule page à courir
   // pleine largeur — sur grand écran elle se lisait comme un autre produit.
   return (
-    <div className="flex flex-col min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full" style={{ background: "#0A0E0C" }}>
+    <div className="flex flex-col min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full bg-page">
+      {/* Le titre de la page, pour les lecteurs d'écran et les moteurs de
+          recherche : à l'écran, c'est le logo qui le dit. */}
+      <h1 className="sr-only">{t("home.pageTitle")}</h1>
       {/* Header — the only top padding is env(safe-area-inset-top), which is 0
           in a browser and only grows on a notched device. */}
-      <div ref={headerRef} className="sticky top-0 z-40"
-        style={{ background: "rgba(10,14,12,0.88)", backdropFilter: "blur(16px)", paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <div ref={headerRef} className="sticky top-0 z-40 bg-page/90"
+        style={{ backdropFilter: "blur(16px)", paddingTop: "env(safe-area-inset-top, 0px)" }}>
         <div
           className="px-4"
           style={{
@@ -399,60 +400,74 @@ export function HockeyLanding() {
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        {/* The page is laid out as a rink: boards above, then the sheet, cut by
-            a blue line, centre ice (red line + faceoff circle), a second blue
-            line, and boards again at the foot. Everything that was already on
-            the home page still lives inside the sheet. */}
+        {/* Accueil minimaliste (2026-12-06, plan validé par le user) : UN rôle,
+            « qu'est-ce qui se passe ce soir ? ». Dans l'ordre : en direct,
+            matchs du jour choisi, meilleur combiné, Pro, mention légale.
+            Retirés : carrousel des 32 équipes (déjà dans Stats), panneaux
+            Prédiction ML (sa page répète cette liste) et Calendrier (devenu un
+            lien au bout de la bande de dates), lignes bleue / rouge et cercle
+            de mise au jeu. La glace de fond (`rink-ice`) reste. */}
         <div className="rink-ice">
-
-          {/* ── Offensive zone: teams + tonight's slate ────────────────── */}
-          <div className="px-4 py-4 flex flex-col gap-6">
-            {/* All 32 teams — square tiles, arrows + swipe + slow auto-scroll */}
-            <TeamCarousel />
+          <div className="px-4 py-4 flex flex-col gap-8">
 
             {!isPro && features.proUpgrade && proPosition === "B" && <ProTopCard accent={accent} />}
 
-            {/* Upcoming Games */}
+            {/* En direct — en HAUT quand des matchs sont en cours : c'est ce
+                qu'on vient voir pendant un match. Rien quand il n'y en a pas
+                (2026-10-04), ni pendant le chargement ou en cas d'échec : la
+                section des matchs porte déjà l'erreur et « Réessayer ». */}
+            {liveGames.length > 0 && (
+              <section>
+                <SectionHeader
+                  icon={<span className="w-2 h-2 rounded-full bg-live animate-pulse motion-reduce:animate-none" aria-hidden />}
+                  title={t("home.liveNow")}
+                  count={liveGames.length}
+                />
+                <LiveGamesRow games={liveGames} />
+              </section>
+            )}
+
+            {/* Matchs du jour choisi */}
             <section>
-              <div className={`flex items-center justify-between ${gamesCollapsed ? "" : "mb-3"}`}>
-                {/* Repliable comme Meilleurs paris (2026-10-11), état gardé en mémoire. */}
-                <button
-                  type="button"
-                  onClick={toggleGames}
-                  aria-expanded={!gamesCollapsed}
-                  title={gamesCollapsed ? t("home.show") : t("home.hide")}
-                  className="h-8 flex items-center gap-2 select-none min-w-0"
-                >
-                  <ChevronRight
-                    size={14}
-                    className="text-[#8a9ea6] transition-transform shrink-0"
-                    style={{ transform: gamesCollapsed ? "rotate(0deg)" : "rotate(90deg)" }}
+              <SectionHeader
+                title={t("home.gamesTitle")}
+                collapsible={{ collapsed: gamesCollapsed, onToggle: toggleGames, showLabel: t("home.show"), hideLabel: t("home.hide") }}
+                actions={!gamesCollapsed && !loading && !loadError && upcomingGames.length > 0 ? (
+                  <SegmentedControl
+                    label={t("home.marketLabel")}
+                    value={market}
+                    onChange={setMarket}
+                    options={[
+                      { value: "winner", label: t("home.colWinner") },
+                      { value: "spread", label: t("home.colSpread") },
+                    ]}
                   />
-                  <h2 className="text-white text-sm font-bold uppercase tracking-wider truncate">{upcomingLabel}</h2>
-                </button>
-                {/* h-8 : même hauteur que les flèches, sinon le titre grandit de 12 px à
-                    l'arrivée des matchs et pousse la liste (CLS, PSI mobile 2026-10-06). */}
-                {gamesCollapsed ? null : loading ? <div className="h-8 flex items-center"><div className="w-16 h-3 bg-white/5 rounded animate-pulse" /></div> : gameDays.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => goToDay(dayIdx - 1)}
-                      disabled={dayIdx === 0}
-                      aria-label={t("home.prevDay")}
-                      className="tap-44 w-8 h-8 rounded-full border border-white/15 bg-white/[0.06] text-white flex items-center justify-center active:scale-95 transition-transform disabled:opacity-30 disabled:active:scale-100"
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      onClick={() => goToDay(dayIdx + 1)}
-                      disabled={dayIdx >= gameDays.length - 1}
-                      aria-label={t("home.nextDay")}
-                      className="tap-44 w-8 h-8 rounded-full border border-white/15 bg-white/[0.06] text-white flex items-center justify-center active:scale-95 transition-transform disabled:opacity-30 disabled:active:scale-100"
-                    >
-                      <ChevronRight size={16} />
-                    </button>
+                ) : null}
+              />
+              {/* La bande de dates : toutes les journées qui ont des matchs,
+                  la choisie en plein, et le calendrier complet au bout.
+                  Visible section repliée aussi (elle ne plie pas). Hauteur
+                  réservée pendant le chargement : pas de saut de mise en page. */}
+              <div className="mb-3 min-h-9">
+                {loading ? (
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3].map((i) => <div key={i} className="h-9 w-20 rounded-full bg-surface-2 animate-pulse" />)}
                   </div>
+                ) : (
+                  <ChipTabs
+                    label={t("home.dayPicker")}
+                    value={gameDays[dayIdx]?.dateStr ?? ""}
+                    onChange={(dateStr) => goToDay(gameDays.findIndex((d) => d.dateStr === dateStr))}
+                    options={gameDays.map((d) => ({ value: d.dateStr, label: d.label }))}
+                    trailing={
+                      <Button variant="link" size="sm" to="/schedule" iconEnd={<ChevronRight size={14} aria-hidden />}>
+                        {t("home.calendarLink")}
+                      </Button>
+                    }
+                  />
                 )}
               </div>
+
               {gamesCollapsed ? null : loading ? (
                 <div className="flex flex-col gap-2">
                   {[1, 2, 3].map((i) => <div key={i} className="h-20 icy-tile rounded-2xl animate-pulse" />)}
@@ -462,155 +477,59 @@ export function HockeyLanding() {
                    direct compris — d'où l'absence d'un second bouton plus bas. */
                 <ErrorState error={loadError} onRetry={() => setReloadKey((k) => k + 1)} compact />
               ) : upcomingGames.length > 0 ? (
-                /* Un titre par journée au-dessus de ses matchs : la section
-                   peut porter aujourd'hui ET demain, et l'heure seule ne dit
-                   pas de quel soir on parle. */
-                <div className="flex flex-col gap-4">
-                  {groupByDay(upcomingGames, gameIsoDay).map(({ day, items }) => (
-                    <div key={day || "unknown"} className="flex flex-col gap-2">
-                      {day && (
-                        <h3 className="text-[#bfc8cc] text-[11px] font-bold uppercase tracking-wider">
-                          {dayHeading(day, lang)}
-                        </h3>
-                      )}
-                      {items.map((g) => (
-                        <UpcomingGameRow key={g.id} game={g} showOdds={showOdds && !g.final} onOpenSheet={() => openGameSheet(g.id)} />
-                      ))}
-                    </div>
+                /* Deux colonnes sur grand écran (≥ 1024 px) : une seule ligne
+                   de match étirée laissait un grand vide. Pas dès 768 px : les
+                   cartes y deviennent trop étroites (mesuré). Le titre du jour
+                   au-dessus des cartes est parti : la bande de dates le dit. */
+                <div className="grid gap-2 lg:grid-cols-2">
+                  {upcomingGames.map((g) => (
+                    <UpcomingGameRow key={g.id} game={g} market={market} showOdds={showOdds && !g.final} onOpenSheet={() => openGameSheet(g.id)} />
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12">
-                  <p className="text-[#4a6068] text-sm">{t("home.noGames")}</p>
-                </div>
+                <EmptyState
+                  message={t("home.noGames")}
+                  action={<Button variant="secondary" size="sm" to="/schedule">{t("home.calendarLink")}</Button>}
+                />
               )}
             </section>
 
-          </div>
-
-          <div className="rink-line rink-line--blue" aria-hidden />
-
-          {/* ── Centre ice: whoever is playing right now ───────────────── */}
-          {/* The red line and the faceoff circle are decoration behind the
-              cards. 2026-10-04 (demande du user) : sans match en direct, la
-              section n'est plus affichée du tout — plus de cercle vide avec
-              « aucun match en direct ». Même chose pendant le chargement et
-              en cas d'échec : la section du haut porte déjà l'erreur et son
-              bouton « Réessayer ». */}
-          {liveGames.length > 0 && (
-            <section className="relative px-4 py-12">
-              <div className="rink-line rink-line--red absolute inset-x-0 top-1/2 -translate-y-1/2" aria-hidden />
-              <div className="rink-faceoff" aria-hidden />
-
-              <div className="relative z-10">
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <h2 className="text-white text-sm font-bold uppercase tracking-wider">{t("home.liveNow")}</h2>
-                </div>
-                {/* Flèches + glissement au doigt (2026-09-30), comme le
-                    bandeau des équipes — voir `LiveGamesRow`. */}
-                <LiveGamesRow games={liveGames} />
-              </div>
-            </section>
-          )}
-
-          {/* Calendrier — un panneau de bande, pas une tuile givrée : c'est de
-              la navigation, il ne doit pas se lire comme une carte de match de
-              plus. Déplacé SOUS les matchs en direct et resserré dans la
-              gouttière de la page, bouton en bleu pâle (demande du user,
-              2026-09-30) ; il courait avant d'un bord à l'autre, sous les
-              matchs à venir. */}
-          {/* Sans la section « en direct » au-dessus, le calendrier reprend
-              l'espace sous la ligne bleue. */}
-          <div className={`px-4 pb-8 ${liveGames.length > 0 ? "" : "pt-8"}`}>
-            <LazySection minHeight={156}>
-              <div className="flex flex-col gap-3">
-              {/* Prédictions (2026-11-18, demande du user) : même panneau que le
-                  calendrier, juste au-dessus, dans un bleu plus foncé. */}
-              <button
-                onClick={() => navigate("/nhl-predictions")}
-                className="rink-signboard rink-signboard--dark rounded-2xl w-full"
-              >
-                <span className="rink-signboard-icon">
-                  <Brain size={18} />
-                </span>
-                <span className="rink-signboard-text">
-                  <span className="rink-signboard-kicker">{t("home.predKicker")}</span>
-                  {/* Mobile : « ML » ; écran large : « Machine Learning » en entier. */}
-                  <span className="rink-signboard-label">
-                    <span className="sm:hidden">{t("home.predLabelShort")}</span>
-                    <span className="hidden sm:inline">{t("home.predLabel")}</span>
-                  </span>
-                </span>
-                <span className="rink-signboard-cta">
-                  {t("home.scheduleCta")}
-                  <ChevronRight size={13} />
-                </span>
-              </button>
-              <button
-                onClick={() => navigate("/schedule")}
-                className="rink-signboard rounded-2xl w-full"
-              >
-                <span className="rink-signboard-icon">
-                  <CalendarDays size={18} />
-                </span>
-                <span className="rink-signboard-text">
-                  <span className="rink-signboard-kicker">{t("schedule.subtitle")}</span>
-                  <span className="rink-signboard-label">{t("home.schedule")}</span>
-                </span>
-                <span className="rink-signboard-cta">
-                  {t("home.scheduleCta")}
-                  <ChevronRight size={13} />
-                </span>
-              </button>
-              </div>
-            </LazySection>
-          </div>
-
-          <div className="rink-line rink-line--blue" aria-hidden />
-
-          {/* ── Defensive zone: the model's picks ──────────────────────── */}
-          {/* 2026-09-27 : pour un abonné, Meilleurs paris PUIS Value bets. Pour
-              les autres, UN seul gros bloc « Passer à Pro » qui regroupe les
-              deux, au lieu de deux sections floutées l'une sous l'autre. */}
-          <div className="px-4 py-4 flex flex-col gap-6">
-            {/* Best Parlay (2026-10-04) — AU-DESSUS de Meilleurs paris, pour
-                tout le monde : deux combinés gratuits, les autres Pro (le
-                serveur tranche). Repliée, et sans aucune requête tant qu'on
-                ne l'ouvre pas : pas besoin de `LazySection`. Elle porte le
-                `px-4` de `BestBetsSection` et s'aligne donc sur elle ; pour
-                un non-abonné, c'est `ProUpsell` (sans `px-4`) qui suit. */}
-            <div className={isPro ? undefined : "-mx-4"}>
+            {/* Best Parlay (2026-10-04) — pour tout le monde : deux combinés
+                gratuits, les autres Pro (le serveur tranche). Repliée, et sans
+                aucune requête tant qu'on ne l'ouvre pas. Elle porte son propre
+                `px-4`, d'où le `-mx-4`. */}
+            <div className="-mx-4">
               <BestParlaySection accent={accent} date={gameDays[dayIdx]?.dateStr} />
             </div>
+
+            {/* 2026-09-27 : pour un abonné, Meilleurs paris PUIS Value bets.
+                Pour les autres, un rappel Pro compact (2026-12-06) — la carte
+                Pro du haut porte l'appel principal. */}
             {isPro ? (
-              <>
+              <div className="-mx-4 flex flex-col gap-8">
                 <LazySection minHeight={360}>
                   <BestBetsSection accent={accent} isLoading={loading} locked={false} date={gameDays[dayIdx]?.dateStr} />
                 </LazySection>
                 <LazySection minHeight={180}>
                   <EvSection accent={accent} />
                 </LazySection>
-              </>
+              </div>
             ) : (
-              <LazySection minHeight={300}>
-                <ProUpsell accent={accent} />
-              </LazySection>
+              <ProUpsell accent={accent} />
             )}
-          </div>
 
-          {/* Aucun argent réel — tout en bas de la page (2026-09-28). */}
-          <div className="px-4 pb-4 flex justify-center">
-            <p className="flex items-start gap-2 text-[11px] leading-snug text-[#8a9ea6] max-w-[420px]">
-              <Gamepad2 size={14} className="flex-shrink-0 mt-px" style={{ color: "#86d1ea" }} />
-              <span>
-                <span className="font-bold text-[#bfc8cc]">{t("home.noRealMoney")}</span>{" "}
-                {t("home.noRealMoneyHint")}
-              </span>
-            </p>
+            {/* Aucun argent réel — tout en bas de la page (2026-09-28). */}
+            <div className="flex justify-center">
+              <p className="flex items-start gap-2 text-caption text-fg-3 max-w-[420px]">
+                <Gamepad2 size={14} className="flex-shrink-0 mt-px text-action" aria-hidden />
+                <span>
+                  <span className="font-bold text-fg-2">{t("home.noRealMoney")}</span>{" "}
+                  {t("home.noRealMoneyHint")}
+                </span>
+              </p>
+            </div>
           </div>
-
-          </div>
+        </div>
       </div>
 
       {/* Market selector sheet */}

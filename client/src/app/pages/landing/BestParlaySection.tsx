@@ -25,8 +25,9 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation } from "react-router";
 import { ChevronRight, ChevronLeft, Layers, Check, Plus, Lock } from "lucide-react";
+import { Button, SectionHeader, EmptyState } from "../../ui";
 import { useFoldState } from "../../hooks/useFoldState";
 import { useI18n } from "../../i18n";
 import { useBet } from "../../context/BetContext";
@@ -56,12 +57,12 @@ function LegRow({ leg, pct }: { leg: ReturnType<typeof bestBetToLeg>; pct: numbe
     <div className="flex items-start gap-1.5 py-1">
       {leg.subjectLogo?.startsWith("http")
         ? <img src={leg.subjectLogo} alt="" className="w-4 h-4 object-contain flex-shrink-0 mt-px" />
-        : <span className="w-4 h-4 rounded-full bg-white/5 flex-shrink-0 mt-px" />}
+        : <span className="w-4 h-4 rounded-full bg-surface flex-shrink-0 mt-px" />}
       <div className="flex-1 min-w-0">
-        <div className="text-white text-[11px] font-semibold leading-tight line-clamp-2">{leg.selection}</div>
-        <div className="text-[#8a9ea6] text-[10px] truncate">{leg.gameInfo}</div>
+        <div className="text-fg text-caption font-semibold leading-tight line-clamp-2">{leg.selection}</div>
+        <div className="text-fg-3 text-caption truncate">{leg.gameInfo}</div>
       </div>
-      <span className="text-[#bfc8cc] text-[10px] font-semibold tabular-nums flex-shrink-0">{pct} %</span>
+      <span className="text-ml text-caption font-semibold tabular-nums flex-shrink-0">{pct} %</span>
     </div>
   );
 }
@@ -96,33 +97,33 @@ export function ParlayCard({ parlay, accent, width = CARD_W }: {
     <div data-parlay-card className={`${width} flex-shrink-0 icy-card rounded-xl px-2.5 py-2`}>
       <div className="flex items-end justify-between gap-1">
         <div className="tabular-nums leading-none" style={{ color: accent }}>
-          <span className="text-[17px] font-bold">{parlay.probability} %</span>
-          <span className="block text-[10px] font-medium mt-0.5">{t("home.chance")}</span>
+          <span className="text-emphasis font-bold">{parlay.probability} %</span>
+          <span className="block text-caption font-medium mt-0.5">{t("home.chance")}</span>
         </div>
         {parlay.bookPrice != null
           ? <BookPricePill price={parlay.bookPrice} link={false} />
           : <FairOddsPill pct={parlay.probability} title={t("home.oddsFairHint")} />}
       </div>
 
-      <div className="border-t border-white/5 mt-2 pt-0.5">
+      <div className="border-t border-line mt-2 pt-0.5">
         {legs.map(({ leg, pct }) => <LegRow key={leg.id} leg={leg} pct={pct} />)}
         {parlay.assumesIndependence && (
-          <p className="text-[#8a9ea6] text-[9px] leading-snug mt-0.5">{t("parlay.indepNote")}</p>
+          <p className="text-fg-3 text-caption leading-snug mt-0.5">{t("parlay.indepNote")}</p>
         )}
       </div>
 
-      <button
-        type="button"
+      {/* Bascule : l'état « dans le coupon » se voit (vert) et se défait sur place. */}
+      <Button
+        variant="secondary"
+        size="sm"
+        fullWidth
+        pressed={allIn}
+        className="mt-1.5"
+        icon={allIn ? <Check size={12} strokeWidth={3} /> : <Plus size={12} strokeWidth={3} />}
         onClick={toggleSlip}
-        className={`mt-1.5 w-full flex items-center justify-center gap-1 rounded-lg border py-1 text-[10px] font-semibold transition-colors ${
-          allIn
-            ? "bg-green-500/15 border-green-500/30 text-green-400"
-            : "bg-[#90C9F0]/10 border-[#90C9F0]/30 text-[#90C9F0] active:bg-[#90C9F0]/20"
-        }`}
       >
-        {allIn ? <Check size={12} strokeWidth={3} /> : <Plus size={12} strokeWidth={3} />}
         {allIn ? t("parlay.inSlip") : t("parlay.addShort")}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -135,30 +136,31 @@ export function ParlayCard({ parlay, accent, width = CARD_W }: {
  */
 export function LockedCard({ item, width = CARD_W }: { item: ApiLockedParlay; width?: string }) {
   const { t } = useI18n();
-  const navigate = useNavigate();
   const location = useLocation();
   return (
     <div data-parlay-card className={`${width} flex-shrink-0 icy-card rounded-xl px-2.5 py-2`}>
-      <div className="flex items-center gap-1.5 text-white text-[12px] font-bold leading-tight">
-        <Lock size={11} className="text-[#f2c744]" />{t("parlay.proCard")}
+      <div className="flex items-center gap-1.5 text-fg text-label font-bold leading-tight">
+        <Lock size={11} className="text-pro" aria-hidden />{t("parlay.proCard")}
       </div>
       <div className="mt-2 flex flex-col gap-1" aria-hidden style={{ filter: "blur(2px)" }}>
         {Array.from({ length: item.legCount }, (_, i) => (
-          <div key={i} className="h-2.5 rounded bg-white/[0.07]" style={{ width: `${90 - i * 12}%` }} />
+          <div key={i} className="h-2.5 rounded bg-surface-2" style={{ width: `${90 - i * 12}%` }} />
         ))}
       </div>
       {features.proUpgrade ? (
         /* `state.from` : /pro ne peut pas revenir par l'historique (voir ProLock). */
-        <button
-          type="button"
-          onClick={() => navigate("/pro", { state: { from: location.pathname + location.search } })}
-          className="mt-2 w-full rounded-lg py-1 text-[10px] font-bold active:scale-[0.98] transition-transform"
-          style={{ background: "#86d1ea", color: "#0A0E0C" }}
+        <Button
+          variant="primary"
+          size="sm"
+          fullWidth
+          className="mt-2"
+          to="/pro"
+          state={{ from: location.pathname + location.search }}
         >
           {t("pro.unlock")}
-        </button>
+        </Button>
       ) : (
-        <p className="mt-2 text-[10px] text-[#8a9ea6] leading-snug">{t("home.proOnly")}</p>
+        <p className="mt-2 text-caption text-fg-3 leading-snug">{t("home.proOnly")}</p>
       )}
     </div>
   );
@@ -205,7 +207,6 @@ export function BestParlaySection({ accent, date }: {
   date?: string;
 }) {
   const { t } = useI18n();
-  const navigate = useNavigate();
   const location = useLocation();
   const { isPro } = useSubscription();
   // Pliée au départ, puis gardée comme l'utilisateur l'a laissée (2026-10-11).
@@ -238,28 +239,17 @@ export function BestParlaySection({ accent, date }: {
 
   return (
     <section className="px-4">
-      <button
-        type="button"
-        onClick={toggle}
-        aria-expanded={open}
-        title={open ? t("home.hide") : t("home.show")}
-        className={`w-full flex items-center gap-2 select-none ${open ? "mb-3" : ""}`}
-      >
-        <ChevronRight
-          size={14}
-          className="text-[#8a9ea6] transition-transform"
-          style={{ transform: open ? "rotate(90deg)" : "rotate(0deg)" }}
-        />
-        <Layers size={13} style={{ color: accent }} />
-        <span className="text-white text-sm font-medium">{t("parlay.title")}</span>
-        {data && data.parlays.length > 0 && (
-          <span className="text-[11px] text-[#bfc8cc] icy-tile px-1.5 py-0.5 rounded-full">{data.parlays.length}</span>
-        )}
-      </button>
+      {/* En-tête commun (ui/SectionHeader), comme toutes les sections de l'accueil. */}
+      <SectionHeader
+        icon={<Layers size={14} style={{ color: accent }} aria-hidden />}
+        title={t("parlay.title")}
+        count={data && data.parlays.length > 0 ? data.parlays.length : null}
+        description={t("parlay.explain")}
+        collapsible={{ collapsed: !open, onToggle: toggle, showLabel: t("home.show"), hideLabel: t("home.hide") }}
+      />
 
       {open && (
         <>
-          <p className="text-[#8a9ea6] text-[11px] mb-2">{t("parlay.explain")}</p>
           {error ? (
             <ErrorState
               compact
@@ -271,9 +261,7 @@ export function BestParlaySection({ accent, date }: {
               {[1, 2].map((i) => <div key={i} className={`${CARD_W} h-32 icy-tile rounded-xl animate-pulse`} />)}
             </div>
           ) : data.parlays.length === 0 ? (
-            <div className="py-6 text-center text-[#bfc8cc] text-xs">
-              {data.meta.mlAvailable === false ? t("home.aiUnavailable") : t("parlay.empty")}
-            </div>
+            <EmptyState compact message={data.meta.mlAvailable === false ? t("home.aiUnavailable") : t("parlay.empty")} />
           ) : (
             <ParlayRow count={data.parlays.length}>
               {free.map((p) => <ParlayCard key={p.id} parlay={p} accent={accent} />)}
@@ -287,18 +275,18 @@ export function BestParlaySection({ accent, date }: {
               vers /pro — ou ne voit pas le bouton sur un build sans chemin
               vers Pro (Guideline 3.1.1, même règle que `ProLock`). */}
           {!error && data != null && (isPro || features.proUpgrade) && (
-            <button
-              type="button"
-              onClick={() => isPro
-                ? navigate(`/parlays${date ? `?date=${encodeURIComponent(date)}` : ""}`)
-                : navigate("/pro", { state: { from: location.pathname + location.search } })}
-              className="mt-2 w-full flex items-center justify-center gap-1 rounded-lg border border-white/10 py-2 text-[12px] font-semibold active:bg-white/5"
-              style={{ color: accent }}
+            <Button
+              variant="secondary"
+              size="md"
+              fullWidth
+              className="mt-2"
+              to={isPro ? `/parlays${date ? `?date=${encodeURIComponent(date)}` : ""}` : "/pro"}
+              state={isPro ? undefined : { from: location.pathname + location.search }}
+              icon={!isPro ? <Lock size={12} className="text-pro" aria-hidden /> : undefined}
+              iconEnd={<ChevronRight size={14} aria-hidden />}
             >
-              {!isPro && <Lock size={12} className="text-[#f2c744]" />}
               {t("parlay.more")}
-              <ChevronRight size={14} />
-            </button>
+            </Button>
           )}
         </>
       )}

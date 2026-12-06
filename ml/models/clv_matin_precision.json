@@ -1,6 +1,6 @@
 {
   "question": "ce que les 7 variables d'alignement valent en precision pure",
-  "n_games": 14866,
+  "n_games": 15104,
   "seasons": [
     2014,
     2015,
@@ -18,58 +18,58 @@
   ],
   "ensembles": {
     "tous les matchs": {
-      "n": 14866,
-      "ll_complet": 0.66699,
-      "ll_matin": 0.67003,
-      "ll_marche_cloture": 0.66553,
+      "n": 15104,
+      "ll_complet": 0.66697,
+      "ll_matin": 0.66988,
+      "ll_marche_cloture": 0.6641,
       "matin_moins_complet": {
-        "n": 14866,
-        "delta": 0.003044,
-        "se": 0.000604,
-        "z": 5.04
+        "n": 15104,
+        "delta": 0.00291,
+        "se": 0.000599,
+        "z": 4.86
       }
     },
     "matchs cotes (cloture)": {
-      "n": 13841,
-      "ll_complet": 0.66798,
-      "ll_matin": 0.671,
-      "ll_marche_cloture": 0.66553,
+      "n": 15076,
+      "ll_complet": 0.66696,
+      "ll_matin": 0.66988,
+      "ll_marche_cloture": 0.6641,
       "matin_moins_complet": {
-        "n": 13841,
-        "delta": 0.003021,
-        "se": 0.000605,
-        "z": 4.99
+        "n": 15076,
+        "delta": 0.00292,
+        "se": 0.0006,
+        "z": 4.87
       }
     },
     "DraftKings": {
-      "n": 4016,
-      "ll_complet": 0.66752,
-      "ll_matin": 0.67055,
-      "ll_marche_cloture": 0.66491,
+      "n": 4971,
+      "ll_complet": 0.66436,
+      "ll_matin": 0.66737,
+      "ll_marche_cloture": 0.66098,
       "matin_moins_complet": {
-        "n": 4016,
-        "delta": 0.00303,
-        "se": 0.001122,
+        "n": 4971,
+        "delta": 0.003004,
+        "se": 0.001111,
         "z": 2.7
       }
     },
     "SBRO": {
-      "n": 10848,
-      "ll_complet": 0.66678,
-      "ll_matin": 0.66983,
+      "n": 9851,
+      "ll_complet": 0.66834,
+      "ll_matin": 0.67132,
       "ll_marche_cloture": 0.66578,
       "matin_moins_complet": {
-        "n": 10848,
-        "delta": 0.003051,
-        "se": 0.000716,
-        "z": 4.26
+        "n": 9851,
+        "delta": 0.002973,
+        "se": 0.00072,
+        "z": 4.13
       }
     }
   },
   "desaccord_ouverture": {
-    "n": 9824,
-    "ecart_moyen_absolu_complet": 0.04036,
-    "ecart_moyen_absolu_matin": 0.03798,
-    "correlation_des_deux_p": 0.8948
+    "n": 10104,
+    "ecart_moyen_absolu_complet": 0.04006,
+    "ecart_moyen_absolu_matin": 0.03758,
+    "correlation_des_deux_p": 0.8966
   }
 }

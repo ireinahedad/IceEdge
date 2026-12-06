@@ -1,0 +1,138 @@
+/*
+ * ui/tokens.css — LA source des couleurs, tailles de texte et du focus de l'app.
+ *
+ * Règle : un composant ne contient JAMAIS de couleur en dur (#86d1ea, #bfc8cc…).
+ * Il utilise les classes Tailwind générées plus bas (`text-fg-2`, `bg-action`,
+ * `border-line`, `text-caption`…) ou, en CSS, les variables `--ui-*`.
+ * Changer une couleur ici la change partout, et en sombre comme en clair.
+ *
+ * Importé une seule fois, par `styles/index.css`, après `theme.css`.
+ * Voir `ui/README.md` pour quel composant utiliser dans quel cas.
+ */
+
+/* ─── Thème sombre (défaut) ─────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ui-page: #0A0E0C;                       /* fond de page */
+  --ui-surface: rgb(255 255 255 / 0.04);    /* fond d'un bloc posé sur la page */
+  --ui-surface-2: rgb(255 255 255 / 0.08);  /* bloc dans un bloc, survol */
+  --ui-line: rgb(255 255 255 / 0.10);       /* séparateurs, bordures discrètes */
+  --ui-line-strong: rgb(255 255 255 / 0.18);/* bordures de contrôles */
+
+  /* Texte — trois niveaux, pas plus */
+  --ui-fg: #ffffff;                         /* titres, valeurs */
+  --ui-fg-2: #bfc8cc;                       /* texte courant secondaire */
+  --ui-fg-3: #8a9ea6;                       /* légendes, métadonnées (≥ 4,5:1 sur --ui-page) */
+
+  /* Action — le seul bleu cliquable de l'app */
+  --ui-action: #86d1ea;
+  --ui-on-action: #0A0E0C;                  /* texte posé sur --ui-action */
+
+  /* Rôles */
+  --ui-ml: #c4b5fd;                         /* tout ce qui vient du modèle ML */
+  --ui-ok: #4ade80;                         /* sélectionné, réussi, dans le coupon */
+  --ui-warn: #f2c744;                       /* avertissement, palier moyen */
+  --ui-danger: #f87171;                     /* erreur, action destructive */
+  --ui-live: #ef4444;                       /* match en direct */
+  --ui-pro: #f2c744;                        /* tout ce qui touche à l'offre Pro */
+
+  /* Focus clavier */
+  --ui-focus: #86d1ea;
+}
+
+/* ─── Thème clair ────────────────────────────────────────────────────────
+ * ⚠️ VALEURS PROVISOIRES — les couleurs définitives restent à décider.
+ * Le thème s'active par `data-theme="light"` sur <html>, posé par
+ * `applyTheme()` (appearance.ts) ; tant que LIGHT_MODE_ENABLED vaut false,
+ * il n'est jamais appliqué. Tout composant qui n'utilise que ces tokens
+ * basculera tout seul ; les décors patinoire (rink-theme.css) ont leurs
+ * propres couleurs et devront être revus à part.
+ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ui-page: #f4f7f8;
+  --ui-surface: rgb(10 14 12 / 0.04);
+  --ui-surface-2: rgb(10 14 12 / 0.08);
+  --ui-line: rgb(10 14 12 / 0.10);
+  --ui-line-strong: rgb(10 14 12 / 0.20);
+
+  --ui-fg: #0b1f2a;
+  --ui-fg-2: #3c4f57;
+  --ui-fg-3: #5b6e76;
+
+  --ui-action: #146a8f;
+  --ui-on-action: #ffffff;
+
+  --ui-ml: #6d4fd8;
+  --ui-ok: #15803d;
+  --ui-warn: #a16207;
+  --ui-danger: #c62828;
+  --ui-live: #d32f2f;
+  --ui-pro: #a16207;
+
+  --ui-focus: #146a8f;
+}
+
+/* ─── Classes Tailwind générées à partir des tokens ───────────────────────
+ * `inline` : la classe pointe vers la variable, donc elle suit le thème.
+ * Les modificateurs d'opacité marchent (`bg-action/10`, `border-ok/30`).
+ */
+@theme inline {
+  --color-page: var(--ui-page);
+  --color-surface: var(--ui-surface);
+  --color-surface-2: var(--ui-surface-2);
+  --color-line: var(--ui-line);
+  --color-line-strong: var(--ui-line-strong);
+  --color-fg: var(--ui-fg);
+  --color-fg-2: var(--ui-fg-2);
+  --color-fg-3: var(--ui-fg-3);
+  --color-action: var(--ui-action);
+  --color-on-action: var(--ui-on-action);
+  --color-ml: var(--ui-ml);
+  --color-ok: var(--ui-ok);
+  --color-warn: var(--ui-warn);
+  --color-danger: var(--ui-danger);
+  --color-live: var(--ui-live);
+  --color-pro: var(--ui-pro);
+}
+
+/* ─── Échelle typographique — 6 tailles, plancher 11 px ───────────────────
+ *   text-caption   11 px  métadonnées, légendes, libellés de colonne
+ *   text-label     12 px  boutons, onglets, étiquettes
+ *   text-body      13 px  texte courant d'une carte
+ *   text-title     14 px  titres de section, titres de carte
+ *   text-emphasis  17 px  chiffre clé d'une carte (%)
+ *   text-display   30 px  score en direct
+ * Rien sous 11 px : en dessous, le texte n'est plus lisible sur un téléphone.
+ */
+@theme {
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.25rem;
+  --text-title: 0.875rem;
+  --text-title--line-height: 1.25rem;
+  --text-emphasis: 1.0625rem;
+  --text-emphasis--line-height: 1.375rem;
+  --text-display: 1.875rem;
+  --text-display--line-height: 2.25rem;
+}
+
+/* ─── Focus clavier ────────────────────────────────────────────────────────
+ * Un anneau visible au clavier SEULEMENT (`:focus-visible`), jamais au doigt
+ * ni à la souris. En `@layer base` : une classe `outline-*` posée sur un
+ * composant reste prioritaire (ex. le lien étiré d'une carte qui rentre son
+ * anneau dans la carte).
+ */
+@layer base {
+  :where(a, button, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+}

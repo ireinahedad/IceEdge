@@ -1,109 +1,109 @@
 {
   "question": "un seul jeu d'echantillons et une seule generation pour la section 7",
-  "genere_le": "2026-11-16",
-  "xgboost": "3.2.0",
+  "genere_le": "2026-12-05",
+  "xgboost": "3.3.0",
   "tranche_de_test": {
     "definition": "20 % finaux du jeu de donnees, tries par date ; modeles SERVIS (entraines sur la tranche d'entrainement), aucune coupure de date",
-    "n": 4331,
-    "n_cotes": 4018,
+    "n": 4378,
+    "n_cotes": 4368,
     "periode": [
-      "2023-03-12",
-      "2026-10-17"
+      "2023-04-06",
+      "2026-11-21"
     ],
     "n_ecartes_faute_de_probabilite": 0,
     "modeles": {
       "modele de score (brut)": {
-        "n": 4331,
-        "log_loss": 0.66236,
-        "brier": 0.23516,
+        "n": 4378,
+        "log_loss": 0.66304,
+        "brier": 0.23548,
         "bons_choix_pct": 59.3
       },
       "classifieur (cotes masquees)": {
-        "n": 4331,
-        "log_loss": 0.66557,
-        "brier": 0.23665,
-        "bons_choix_pct": 59.1
+        "n": 4378,
+        "log_loss": 0.66602,
+        "brier": 0.23685,
+        "bons_choix_pct": 59.2
       },
       "ELO seul": {
-        "n": 4331,
-        "log_loss": 0.67031,
-        "brier": 0.23895,
-        "bons_choix_pct": 57.6
+        "n": 4378,
+        "log_loss": 0.67218,
+        "brier": 0.23983,
+        "bons_choix_pct": 57.4
       },
       "probabilite constante": {
-        "n": 4331,
-        "log_loss": 0.68966,
-        "brier": 0.24826,
-        "bons_choix_pct": 54.2
+        "n": 4378,
+        "log_loss": 0.68984,
+        "brier": 0.24835,
+        "bons_choix_pct": 54.1
       },
       "toujours le domicile": {
-        "n": 4331,
+        "n": 4378,
         "log_loss": null,
         "brier": null,
-        "bons_choix_pct": 54.2
+        "bons_choix_pct": 54.1
       }
     },
     "apparies_contre_score": {
       "classifieur (cotes masquees)": {
-        "n": 4331,
-        "delta": -0.003209,
-        "se": 0.001926,
-        "z": -1.67,
+        "n": 4378,
+        "delta": -0.00298,
+        "se": 0.001928,
+        "z": -1.55,
         "n_seasons": 5,
-        "seasons_better": 3,
-        "z_seasons": -1.16
+        "seasons_better": 2,
+        "z_seasons": -0.87
       },
       "ELO seul": {
-        "n": 4331,
-        "delta": -0.007947,
-        "se": 0.001725,
-        "z": -4.61,
+        "n": 4378,
+        "delta": -0.009131,
+        "se": 0.001706,
+        "z": -5.35,
         "n_seasons": 5,
         "seasons_better": 4,
-        "z_seasons": -1.64
+        "z_seasons": -2.27
       },
       "probabilite constante": {
-        "n": 4331,
-        "delta": -0.027291,
-        "se": 0.00304,
-        "z": -8.98,
+        "n": 4378,
+        "delta": -0.026797,
+        "se": 0.00298,
+        "z": -8.99,
         "n_seasons": 5,
         "seasons_better": 5,
-        "z_seasons": -3.12
+        "z_seasons": -1.56
       }
     },
     "marche": {
-      "n": 4018,
-      "log_loss_marche": 0.66492,
-      "log_loss_score_memes_matchs": 0.66483,
-      "log_loss_elo_memes_matchs": 0.67399,
+      "n": 4368,
+      "log_loss_marche": 0.66301,
+      "log_loss_score_memes_matchs": 0.66328,
+      "log_loss_elo_memes_matchs": 0.67236,
       "score_moins_marche": {
-        "n": 4018,
-        "delta": -9.1e-05,
-        "se": 0.001543,
-        "z": -0.06,
-        "n_seasons": 4,
+        "n": 4368,
+        "delta": 0.000268,
+        "se": 0.001467,
+        "z": 0.18,
+        "n_seasons": 5,
         "seasons_better": 2,
-        "z_seasons": -0.04
+        "z_seasons": 0.11
       },
       "elo_moins_marche": {
-        "n": 4018,
-        "delta": 0.009071,
-        "se": 0.001967,
-        "z": 4.61,
-        "n_seasons": 4,
+        "n": 4368,
+        "delta": 0.009349,
+        "se": 0.001884,
+        "z": 4.96,
+        "n_seasons": 5,
         "seasons_better": 0,
-        "z_seasons": 3.18
+        "z_seasons": 4.7
       },
       "par_source": {
-        "oddsapi:draftkings": 4016,
-        "oddsapi:live": 2
+        "oddsapi:draftkings": 4086,
+        "oddsapi:live": 282
       }
     }
   },
   "walk_forward_cotes": {
     "definition": "matchs cotes des saisons predites en walk-forward strict, couche de correction et poids du melange ajustes sur les seules saisons anterieures",
-    "n": 8886,
+    "n": 10121,
     "saisons": [
       2018,
       2019,
@@ -134,7 +134,7 @@
       },
       {
         "saison": 2022,
-        "n": 342
+        "n": 1297
       },
       {
         "saison": 2023,
@@ -150,80 +150,88 @@
       },
       {
         "saison": 2026,
-        "n": 86
+        "n": 366
       }
     ],
     "modeles": {
       "modele brut": {
-        "n": 8886,
-        "log_loss": 0.66542,
-        "brier": 0.23653,
-        "bons_choix_pct": 59.4
+        "n": 10121,
+        "log_loss": 0.66404,
+        "brier": 0.23588,
+        "bons_choix_pct": 59.7
       },
       "chaine servie": {
-        "n": 8886,
-        "log_loss": 0.66286,
-        "brier": 0.23537,
-        "bons_choix_pct": 59.5
+        "n": 10121,
+        "log_loss": 0.66118,
+        "brier": 0.23459,
+        "bons_choix_pct": 59.9
       },
       "marche (cloture devigee)": {
-        "n": 8886,
-        "log_loss": 0.66349,
-        "brier": 0.23559,
-        "bons_choix_pct": 58.8
+        "n": 10121,
+        "log_loss": 0.6616,
+        "brier": 0.2347,
+        "bons_choix_pct": 59.1
       },
       "melange servi + marche": {
-        "n": 8886,
-        "log_loss": 0.66258,
-        "brier": 0.23521,
-        "bons_choix_pct": 59.9
+        "n": 10121,
+        "log_loss": 0.66077,
+        "brier": 0.23436,
+        "bons_choix_pct": 60.2
       }
     },
     "apparies_contre_marche": {
       "modele brut": {
-        "n": 8886,
-        "delta": 0.001927,
-        "se": 0.001046,
-        "z": 1.84,
+        "n": 10121,
+        "delta": 0.00244,
+        "se": 0.000979,
+        "z": 2.49,
         "n_seasons": 9,
-        "seasons_better": 2,
-        "z_seasons": 1.77
+        "seasons_better": 0,
+        "z_seasons": 2.89
       },
       "chaine servie": {
-        "n": 8886,
-        "delta": -0.000631,
-        "se": 0.000879,
-        "z": -0.72,
+        "n": 10121,
+        "delta": -0.000423,
+        "se": 0.000824,
+        "z": -0.51,
         "n_seasons": 9,
         "seasons_better": 5,
-        "z_seasons": -0.37
+        "z_seasons": -0.55
       },
       "melange servi + marche": {
-        "n": 8886,
-        "delta": -0.00091,
-        "se": 0.000591,
-        "z": -1.54,
+        "n": 10121,
+        "delta": -0.000834,
+        "se": 0.000552,
+        "z": -1.51,
         "n_seasons": 9,
         "seasons_better": 6,
-        "z_seasons": -0.71
+        "z_seasons": -1.44
       }
     },
     "par_source": {
       "oddsapi:draftkings": {
-        "n": 4016,
-        "modele brut": 0.66704,
-        "chaine servie": 0.66528,
-        "marche (cloture devigee)": 0.66491,
-        "melange servi + marche": 0.6647,
-        "servi_moins_marche_z": 0.28
+        "n": 4971,
+        "modele brut": 0.6638,
+        "chaine servie": 0.66124,
+        "marche (cloture devigee)": 0.66098,
+        "melange servi + marche": 0.66057,
+        "servi_moins_marche_z": 0.21
+      },
+      "oddsapi:live": {
+        "n": 282,
+        "modele brut": 0.66397,
+        "chaine servie": 0.66349,
+        "marche (cloture devigee)": 0.66034,
+        "melange servi + marche": 0.66108,
+        "servi_moins_marche_z": 0.7
       },
       "sbro": {
         "n": 4868,
-        "modele brut": 0.66405,
-        "chaine servie": 0.66083,
+        "modele brut": 0.6643,
+        "chaine servie": 0.66099,
         "marche (cloture devigee)": 0.66231,
-        "melange servi + marche": 0.66081,
-        "servi_moins_marche_z": -1.26
+        "melange servi + marche": 0.66095,
+        "servi_moins_marche_z": -1.16
       }
     }
   }

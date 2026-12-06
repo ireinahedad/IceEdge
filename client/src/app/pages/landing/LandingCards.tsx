@@ -7,15 +7,12 @@
  */
 
 import { weekdayShort } from "../../data/gameDay";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { IceedgeLogo } from "../../components/brand/IceedgeLogo";
-import { useSport } from "../../context/SportContext";
-import { useBet } from "../../context/BetContext";
-import type { BetLeg } from "../../types/bet";
 import { useI18n } from "../../i18n";
-import { toast } from "../../toast";
+import { Button, Card, CardAction, IconButton } from "../../ui";
 import { BookPricePill, FairOddsPill } from "../../components/BookPricePill";
 import { fetchGameMlSummary, type GameMlSummary } from "../../services/mlSummary";
 import { DisplayGame } from "./landingTypes";
@@ -32,16 +29,16 @@ import { formatRecord, useTeamRecords } from "../charts/teamSpace";
  * conservé pour ne pas toucher au seul appelant sans raison.
  */
 export function SportSelector({ compact = false }: { compact?: boolean }) {
-  const navigate = useNavigate();
   const { t } = useI18n();
   // `compact` (2026-09-27) : l'en-tête se réduit quand on fait défiler
   // l'accueil. La hauteur du bouton suit (44 → 28 px), et le contenu est mis à
   // l'échelle plutôt que redessiné à une autre taille : la transition reste
   // fluide et le logo ne recharge pas une autre variante d'image.
   return (
-    <button
-      onClick={() => navigate("/")}
-      className="w-full flex items-center justify-center select-none"
+    // Un vrai lien (2026-12-06) : convention du logo qui ramène à l'accueil.
+    <Link
+      to="/"
+      className="w-full flex items-center justify-center select-none rounded-xl"
       style={{ height: compact ? 28 : 44, transition: "height 0.25s ease" }}
       aria-label={t("common.homeAria")}
     >
@@ -56,7 +53,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
         {/* ARAKICE logo mark — always returns to the home page */}
         <IceedgeLogo size={44} wordmark={false} />
         <span
-          className="uppercase font-bold text-white leading-none"
+          className="uppercase font-bold text-fg leading-none"
           style={{
             fontFamily: "'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif",
             fontSize: 27,
@@ -66,7 +63,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
           ARAKICE
         </span>
       </span>
-    </button>
+    </Link>
   );
 }
 
@@ -178,98 +175,88 @@ function useGamePct(game: DisplayGame) {
  * graphiques) et Prédiction (page de prédiction du match).
  */
 export function LiveGameCard({ game }: { game: DisplayGame }) {
-  const { theme } = useSport();
-  const accent = theme.accent;
   const { t } = useI18n();
-  const navigate = useNavigate();
   const { homePct, awayPct, showPct } = useGamePct(game);
   const records = useTeamRecords();
-  const go = (e: React.MouseEvent, to: string) => { e.stopPropagation(); navigate(to); };
+  const matchup = `${game.team2.abbr} @ ${game.team1.abbr}`;
 
+  // Carte = un lien étiré vers le match (2026-12-06) : focusable au clavier,
+  // clic du milieu possible. Les deux boutons du bas passent AU-DESSUS du
+  // lien (`relative z-[2]`) — jamais un bouton dans un élément cliquable.
   return (
-    <div
-      data-live-card
-      onClick={() => navigate(`/stats/prediction/game/${game.id}`)}
-      className="w-[280px] icy-card rounded-2xl p-4 flex-shrink-0 cursor-pointer active:scale-[0.99] transition-transform"
-    >
+    <div data-live-card className="w-[280px] flex-shrink-0">
+    <Card to={`/stats/prediction/game/${game.id}`} label={t("home.openGame", { matchup })}>
 
       {/* Header: live badge */}
       <div className="flex items-center justify-between mb-3 gap-2">
-        <span className="text-[11px] text-red-400 font-medium uppercase tracking-wide flex items-center gap-1 flex-shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse inline-block" />{game.period}
+        <span className="text-caption text-live font-semibold uppercase tracking-wide flex items-center gap-1 flex-shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse motion-reduce:animate-none inline-block" aria-hidden />{game.period}
         </span>
       </div>
 
       {/* Teams + score */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex flex-col items-center gap-1">
-          <img src={game.team1.logo} alt={game.team1.abbr} className="w-8 h-8 object-contain" />
-          <span className="text-white text-xs font-bold">{game.team1.abbr}</span>
-          <span className="text-[#8a9ea6] text-[11px] tabular-nums" title={t("chart.recordLegend")}>{formatRecord(records, game.team1.abbr)}</span>
+          <img src={game.team1.logo} alt="" className="w-8 h-8 object-contain" />
+          <span className="text-fg text-label font-bold">{game.team1.abbr}</span>
+          <span className="text-fg-3 text-caption tabular-nums" title={t("chart.recordLegend")}>{formatRecord(records, game.team1.abbr)}</span>
         </div>
-        <div className="flex items-center gap-2.5">
-          <span className="text-white text-3xl font-bold tabular-nums">{game.team1.score}</span>
-          <span className="text-[#bfc8cc] text-lg">–</span>
-          <span className="text-white text-3xl font-bold tabular-nums">{game.team2.score}</span>
+        <div className="flex items-center gap-2.5" aria-label={`${game.team1.abbr} ${game.team1.score} – ${game.team2.abbr} ${game.team2.score}`}>
+          <span className="text-fg text-display font-bold tabular-nums">{game.team1.score}</span>
+          <span className="text-fg-2 text-emphasis" aria-hidden>–</span>
+          <span className="text-fg text-display font-bold tabular-nums">{game.team2.score}</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <img src={game.team2.logo} alt={game.team2.abbr} className="w-8 h-8 object-contain" />
-          <span className="text-white text-xs font-bold">{game.team2.abbr}</span>
-          <span className="text-[#8a9ea6] text-[11px] tabular-nums" title={t("chart.recordLegend")}>{formatRecord(records, game.team2.abbr)}</span>
+          <img src={game.team2.logo} alt="" className="w-8 h-8 object-contain" />
+          <span className="text-fg text-label font-bold">{game.team2.abbr}</span>
+          <span className="text-fg-3 text-caption tabular-nums" title={t("chart.recordLegend")}>{formatRecord(records, game.team2.abbr)}</span>
         </div>
       </div>
 
       {/* Model probability bar */}
       {showPct && <div className="flex items-center gap-2 mb-2">
-        <span className="text-[11px] font-bold w-7 flex-shrink-0" style={{ color: accent }}>{pctLabel(homePct)}</span>
-        <div className="flex-1 bg-[#0A0E0C] rounded-full h-1 overflow-hidden flex">
-          <div className="h-full rounded-l-full transition-all duration-500" style={{ width: `${homePct ?? 0}%`, backgroundColor: accent }} />
-          <div className="h-full bg-[#1B2419] flex-1" />
+        <span className="text-caption font-bold w-7 flex-shrink-0 text-action">{pctLabel(homePct)}</span>
+        <div className="flex-1 bg-page rounded-full h-1 overflow-hidden flex">
+          <div className="h-full rounded-l-full transition-all duration-500 bg-action" style={{ width: `${homePct ?? 0}%` }} />
+          <div className="h-full bg-surface-2 flex-1" />
         </div>
-        <span className="text-[#bfc8cc] text-[11px] font-bold w-7 text-right flex-shrink-0">{pctLabel(awayPct)}</span>
+        <span className="text-fg-2 text-caption font-bold w-7 text-right flex-shrink-0">{pctLabel(awayPct)}</span>
       </div>}
 
-      {/* Ligne des vrais prix — seulement quand le livre en propose */}
+      {/* Ligne des vrais prix — seulement quand le livre en propose.
+          Les pastilles ouvrent la fiche du livre : au-dessus du lien. */}
       {game.bookHome && game.bookAway ? (
-        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+        <CardAction className="flex items-center justify-between mt-2 pt-2 border-t border-line">
           {/* Match EN DIRECT : pas de cote minimale, notre % est d'avant-match. */}
           <BookPricePill price={game.bookHome} ticket={{
-            match: `${game.team2.abbr} @ ${game.team1.abbr}`, when: game.period ?? null,
+            match: matchup, when: game.period ?? null,
             market: t("handoff.mktWinner"), selection: t("home.evWinnerShort", { team: game.team1.abbr }),
           }} />
-          <span className="text-[11px] text-[#bfc8cc]">{t("common.moneyline")}</span>
+          <span className="text-caption text-fg-2">{t("common.moneyline")}</span>
           <BookPricePill price={game.bookAway} ticket={{
-            match: `${game.team2.abbr} @ ${game.team1.abbr}`, when: game.period ?? null,
+            match: matchup, when: game.period ?? null,
             market: t("handoff.mktWinner"), selection: t("home.evWinnerShort", { team: game.team2.abbr }),
           }} />
-          
-        </div>
+        </CardAction>
       ) : showPct && homePct != null && awayPct != null ? (
         /* Pas de prix du livre : la cote juste du modèle, en gris (2026-10-02). */
-        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+        <div className="flex items-center justify-between mt-2 pt-2 border-t border-line">
           <FairOddsPill pct={homePct} title={t("home.oddsFairHint")} />
-          <span className="text-[11px] text-[#bfc8cc]">{t("common.moneyline")}</span>
+          <span className="text-caption text-fg-2">{t("common.moneyline")}</span>
           <FairOddsPill pct={awayPct} title={t("home.oddsFairHint")} />
         </div>
       ) : null}
 
-      {/* Statistiques · Prédiction du match (remplacent « Parier », 2026-09-30). */}
-      <div className="grid grid-cols-2 gap-2 mt-2">
-        <button
-          onClick={(e) => go(e, `/stats/chart/game/${game.id}`)}
-          className="tap-44 text-[11px] font-semibold rounded-full px-3 py-1.5 border active:scale-95 transition-transform"
-          style={{ color: accent, borderColor: `${accent}4d`, background: `${accent}1a` }}
-        >
+      {/* Statistiques · Prédiction du match — deux vrais liens. */}
+      <CardAction className="grid grid-cols-2 gap-2 mt-2">
+        <Button variant="secondary" size="sm" to={`/stats/chart/game/${game.id}`}>
           {t("home.teamStats")}
-        </button>
-        <button
-          onClick={(e) => go(e, `/stats/prediction/game/${game.id}`)}
-          className="tap-44 text-[11px] font-semibold rounded-full px-3 py-1.5 border active:scale-95 transition-transform"
-          style={{ color: "#c4b5fd", borderColor: "#c4b5fd4d", background: "#c4b5fd1a" }}
-        >
+        </Button>
+        <Button variant="secondary" size="sm" to={`/stats/prediction/game/${game.id}`}>
           {t("home.teamPrediction")}
-        </button>
-      </div>
+        </Button>
+      </CardAction>
+    </Card>
     </div>
   );
 }
@@ -354,7 +341,7 @@ export function useGameMl(gameId: string, enabled = true): HomeMl | null | undef
 /** Un % du modèle ML (violet, comme partout où l'app montre le ML). */
 function MlPct({ value, loading }: { value: number | null; loading: boolean }) {
   return (
-    <span className="text-[11px] font-bold tabular-nums w-[30px] text-right flex-shrink-0" style={{ color: "#c4b5fd" }}>
+    <span className="text-caption font-bold tabular-nums w-[30px] text-right flex-shrink-0 text-ml">
       {loading ? "…" : value != null ? `${value}%` : "—"}
     </span>
   );
@@ -363,7 +350,7 @@ function MlPct({ value, loading }: { value: number | null; loading: boolean }) {
 // ─── Barre moneyline du modèle (2026-09-29) ──────────────────────────────────
 
 /** Le bleu pâle de l'app (accent), le même que les onglets et les liens. */
-const ML_BAR_BLUE = "#86d1ea";
+const ML_BAR_BLUE = "var(--ui-action)";
 
 /**
  * Le vainqueur prédit, en un trait. Une ligne fine, sans chiffre : seule la
@@ -415,167 +402,46 @@ export function MoneylineBar({ awayPct, loading, awayAbbr, homeAbbr, band = fals
   );
 }
 
-// ─── Sélection au toucher du tableau Handicap / Vainqueur (2026-09-28) ───────
+// ─── Ligne d'un match à venir ─────────────────────────────────────────────────
 
 /**
- * Une case du tableau = UNE sélection, écrite sous la forme EXACTE que pose la
- * page du match (`nhlPredictions.ts`, fonctions `gm` / `gma`) — c'est ce qui
- * permet au règlement (`settlement.service.ts`) et au calcul du coupon
- * (`parlay.ts`) de la reconnaître sans rien leur apprendre :
+ * Le tableau Handicap / Vainqueur est en LECTURE SEULE depuis le 2026-12-06
+ * (décision du user, audit UX de l'accueil, option B).
  *
- *   vainqueur T  → moneyline, sélection T
- *   T −1.5       → puck_line, sujet T, sélection T, ligne −1.5
- *   U +1.5       → puck_line, sujet = l'adversaire T, sélection « no », ligne −1.5
- *                  (le complément exact du −1.5 adverse : pas d'égalité possible
- *                  sur une demi-ligne — même déclaration que la tuile « +x »)
- *
- * Toutes les équipes sont en minuscules, comme `DisplayGame.team*.id`.
+ * Avant, chaque case ajoutait un pari au coupon au toucher (2026-09-28/29),
+ * alors que toucher le reste de la carte ouvrait le match : deux actions
+ * superposées, rien à l'écran ne disait que les cases étaient des boutons, et
+ * un toucher à côté changeait de page. Désormais :
+ *   - toute la carte = un lien vers la page du match (lien étiré) ;
+ *   - ajouter un pari = le bouton « + » explicite, qui ouvre le sélecteur de
+ *     marché déjà préréglé sur ce match (il montre ce qu'on choisit et
+ *     confirme l'ajout).
  */
-interface HomePick {
-  marketType: "moneyline" | "puck_line";
-  /** Équipe sur laquelle porte la jambe CÔTÉ RÈGLEMENT. */
-  subject: string;
-  opponent: string;
-  subjectIsHome: boolean;
-  /** « no » pour un +1.5, sinon l'équipe elle-même. */
-  selectionValue: string;
-  line?: number;
+function Cell({ children }: { children: React.ReactNode }) {
+  return <div className="flex items-center gap-1.5">{children}</div>;
 }
 
-/**
- * La jambe du coupon correspond-elle à cette case, d'où qu'elle vienne ?
- *
- * Comparaison sur le SENS du pari, pas sur l'identifiant : une case prise
- * depuis la page du match, les meilleurs paris ou le sélecteur de marché
- * s'allume aussi en vert ici, et le double toucher la retire. Sans ça, on
- * pouvait poser deux fois le même pari sans le voir.
- *
- * Le sélecteur de marché écrit l'équipe dans `subjectId` et « yes » en
- * sélection, parfois sans ligne (−1.5 par défaut, comme le règlement).
- */
-function legMatchesPick(leg: BetLeg, gameId: string, p: HomePick): boolean {
-  if (leg.gameId !== gameId || leg.marketType !== p.marketType) return false;
-  const sel = String(leg.selectionValue ?? "").trim().toLowerCase();
-  const subj = String(leg.subjectId ?? "").trim().toLowerCase();
-  const teamPicked = sel === p.subject || ((sel === "" || sel === "yes") && subj === p.subject);
-  if (p.marketType === "moneyline") return teamPicked;
-  if ((leg.line ?? -1.5) !== -1.5) return false;
-  if (p.selectionValue === "no") return sel === "no" && subj === p.subject;
-  return teamPicked;
-}
+/** Le marché affiché sur les cartes de l'accueil (commutateur au-dessus de la liste). */
+export type HomeMarket = "winner" | "spread";
 
-/** Heure de mise au jeu prévue atteinte — la même règle que le serveur. */
-function gameStarted(game: DisplayGame): boolean {
-  const ms = game.startTimeUTC ? new Date(game.startTimeUTC).getTime() : NaN;
-  return Number.isFinite(ms) && ms <= Date.now();
-}
-
-/**
- * Une case sélectionnable, en bascule : toucher une case libre l'ajoute au
- * coupon (entourée de vert), toucher une case prise la retire (le vert
- * disparaît). Demande du user du 2026-09-29 ; remplace le double toucher du
- * 2026-09-28, qui obligeait à deux touchers rapprochés pour retirer.
- *
- * Sans probabilité du modèle (en cours ou indisponible), la case ne pose rien :
- * une jambe garde sa probabilité jusqu'au règlement, un chiffre inventé ici
- * lui survivrait. Elle peut encore RETIRER une jambe posée ailleurs.
- *
- * TOUTE la case ajoute, cote comprise : la pastille y est posée en
- * `link={false}` (décision du user, 2026-09-28) — sinon la moitié de la case
- * Vainqueur ouvrait le livre au lieu d'ajouter le pari.
- *
- * Match commencé (2026-11-22, demande du user) : la case ajoute quand même le
- * pari et affiche un message (`slip.liveAdded`). Le serveur refuse toujours le
- * verrouillage (`GAME_STARTED`) ; le Bet Builder le signale jambe par jambe.
- */
-function PickCell({ game, pick, probability, team, label, short, children }: {
-  game: DisplayGame;
-  pick: HomePick;
-  probability: number | null;
-  /** L'équipe AFFICHÉE dans la case (celle du +1.5 n'est pas le sujet). */
-  team: { abbr: string; logo: string };
-  label: string;
-  short: string;
-  children: ReactNode;
-}) {
-  const { t, lang } = useI18n();
-  const { legs, addLeg, removeLeg } = useBet();
-  const matches = legs.filter((l) => legMatchesPick(l, game.id, pick));
-  const selected = matches.length > 0;
-
-  const tap = () => {
-    // Case prise → on la libère, où que la jambe ait été posée.
-    if (selected) { matches.forEach((l) => removeLeg(l.id)); return; }
-    if (probability == null) return;
-    // Match commencé : le pari s'ajoute quand même, avec un message
-    // (demande du user, 2026-11-22 — avant, le toucher était refusé).
-    const started = gameStarted(game);
-    const day = weekdayShort(gameIsoDay(game), lang) || gameDayLabel(game, lang);
-    const leg: BetLeg = {
-      id: `home-${game.id}-${pick.marketType}-${pick.subject}${pick.selectionValue === "no" ? "-no" : ""}`,
-      marketType: pick.marketType,
-      marketLabel: pick.marketType === "moneyline" ? t("common.moneyline") : t("common.puckLine"),
-      // « game » comme la page du match : le sujet est une équipe DU match.
-      subjectType: "game",
-      subjectId: pick.subject,
-      subjectName: team.abbr,
-      subjectLogo: team.logo,
-      selection: label,
-      selectionShort: short,
-      probability,
-      line: pick.line,
-      gameInfo: [`${game.team1.abbr} vs ${game.team2.abbr}`, day, game.time ? `${game.time} ET` : null]
-        .filter(Boolean).join(" · "),
-      addedAt: new Date().toISOString(),
-      gameId: game.id,
-      selectionValue: pick.selectionValue,
-      opponentId: pick.opponent,
-      isHome: pick.subjectIsHome,
-    };
-    addLeg(leg);
-    if (started) toast.info(t("slip.liveAdded"));
-  };
-
-  return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-pressed={selected}
-      aria-label={`${label} — ${t("home.pickHint")}`}
-      title={t("home.pickHint")}
-      onClick={(e) => { e.stopPropagation(); tap(); }}
-      onKeyDown={(e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
-        e.preventDefault(); e.stopPropagation(); tap();
-      }}
-      className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 -mx-1.5 -my-1 cursor-pointer select-none transition-colors"
-      style={{
-        // Bordure toujours présente (transparente) : la case ne bouge pas
-        // d'un pixel quand elle s'allume.
-        border: `1.5px solid ${selected ? "#4ade80" : "transparent"}`,
-        background: selected ? "rgba(74,222,128,0.10)" : undefined,
-        touchAction: "manipulation",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-export function UpcomingGameRow({ game, onOpenSheet, showOdds = true }: {
+export function UpcomingGameRow({ game, onOpenSheet, showOdds = true, market = "winner" }: {
   game: DisplayGame; onOpenSheet: () => void;
   /** `false` : pas de cote (match à plus de 2 jours, décision du user 2026-10-02). */
   showOdds?: boolean;
+  /**
+   * UN marché à la fois (2026-12-06, accueil minimaliste) : 4 chiffres par
+   * carte au lieu de 8. Le commutateur « Vainqueur | Handicap » est au-dessus
+   * de la liste ; la page du match garde tous les marchés.
+   */
+  market?: HomeMarket;
 }) {
-  const { theme } = useSport();
-  const accent = theme.accent;
   const { t, lang } = useI18n();
-  const navigate = useNavigate();
   const ml = useGameMl(game.id);
   const mlLoading = ml === undefined;
   // Le jour de semaine, toujours : le titre de la journée est au-dessus, mais
   // une carte doit se lire seule (capture d'écran, défilement rapide).
   const day = weekdayShort(gameIsoDay(game), lang) || gameDayLabel(game, lang);
+  const matchup = `${game.team2.abbr} @ ${game.team1.abbr}`;
 
   // ── Qui porte le −1.5 ? ──────────────────────────────────────────────────
   // D'abord le livre (c'est la ligne réellement proposée, et sa cote doit
@@ -601,126 +467,120 @@ export function UpcomingGameRow({ game, onOpenSheet, showOdds = true }: {
   const priceHome = spread?.home && spread.home.point === lineHome ? spread.home.price : undefined;
   const priceAway = spread?.away && spread.away.point === lineAway ? spread.away.price : undefined;
 
-  // Chaque case est sélectionnable (`PickCell`) : voir `HomePick` pour la
-  // forme exacte de la jambe posée.
   const teamRow = (
-    side: { id: string; logo: string; abbr: string; score?: number },
-    other: { id: string },
+    side: { logo: string; abbr: string; score?: number },
     isHome: boolean,
     line: number, pl: number | null, plPrice: number | undefined,
     win: number | null, winPrice: number | undefined,
-  ) => {
-    const plPick: HomePick = line < 0
-      ? { marketType: "puck_line", subject: side.id, opponent: other.id, subjectIsHome: isHome, selectionValue: side.id, line: -1.5 }
-      : { marketType: "puck_line", subject: other.id, opponent: side.id, subjectIsHome: !isHome, selectionValue: "no", line: -1.5 };
-    const winPick: HomePick =
-      { marketType: "moneyline", subject: side.id, opponent: other.id, subjectIsHome: isHome, selectionValue: side.id };
-    return (
-      <>
-        <div className="flex items-center gap-1.5 min-w-0">
-          <img src={side.logo} alt={side.abbr} className="w-5 h-5 object-contain flex-shrink-0" />
-          <span className="text-white text-xs font-medium truncate">{side.abbr}</span>
-          {/* Petit « H » : l'équipe à domicile (2026-09-29). */}
-          {isHome && <span className="text-[#8a9ea6] text-[10px] font-bold leading-none flex-shrink-0" title={t("home.homeTeam")}>H</span>}
-          {/* Match terminé (hier) : le score final à côté de l'équipe. */}
-          {game.final && side.score != null && (
-            <span className="text-white text-xs font-bold tabular-nums ml-1 flex-shrink-0">{side.score}</span>
-          )}
-        </div>
-        {/* Handicap */}
-        <PickCell
-          game={game} pick={plPick} probability={pl} team={side}
-          label={line < 0 ? t("bb.puckLine", { abbr: side.abbr }) : t("home.plPlus", { abbr: side.abbr })}
-          short={`${side.abbr} ${line < 0 ? "-1.5" : "+1.5"}`}
-        >
-          <span className="text-[#bfc8cc] text-[11px] font-semibold tabular-nums w-[26px] flex-shrink-0">
-            {line > 0 ? "+1.5" : "−1.5"}
-          </span>
-          <MlPct value={pl} loading={mlLoading} />
-          {showOdds && (plPrice != null
-            ? <BookPricePill price={plPrice} link={false} />
-            : <FairOddsPill pct={pl} title={t("home.oddsFairHint")} reserve />)}
-        </PickCell>
-        {/* Vainqueur */}
-        <PickCell
-          game={game} pick={winPick} probability={win} team={side}
-          label={t("bb.teamWin", { abbr: side.abbr })}
-          short={`${side.abbr} ML`}
-        >
-          <MlPct value={win} loading={mlLoading} />
-          {showOdds && (winPrice != null
-            ? <BookPricePill price={winPrice} link={false} />
-            : <FairOddsPill pct={win} title={t("home.oddsFairHint")} reserve />)}
-        </PickCell>
-      </>
-    );
-  };
+  ) => (
+    <>
+      {/* `shrink-0` + pas d'ellipse : une abréviation fait 3 lettres, elle ne
+          doit jamais être coupée (à 390 px elle tombait à « M… », puis à rien). */}
+      <div className="flex items-center gap-1.5 shrink-0">
+        {/* Sous 400 px de large, le logo cède sa place : sans lui le tableau
+            passait SOUS la colonne de l'heure (mesuré à 360 et 390 px). */}
+        <img src={side.logo} alt="" className="w-5 h-5 object-contain flex-shrink-0 max-[399px]:hidden" />
+        {/* « @ » devant l'équipe à domicile : la convention des affiches
+            (« MTL @ TOR »), lisible sans infobulle — remplace le « H ». */}
+        <span className="text-fg text-label font-semibold whitespace-nowrap">
+          {isHome && <span className="text-fg-3 font-bold mr-0.5" title={t("home.homeTeam")}>@</span>}
+          {side.abbr}
+        </span>
+        {/* Match terminé (hier) : le score final à côté de l'équipe. */}
+        {game.final && side.score != null && (
+          <span className="text-fg text-label font-bold tabular-nums ml-1 flex-shrink-0">{side.score}</span>
+        )}
+      </div>
+      {/* Handicap */}
+      {market === "spread" && <Cell>
+        <span className="text-fg-2 text-caption font-semibold tabular-nums w-[26px] flex-shrink-0">
+          {line > 0 ? "+1.5" : "−1.5"}
+        </span>
+        <MlPct value={pl} loading={mlLoading} />
+        {showOdds && (plPrice != null
+          ? <BookPricePill price={plPrice} link={false} />
+          : <FairOddsPill pct={pl} title={t("home.oddsFairHint")} reserve />)}
+      </Cell>}
+      {/* Vainqueur */}
+      {market === "winner" && <Cell>
+        <MlPct value={win} loading={mlLoading} />
+        {showOdds && (winPrice != null
+          ? <BookPricePill price={winPrice} link={false} />
+          : <FairOddsPill pct={win} title={t("home.oddsFairHint")} reserve />)}
+      </Cell>}
+    </>
+  );
 
   return (
-    <div
-      onClick={() => navigate(`/stats/prediction/game/${game.id}`)}
-      className="relative icy-card rounded-2xl overflow-hidden cursor-pointer active:scale-[0.99] transition-transform"
+    <Card
+      to={`/stats/prediction/game/${game.id}`}
+      label={t("home.openGame", { matchup })}
+      padding="none"
+      className="overflow-hidden"
     >
       {/* Le vainqueur prédit : bandeau pleine largeur derrière la rangée
           d'en-tête du tableau (demande du user, 2026-09-30), visiteur à
           gauche, domicile à droite — le même ordre que le tableau. */}
       <MoneylineBar band awayPct={winAway} loading={mlLoading} awayAbbr={game.team2.abbr} homeAbbr={game.team1.abbr} />
+
       <div className="relative flex items-stretch gap-3 px-3.5 pb-3.5">
 
-        {/* Colonne date + heure.
+        {/* Colonne date + heure + « + ».
             La date manquait : la section de l'accueil peut porter les matchs
             de demain ou d'après-demain, et « 19:00 » seul ne dit pas lequel. */}
-        <div className="flex flex-col items-center justify-center min-w-[44px] flex-shrink-0 pt-6">
-          {day && <span className="text-[#bfc8cc] text-[11px] whitespace-nowrap">{day}</span>}
+        <div className="flex flex-col items-center justify-center gap-0.5 min-w-[44px] flex-shrink-0 pt-6">
+          {day && <span className="text-fg-2 text-caption whitespace-nowrap">{day}</span>}
           {game.final ? (
-            <span className="text-xs font-bold uppercase" style={{ color: accent }}>{t("home.final")}</span>
+            <span className="text-label font-bold uppercase text-action">{t("home.final")}</span>
           ) : (
             <>
-              <span className="text-xs font-medium" style={{ color: accent }}>{game.time}</span>
-              <span className="text-[#bfc8cc] text-[11px]">{t("common.et")}</span>
+              <span className="text-label font-semibold text-action">{game.time}</span>
+              <span className="text-fg-2 text-caption">{t("common.et")}</span>
+              {/* Ajouter un pari : visible sur tous les écrans (« Plus de
+                  paris » était masqué sur téléphone). Au-dessus du lien. */}
+              <CardAction className="mt-1">
+                <IconButton
+                  label={t("home.addBet", { matchup })}
+                  icon={<Plus size={14} strokeWidth={3} />}
+                  variant="action"
+                  size="sm"
+                  onClick={onOpenSheet}
+                />
+              </CardAction>
             </>
           )}
         </div>
 
-        {/* Équipes + tableau Handicap / Vainqueur (2026-09-27).
-            Remplace les pastilles à côté des équipes et le O/U : deux colonnes
-            collées aux équipes, sans bordure de tableau. Chaque case = le % du
-            modèle ML (violet) + la cote du livre quand il la propose (vert). */}
-        {/* Collé à DROITE, juste avant « Plus de paris » (demande du user,
-            2026-09-28 — il était centré). Sur mobile, où « Plus de paris » est
-            masqué, il va donc jusqu'au bord de la carte. */}
-        <div className="flex-1 min-w-0 flex justify-end">
+        {/* Équipes + tableau Handicap / Vainqueur (2026-09-27), collé à droite.
+            Chaque case = le % du modèle ML (violet) + la cote du livre quand il
+            la propose. Lecture seule : voir le commentaire au-dessus de `Cell`. */}
+        {/* Un seul marché affiché : les équipes à gauche (près de l'heure),
+            les chiffres à droite — plus de vide au milieu de la carte. */}
+        <div className="flex-1 min-w-0">
         <div
-          className="grid items-center gap-x-4 gap-y-2"
-          style={{ gridTemplateColumns: "auto auto auto" }}
+          className="grid w-full items-center gap-x-3 sm:gap-x-4 gap-y-2"
+          style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}
         >
-          {/* Rangée d'en-tête = la hauteur du bandeau (h-5, abaissé le 2026-10-01), libellés foncés
-              pour se lire sur le bleu pâle comme sur le gris. */}
+          {/* Rangée d'en-tête = la hauteur du bandeau (h-5), libellés foncés
+              pour se lire sur le bleu pâle comme sur le gris du bandeau
+              (décor fixe, indépendant du thème). */}
           <span className="h-5" />
-          <span className="h-5 flex items-center text-[#0b1f2a] text-[10px] font-bold">{t("home.colSpread")}</span>
-          <span className="h-5 flex items-center text-[#0b1f2a] text-[10px] font-bold">{t("home.colWinner")}</span>
-          {/* Visiteur TOUJOURS en haut, domicile en bas avec son « H »
-              (demande du user, 2026-09-29) — l'ordre de toute l'app. */}
-          {teamRow(game.team2, game.team1, false, lineAway, plAway, priceAway, winAway, game.bookAway)}
-          {teamRow(game.team1, game.team2, true, lineHome, plHome, priceHome, winHome, game.bookHome)}
+          <span className="h-5 flex items-center text-[#0b1f2a] text-caption font-bold">
+            {market === "spread" ? t("home.colSpread") : t("home.colWinner")}
+          </span>
+          {/* Visiteur TOUJOURS en haut, domicile en bas (demande du user,
+              2026-09-29) — l'ordre de toute l'app. */}
+          {teamRow(game.team2, false, lineAway, plAway, priceAway, winAway, game.bookAway)}
+          {teamRow(game.team1, true, lineHome, plHome, priceHome, winHome, game.bookHome)}
         </div>
         </div>
 
-        {/* Actions column.
-            « Plus de paris » MASQUÉ sous 768 px (décision du user, 2026-09-28) :
-            sur un téléphone, ses 60 px écrasaient la colonne des équipes et
-            les abréviations (MTL, TOR) tombaient à 0 px de large. Toucher la
-            carte ouvre la page du match, qui porte tous les marchés. */}
-        <div className="hidden md:flex flex-col items-end justify-center gap-1.5 flex-shrink-0 max-w-[60px] pt-6">
-          <button
-            onClick={(e) => { e.stopPropagation(); onOpenSheet(); }}
-            className="hidden md:block text-[11px] text-[#bfc8cc] underline underline-offset-2 text-right leading-tight"
-          >
-            {t("home.moreBets")}
-          </button>
+        {/* Repère « ouvre une page » : la convention des listes cliquables. */}
+        {/* Masqué sur téléphone : la place y manque, et toute la carte reste un lien. */}
+        <div className="hidden sm:flex items-center pt-6 flex-shrink-0" aria-hidden>
+          <ChevronRight size={16} className="text-fg-3" />
         </div>
       </div>
-
-    </div>
+    </Card>
   );
 }

@@ -7,6 +7,10 @@ import { primeGet, gamesRangePath } from "./app/services/nhlApiService";
 import { fetchHockeyOdds } from "./app/services/gameOdds";
 import { homeWeek } from "./app/data/gameDay";
 import "./styles/index.css";
+import { applyTheme } from "./app/appearance";
+
+// Thème des tokens `ui/` (data-theme sur <html>) — avant le premier rendu.
+applyTheme();
 
 // Sentry : chargé après le premier rendu (QA P4, LCP) — voir app/sentry.ts.
 startSentry();

@@ -2,7 +2,7 @@
 fetch_data_v4.py
 ================
 Collecte v4 — 3 sources :
-  1. Spine des matchs (scores officiels, SO inclus)  → api.nhle.com/stats/rest/en/game  (1 requête)
+  1. Spine des matchs (scores officiels, SO inclus)  → api-web.nhle.com/v1/schedule (1 requête par semaine)
   2. Stats avancées MoneyPuck (xG, Corsi, gardiens, joueurs) → moneypuck.com (CSV/zips)
   3. Cotes historiques → deux sources, chacune tracée dans la colonne `source` :
        • sportsbookreviewsonline (SBRO)  2007-08 → 2022-23 — archive FIGÉE
@@ -15,6 +15,7 @@ Collecte v4 — 3 sources :
 
 Sorties dans ml/data/ :
     games_spine.csv       # date, home, away, scores (toutes saisons)
+    games_spine_playoffs.csv  # idem pour les séries + ronde, n° de match, état de série
     mp_team_games.csv     # stats équipe par match par situation (MoneyPuck)
     mp_goalie_games.csv   # stats gardien par match (situation 'all')
     mp_skater_games.csv   # stats patineur par match (colonnes minimales)
@@ -25,6 +26,7 @@ Usage :
     python fetch_data_v4.py                # tout
     python fetch_data_v4.py --skip-skaters # sans les patineurs (plus rapide)
     python fetch_data_v4.py --only odds    # une seule source (spine|moneypuck|odds)
+    python fetch_data_v4.py --only rosters # boxscores des séries (après --only spine)
 
 Backfill des cotes (The Odds API, plan 20K = 20 000 crédits/mois remis à zéro
 le 1er) — calendrier et coûts dans ml/REFACTOR_PLAN.md §A1. Une plage par
@@ -114,36 +116,227 @@ def http_get(url: str, retries: int = 3, timeout: int = 120) -> requests.Respons
 # 1. SPINE — tous les matchs + scores officiels (une seule requête)
 # ══════════════════════════════════════════════════════════════════════════════
 
-def fetch_spine() -> None:
-    print("📅 Spine des matchs (api.nhle.com/stats/rest) …")
-    teams = http_get("https://api.nhle.com/stats/rest/en/team").json()["data"]
-    id2abbr = {t["id"]: t["triCode"] for t in teams}
+NHL_WEB = "https://api-web.nhle.com/v1"
+FINAL_STATES = ("OFF", "FINAL")
 
-    games = http_get("https://api.nhle.com/stats/rest/en/game").json()["data"]
-    rows = []
-    for g in games:
-        season = g.get("season")          # ex. 20232024
-        if not season or int(str(season)[:4]) < FIRST_SEASON:
+
+def _season_bounds() -> list[tuple[int, str, str]]:
+    """(année de début, premier jour, dernier jour séries incluses) par saison.
+
+    `api.nhle.com/stats/rest/en/season` répond toujours ; c'est seulement
+    l'endpoint `/game` du même service qui est mort (voir fetch_spine).
+    """
+    r = http_get("https://api.nhle.com/stats/rest/en/season", timeout=60)
+    if r is None:
+        raise RuntimeError("stats/rest/en/season injoignable — squelette non reconstruit")
+    out = []
+    for s in r.json()["data"]:
+        y = int(str(s["id"])[:4])
+        if FIRST_SEASON <= y <= LAST_SEASON:
+            out.append((y, str(s["startDate"])[:10], str(s["endDate"])[:10]))
+    return sorted(out)
+
+
+def fetch_schedule_games(game_types: tuple[int, ...] = (2,)) -> list[dict]:
+    """Tous les matchs TERMINÉS des types demandés, via le calendrier hebdomadaire.
+
+    Une requête par semaine (~40 par saison) : `/v1/schedule/{date}` rend sept
+    jours et `nextStartDate`. La date retenue est celle du jour du calendrier
+    (date locale de la LNH), la même que l'ancien `gameDate` : la jointure
+    avec MoneyPuck et odds.csv ne bouge pas. Le score est le score officiel,
+    but de fusillade inclus, comme avant.
+
+    Une semaine injoignable LÈVE une erreur : un squelette troué écrit sans
+    bruit fausserait toutes les features décalées qui en dépendent.
+    """
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    rows, seen = [], set()
+    for y, start, end in _season_bounds():
+        d, n0 = start, len(rows)
+        while d and d <= end and d <= today:
+            r = http_get(f"{NHL_WEB}/schedule/{d}", timeout=30)
+            if r is None:
+                raise RuntimeError(f"calendrier LNH injoignable pour la semaine du {d}")
+            js = r.json()
+            for day in js.get("gameWeek", []):
+                for g in day.get("games", []):
+                    if g.get("gameType") not in game_types or g["id"] in seen:
+                        continue
+                    if g.get("gameState") not in FINAL_STATES:
+                        continue
+                    if int(str(g.get("season"))[:4]) != y:
+                        continue
+                    hs, as_ = g["homeTeam"].get("score"), g["awayTeam"].get("score")
+                    if hs is None or as_ is None:
+                        continue
+                    seen.add(g["id"])
+                    rows.append({
+                        "game_id":      g["id"],
+                        "season":       y,
+                        "game_type":    g["gameType"],
+                        "date":         day["date"],
+                        "home_team":    norm_team(g["homeTeam"]["abbrev"]),
+                        "away_team":    norm_team(g["awayTeam"]["abbrev"]),
+                        "home_score":   hs,
+                        "away_score":   as_,
+                        "last_period":  (g.get("gameOutcome") or {}).get("lastPeriodType"),
+                        "neutral_site": bool(g.get("neutralSite")),
+                    })
+            nxt = js.get("nextStartDate")
+            if not nxt or nxt <= d:
+                break
+            d = nxt
+        print(f"   {y}-{str(y + 1)[2:]} : {len(rows) - n0} matchs")
+    return rows
+
+
+def _playoff_series_columns(po: pd.DataFrame) -> pd.DataFrame:
+    """Colonnes de série des matchs de séries, toutes connues AVANT le match.
+
+    Le `game_id` d'un match de séries s'écrit SSSS03RSG : R = ronde (0 pour la
+    ronde de qualification et le tournoi à la ronde de la bulle 2020),
+    S = numéro de série dans la ronde, G = numéro du match dans la série.
+    Les victoires de série sont comptées sur les matchs ANTÉRIEURS seulement.
+    Le tournoi à la ronde (2019-20, ronde 0, séries 0 et 1) n'est pas une
+    série : ses compteurs restent vides, et ses matchs pouvaient finir en
+    fusillade, contrairement à tout le reste des séries.
+    """
+    po = po.sort_values(["date", "game_id"]).reset_index(drop=True)
+    gid = po["game_id"].astype(str)
+    po["round"] = gid.str[-3].astype(int)
+    series = gid.str[-2].astype(int)
+    po["game_number"] = gid.str[-1].astype(int)
+    po["round_robin"] = (po["season"] == 2019) & (po["round"] == 0) & series.isin([0, 1])
+    wins: dict[tuple, dict[str, int]] = {}
+    home_w, away_w = [], []
+    for r, s_, row in zip(po["round"], series, po.itertuples(index=False)):
+        if (row.season == 2019) and r == 0 and s_ in (0, 1):
+            home_w.append(None)
+            away_w.append(None)
             continue
-        if g.get("gameType") != 2:        # saison régulière seulement
-            continue
-        if g.get("gameStateId") not in (6, 7):   # 6/7 = final
-            continue
-        h, a = id2abbr.get(g["homeTeamId"]), id2abbr.get(g["visitingTeamId"])
-        if not h or not a:
-            continue
-        rows.append({
-            "game_id":    g["id"],
-            "season":     int(str(season)[:4]),
-            "date":       str(g["gameDate"])[:10],
-            "home_team":  norm_team(h),
-            "away_team":  norm_team(a),
-            "home_score": g["homeScore"],
-            "away_score": g["visitingScore"],
-        })
-    df = pd.DataFrame(rows).sort_values(["date", "game_id"]).reset_index(drop=True)
-    df.to_csv(f"{DATA_DIR}/games_spine.csv", index=False)
+        w = wins.setdefault((row.season, r, s_), {})
+        home_w.append(w.get(row.home_team, 0))
+        away_w.append(w.get(row.away_team, 0))
+        winner = row.home_team if row.home_score > row.away_score else row.away_team
+        w[winner] = w.get(winner, 0) + 1
+    po["home_series_wins_before"] = pd.array(home_w, dtype="Int64")
+    po["away_series_wins_before"] = pd.array(away_w, dtype="Int64")
+    return po
+
+
+def fetch_spine() -> None:
+    """Squelettes → games_spine.csv (saison régulière, colonnes inchangées)
+    et games_spine_playoffs.csv (séries), dans le même passage.
+
+    Réparé le 2026-12-05 : `api.nhle.com/stats/rest/en/game` répond désormais
+    HTTP 400 « Invalid filter » avec ou sans `cayenneExp`. Le calendrier
+    hebdomadaire d'api-web le remplace ; vérifié identique à l'ancien
+    squelette (identifiants, dates, équipes, scores) sur 21 985 matchs.
+
+    Les séries (gameType 3) arrivent dans les mêmes semaines, sans requête de
+    plus. Elles vont dans un fichier SÉPARÉ : ArakiceML de base reste entraîné
+    sur la saison régulière seule ; les séries ne servent qu'à la couche de
+    séries (build_dataset.py → nhl_playoffs_v4.csv).
+    """
+    print("📅 Spine des matchs (api-web.nhle.com, calendrier hebdomadaire) …")
+    games = pd.DataFrame(fetch_schedule_games(game_types=(2, 3)))
+    cols = ["game_id", "season", "date", "home_team", "away_team", "home_score", "away_score"]
+    df = games[games["game_type"] == 2][cols].sort_values(["date", "game_id"]).reset_index(drop=True)
+    df.to_csv(f"{DATA_DIR}/games_spine.csv", index=False, encoding="utf-8")
     print(f"   ✅ {len(df)} matchs ({df['season'].min()}-{df['season'].max()}) → games_spine.csv")
+
+    po = games[games["game_type"] == 3]
+    if po.empty:
+        return
+    po = _playoff_series_columns(po[cols + ["last_period", "neutral_site"]])
+    po.to_csv(f"{DATA_DIR}/games_spine_playoffs.csv", index=False, encoding="utf-8")
+    print(f"   ✅ {len(po)} matchs de séries ({po['season'].min()}-{po['season'].max()}) "
+          f"→ games_spine_playoffs.csv")
+
+
+ROSTERS_CSV = f"{DATA_DIR}/playoff_rosters.csv"
+
+
+def _toi_seconds(toi) -> int:
+    """'MM:SS' → secondes ; vide ou illisible → 0."""
+    try:
+        m, sec = str(toi).split(":")
+        return int(m) * 60 + int(sec)
+    except (ValueError, AttributeError):
+        return 0
+
+
+def _write_rosters(df: pd.DataFrame) -> None:
+    tmp = ROSTERS_CSV + ".tmp"
+    df.sort_values(["date", "game_id", "team", "player_id"]).to_csv(tmp, index=False, encoding="utf-8")
+    os.replace(tmp, ROSTERS_CSV)
+
+
+def fetch_playoff_rosters() -> None:
+    """Qui a joué chaque match de séries → playoff_rosters.csv (fichier des SÉRIES).
+
+    POURQUOI (2026-12-06). MoneyPuck publie les séries dans son fichier par
+    équipe, mais PAS dans ses archives par gardien et par patineur : sans le
+    partant ni l'alignement, les features joueurs des matchs de séries étaient
+    vides. Le boxscore de la LNH donne, pour chaque match : le gardien partant
+    (`starter`), les patineurs habillés, leur position et leur temps de glace.
+    `build_playoffs.py` y applique les états de joueurs figés à la fin de la
+    saison régulière — ce que le service verra en avril-juin.
+
+    Une requête par match (~1 615 la première fois), puis INCRÉMENTAL : seuls
+    les matchs absents du fichier sont demandés. Sauvegarde tous les 200
+    matchs : une coupure ne fait perdre que la tranche en cours. Ne touche à
+    aucun fichier de saison régulière.
+    """
+    spine_path = f"{DATA_DIR}/games_spine_playoffs.csv"
+    if not os.path.exists(spine_path):
+        print("❌ games_spine_playoffs.csv manquant — lance d'abord : python fetch_data_v4.py --only spine")
+        return
+    po = pd.read_csv(spine_path)
+    have = pd.read_csv(ROSTERS_CSV) if os.path.exists(ROSTERS_CSV) else pd.DataFrame()
+    done = set(have["game_id"]) if not have.empty else set()
+    todo = po[~po["game_id"].isin(done)].sort_values(["date", "game_id"])
+    print(f"🧾 Boxscores des séries : {len(done)} matchs déjà en cache, {len(todo)} à récupérer …")
+    rows, failed = [], []
+    for k, g in enumerate(todo.itertuples(index=False), start=1):
+        r = http_get(f"{NHL_WEB}/gamecenter/{g.game_id}/boxscore", timeout=30)
+        game_rows = []
+        try:
+            if r is None:
+                raise ValueError("injoignable")
+            js = r.json()
+            stats = js["playerByGameStats"]
+            for side in ("homeTeam", "awayTeam"):
+                team = norm_team(js[side]["abbrev"])
+                for group in ("forwards", "defense", "goalies"):
+                    for pl in stats[side].get(group, []):
+                        game_rows.append({
+                            "game_id": int(g.game_id), "season": int(g.season), "date": g.date,
+                            "team": team, "player_id": int(pl["playerId"]),
+                            "name": (pl.get("name") or {}).get("default", ""),
+                            "position": pl.get("position") or ("G" if group == "goalies" else ""),
+                            "is_goalie": group == "goalies",
+                            "starter": bool(pl.get("starter")) if group == "goalies" else False,
+                            "toi_s": _toi_seconds(pl.get("toi")),
+                        })
+            if not game_rows:
+                raise ValueError("boxscore vide")
+        except (KeyError, ValueError, TypeError) as e:
+            failed.append((int(g.game_id), str(e)))
+            continue
+        rows.extend(game_rows)
+        if k % 200 == 0:
+            _write_rosters(pd.concat([have, pd.DataFrame(rows)], ignore_index=True))
+            print(f"   {k}/{len(todo)} …", flush=True)
+        time.sleep(0.1)
+    out = pd.concat([have, pd.DataFrame(rows)], ignore_index=True)
+    if not out.empty:
+        _write_rosters(out)
+    print(f"   ✅ {out['game_id'].nunique() if not out.empty else 0} matchs dans playoff_rosters.csv"
+          f" ({len(rows)} lignes ajoutées)")
+    if failed:
+        print(f"   ⚠️  {len(failed)} boxscores non récupérés (relancer la même commande) : "
+              + ", ".join(f"{gid} ({why})" for gid, why in failed[:10]))
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -326,7 +519,16 @@ def _american_to_decimal(ml) -> float | None:
     return 1 + ml / 100 if ml > 0 else 1 + 100 / abs(ml)
 
 
-def _sbro_date(mmdd, season_start_year: int) -> str | None:
+def _sbro_date(mmdd, season_start_year: int, prev: str | None = None) -> str | None:
+    """Date AAAA-MM-JJ d'une ligne SBRO (qui ne porte que MMJJ).
+
+    Règle de base : août et après → année de début, sinon année suivante.
+    Elle se trompe pour la bulle de 2019-20, dont les séries se jouent en
+    août-septembre 2020 : elles tombaient en 2019 et ne s'appariaient jamais
+    (130 matchs perdus, corrigé le 2026-12-05). `prev` est la date de la ligne
+    précédente du même fichier, qui est chronologique : une date qui recule de
+    plus de 60 jours a franchi une année, on l'avance d'un an.
+    """
     try:
         mmdd = int(mmdd)
     except (TypeError, ValueError):
@@ -335,7 +537,14 @@ def _sbro_date(mmdd, season_start_year: int) -> str | None:
     if not (1 <= month <= 12 and 1 <= day <= 31):
         return None
     year = season_start_year if month >= 8 else season_start_year + 1
-    return f"{year:04d}-{month:02d}-{day:02d}"
+    date = f"{year:04d}-{month:02d}-{day:02d}"
+    if prev:
+        try:
+            if pd.Timestamp(date) < pd.Timestamp(prev) - pd.Timedelta(days=60):
+                date = f"{year + 1:04d}-{month:02d}-{day:02d}"
+        except ValueError:          # 29 février d'une année non bissextile, etc.
+            return None
+    return date
 
 
 def _sbro_sources(from_local: bool):
@@ -366,13 +575,16 @@ def _sbro_sources(from_local: bool):
 def _pair_rows(recs: list[dict], start: int, all_rows: list[dict]) -> int:
     """Apparie les lignes V (visiteur) / H (domicile) et remplit all_rows."""
     n_season, i = 0, 0
+    prev_date = None             # date précédente du fichier, cf. _sbro_date
     while i + 1 < len(recs):
         v, h = recs[i], recs[i + 1]
         if str(v.get("vh")).strip().upper() not in ("V", "N") or \
            str(h.get("vh")).strip().upper() not in ("H", "N"):
             i += 1
             continue
-        date = _sbro_date(v.get("date"), start)
+        date = _sbro_date(v.get("date"), start, prev_date)
+        if date:
+            prev_date = date
         away, home = _sbro_team(v.get("team")), _sbro_team(h.get("team"))
         if not date or not away or not home:
             i += 2
@@ -1358,7 +1570,9 @@ def fetch_odds(from_local: bool = False, api_range: tuple | None = None,
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--only", choices=["spine", "moneypuck", "odds"], default=None)
+    p.add_argument("--only", choices=["spine", "moneypuck", "odds", "rosters"], default=None,
+                   help="rosters = boxscores des matchs de séries (playoff_rosters.csv). "
+                        "Jamais lancé sans --only : la saison régulière n'en dépend pas")
     p.add_argument("--skip-skaters", action="store_true")
     p.add_argument("--from-local", action="store_true",
                    help="Lit les fichiers téléchargés manuellement dans data/raw/ "
@@ -1422,7 +1636,9 @@ def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     t0 = time.time()
     if args.only in (None, "spine"):
-        fetch_spine()   # api.nhle.com — toujours en ligne (pas bloqué)
+        fetch_spine()   # api-web.nhle.com — calendrier hebdomadaire
+    if args.only == "rosters":
+        fetch_playoff_rosters()   # séries seulement, incrémental
     if args.only in (None, "moneypuck"):
         fetch_moneypuck(skip_skaters=args.skip_skaters, from_local=args.from_local)
     if args.only in (None, "odds"):

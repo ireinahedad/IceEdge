@@ -768,21 +768,32 @@ def add_travel(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_elo(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """ELO pré-match. Les lignes de séries (`game_type` == 3, présent seulement
+    dans le passage des séries) LISENT les notes sans jamais les modifier : ni
+    mise à jour, ni régression d'intersaison, ni avancée de `prev`. Leur ELO
+    est donc celui de la fin de la saison régulière (décision du 2026-12-06),
+    exactement ce que ml_service lit dans elo_ratings.json en avril-juin, et
+    les lignes de saison régulière sortent identiques au passage sans séries.
+    """
     ratings: dict[str, float] = {}
     prev = None
     cols = {k: [] for k in ("home_elo", "away_elo", "elo_diff", "elo_expected")}
     dates = pd.to_datetime(df["date"])
+    frozen = (df["game_type"] == 3).tolist() if "game_type" in df.columns else [False] * len(df)
     for i, row in df.iterrows():
         d = dates.iloc[i]
-        if prev is not None and (d - prev).days > 60:
-            for t in ratings:
-                ratings[t] += ELO_SEASON_REGRESS * (ELO_BASE - ratings[t])
-        prev = d
+        if not frozen[i]:
+            if prev is not None and (d - prev).days > 60:
+                for t in ratings:
+                    ratings[t] += ELO_SEASON_REGRESS * (ELO_BASE - ratings[t])
+            prev = d
         h, a = row["home_team"], row["away_team"]
         rh, ra = ratings.get(h, ELO_BASE), ratings.get(a, ELO_BASE)
         exp = elo_expected_home(rh, ra)
         cols["home_elo"].append(rh); cols["away_elo"].append(ra)
         cols["elo_diff"].append(rh - ra); cols["elo_expected"].append(exp)
+        if frozen[i]:
+            continue
         margin = abs(int(row["home_score"]) - int(row["away_score"])) or 1
         mov = 0.6686 * np.log(margin) + 0.8048
         outcome = 1.0 if row["home_score"] > row["away_score"] else 0.0
@@ -850,27 +861,20 @@ def add_score_targets(df: pd.DataFrame, ot: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def main():
-    for f in ("games_spine.csv", "mp_team_games.csv", "mp_goalie_games.csv"):
-        if not os.path.exists(f"{DATA_DIR}/{f}"):
-            print(f"❌ {f} manquant — lance d'abord : python fetch_data_v4.py")
-            sys.exit(1)
+def assemble(spine: pd.DataFrame, team_feats: pd.DataFrame, goalie_feats: pd.DataFrame,
+             lineup_feats: pd.DataFrame, star_feats: pd.DataFrame | None,
+             ot_flags: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Du squelette aux lignes du dataset : cibles, features par (équipe, date),
+    calendrier, voyage, ELO, cotes, écarts, filtre MIN_GP.
 
-    spine = pd.read_csv(f"{DATA_DIR}/games_spine.csv")
-    spine["home_team"] = spine["home_team"].map(norm_team)
-    spine["away_team"] = spine["away_team"].map(norm_team)
-    spine = spine.sort_values(["date", "game_id"]).reset_index(drop=True)
-    print(f"📂 Spine : {len(spine)} matchs")
-
-    team_feats, team_state   = build_team_features()
-    goalie_feats, goalie_state = build_goalie_features()
-    lineup_feats, lineup_state, skater_pool = build_lineup_features()
-    star_feats, star_state   = build_star_features()
-
+    Extrait tel quel de `main()` le 2026-12-06 : `main()` l'appelle sur la
+    saison régulière seule (nhl_games_v4.csv, inchangé) ; `build_playoffs.py`
+    l'appelle sur saison régulière + séries pour nhl_playoffs_v4.csv.
+    """
     df = spine.copy()
     df["home_win"]    = (df["home_score"] > df["away_score"]).astype(int)
     df["total_goals"] = df["home_score"] + df["away_score"]
-    df = add_score_targets(df, build_ot_flags())
+    df = add_score_targets(df, ot_flags)
 
     # Merge des features par clé (team, date). Les gameId MoneyPuck ont le même format que les
     # game_id NHL (vérifié 2026-10-05), mais (team, date) suffit et reste robuste.
@@ -965,6 +969,30 @@ def main():
     df = df[(df["home_team_gp"] >= MIN_GP) & (df["away_team_gp"] >= MIN_GP)]
     print(f"🧹 {before - len(df)} matchs filtrés (< {MIN_GP} matchs d'historique de "
           f"franchise), {len(df)} restants")
+
+    return df, final_elo
+
+
+def main():
+    for f in ("games_spine.csv", "mp_team_games.csv", "mp_goalie_games.csv"):
+        if not os.path.exists(f"{DATA_DIR}/{f}"):
+            print(f"❌ {f} manquant — lance d'abord : python fetch_data_v4.py")
+            sys.exit(1)
+
+    spine = pd.read_csv(f"{DATA_DIR}/games_spine.csv")
+    spine["home_team"] = spine["home_team"].map(norm_team)
+    spine["away_team"] = spine["away_team"].map(norm_team)
+    spine = spine.sort_values(["date", "game_id"]).reset_index(drop=True)
+    print(f"📂 Spine : {len(spine)} matchs")
+
+    team_feats, team_state   = build_team_features()
+    goalie_feats, goalie_state = build_goalie_features()
+    lineup_feats, lineup_state, skater_pool = build_lineup_features()
+    star_feats, star_state   = build_star_features()
+    ot_flags = build_ot_flags()
+
+    df, final_elo = assemble(spine, team_feats, goalie_feats, lineup_feats,
+                             star_feats, ot_flags)
 
     os.makedirs(MODELS_DIR, exist_ok=True)
     df.to_csv(f"{DATA_DIR}/nhl_games_v4.csv", index=False)

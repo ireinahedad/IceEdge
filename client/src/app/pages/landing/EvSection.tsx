@@ -21,9 +21,9 @@
  */
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import { Zap, Settings, Lightbulb } from "lucide-react";
 import { ErrorState } from "../../components/ErrorState";
+import { Button, SectionHeader, EmptyState } from "../../ui";
 import { useMinOddsText } from "../../components/BetHandoffSheet";
 import { useBookmaker } from "../../context/BookmakerContext";
 import { useOddsFormat } from "../../context/OddsFormatContext";
@@ -35,17 +35,6 @@ import { predictionApiService, type ApiValueBet } from "../../services/predictio
 /** Ce qu'une ligne affiche — un value bet du serveur, ou un exemple flouté. */
 export type EvRowItem = Pick<ApiValueBet,
   "id" | "market" | "team" | "opponent" | "line" | "modelProb" | "marketProb" | "price" | "bookTitle" | "minOdds">;
-
-// Exemples montrés FLOUTÉS aux non-abonnés (`ProUpsell`) : la forme d'une
-// ligne, pas une vraie value. Leurs écarts restent dans les bandes du critère
-// réel (2–6 % au vainqueur, ≥ 4 % à la puck line) — un exemple à +11 pts
-// promettait ce que le critère rejette comme du bruit.
-export const EV_SAMPLE: EvRowItem[] = [
-  { id: "ev-s1", market: "moneyline", team: "TOR", opponent: "MTL", line: null,
-    modelProb: 0.55, marketProb: 0.52, price: 1.85, bookTitle: "DraftKings", minOdds: 1 / 0.55 },
-  { id: "ev-s2", market: "puck_line", team: "EDM", opponent: "CGY", line: -1.5,
-    modelProb: 0.42, marketProb: 0.37, price: 2.55, bookTitle: "DraftKings", minOdds: 1 / 0.42 },
-];
 
 /** « −1.5 » avec un vrai signe moins, comme le reste de l'app. */
 function lineLabel(line: number | null): string {
@@ -75,19 +64,19 @@ export function EvRow({ item, onOpen }: { item: EvRowItem; onOpen?: () => void }
       className="w-full text-left flex items-center gap-2.5 icy-card rounded-xl px-2.5 py-2 active:scale-[0.99] transition-transform">
       <img src={nhlLogoUrl(item.team)} alt="" className="w-5 h-5 object-contain flex-shrink-0" />
       <div className="flex-1 min-w-0">
-        <div className="text-white text-[11px] font-medium truncate">{label}</div>
-        <div className="text-[#8a9ea6] text-[11px] truncate">
+        <div className="text-fg text-label font-semibold truncate">{label}</div>
+        <div className="text-fg-3 text-caption truncate">
           {t("home.evPrice", { book: item.bookTitle, price: odds(item.price) })}
         </div>
         {/* Sa propre ligne : c'est elle qu'on lit chez SON livre, elle ne doit
             jamais être coupée par l'ellipse à 390 px. */}
-        <div className="text-[#bfc8cc] text-[11px] truncate">
+        <div className="text-fg-2 text-caption truncate">
           {minOddsText(item.minOdds)}
         </div>
       </div>
       <div className="text-right flex-shrink-0">
-        <div className="text-green-400 text-[11px] font-bold tabular-nums">{t("home.evEdge", { edge: model - book })}</div>
-        <div className="text-[#bfc8cc] text-[11px] tabular-nums">
+        <div className="text-ok text-label font-bold tabular-nums">{t("home.evEdge", { edge: model - book })}</div>
+        <div className="text-fg-2 text-caption tabular-nums">
           {t("home.evVs", { model, book })}
         </div>
       </div>
@@ -109,7 +98,6 @@ const MAX_ROWS = 6;
 export function EvSection({ accent }: { accent: string }) {
   const bookmakerLinks = useBookmakerLinks();
   const { t, lang } = useI18n();
-  const navigate = useNavigate();
   const { openBetFor } = useBookmaker();
   const [items, setItems] = useState<ApiValueBet[] | null>(null);
 
@@ -143,36 +131,34 @@ export function EvSection({ accent }: { accent: string }) {
 
   return (
     <section className="px-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Zap size={13} style={{ color: accent }} />
-        <span className="text-white text-sm font-medium">{t("home.evTitle")}</span>
-        {/* « Réglages des alertes » ouvrait /profile, c'est-à-dire l'onglet
-            Aperçu : il fallait ensuite trouver Paramètres, puis faire défiler
-            jusqu'aux notifications. Le lien porte maintenant l'onglet ET la
-            section (`ProfilePage` lit `focus=notifications`). */}
-        <button
-          onClick={() => navigate("/profile?tab=settings&focus=notifications")}
-          aria-label={t("home.evSettings")}
-          title={t("home.evSettings")}
-          className="ml-auto flex items-center gap-1 text-white/50 hover:text-white transition-colors"
-        >
-          <Settings size={13} />
-          <span className="text-[11px]">{t("home.evSettings")}</span>
-        </button>
-      </div>
+      {/* « Réglages des alertes » mène à l'onglet ET à la section
+          (`ProfilePage` lit `focus=notifications`). Un lien : c'est une page. */}
+      <SectionHeader
+        icon={<Zap size={14} style={{ color: accent }} aria-hidden />}
+        title={t("home.evTitle")}
+        actions={
+          <Button
+            variant="link"
+            size="sm"
+            to="/profile?tab=settings&focus=notifications"
+            icon={<Settings size={13} aria-hidden />}
+          >
+            {t("home.evSettings")}
+          </Button>
+        }
+      />
 
       {/* Ce qu'est un value bet, pour quelqu'un qui n'a jamais parié
           (2026-09-27). Toujours visible : c'est la clé de lecture des lignes. */}
-      <div className="flex gap-2 rounded-xl px-3 py-2.5 mb-3"
-        style={{ background: "rgba(74,222,128,0.06)", border: "1px solid rgba(74,222,128,0.18)" }}>
-        <Lightbulb size={14} className="flex-shrink-0 mt-0.5 text-green-400" />
-        <div className="text-[11px] leading-relaxed text-[#bfc8cc]">
-          <p className="font-bold text-white">{t("home.evWhatTitle")}</p>
+      <div className="flex gap-2 rounded-xl px-3 py-2.5 mb-3 bg-ok/5 border border-ok/20">
+        <Lightbulb size={14} className="flex-shrink-0 mt-0.5 text-ok" aria-hidden />
+        <div className="text-caption leading-relaxed text-fg-2">
+          <p className="font-bold text-fg">{t("home.evWhatTitle")}</p>
           <p>{t("home.evWhat")}</p>
           <p>{t("home.evWhat2")}</p>
           <p>{t("home.evWhat3")}</p>
           <p>{t("home.evWhat4")}</p>
-          <p className="mt-1"><span className="font-bold text-white">{t("home.evExampleLabel")}</span>: {t("home.evExample")}</p>
+          <p className="mt-1"><span className="font-bold text-fg">{t("home.evExampleLabel")}</span>: {t("home.evExample")}</p>
         </div>
       </div>
 
@@ -181,7 +167,7 @@ export function EvSection({ accent }: { accent: string }) {
       ) : items == null ? (
         <div className="flex flex-col gap-1.5">{[1, 2, 3].map((i) => <div key={i} className="h-11 icy-tile rounded-xl animate-pulse" />)}</div>
       ) : items.length === 0 ? (
-        <div className="py-6 text-center text-[#bfc8cc] text-xs">{t("home.evEmpty")}</div>
+        <EmptyState compact message={t("home.evEmpty")} />
       ) : (
         <div className="flex flex-col gap-1.5">{items.map((i) => (
           <EvRow key={i.id} item={i} onOpen={bookmakerLinks ? () => openFor(i) : undefined} />

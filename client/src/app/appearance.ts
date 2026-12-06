@@ -42,4 +42,15 @@ export function writeMode(mode: AppearanceMode): void {
   } catch {
     /* mode privé, quota plein : le thème de la session reste celui à l'écran */
   }
+  applyTheme(mode);
+}
+
+/**
+ * Pose `data-theme` sur <html> : c'est ce que lisent les tokens de
+ * `ui/tokens.css` (2026-12-06). Appelé au démarrage (`main.tsx`) et à chaque
+ * changement de mode. Toujours "dark" tant que LIGHT_MODE_ENABLED est faux.
+ */
+export function applyTheme(mode: AppearanceMode = readMode()): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.dataset.theme = mode;
 }

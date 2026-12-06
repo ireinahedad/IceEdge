@@ -37,19 +37,19 @@
     2024,
     2025
   ],
-  "baseline_served_ml": 0.663866,
+  "baseline_served_ml": 0.663889,
   "B_vs_A_served_moneyline": {
     "n": 13502,
-    "delta": -0.000102,
-    "se": 0.000163,
-    "z": -0.63,
+    "delta": -2.1e-05,
+    "se": 0.000186,
+    "z": -0.11,
     "seasons_better": [
       2015,
+      2016,
       2017,
       2018,
       2019,
       2020,
-      2022,
       2023,
       2025
     ],
@@ -57,13 +57,13 @@
   },
   "C_vs_A_served_moneyline_displayed_only": {
     "n": 13502,
-    "delta": 6.3e-05,
-    "se": 0.000256,
-    "z": 0.25,
+    "delta": 0.000149,
+    "se": 0.000262,
+    "z": 0.57,
     "seasons_better": [
       2017,
       2018,
-      2022,
+      2019,
       2023,
       2025
     ],
@@ -72,55 +72,59 @@
   "B_vs_A_raw_score_model": {
     "ml": {
       "n": 16682,
-      "delta": -8.6e-05,
-      "se": 0.000269,
-      "z": -0.32,
-      "seasons_better": [
-        2012,
-        2015,
-        2017,
-        2018,
-        2020,
-        2022,
-        2023,
-        2025
-      ],
-      "share_better": 0.571
-    },
-    "pl": {
-      "n": 16682,
-      "delta": -6e-05,
-      "se": 0.0002,
-      "z": -0.3,
+      "delta": -0.000247,
+      "se": 0.000288,
+      "z": -0.86,
       "seasons_better": [
         2012,
         2013,
-        2015,
+        2014,
+        2016,
         2017,
         2018,
         2019,
         2020,
         2023,
+        2025
+      ],
+      "share_better": 0.714
+    },
+    "pl": {
+      "n": 16682,
+      "delta": -0.000161,
+      "se": 0.000217,
+      "z": -0.74,
+      "seasons_better": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
         2025
       ],
       "share_better": 0.643
     },
     "dev": {
       "n": 16682,
-      "delta": -0.000233,
-      "se": 0.000443,
-      "z": -0.53,
+      "delta": 0.00032,
+      "se": 0.000467,
+      "z": 0.68,
       "seasons_better": [
         2012,
         2013,
+        2014,
         2015,
         2016,
         2017,
+        2018,
         2019,
         2020,
         2025
       ],
-      "share_better": 0.571
+      "share_better": 0.714
     }
   },
   "by_season": [
@@ -128,78 +132,78 @@
       "season": 2015,
       "n": 1230,
       "ll_served_A": 0.6756,
-      "ll_served_B": 0.67538,
-      "ll_served_C": 0.67574
+      "ll_served_B": 0.67527,
+      "ll_served_C": 0.67564
     },
     {
       "season": 2016,
       "n": 1230,
-      "ll_served_A": 0.66703,
-      "ll_served_B": 0.66746,
-      "ll_served_C": 0.66777
+      "ll_served_A": 0.66772,
+      "ll_served_B": 0.66741,
+      "ll_served_C": 0.66773
     },
     {
       "season": 2017,
       "n": 1266,
-      "ll_served_A": 0.66692,
-      "ll_served_B": 0.66661,
-      "ll_served_C": 0.6667
+      "ll_served_A": 0.66709,
+      "ll_served_B": 0.66648,
+      "ll_served_C": 0.66656
     },
     {
       "season": 2018,
       "n": 1271,
-      "ll_served_A": 0.671,
-      "ll_served_B": 0.67083,
-      "ll_served_C": 0.67046
+      "ll_served_A": 0.6712,
+      "ll_served_B": 0.67064,
+      "ll_served_C": 0.67025
     },
     {
       "season": 2019,
       "n": 1082,
-      "ll_served_A": 0.68009,
-      "ll_served_B": 0.67976,
-      "ll_served_C": 0.68044
+      "ll_served_A": 0.68018,
+      "ll_served_B": 0.67943,
+      "ll_served_C": 0.68011
     },
     {
       "season": 2020,
       "n": 868,
-      "ll_served_A": 0.64988,
-      "ll_served_B": 0.64971,
-      "ll_served_C": 0.65071
+      "ll_served_A": 0.65047,
+      "ll_served_B": 0.64964,
+      "ll_served_C": 0.65064
     },
     {
       "season": 2021,
       "n": 1307,
-      "ll_served_A": 0.63745,
-      "ll_served_B": 0.63798,
-      "ll_served_C": 0.63913
+      "ll_served_A": 0.63737,
+      "ll_served_B": 0.63805,
+      "ll_served_C": 0.63921
     },
     {
       "season": 2022,
       "n": 1312,
-      "ll_served_A": 0.65584,
-      "ll_served_B": 0.65517,
-      "ll_served_C": 0.65436
+      "ll_served_A": 0.65548,
+      "ll_served_B": 0.65758,
+      "ll_served_C": 0.65679
     },
     {
       "season": 2023,
       "n": 1312,
-      "ll_served_A": 0.65583,
-      "ll_served_B": 0.65537,
-      "ll_served_C": 0.65518
+      "ll_served_A": 0.65539,
+      "ll_served_B": 0.65524,
+      "ll_served_C": 0.65508
     },
     {
       "season": 2024,
       "n": 1312,
-      "ll_served_A": 0.65834,
-      "ll_served_B": 0.65868,
-      "ll_served_C": 0.65898
+      "ll_served_A": 0.65827,
+      "ll_served_B": 0.65831,
+      "ll_served_C": 0.65862
     },
     {
       "season": 2025,
       "n": 1312,
-      "ll_served_A": 0.68382,
-      "ll_served_B": 0.68369,
-      "ll_served_C": 0.68337
+      "ll_served_A": 0.68355,
+      "ll_served_B": 0.68355,
+      "ll_served_C": 0.68322
     }
   ],
   "verdict": "NON TRANCHABLE (on garde)"
