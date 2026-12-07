@@ -64,8 +64,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "login.guide.about":   { en: "About",             fr: "À propos" },
   "slip.locked":         { en: "Slip Locked!",      fr: "Pari verrouillé !" },
   "slip.buildHint":      { en: "Build your prediction", fr: "Composez votre prédiction" },
-  "slip.legsCombined":   { en: "{n} legs · Combined probability", fr: "{n} sélections · Probabilité combinée" },
-  "slip.oneLegCombined": { en: "1 leg · Combined probability", fr: "1 sélection · Probabilité combinée" },
   "slip.lockedList":     { en: "Your locked predictions", fr: "Vos prédictions verrouillées" },
   "slip.allHit":         { en: "Combined probability all {n} predictions hit", fr: "Probabilité que les {n} prédictions passent toutes" },
   "slip.loadFailed":     { en: "Could not load slips", fr: "Impossible de charger les paris" },
@@ -461,7 +459,11 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.noSlips":      { en: "No slips yet",    fr: "Aucun pari" },
   "slip.noSlipsHint":  { en: "Lock your first prediction to see it here", fr: "Verrouillez votre première prédiction pour la voir ici" },
   "slip.empty":        { en: "No predictions yet", fr: "Aucune prédiction" },
-  "slip.emptyHint":    { en: "Add predictions from the Stats page or tap below to browse all markets", fr: "Ajoutez des prédictions depuis la page Stats ou explorez les marchés ci-dessous" },
+  "slip.emptyHint":    { en: "Add bets from the Prediction tab: every game and player has its markets.", fr: "Ajoutez des paris depuis l'onglet Prédiction : chaque match et chaque joueur a ses marchés." },
+  "slip.legsCount":    { en: "{n} legs",        fr: "{n} sélections" },
+  "slip.legsCountOne": { en: "1 leg",           fr: "1 sélection" },
+  "slip.removeLeg":    { en: "Remove {bet}",    fr: "Retirer « {bet} »" },
+  "slip.tabsLabel":    { en: "Slip sections",   fr: "Sections du coupon" },
   "slip.browse":       { en: "Browse Markets",  fr: "Explorer les marchés" },
   "slip.signin":       { en: "Sign in to see your slips", fr: "Connectez-vous pour voir vos paris" },
   "slip.signinHint":   { en: "Your locked slips and history will appear here", fr: "Vos paris verrouillés et votre historique apparaîtront ici" },
@@ -505,7 +507,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.legsReady":    { en: "{n} legs ready to lock", fr: "{n} paris prêts à verrouiller" },
   "slip.combined":     { en: "Combined",        fr: "Combiné" },
   "slip.addLeg":       { en: "Add Leg",         fr: "Ajouter un pari" },
-  "slip.submitting":   { en: "Submitting...",   fr: "Envoi..." },
   "slip.lockSlip":     { en: "Lock Slip",       fr: "Verrouiller le pari" },
   // Échec du verrouillage. Jusqu'au 2026-09-14 l'erreur était mise dans un état
   // que RIEN n'affichait : le bouton revenait de « Envoi… » et il ne se passait
@@ -532,8 +533,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.redundantOne":    { en: "1 bet is a duplicate — or already contained in another one. It counts once in the combined probability.", fr: "1 pari est un doublon — ou est déjà contenu dans un autre. Il n'est compté qu'une fois dans la probabilité combinée." },
   "slip.redundantMany":   { en: "{n} bets are duplicates — or already contained in another one. They count once in the combined probability.", fr: "{n} paris sont des doublons — ou sont déjà contenus dans un autre. Ils ne sont comptés qu'une fois dans la probabilité combinée." },
   "slip.sameGameApprox":  { en: "Several bets are on the same game. Their link couldn't be computed, so the combined probability treats them as independent — read it as an approximation.", fr: "Plusieurs paris portent sur le même match. Leur lien n'a pas pu être calculé : la probabilité combinée les traite comme indépendants — à lire comme une approximation." },
-  "slip.howProbTitle": { en: "How probability works", fr: "Comment fonctionne la probabilité" },
-  "slip.howProbBody":  { en: "Bets on different games are multiplied together. A duplicate — or a bet already contained in another — counts once, two bets that can't both happen drop the slip to 0, and bets on the same game are adjusted for their link. More bets means a lower combined chance but a higher potential reward.", fr: "Les sélections sur des matchs différents se multiplient. Un doublon — ou une sélection déjà contenue dans une autre — ne compte qu'une fois, deux sélections qui ne peuvent pas se réaliser ensemble ramènent le pari à 0, et les sélections d'un même match sont ajustées selon leur lien. Plus il y a de sélections, plus la chance combinée est faible, mais plus la récompense potentielle est élevée." },
 
   // ── Stats ──
   "stats.futures":     { en: "Season Futures",  fr: "Paris de saison" },
@@ -1486,8 +1485,10 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // ── Schedule (calendrier des matchs) ──
   "schedule.title":      { en: "Schedule",      fr: "Calendrier" },
   "schedule.subtitle":   { en: "Every game of the season", fr: "Tous les matchs de la saison" },
-  "schedule.loading":    { en: "Loading games…", fr: "Chargement des matchs…" },
-  "schedule.noGames":    { en: "No games this month.", fr: "Aucun match ce mois-ci." },
+  "schedule.noGames":    { en: "No games this week.", fr: "Aucun match cette semaine." },
+  "schedule.today":      { en: "Today", fr: "Aujourd'hui" },
+  "schedule.todayHint":  { en: "Back to this week", fr: "Revenir à la semaine en cours" },
+  "schedule.weekPicker": { en: "Week", fr: "Semaine" },
   "schedule.error":      { en: "Couldn't load the schedule.", fr: "Impossible de charger le calendrier." },
   "schedule.at":         { en: "@", fr: "@" },
 

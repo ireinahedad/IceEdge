@@ -486,8 +486,8 @@ export function UpcomingGameRow({ game, onOpenSheet, showOdds = true, market = "
           {isHome && <span className="text-fg-3 font-bold mr-0.5" title={t("home.homeTeam")}>@</span>}
           {side.abbr}
         </span>
-        {/* Match terminé (hier) : le score final à côté de l'équipe. */}
-        {game.final && side.score != null && (
+        {/* Match terminé (hier) ou en cours (2026-12-07) : le score à côté de l'équipe. */}
+        {(game.final || game.live) && side.score != null && (
           <span className="text-fg text-label font-bold tabular-nums ml-1 flex-shrink-0">{side.score}</span>
         )}
       </div>
@@ -532,6 +532,16 @@ export function UpcomingGameRow({ game, onOpenSheet, showOdds = true, market = "
           {day && <span className="text-fg-2 text-caption whitespace-nowrap">{day}</span>}
           {game.final ? (
             <span className="text-label font-bold uppercase text-action">{t("home.final")}</span>
+          ) : game.live ? (
+            /* En cours (2026-12-07) : ni heure ni « + » — on ne parie plus
+               avant la mise au jeu ; la période remplace l'heure. */
+            <>
+              <span className="text-caption font-bold uppercase text-live flex items-center gap-1 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse motion-reduce:animate-none" aria-hidden />
+                {t("common.live")}
+              </span>
+              {game.period && <span className="text-fg-2 text-caption tabular-nums whitespace-nowrap">{game.period}</span>}
+            </>
           ) : (
             <>
               <span className="text-label font-semibold text-action">{game.time}</span>

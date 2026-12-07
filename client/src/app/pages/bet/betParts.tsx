@@ -2,12 +2,14 @@
  * betParts.tsx
  *
  * Extrait de BetBuilderPage.tsx le 2026-08-10.
- * Découpage mécanique : le corps du code est identique à l'original,
- * seuls les imports et les mots-clés `export` ont été ajoutés.
+ *
+ * Migré vers `ui/` le 2026-12-07 (refonte du Coupon) : tokens de couleur et
+ * de texte, `Card`, `Button`, `IconButton`, `Notice`, `EmptyState`.
  */
 
 import { useState, useEffect, type CSSProperties, type Ref } from "react";
 import { Plus, X, Lock, ChevronRight, AlertCircle, Info, Radio } from "lucide-react";
+import { Button, Card, EmptyState, IconButton, Notice } from "../../ui";
 import type { BetLeg } from "../../types/bet";
 import type { SlipAnalysis } from "../../context/BetContext";
 import { useBookmakerLinks } from "../../services/sportsbookGate";
@@ -22,16 +24,24 @@ import { ScanSlipLauncher } from "../../components/ScanSlipSheet";
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 /**
- * 🎨 Décision du user (2026-09-30) : sur la page du coupon, UNE couleur pour le
- * % du modèle et UNE couleur pour la cote, partout — pour qu'on reconnaisse
- * d'un coup d'œil ce qui est une chance et ce qui est une cote. La couleur ne
- * dit plus « fort / risqué » (le libellé de la jauge le dit en mots).
- *
- * La cote prend le vert des pastilles de prix du livre (`BookPricePill`) :
- * cote du modèle et cote du livre se lisent ainsi comme la même famille.
+ * 🎨 Couleurs du coupon — décision du user du 2026-12-07 (remplace celle du
+ * 2026-09-30, qui mettait le % en bleu) : le % du modèle est VIOLET
+ * (`text-ml`, `bg-ml`), comme partout dans l'app, et la cote du livre VERTE
+ * (`text-ok`, la couleur des pastilles de prix `BookPricePill`). Le bleu
+ * (`action`) reste réservé à ce qui se touche. Les anciennes constantes
+ * `PROB_COLOR` / `ODDS_COLOR` sont retirées.
  */
-export const PROB_COLOR = "#86d1ea";
-export const ODDS_COLOR = "#4ade80"; // = text-green-400 de BookPricePill
+
+/**
+ * Un % de chance, arrondi de la même façon partout sur la page (2026-12-07 :
+ * la jauge disait « 12 % » et le bloc « Verrouiller » « 12.4 % » pour le même
+ * coupon). Sous 1 % : « <1 », jamais un « 0 » trompeur. `null` : « — ».
+ */
+export function formatChance(p: number | null | undefined): string {
+  if (p == null || !Number.isFinite(p)) return "—";
+  if (p > 0 && p < 1) return "<1";
+  return String(Math.round(p));
+}
 
 /**
  * Prix décimal du livre → prix américain FIGÉ (« -150 », « +120 »), pour le
@@ -74,8 +84,6 @@ export function ProbabilityGauge({ pct, size = 180 }: { pct: number; size?: numb
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - displayed / 100);
 
-  const color = PROB_COLOR;
-
   useEffect(() => {
     setDisplayed(0);
     let current = 0;
@@ -97,13 +105,13 @@ export function ProbabilityGauge({ pct, size = 180 }: { pct: number; size?: numb
 
   return (
     <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#131A12" strokeWidth={14} />
+      <svg width={size} height={size} className="-rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--ui-surface-2)" strokeWidth={14} />
         {pct > 0 && (
           <circle cx={size / 2} cy={size / 2} r={radius} fill="none"
-            stroke={color} strokeWidth={14} strokeLinecap="round"
+            stroke="var(--ui-ml)" strokeWidth={14} strokeLinecap="round"
             strokeDasharray={circumference} strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 0.04s linear, stroke 0.4s ease" }}
+            style={{ transition: "stroke-dashoffset 0.04s linear" }}
           />
         )}
       </svg>
@@ -111,14 +119,16 @@ export function ProbabilityGauge({ pct, size = 180 }: { pct: number; size?: numb
         {pct > 0 ? (
           <>
             {/* Toujours en % : c'est la probabilité du modèle, pas un prix. */}
-            <span className="text-4xl font-bold leading-none" style={{ color }}>{displayed}<span className="text-2xl">%</span></span>
-            <span className="text-[11px] mt-1 font-medium" style={{ color }}>{t("slip.chance")}</span>
-            <span className="text-[11px] mt-0.5 font-medium text-[#8a9ea6]">{label}</span>
+            <span className="text-display font-bold leading-none text-ml tabular-nums">
+              {pct < 1 ? formatChance(pct) : displayed}<span className="text-emphasis">%</span>
+            </span>
+            <span className="text-caption mt-1 font-medium text-ml">{t("slip.chance")}</span>
+            <span className="text-caption mt-0.5 font-medium text-fg-2">{label}</span>
           </>
         ) : (
           <>
-            <span className="text-[#1B2419] text-4xl font-bold">--</span>
-            <span className="text-[#4a6068] text-[11px] mt-1 text-center px-4 leading-snug">{t("slip.addToSee")}</span>
+            <span className="text-fg-3 text-display font-bold">--</span>
+            <span className="text-fg-3 text-caption mt-1 text-center px-4 leading-snug">{t("slip.addToSee")}</span>
           </>
         )}
       </div>
@@ -127,7 +137,6 @@ export function ProbabilityGauge({ pct, size = 180 }: { pct: number; size?: numb
 }
 
 // ─── Ce que la combinaison a changé ───────────────────────────────────────────
-
 /**
  * Les trois faits que `parlay.ts` établissait sans que personne les montre.
  *
@@ -158,35 +167,20 @@ export function SlipNotices({ analysis }: { analysis: SlipAnalysis }) {
 
   return (
     <div className="flex flex-col gap-2 mb-4">
+      {/* Ambre et `role="status"` (poli) : la ligne doit se remarquer, pas
+          dire « interdit » — le rouge reste réservé à l'échec de verrouillage. */}
       {impossible && (
-        // `role="status"` et pas `alert` : l'annonce doit être polie, on ne
-        // signale pas une faute. L'ambre est là pour que la ligne se remarque
-        // au milieu des cartes, pas pour dire « interdit » — le rouge de ce
-        // fichier reste réservé à l'échec de verrouillage.
-        <div role="status" className="flex items-start gap-2 px-3 py-2.5 rounded-xl border"
-          style={{ backgroundColor: "#facc1514", borderColor: "#facc1540" }}>
-          <AlertCircle size={13} className="flex-shrink-0 mt-0.5" style={{ color: "#facc15" }} />
-          <div>
-            <p className="text-[11px] font-bold" style={{ color: "#facc15" }}>{t("slip.impossibleTitle")}</p>
-            <p className="text-[#bfc8cc] text-[11px] leading-snug mt-0.5">{t("slip.impossibleBody")}</p>
-          </div>
-        </div>
+        <Notice tone="warn" icon={<AlertCircle size={14} />} title={t("slip.impossibleTitle")}>
+          {t("slip.impossibleBody")}
+        </Notice>
       )}
       {redundantLegs > 0 && (
-        <div className="flex items-start gap-2 px-3 py-2 rounded-xl icy-tile">
-          <Info size={13} className="text-[#90C9F0] flex-shrink-0 mt-0.5" />
-          <p className="text-[#bfc8cc] text-[11px] leading-snug">
-            {redundantLegs === 1
-              ? t("slip.redundantOne")
-              : t("slip.redundantMany", { n: redundantLegs })}
-          </p>
-        </div>
+        <Notice icon={<Info size={14} />}>
+          {redundantLegs === 1 ? t("slip.redundantOne") : t("slip.redundantMany", { n: redundantLegs })}
+        </Notice>
       )}
       {assumesIndependence && (
-        <div className="flex items-start gap-2 px-3 py-2 rounded-xl icy-tile">
-          <Info size={13} className="text-[#8a9ea6] flex-shrink-0 mt-0.5" />
-          <p className="text-[#8a9ea6] text-[11px] leading-snug">{t("slip.sameGameApprox")}</p>
-        </div>
+        <Notice icon={<Info size={14} />}>{t("slip.sameGameApprox")}</Notice>
       )}
     </div>
   );
@@ -205,7 +199,6 @@ export function LegCard({ leg, index, onRemove, bookPrice, started }: {
   const { t } = useI18n();
   const { bookmaker, openBetFor } = useBookmaker();
   const { odds } = useOddsFormat();
-  const barColor = PROB_COLOR;
   // Ce qu'il faut chercher chez son livre (2026-10-02) : Bet365 n'ouvre pas un
   // pari précis. Match commencé → pas de cote minimale, notre % est d'avant-match.
   const goBet = () => openBetFor({
@@ -217,15 +210,15 @@ export function LegCard({ leg, index, onRemove, bookPrice, started }: {
   });
 
   return (
-    <div className="icy-card rounded-2xl p-4" style={started ? { boxShadow: "inset 0 0 0 1px #facc1560" } : undefined}>
+    <Card padding="md" className={started ? "ring-1 ring-warn/40" : ""}>
       <div className="flex items-start gap-3">
-        <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
-          <div className="w-7 h-7 rounded-full bg-[#90C9F0]/10 border border-[#90C9F0]/25 flex items-center justify-center text-[11px] font-bold text-[#90C9F0]">
+        <div className="flex flex-col items-center gap-1.5 shrink-0">
+          <span className="w-7 h-7 rounded-full bg-surface-2 border border-line-strong flex items-center justify-center text-caption font-bold text-fg-2" aria-hidden>
             {index + 1}
-          </div>
+          </span>
           {leg.subjectLogo?.startsWith("http")
             ? <img src={leg.subjectLogo} alt="" className="w-6 h-6 object-contain" />
-            : <span className="w-6 h-6 rounded-full bg-white/5" />}
+            : <span className="w-6 h-6 rounded-full bg-surface" />}
         </div>
         <div className="flex-1 min-w-0">
           {leg.subjectType === "player" ? (
@@ -233,56 +226,56 @@ export function LegCard({ leg, index, onRemove, bookPrice, started }: {
             // — son seul « sujet » affiché (voir MLProps.teamAbbr). Le libellé
             // de marché n'est pas répété quand il EST déjà la sélection.
             <>
-              <p className="text-white text-xs font-bold">{leg.selection}</p>
+              <p className="text-label font-bold text-fg">{leg.selection}</p>
               {leg.marketLabel && !leg.selection.includes(leg.marketLabel) && (
-                <p className="text-[#90C9F0] text-[11px] font-medium">{leg.marketLabel}</p>
+                <p className="text-caption font-medium text-fg-2">{leg.marketLabel}</p>
               )}
               {leg.subjectName && !/^\d+$/.test(leg.subjectName) && (
-                <p className="text-[#8a9ea6] text-[11px] mt-0.5">{leg.subjectName.toUpperCase()}</p>
+                <p className="text-caption text-fg-3 mt-0.5">{leg.subjectName.toUpperCase()}</p>
               )}
             </>
           ) : (
             <>
-              <p className="text-white text-xs font-bold">{leg.subjectName}</p>
-              <p className="text-[#90C9F0] text-[11px] font-medium">{leg.marketLabel}</p>
-              <p className="text-[#8a9ea6] text-[11px] mt-0.5 leading-relaxed">{leg.selection}</p>
+              <p className="text-label font-bold text-fg">{leg.subjectName}</p>
+              <p className="text-caption font-medium text-fg-2">{leg.marketLabel}</p>
+              <p className="text-caption text-fg-2 mt-0.5 leading-relaxed">{leg.selection}</p>
             </>
           )}
-          {leg.gameInfo && <p className="text-[#4a6068] text-[11px] mt-0.5">{leg.gameInfo}</p>}
+          {leg.gameInfo && <p className="text-caption text-fg-3 mt-0.5">{leg.gameInfo}</p>}
           <div className="mt-2 flex items-center gap-2">
-            <div className="flex-1 bg-[#0A0E0C] rounded-full h-1.5">
-              <div className="h-1.5 rounded-full transition-all duration-500"
-                style={{ width: `${leg.probability}%`, backgroundColor: barColor }} />
+            <div className="flex-1 bg-surface-2 rounded-full h-1.5" aria-hidden>
+              <div className="h-1.5 rounded-full bg-ml transition-all duration-500" style={{ width: `${leg.probability}%` }} />
             </div>
-            <span className="text-xs font-bold flex-shrink-0" style={{ color: PROB_COLOR }}>
-              {leg.probability}% <span className="text-[11px] font-medium">{t("slip.chance")}</span>
+            <span className="text-label font-bold text-ml shrink-0 tabular-nums">
+              {formatChance(leg.probability)}% <span className="text-caption font-medium">{t("slip.chance")}</span>
             </span>
             {/* Cote = VRAI prix du livre (DraftKings), plus la cote tirée
                 du modèle (décision du user, 2026-09-30). Pas de prix → on le
                 dit, sans inventer de chiffre. */}
             {bookPrice != null ? (
-              <span className="text-[11px] font-bold flex-shrink-0 font-mono" style={{ color: ODDS_COLOR }}>
-                {odds(bookPrice)} <span className="font-sans font-medium">{t("slip.oddsWord")}</span>
+              <span className="text-caption font-bold text-ok shrink-0 tabular-nums">
+                {odds(bookPrice)} <span className="font-medium">{t("slip.oddsWord")}</span>
               </span>
             ) : (
-              <span className="text-[11px] flex-shrink-0 text-[#4a6068]">{t("slip.noBookOdds")}</span>
+              <span className="text-caption text-fg-3 shrink-0">{t("slip.noBookOdds")}</span>
             )}
           </div>
           {started && (
-            <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium" style={{ color: "#facc15" }}>
-              <Radio size={11} /> {t("slip.legLive")}
+            <p className="mt-1.5 flex items-center gap-1 text-caption font-medium text-warn">
+              <Radio size={12} aria-hidden /> {t("slip.legLive")}
             </p>
           )}
           {/* APPLE_PLAN §4 — Guideline 5.3: the leg keeps its price, the link out
               to the sportsbook does not ship on iOS. */}
-          {/* La cote du livre est déjà sur la ligne du % : plus de pastille ici. */}
           {bookmakerLinks && (
             <div className="mt-2 flex items-center gap-2 flex-wrap">
             <button
+              type="button"
               onClick={goBet}
-              // Couleurs du livre choisi (services/bookmakers.ts). Le survol passe
-              // par une variable CSS : une couleur inline ne peut pas porter `:hover`.
-              className="inline-flex items-center gap-1.5 bg-[var(--book-bg)] hover:bg-[var(--book-bg-hover)] text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+              // Couleurs du livre choisi (services/bookmakers.ts) : des DONNÉES,
+              // pas des tokens. Le survol passe par une variable CSS : une
+              // couleur inline ne peut pas porter `:hover`.
+              className="tap-44 inline-flex items-center gap-1.5 bg-[var(--book-bg)] hover:bg-[var(--book-bg-hover)] text-caption font-bold px-2.5 py-1.5 rounded-lg transition-colors"
               style={{
                 "--book-bg": bookmaker.colors.bg,
                 "--book-bg-hover": bookmaker.colors.bgHover,
@@ -291,7 +284,7 @@ export function LegCard({ leg, index, onRemove, bookPrice, started }: {
               title={`${bookmaker.label} — ${t("slip.placeBet")}`}
             >
               <span
-                className="rounded px-1 py-0.5 text-[11px] font-black leading-none"
+                className="rounded px-1 py-0.5 text-caption font-black leading-none"
                 style={{ background: bookmaker.colors.badgeBg, color: bookmaker.colors.badgeFg }}
               >{bookmaker.badge}</span>
               {t("slip.placeBet", { book: bookmaker.label })}
@@ -300,58 +293,65 @@ export function LegCard({ leg, index, onRemove, bookPrice, started }: {
             </div>
           )}
         </div>
-        <button onClick={onRemove}
-          className="tap-44 w-7 h-7 rounded-full icy-tile flex items-center justify-center text-[#8a9ea6] flex-shrink-0 active:bg-red-500/20 active:text-red-400 active:border-red-400/30 transition-colors">
-          <X size={10} />
-        </button>
+        {/* Retirer : avait une icône seule SANS nom (2026-12-07). */}
+        <IconButton label={t("slip.removeLeg", { bet: leg.selection })} icon={<X size={14} />} size="sm" onClick={onRemove} />
       </div>
-    </div>
+    </Card>
   );
 }
 
 // ─── Empty builder state ──────────────────────────────────────────────────────
 
 /**
- * `onBrowse` mène à la page Stats, pas à la feuille de sélection des marchés.
+ * Le bouton mène à l'onglet Prédiction (`/stats`), pas à la feuille de
+ * sélection des marchés.
  *
  * Un coupon vide n'est pas un formulaire à remplir : la personne ne sait pas
  * encore SUR QUOI parier. La feuille de sélection suppose l'inverse — elle
  * demande de choisir un match puis un marché sans jamais montrer un chiffre.
  * Le point d'entrée honnête est donc l'écran qui porte les données ; la feuille
  * reste accessible par « Ajouter » une fois qu'il y a au moins une jambe.
+ * C'est un LIEN depuis le 2026-12-07 (était `onClick={navigate}`).
  */
-export function EmptySlip({ onBrowse }: { onBrowse: () => void }) {
+export function EmptySlip() {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col items-center justify-center py-10 gap-4">
-      <div className="w-20 h-20 rounded-full icy-card flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full bg-[#90C9F0]/15 border border-[#90C9F0]/30 flex items-center justify-center">
-          <div className="w-3 h-3 rounded-full bg-[#90C9F0]/60" />
+    <EmptyState
+      icon={
+        <span className="w-20 h-20 rounded-full icy-card flex items-center justify-center mb-2">
+          <span className="w-8 h-8 rounded-full bg-surface-2 border border-line-strong flex items-center justify-center">
+            <span className="w-3 h-3 rounded-full bg-fg-3" />
+          </span>
+        </span>
+      }
+      message={
+        <>
+          <span className="block font-title text-emphasis font-bold uppercase text-fg mb-1">{t("slip.empty")}</span>
+          <span className="block max-w-[240px] mx-auto">{t("slip.emptyHint")}</span>
+        </>
+      }
+      action={
+        // « Bet builder IA » au-dessus de « Browse markets » (décision du user, 2026-09-28).
+        <div className="w-full max-w-[280px] flex flex-col items-center gap-2 mt-2">
+          <SlipCommandLauncher variant="block" />
+          <ScanSlipLauncher variant="block" />
+          <Button variant="primary" to="/stats" icon={<Plus size={16} aria-hidden />}>{t("slip.browse")}</Button>
         </div>
-      </div>
-      <div className="text-center">
-        <p className="text-white font-bold mb-1" style={{ fontFamily: "'Merriweather', 'Merriweather Fallback', Georgia, serif" }}>
-          {t("slip.empty")}
-        </p>
-        <p className="text-[#8a9ea6] text-xs leading-relaxed max-w-[220px]">
-          {t("slip.emptyHint")}
-        </p>
-      </div>
-      {/* « Bet builder IA » au-dessus de « Browse markets » (décision du user, 2026-09-28). */}
-      <div className="w-full max-w-[280px] flex flex-col gap-2">
-        <SlipCommandLauncher variant="block" />
-        <ScanSlipLauncher variant="block" />
-      </div>
-      <button onClick={onBrowse}
-        className="bg-[#86d1ea] text-[#072E49] font-bold px-6 py-3 rounded-2xl text-sm flex items-center gap-2 active:scale-95 transition-transform">
-        <Plus size={14} /> {t("slip.browse")}
-      </button>
-    </div>
+      }
+    />
   );
 }
 
 // ─── Lock CTA ─────────────────────────────────────────────────────────────────
 
+/**
+ * Le bloc « Verrouiller ».
+ *
+ * Téléphone : `fixed` au-dessus de la barre du bas (la page MESURE sa hauteur
+ * pour se réserver autant de marge, voir `BetBuilderPage`). Ordinateur
+ * (≥ 768 px, 2026-12-07) : dans la colonne de droite, sous les paris, collé au
+ * bas de l'écran (`sticky`) — il ne flotte plus sur 1 024 px de large.
+ */
 export function LockSlipCTA({
   legs, combinedProbability, onLock, isSubmitting, error, panelRef, isSignedIn,
 }: {
@@ -360,73 +360,54 @@ export function LockSlipCTA({
   /** Connecté : on ne rappelle pas « connexion requise ». */
   isSignedIn: boolean;
   /** Pourquoi le dernier verrouillage a échoué. Affiché ICI, contre le bouton
-   *  qui vient d'être touché : l'échec était jusqu'ici écrit dans un état que
-   *  rien ne rendait (cf. `BetBuilderPage.tsx`). Le bloc est mesuré par un
-   *  `ResizeObserver`, donc la marge basse de la page suit toute seule. */
+   *  qui vient d'être touché (cf. `BetBuilderPage.tsx`). */
   error?: string | null;
-  /** Posé sur le bloc flottant pour que la page puisse MESURER sa hauteur et
-   *  se réserver autant de marge basse. Sans ça, la carte recouvre la fin du
-   *  contenu, qu'aucun défilement ne peut faire remonter : le bloc est
-   *  `fixed`, il ne fait pas partie du flux. Une constante ne suffisait pas —
-   *  la hauteur change avec la langue (le texte de visibilité passe de deux à
-   *  trois lignes en français) et avec la largeur de l'écran. */
+  /** Posé sur le bloc pour que la page puisse MESURER sa hauteur et se
+   *  réserver autant de marge basse quand il flotte (téléphone). */
   panelRef?: Ref<HTMLDivElement>;
 }) {
   const { t } = useI18n();
   if (legs.length === 0) return null;
-  // Bouton = cyan primaire (cf. AppButton) ; le % = PROB_COLOR, comme partout.
-  const color = PROB_COLOR;
 
   return (
-    <div ref={panelRef} className="fixed bottom-[calc(68px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 max-w-[430px] md:max-w-5xl w-full px-4 z-40">
-      <div className="icy-card bet-ink-black rounded-2xl p-3 shadow-xl shadow-black/40">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-              style={{ backgroundColor: `${color}15`, border: `1px solid ${color}30` }}>
-              <Lock size={13} style={{ color }} />
-            </div>
-            <div>
-              <p className="text-white text-xs font-bold">{t("slip.legsReady", { n: legs.length })}</p>
-              {!isSignedIn && <p className="text-[#4a6068] text-[11px]">{t("slip.signinRequired")}</p>}
+    <div
+      ref={panelRef}
+      className="fixed bottom-[calc(68px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 max-w-[430px] w-full px-4 z-40 md:sticky md:left-auto md:translate-x-0 md:max-w-none md:px-0 md:mt-3 md:z-10 md:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"
+    >
+      <Card padding="sm" className="shadow-xl shadow-black/40">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-8 h-8 rounded-xl flex items-center justify-center bg-surface-2 border border-line text-fg-2 shrink-0" aria-hidden>
+              <Lock size={14} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-label font-bold text-fg">{t("slip.legsReady", { n: legs.length })}</p>
+              {!isSignedIn && <p className="text-caption text-fg-3">{t("slip.signinRequired")}</p>}
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-[11px] text-[#8a9ea6]">{t("slip.combined")}</p>
-            <p className="text-lg font-black leading-tight" style={{ color: combinedProbability != null ? PROB_COLOR : "#8a9ea6" }}>
-              {combinedProbability != null ? `${combinedProbability}%` : "—"}
-              {combinedProbability != null && <span className="text-[11px] font-medium ml-1">{t("slip.chance")}</span>}
+          <div className="text-right shrink-0">
+            <p className="text-caption text-fg-3">{t("slip.combined")}</p>
+            <p className={`text-emphasis font-bold leading-tight tabular-nums ${combinedProbability != null ? "text-ml" : "text-fg-3"}`}>
+              {formatChance(combinedProbability)}{combinedProbability != null && "%"}
+              {combinedProbability != null && <span className="text-caption font-medium ml-1">{t("slip.chance")}</span>}
             </p>
           </div>
         </div>
         {error && (
-          <div role="alert" className="flex items-start gap-2 mb-2.5 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/25">
-            <AlertCircle size={12} className="text-red-400 flex-shrink-0 mt-0.5" />
-            <p className="text-red-300 text-[11px] leading-snug">{error}</p>
-          </div>
+          <Notice tone="danger" icon={<AlertCircle size={14} />} className="mb-2.5">{error}</Notice>
         )}
-
-        <div className="flex gap-2">
-          {/* « Add Leg » retiré (décision du user, 2026-09-30) : « Ajouter »
-              existe déjà au-dessus des cartes. */}
-          <button onClick={onLock} disabled={isSubmitting}
-            className="relative flex items-center justify-center gap-2 flex-1 py-3 rounded-xl text-[#072E49] text-sm font-bold active:scale-[0.97] transition-transform disabled:opacity-60"
-            style={{ backgroundColor: color }}>
-            {isSubmitting ? (
-              <>
-                <div className="w-4 h-4 rounded-full border-2 border-[#0A0E0C]/40 border-t-[#0A0E0C] animate-spin" />
-                {t("slip.submitting")}
-              </>
-            ) : (
-              <>
-                {t("slip.lockSlip")}
-                <ChevronRight size={14} className="absolute right-3" />
-              </>
-            )}
-          </button>
-        </div>
-
-      </div>
+        {/* « Add Leg » retiré (décision du user, 2026-09-30) : « Ajouter »
+            existe déjà au-dessus des cartes. */}
+        <Button
+          variant="primary"
+          fullWidth
+          loading={isSubmitting}
+          onClick={onLock}
+          iconEnd={<ChevronRight size={16} aria-hidden />}
+        >
+          {t("slip.lockSlip")}
+        </Button>
+      </Card>
     </div>
   );
 }

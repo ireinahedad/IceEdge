@@ -2,13 +2,26 @@
  * MySlipsTab.tsx
  *
  * Extrait de BetBuilderPage.tsx le 2026-08-10.
- * Découpage mécanique : le corps du code est identique à l'original,
- * seuls les imports et les mots-clés `export` ont été ajoutés.
+ *
+ * Refonte UX du 2026-12-07 (décisions du user) :
+ *   - « Envoyer en salle » et « Partager » deviennent des icônes nommées
+ *     (`IconButton`) ; « Annuler le pari » reste en texte ;
+ *   - la phrase « Réglé automatiquement… » est dite UNE fois sous « En cours »,
+ *     plus sur chaque coupon ; le libellé « ARAKICE » du pied est retiré (reste
+ *     de l'ancienne capture DOM — l'image partagée est dessinée et garde sa
+ *     marque, voir `slipShareCanvas.ts`) ;
+ *   - la feuille « Envoyer en salle » passe par `ui/Dialog` (portail) : rendue
+ *     dans la carte, elle s'ouvrait DANS la carte (le `backdrop-filter` de
+ *     `.icy-card` piège `position: fixed`) ;
+ *   - chaque sélection est un LIEN vers son match (était un bouton +
+ *     `navigate`) ; dates dans la langue de l'interface (étaient en anglais) ;
+ *   - le bilan de « Vérifier les résultats » est un toast (il passait par un
+ *     bandeau d'erreur détourné, préfixe `TIER_UP:`).
  */
 
-import { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router";
-import { Lock, Share2, Clock, History, Trophy, AlertCircle, RefreshCw, MessageSquare, X, Check, Minus, ChevronDown, ChevronRight } from "lucide-react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router";
+import { Lock, Share2, Clock, History, Trophy, AlertCircle, RefreshCw, MessageSquare, X, Check, Minus, ChevronRight } from "lucide-react";
 import { profileApiService } from "../../services/userService";
 import type { ChatRoom } from "../../types/user";
 import { getMySlips, settleMySlips, cancelSlip } from "../../services/slipApiService";
@@ -18,12 +31,13 @@ import type { BetSlip } from "../../services/slipApiService";
 import { shareImageBlob, ShareUnavailableError } from "../../services/shareImage";
 import { renderSlipShareCard } from "../../services/slipShareCanvas";
 import type { SlipShareLabels } from "../../services/slipShareCanvas";
-import { PROB_COLOR, bookParlayPrice } from "./betParts";
+import { bookParlayPrice, formatChance } from "./betParts";
 import { useOddsFormat } from "../../context/OddsFormatContext";
 import { useI18n } from "../../i18n";
 import { outcomeKey } from "../../services/slipOutcome";
 import { toast } from "../../toast";
 import { userErrorMessage } from "../../services/errors";
+import { Button, Card, Dialog, EmptyState, IconButton, SectionHeader, Spinner } from "../../ui";
 
 
 // ─── Textes de l'image de partage ─────────────────────────────────────────────
@@ -103,11 +117,12 @@ function ShareToRoomSheet({ slip, onClose }: { slip: BetSlip; onClose: () => voi
         // remplace pas le message, elle l'accompagne.
         text:   t("slip.shareRoomMessage", {
           n:   slip.legCount,
-          pct: slip.combinedProbability != null ? `${slip.combinedProbability}%` : "—",
+          pct: slip.combinedProbability != null ? `${formatChance(slip.combinedProbability)}%` : "—",
         }),
         slipId: slip.id,
       });
       onClose();
+      // Un bouton de toast ne peut pas être un lien : `navigate` après l'action.
       toast.success(t("slip.sharedToRoom", { room: room.name }), {
         action: { label: t("slip.openRoom"), onClick: () => navigate("/league") },
       });
@@ -119,51 +134,34 @@ function ShareToRoomSheet({ slip, onClose }: { slip: BetSlip; onClose: () => voi
   }
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70" onClick={onClose}>
-      <div
-        className="icy-card bet-ink-black w-full max-w-[430px] rounded-t-3xl p-4 pb-nav-safe flex flex-col gap-3"
-        style={{ background: "#131A12" }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between">
-          <p className="text-white text-sm font-bold">{t("slip.pickRoom")}</p>
-          <button onClick={onClose} aria-label={t("common.close")}
-            className="tap-44 w-7 h-7 rounded-full icy-tile flex items-center justify-center text-[#8a9ea6]">
-            <X size={12} />
-          </button>
+    <Dialog open placement="bottom" title={t("slip.pickRoom")} closeLabel={t("common.close")} onClose={onClose}>
+      {rooms === null ? (
+        <div className="flex flex-col gap-2" aria-busy="true">
+          {[1, 2, 3].map((i) => <div key={i} className="h-12 icy-tile rounded-xl animate-pulse" />)}
         </div>
-
-        {rooms === null ? (
-          <div className="flex flex-col gap-2">
-            {[1, 2, 3].map((i) => <div key={i} className="h-12 icy-tile rounded-xl animate-pulse" />)}
-          </div>
-        ) : rooms.length === 0 ? (
-          <p className="text-[#8a9ea6] text-xs py-6 text-center">{t("slip.noRooms")}</p>
-        ) : (
-          <div className="flex flex-col gap-1.5 max-h-[46vh] overflow-y-auto">
-            {rooms.map((room) => (
-              <button
-                key={room.id}
-                onClick={() => { void send(room); }}
-                disabled={sending !== null}
-                className="tap-44 flex items-center gap-3 px-3 py-2.5 rounded-xl icy-tile text-left active:scale-[0.98] transition-transform disabled:opacity-50"
-              >
-                <span className="text-base flex-shrink-0">{room.icon}</span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-white text-xs font-medium truncate">{room.name}</span>
-                  <span className="block text-[#8a9ea6] text-[11px]">
-                    {t("slip.roomMembers", { n: room.memberCount })}
-                  </span>
-                </span>
-                {sending === room.id && (
-                  <span className="w-4 h-4 rounded-full border-2 border-white/20 border-t-white animate-spin flex-shrink-0" />
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
+      ) : rooms.length === 0 ? (
+        <EmptyState compact message={t("slip.noRooms")} />
+      ) : (
+        <div className="flex flex-col gap-1.5 max-h-[46vh] overflow-y-auto">
+          {rooms.map((room) => (
+            <button
+              key={room.id}
+              type="button"
+              onClick={() => { void send(room); }}
+              disabled={sending !== null}
+              className="min-h-12 flex items-center gap-3 px-3 py-2.5 rounded-xl icy-tile text-left active:scale-[0.98] transition-transform disabled:opacity-50"
+            >
+              <span className="text-title shrink-0" aria-hidden>{room.icon}</span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-label font-medium text-fg truncate">{room.name}</span>
+                <span className="block text-caption text-fg-3">{t("slip.roomMembers", { n: room.memberCount })}</span>
+              </span>
+              {sending === room.id && <Spinner className="text-fg-2" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </Dialog>
   );
 }
 
@@ -181,56 +179,22 @@ function ShareToRoomSheet({ slip, onClose }: { slip: BetSlip; onClose: () => voi
  * La pastille garde sa place même sans résultat — un cercle vide plutôt que
  * rien — sinon les lignes se décalent latéralement dès qu'un match se termine.
  */
+const MARK = "w-4 h-4 rounded-full flex items-center justify-center shrink-0";
 function LegResultMark({ result, slipPending }: { result?: string; slipPending: boolean }) {
   const { t } = useI18n();
-
-  if (result === "win") {
-    return (
-      <span title={t("slip.legWon")} aria-label={t("slip.legWon")} role="img"
-        className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: "rgba(34,197,94,0.16)", border: "1px solid rgba(34,197,94,0.45)" }}>
-        <Check size={10} className="text-green-400" strokeWidth={3} />
-      </span>
-    );
-  }
-  if (result === "loss") {
-    return (
-      <span title={t("slip.legLost")} aria-label={t("slip.legLost")} role="img"
-        className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: "rgba(248,113,113,0.16)", border: "1px solid rgba(248,113,113,0.45)" }}>
-        <X size={10} className="text-red-400" strokeWidth={3} />
-      </span>
-    );
-  }
-  if (result === "void") {
-    return (
-      <span title={t("slip.legVoid")} aria-label={t("slip.legVoid")} role="img"
-        className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.18)" }}>
-        <Minus size={10} className="text-[#8a9ea6]" strokeWidth={3} />
-      </span>
-    );
-  }
+  const mark = (label: string, cls: string, icon?: ReactNode) => (
+    <span title={label} aria-label={label} role="img" className={`${MARK} ${cls}`}>{icon}</span>
+  );
+  if (result === "win") return mark(t("slip.legWon"), "bg-ok/15 border border-ok/45 text-ok", <Check size={10} strokeWidth={3} />);
+  if (result === "loss") return mark(t("slip.legLost"), "bg-danger/15 border border-danger/45 text-danger", <X size={10} strokeWidth={3} />);
+  if (result === "void") return mark(t("slip.legVoid"), "bg-surface border border-line-strong text-fg-3", <Minus size={10} strokeWidth={3} />);
   // Sans résultat, deux situations différentes — et les confondre ferait passer
   // une sélection jamais jugée pour une sélection encore en jeu :
   //   · pari en cours  → cercle vide, « pas encore décidée » ;
   //   · pari déjà réglé → tiret, « non évaluée » (marché sans règle de
   //     règlement, ou ticket antérieur à la conservation du détail).
-  if (!slipPending) {
-    return (
-      <span title={t("slip.legUnknown")} aria-label={t("slip.legUnknown")} role="img"
-        className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: "rgba(255,255,255,0.04)" }}>
-        <Minus size={10} className="text-[#4a6068]" strokeWidth={3} />
-      </span>
-    );
-  }
-  return (
-    <span title={t("slip.legPending")} aria-label={t("slip.legPending")} role="img"
-      className="w-4 h-4 rounded-full flex-shrink-0"
-      style={{ border: "1px dashed rgba(255,255,255,0.20)" }}
-    />
-  );
+  if (!slipPending) return mark(t("slip.legUnknown"), "bg-surface text-fg-3", <Minus size={10} strokeWidth={3} />);
+  return mark(t("slip.legPending"), "border border-dashed border-line-strong");
 }
 
 // ─── Lignes d'une sélection ───────────────────────────────────────────────────
@@ -269,7 +233,6 @@ const isPlayerIdLogo = (url: string) => /\/\d{5,}_light\.svg$/.test(url);
 function SlipCard({ slip, onCancel }: { slip: BetSlip; onCancel?: () => void }) {
   const { t, lang } = useI18n();
   const { odds } = useOddsFormat();
-  const navigate = useNavigate();
   const [sharing, setSharing] = useState(false);
   const [roomPicker, setRoomPicker] = useState(false);
 
@@ -281,9 +244,7 @@ function SlipCard({ slip, onCancel }: { slip: BetSlip; onCancel?: () => void }) 
       const png = await renderSlipShareCard(slip, shareLabels(slip, { t, lang }, odds));
       await shareImageBlob(png, `arakice-slip-${slip.id}.png`, "ArakIce");
     } catch (err) {
-      // Avant : un `console.warn` seul. L'utilisateur touchait « Partager » et
-      // il ne se passait rien — le pire mode d'échec possible, parce qu'il est
-      // indiscernable d'un bouton mort.
+      // Avant : un `console.warn` seul — indiscernable d'un bouton mort.
       console.warn("[Share] failed:", err);
       toast.error(
         err instanceof ShareUnavailableError
@@ -298,173 +259,126 @@ function SlipCard({ slip, onCancel }: { slip: BetSlip; onCancel?: () => void }) 
   const isPending = slip.outcome === "pending";
   const isWin = slip.outcome === "win";
   const isVoid = slip.outcome === "void";
-  const date = new Date(slip.placedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const time = new Date(slip.placedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  // Dans la langue de l'interface (2026-12-07 : « Dec 7, 2026 » même en français).
+  const locale = lang === "fr" ? "fr-CA" : "en-US";
+  const placed = new Date(slip.placedAt);
+  const date = placed.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" });
+  const time = placed.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
 
   // Un coupon annulé se lit comme « en attente » : gris, neutre, sans anneau
   // de couleur. C'est un non-événement, pas une défaite.
   const isNeutral    = isPending || isVoid;
-  const outcomeColor = isNeutral ? "#8a9ea6" : isWin ? "#86d1ea" : "#f87171";
-  const outcomeBg    = isNeutral ? "bg-white/5 border-white/10" : isWin ? "bg-green-500/10 border-green-500/20" : "bg-red-500/10 border-red-500/20";
+  const outcomeCls   = isNeutral ? "bg-surface border-line text-fg-2" : isWin ? "bg-ok/10 border-ok/25 text-ok" : "bg-danger/10 border-danger/25 text-danger";
   const outcomeLabel = t(outcomeKey(slip.outcome));
   const OutcomeIcon  = isNeutral ? Clock : isWin ? Trophy : AlertCircle;
 
-  // Même couleur de % partout sur la page du coupon (cf. PROB_COLOR).
-  const combinedColor = PROB_COLOR;
-
   return (
-    <div className={`icy-card rounded-2xl overflow-hidden transition-all ${
-      isNeutral ? "" : isWin ? "ring-1 ring-green-500/40" : "ring-1 ring-red-500/40"
-    }`} style={{ background: "#131A12" }}>
-      {/* Header row */}
-      <div className="flex items-center justify-between px-4 pt-3 pb-2">
-        <div className="flex items-center gap-2">
-          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${outcomeBg}`}
-            style={{ color: outcomeColor }}>
-            <OutcomeIcon size={10} />
+    <Card padding="none" className={`overflow-hidden ${isNeutral ? "" : isWin ? "ring-1 ring-ok/40" : "ring-1 ring-danger/40"}`}>
+      {/* En-tête : issue, type, date, % combiné */}
+      <div className="flex items-start justify-between gap-2 px-4 pt-3 pb-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-caption font-bold ${outcomeCls}`}>
+            <OutcomeIcon size={12} aria-hidden />
             {outcomeLabel}
-          </div>
-          {slip.isParlay && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#90C9F0]/10 text-[#90C9F0] border border-[#90C9F0]/20">
-              {t("player.parlayLegs", { n: String(slip.legCount) })}
-            </span>
-          )}
-          {!slip.isParlay && (
-            <span className="text-[11px] text-[#4a6068]">{t("player.single")}</span>
-          )}
+          </span>
+          {slip.isParlay
+            ? <span className="text-caption font-medium px-2 py-0.5 rounded-full bg-surface-2 border border-line text-fg-2">{t("player.parlayLegs", { n: String(slip.legCount) })}</span>
+            : <span className="text-caption text-fg-3">{t("player.single")}</span>}
         </div>
-        <div className="text-right">
-          <p className="text-[11px] text-[#4a6068]">{date} · {time}</p>
+        <div className="text-right shrink-0">
+          <p className="text-caption text-fg-3">{date} · {time}</p>
           {slip.combinedProbability != null && (
-            <p className="text-sm font-black" style={{ color: combinedColor }}>
-              {slip.combinedProbability}% <span className="text-[11px] font-medium">{t("slip.chance")}</span>
+            <p className="text-title font-bold text-ml tabular-nums">
+              {formatChance(slip.combinedProbability)}% <span className="text-caption font-medium">{t("slip.chance")}</span>
             </p>
           )}
         </div>
       </div>
 
-      {/* Legs */}
-      <div className="px-4 pb-3 flex flex-col gap-1.5">
+      {/* Sélections */}
+      <ul className="px-4 pb-3 flex flex-col">
         {(slip.legs as any[]).map((leg, i) => {
           const lines = legLines(leg);
           // Toucher une sélection ouvre SON match (demande du user,
-          // 2026-10-06). `gameId` est l'identifiant NHL, le même que la route
-          // de prédiction. Les très vieux coupons sans `gameId` restent des
-          // lignes inertes plutôt qu'un lien vers une page introuvable.
+          // 2026-10-06) — un LIEN depuis le 2026-12-07. `gameId` est
+          // l'identifiant NHL, le même que la route de prédiction. Les très
+          // vieux coupons sans `gameId` restent des lignes inertes plutôt
+          // qu'un lien vers une page introuvable.
           const gameId = leg.gameId ? String(leg.gameId) : null;
-          const rowClass = "flex items-center gap-2 py-1.5 border-t border-white/[0.05] first:border-0";
-          const Row = gameId ? "button" : "div";
+          const inner = (
+            <>
+              {leg.subjectLogo?.startsWith("http") && !isPlayerIdLogo(leg.subjectLogo)
+                ? <img src={leg.subjectLogo} alt="" className="w-5 h-5 object-contain shrink-0" />
+                : leg.subjectLogo?.startsWith("http")
+                  // Ancien coupon joueur : on garde la place du logo pour que
+                  // les lignes restent alignées, sans image cassée.
+                  ? <span className="w-5 h-5 shrink-0" />
+                  : <span className="w-5 h-5 rounded-full bg-surface shrink-0" />}
+              <span className="flex-1 min-w-0">
+                <span className="block text-caption font-medium text-fg truncate">{lines.primary}</span>
+                {lines.secondary && <span className="block text-caption text-fg-3 truncate">{lines.secondary}</span>}
+              </span>
+              <span className="text-caption font-bold text-ml shrink-0 tabular-nums">
+                {formatChance(leg.probability)}% <span className="font-medium">{t("slip.chance")}</span>
+              </span>
+              <LegResultMark result={leg.result} slipPending={isPending} />
+              {gameId && <ChevronRight size={14} className="text-fg-3 shrink-0" aria-hidden />}
+            </>
+          );
+          const row = "flex items-center gap-2 py-1.5";
           return (
-          <Row
-            key={i}
-            {...(gameId
-              ? {
-                  type: "button" as const,
-                  onClick: () => navigate(`/stats/prediction/game/${gameId}`),
-                  "aria-label": t("slip.openGame", { bet: lines.primary }),
-                  className: `${rowClass} w-full text-left rounded-lg -mx-1 px-1 active:bg-white/[0.04] transition-colors`,
-                }
-              : { className: rowClass })}
-          >
-            {leg.subjectLogo?.startsWith("http") && !isPlayerIdLogo(leg.subjectLogo)
-              ? <img
-                  src={leg.subjectLogo}
-                  alt=""
-                  // Ce logo portait `crossOrigin="anonymous"` et un `onError`
-                  // qui le retirait : c'était pour que la CAPTURE DOM ne
-                  // contamine pas son canvas. Depuis que l'image de partage est
-                  // dessinée (`slipShareCanvas.ts`), elle ne charge plus aucun
-                  // logo — le mode CORS ne protégeait donc plus rien et coûtait
-                  // une requête refusée par logo sur les CDN sans en-tête.
-                  className="w-5 h-5 object-contain flex-shrink-0"
-                />
-              : leg.subjectLogo?.startsWith("http")
-                // Ancien coupon joueur : on garde la place du logo pour que
-                // les lignes restent alignées, sans image cassée.
-                ? <span className="w-5 h-5 flex-shrink-0" />
-                : <span className="w-5 h-5 rounded-full bg-white/5 flex-shrink-0" />}
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-[11px] font-medium truncate">{lines.primary}</p>
-              {lines.secondary && (
-                <p className="text-[#8a9ea6] text-[11px] truncate">{lines.secondary}</p>
+            <li key={i} className="border-t border-line first:border-0">
+              {gameId ? (
+                <Link
+                  to={`/stats/prediction/game/${gameId}`}
+                  aria-label={t("slip.openGame", { bet: lines.primary })}
+                  className={`${row} rounded-lg -mx-1 px-1 hover:bg-surface active:bg-surface transition-colors`}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <div className={row}>{inner}</div>
               )}
-            </div>
-            <span className="text-[11px] font-bold flex-shrink-0" style={{ color: combinedColor }}>
-              {leg.probability}% <span className="font-medium">{t("slip.chance")}</span>
-            </span>
-            <LegResultMark result={leg.result} slipPending={isPending} />
-            {gameId && <ChevronRight size={12} className="text-[#4a6068] flex-shrink-0" aria-hidden />}
-          </Row>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      {/* XP awarded / deducted */}
+      {/* XP gagnés / perdus */}
       {slip.xpAwarded > 0 && (
-        <div className="mx-4 mb-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-yellow-500/10 border border-yellow-500/20">
-          <Trophy size={11} className="text-yellow-400" />
-          <span className="text-yellow-400 text-[11px] font-bold">+{slip.xpAwarded} {t("slip.xpEarned")}</span>
-        </div>
+        <p className="mx-4 mb-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-warn/10 border border-warn/20 text-warn text-caption font-bold">
+          <Trophy size={12} aria-hidden /> +{slip.xpAwarded} {t("slip.xpEarned")}
+        </p>
       )}
       {slip.xpAwarded < 0 && (
-        <div className="mx-4 mb-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20">
-          <AlertCircle size={11} className="text-red-400" />
-          <span className="text-red-400 text-[11px] font-bold">{slip.xpAwarded} XP</span>
-        </div>
+        <p className="mx-4 mb-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-danger/10 border border-danger/20 text-danger text-caption font-bold">
+          <AlertCircle size={12} aria-hidden /> {slip.xpAwarded} XP
+        </p>
       )}
 
-      {/* Pending: results are settled automatically */}
-      {isPending && (
-        <div className="mx-4 mb-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl icy-tile">
-          <Clock size={11} className="text-[#8a9ea6] flex-shrink-0" />
-          <span className="text-[#8a9ea6] text-[11px]">{t("slip.autoSettle")}</span>
-        </div>
-      )}
-
-      {/* Annuler — pari en cours seulement ; le serveur refuse une fois le
-          premier match commencé (`cancelSlip`). */}
-      {isPending && onCancel && (
-        <div className="mx-4 mb-3 flex justify-end">
-          <button
-            onClick={onCancel}
-            className="tap-44 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-400 border border-red-400/30 active:bg-red-500/10 active:scale-95 transition-all"
-          >
-            <X size={11} />
+      {/* Pied : Annuler (en cours seulement ; le serveur refuse une fois le
+          premier match commencé, `cancelSlip`) — Envoyer en salle, Partager.
+          Icônes nommées (décision du user, 2026-12-07) ; `gap-3` : deux
+          `IconButton` (tap-44) collés se marcheraient dessus. */}
+      <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-line">
+        {isPending && onCancel ? (
+          <Button variant="destructive" size="sm" icon={<X size={14} aria-hidden />} onClick={onCancel}>
             {t("slip.cancel")}
-          </button>
-        </div>
-      )}
-
-      {/* Footer: ArakIce branding (kept in the shared image) + share button (excluded) */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/[0.06]">
-        <span className="text-[11px] font-bold tracking-[0.14em]"
-          style={{ fontFamily: "'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif", color: "#86d1ea" }}>
-          ARAKICE
-        </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setRoomPicker(true)}
-            aria-label={t("slip.shareToRoom")}
-            className="tap-44 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold active:scale-95 transition-transform"
-            style={{ background: "rgba(144,201,240,0.10)", color: "#90C9F0", border: "1px solid rgba(144,201,240,0.25)" }}
-          >
-            <MessageSquare size={11} />
-            {t("slip.shareToRoom")}
-          </button>
-          <button
-            onClick={handleShare}
+          </Button>
+        ) : <span />}
+        <div className="flex items-center gap-3">
+          <IconButton label={t("slip.shareToRoom")} icon={<MessageSquare size={16} />} onClick={() => setRoomPicker(true)} />
+          <IconButton
+            label={t("slip.sharePhoto")}
+            icon={sharing ? <Spinner /> : <Share2 size={16} />}
             disabled={sharing}
-            className="tap-44 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold disabled:opacity-50 active:scale-95 transition-transform"
-            style={{ background: "rgba(134,209,234,0.12)", color: "#86d1ea", border: "1px solid rgba(134,209,234,0.3)" }}
-          >
-            <Share2 size={11} />
-            {sharing ? "…" : t("slip.sharePhoto")}
-          </button>
+            onClick={() => { void handleShare(); }}
+          />
         </div>
       </div>
 
       {roomPicker && <ShareToRoomSheet slip={slip} onClose={() => setRoomPicker(false)} />}
-    </div>
+    </Card>
   );
 }
 
@@ -481,20 +395,11 @@ export function MySlipsTab({
   const { t } = useI18n();
   const [slips, setSlips] = useState<BetSlip[]>([]);
   const [loading, setLoading] = useState(false);
-  const [resolving, setResolving] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  /**
-   * L'échec du CHARGEMENT, séparé du bandeau `error`.
-   *
-   * Ce bandeau sert aussi aux avis `TIER_UP:` du règlement des coupons, et il
-   * s'affiche AU-DESSUS de la liste : un chargement raté y posait une ligne
-   * rouge, puis rendait quand même l'état vide « aucun coupon » juste en
-   * dessous — deux messages contradictoires. Un état à part permet de
-   * remplacer la liste plutôt que de la doubler.
-   */
+  const [resolving, setResolving] = useState(false);
+  /** L'échec du CHARGEMENT : remplace la liste (`ErrorState` + Réessayer). */
   const [loadError, setLoadError] = useState<unknown>(null);
   // L'historique est replié par défaut : jusqu'à 100 coupons réglés
-  // repoussaient les paris en cours hors de l'écran. Le bouton garde le
+  // repoussaient les paris en cours hors de l'écran. Le titre garde le
   // compte visible, pour qu'on sache ce qu'il y a derrière sans l'ouvrir.
   const [historyOpen, setHistoryOpen] = useState(false);
   // Pari dont l'annulation attend confirmation.
@@ -504,7 +409,6 @@ export function MySlipsTab({
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    setError(null);
     setLoadError(null);
     try {
       const data = await getMySlips(100);
@@ -521,28 +425,25 @@ export function MySlipsTab({
 
   useEffect(() => { load(); }, [load]);
 
-  // Ask the server to settle pending slips against real NHL results
+  // Demande au serveur de régler les paris en cours. Le bilan est un toast
+  // (2026-12-07) : il passait par le bandeau d'ERREUR, préfixé `TIER_UP:`.
   async function handleCheckResults() {
-    setResolving("all");
+    setResolving(true);
     try {
       const summary = await settleMySlips();
       if (summary.settled > 0) {
-        setError(`TIER_UP:${t("slip.settledSummary", { n: String(summary.settled), w: String(summary.wins), l: String(summary.losses) })}`);
-        setTimeout(() => setError(null), 4000);
+        toast.success(t("slip.settledSummary", { n: String(summary.settled), w: String(summary.wins), l: String(summary.losses) }));
       } else {
-        setError(`TIER_UP:${t("slip.noFinished")}`);
-        setTimeout(() => setError(null), 3000);
+        toast.info(t("slip.noFinished"));
       }
       // Rechargement INCONDITIONNEL : même sans ticket réglé, la passe vient
       // peut-être de décider une sélection d'un pari en cours (le ✓ ligne par
-      // ligne). Ne recharger que sur `settled > 0` laissait l'écran figé alors
-      // que le serveur avait du neuf à montrer.
+      // ligne).
       await load();
     } catch (err: any) {
-      setError(userErrorMessage(err, t("slip.checkFailed")));
-      setTimeout(() => setError(null), 3000);
+      toast.error(userErrorMessage(err, t("slip.checkFailed")));
     } finally {
-      setResolving(null);
+      setResolving(false);
     }
   }
 
@@ -566,43 +467,22 @@ export function MySlipsTab({
 
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 gap-4 px-6 text-center">
-        <div className="w-16 h-16 rounded-full bg-[#90C9F0]/10 border border-[#90C9F0]/20 flex items-center justify-center">
-          <Lock size={22} className="text-[#90C9F0]" />
-        </div>
-        <div>
-          <p className="text-white font-bold text-sm" style={{ fontFamily: "'Merriweather', 'Merriweather Fallback', Georgia, serif" }}>{t("slip.signin")}</p>
-          <p className="text-[#8a9ea6] text-xs mt-1 leading-relaxed">{t("slip.signinHint")}</p>
-        </div>
-      </div>
+      <EmptyState
+        icon={<Lock size={24} />}
+        message={<><span className="block font-bold text-fg">{t("slip.signin")}</span>{t("slip.signinHint")}</>}
+      />
     );
   }
 
   const pending = slips.filter((s) => s.outcome === "pending");
   const resolved = slips.filter((s) => s.outcome !== "pending");
 
+  // `pb-32` retiré (2026-12-07) : la page réserve déjà 112 px sous l'onglet,
+  // les deux s'additionnaient (~240 px de vide en bas).
   return (
-    <div className="flex flex-col gap-4 pb-32 pt-3">
-      {/* Tier-up / error banner */}
-      {error && (
-        <div className={`rounded-2xl px-4 py-3 flex items-center gap-3 ${
-          error.startsWith("TIER_UP:")
-            ? "bg-yellow-500/10 border border-yellow-500/25"
-            : "bg-red-500/10 border border-red-500/25"
-        }`}>
-          {error.startsWith("TIER_UP:") ? (
-            <Trophy size={14} className="text-yellow-400 flex-shrink-0" />
-          ) : (
-            <AlertCircle size={14} className="text-red-400 flex-shrink-0" />
-          )}
-          <p className={`text-xs font-medium ${error.startsWith("TIER_UP:") ? "text-yellow-300" : "text-red-300"}`}>
-            {error.replace("TIER_UP:", "")}
-          </p>
-        </div>
-      )}
-
+    <div className="flex flex-col gap-5 pt-1">
       {loading ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3" aria-busy="true">
           {[1, 2, 3].map((i) => (
             <div key={i} className="h-28 icy-tile rounded-2xl animate-pulse" />
           ))}
@@ -610,68 +490,50 @@ export function MySlipsTab({
       ) : loadError ? (
         <ErrorState error={loadError} onRetry={() => { void load(); }} />
       ) : slips.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-          <div className="w-16 h-16 rounded-full icy-card flex items-center justify-center">
-            <History size={22} className="text-[#4a6068]" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-sm" style={{ fontFamily: "'Merriweather', 'Merriweather Fallback', Georgia, serif" }}>{t("slip.noSlips")}</p>
-            <p className="text-[#8a9ea6] text-xs mt-1">{t("slip.noSlipsHint")}</p>
-          </div>
-        </div>
+        <EmptyState
+          icon={<History size={24} />}
+          message={<><span className="block font-bold text-fg">{t("slip.noSlips")}</span>{t("slip.noSlipsHint")}</>}
+        />
       ) : (
         <>
-          {/* Active / pending */}
+          {/* En cours */}
           {pending.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#90C9F0] animate-pulse" />
-                  <p className="text-[#8a9ea6] text-[11px] uppercase tracking-wider font-medium">{t("slip.active")} · {pending.length}</p>
-                </div>
-                <button
-                  onClick={handleCheckResults}
-                  disabled={resolving === "all"}
-                  className="tap-44 flex items-center gap-1.5 text-[#90C9F0] text-[11px] font-bold border border-[#90C9F0]/30 bg-[#90C9F0]/10 px-2.5 py-1 rounded-lg active:scale-95 transition-all disabled:opacity-50"
-                >
-                  <RefreshCw size={11} className={resolving === "all" ? "animate-spin" : ""} />
-                  {t("slip.checkResults")}
-                </button>
-              </div>
+            <section>
+              <SectionHeader
+                title={t("slip.active")}
+                count={pending.length}
+                description={t("slip.autoSettle")}
+                actions={
+                  <Button variant="secondary" size="sm" icon={<RefreshCw size={14} aria-hidden />} loading={resolving} onClick={() => { void handleCheckResults(); }}>
+                    {t("slip.checkResults")}
+                  </Button>
+                }
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {pending.map((s) => (
                   <SlipCard key={s.id} slip={s} onCancel={() => setCancelTarget(s)} />
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
-          {/* History */}
+          {/* Historique */}
           {resolved.length > 0 && (
-            <div>
-              <button
-                onClick={() => setHistoryOpen((o) => !o)}
-                aria-expanded={historyOpen}
-                className="tap-44 w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl icy-tile active:scale-[0.99] transition-transform"
-              >
-                <span className="flex items-center gap-1.5">
-                  <History size={12} className="text-[#8a9ea6]" />
-                  <span className="text-[#8a9ea6] text-[11px] uppercase tracking-wider font-medium">{t("slip.history")} · {resolved.length}</span>
-                </span>
-                <ChevronDown
-                  size={14}
-                  className="text-[#8a9ea6] transition-transform duration-200"
-                  style={{ transform: historyOpen ? "rotate(180deg)" : "none" }}
-                />
-              </button>
+            <section>
+              <SectionHeader
+                title={t("slip.history")}
+                icon={<History size={14} aria-hidden />}
+                count={resolved.length}
+                collapsible={{ collapsed: !historyOpen, onToggle: () => setHistoryOpen((o) => !o), showLabel: t("home.show"), hideLabel: t("home.hide") }}
+              />
               {historyOpen && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {resolved.map((s) => (
                     <SlipCard key={s.id} slip={s} />
                   ))}
                 </div>
               )}
-            </div>
+            </section>
           )}
         </>
       )}

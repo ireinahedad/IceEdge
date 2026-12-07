@@ -34,6 +34,11 @@ export interface DisplayGame {
   startTimeUTC?: string | null;
   /** Match terminé (journée d'hier sur l'accueil) : la carte montre le score final. */
   final?: boolean;
+  /**
+   * Match en cours (2026-12-07, refonte du Calendrier) : la carte montre
+   * « EN DIRECT », la période et le score au lieu de l'heure et du « + ».
+   */
+  live?: boolean;
   overUnder?: number;
   totalPct?: number | null;
   // Vrais prix moneyline (décimaux) du livre relayé par le serveur — DraftKings,
@@ -91,6 +96,7 @@ export function toDisplayGameBase(game: NHLGame, homePct?: number | null): Displ
     gameDate: game.gameDate,
     startTimeUTC: game.startTimeUTC ?? null,
     final: game.status === "final",
+    live: game.status === "live",
     overUnder: 5.5,
     totalPct,
     team1: { id: game.homeTeam.abbreviation.toLowerCase(), abbr: game.homeTeam.abbreviation, name: game.homeTeam.name, score: game.homeTeam.score, logo: nhlLogoUrl(game.homeTeam.abbreviation), winPct: homePct },

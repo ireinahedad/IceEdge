@@ -250,8 +250,11 @@ export function useGameSlate() {
   };
 }
 
-/** Pose les prix du livre sur les matchs, sans toucher aux probabilités du modèle. */
-function applyOdds(games: DisplayGame[], events: Awaited<ReturnType<typeof fetchHockeyOdds>>): DisplayGame[] {
+/**
+ * Pose les prix du livre sur les matchs, sans toucher aux probabilités du modèle.
+ * Exporté le 2026-12-07 : le Calendrier montre la même carte, avec les mêmes prix.
+ */
+export function applyOdds(games: DisplayGame[], events: Awaited<ReturnType<typeof fetchHockeyOdds>>): DisplayGame[] {
   if (!events.length) return games;
   return games.map((g) => {
     const ev = findOddsEvent(events, g.team1.name, g.team2.name);

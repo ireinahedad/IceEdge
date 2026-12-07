@@ -13,13 +13,14 @@ import { useI18n } from "../i18n";
  *
  * `match` : les chemins qui allument l'onglet. Les URL n'ont pas changé (pages
  * SEO, liens partagés) ; seul l'onglet allumé suit maintenant la section :
- *   Prédiction  /stats (exact), /stats/prediction/*, /nhl-predictions
+ *   Prédiction  /stats (exact), /stats/prediction/*, /nhl-predictions,
+ *               /schedule (le Calendrier ouvre des prédictions ; décision du user, 2026-12-07)
  *   Stats       /stats/chart/*
  *   Communauté  /league, /player/* (profils d'autres parieurs), /profile
  */
 const navItems: { Icon: typeof Home; key: string; path: string; match: (p: string) => boolean }[] = [
   { Icon: Home,      key: "nav.home",       path: "/",            match: (p) => p === "/" },
-  { Icon: Target,    key: "nav.prediction", path: "/stats",       match: (p) => p === "/stats" || p.startsWith("/stats/prediction") || p.startsWith("/nhl-predictions") },
+  { Icon: Target,    key: "nav.prediction", path: "/stats",       match: (p) => p === "/stats" || p === "/schedule" || p.startsWith("/stats/prediction") || p.startsWith("/nhl-predictions") },
   { Icon: BarChart2, key: "nav.stats",      path: "/stats/chart", match: (p) => p.startsWith("/stats/chart") },
   { Icon: Ticket,    key: "nav.slip",       path: "/bet",         match: (p) => p.startsWith("/bet") },
   { Icon: Users,     key: "nav.league",     path: "/league",      match: (p) => p.startsWith("/league") || p.startsWith("/player/") || p.startsWith("/profile") },

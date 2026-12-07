@@ -17,3 +17,5 @@ export { LinkTabs } from "./LinkTabs";
 export { ChipTabs } from "./ChipTabs";
 export { EmptyState } from "./EmptyState";
 export { Spinner } from "./Spinner";
+export { Dialog } from "./Dialog";
+export { Notice } from "./Notice";

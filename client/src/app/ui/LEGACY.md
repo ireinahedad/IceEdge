@@ -50,12 +50,29 @@ Ajouts du 2026-12-07 (bouton Statistiques des pages Prédiction, hub Stats) :
 | Puces de tri des listes | `pages/charts/ChartControls.tsx` : `MetricChips` | `grep -rn "MetricChips" src --include=*.tsx` → seulement sa définition |
 | Paramètre `accent` de `DivisionFilter` | `pages/charts/ChartControls.tsx` (optionnel, plus lu) | retirer la prop et l'argument dans `AllTeamsCharts.tsx` |
 
+Ajouts du 2026-12-07 (Calendrier) :
+
+| Quoi | Où | Vérifier avant de supprimer |
+|---|---|---|
+| Forme « trait fin » de la barre du vainqueur | `pages/landing/LandingCards.tsx` : dans `MoneylineBar`, la branche `band = false` (`relative h-[3px] rounded-full`) et le défaut `band = false` — seul le Calendrier l'utilisait | `grep -rn "<MoneylineBar" src --include=*.tsx` → un seul appel, avec `band`. Rendre la prop implicite ou garder `band` obligatoire |
+
+Déjà retirés dans le même lot (rien à faire) : `GameRow`, `TeamLine`, `insightFor`, `streakValue`, `record`, la constante `ACCENT` et l'export `ScheduleContent` (+ sa prop `accent`) de `SchedulePage.tsx` ; la clé i18n `schedule.loading` (0 lecteur).
+
+Ajouts du 2026-12-07 (Coupon) :
+
+| Quoi | Où | Vérifier avant de supprimer |
+|---|---|---|
+| Thème de la page Coupon (filet de but, mode clair, encre) | `pages/bet-theme.css` (fichier entier : `.bet-net`, `.rink-boards--goal`, `.bet-ink-black`, `.bet-light*`, `.bet-dark`) | `grep -rn "bet-theme\|bet-net\|bet-ink-black\|bet-light\|rink-boards--goal" src --include=*.tsx` → seulement un commentaire de `BetBuilderPage.tsx`. ⚠️ `components/icy-glass.css` et `services/slipShareCanvas.ts` le citent en COMMENTAIRE : les retoucher |
+| Clés i18n déjà mortes avant la refonte | `i18n/index.tsx` : `slip.addLeg`, `slip.placeBet365`, `slip.bookCombined` | `grep -rn '"slip.addLeg"\|"slip.placeBet365"\|"slip.bookCombined"' src` → seulement `i18n/index.tsx` |
+
+Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.tsx`), la carte « Comment fonctionne la probabilité », le libellé « ARAKICE » des coupons, le bandeau `TIER_UP:` de `MySlipsTab`, les clés `slip.legsCombined`, `slip.oneLegCombined`, `slip.howProbTitle`, `slip.howProbBody`, `slip.submitting`.
+
 ## 2. À supprimer quand toutes les pages auront migré
 
 | Quoi | Pourquoi | Condition |
 |---|---|---|
-| `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (7 fichiers au 2026-12-06 : Login, Pro, AppleProSection, ErrorState, AuthGateContext, betParts, chat) |
-| Thème clair par page : `.profile-light`, `.bet-light`, `.home-light`, `.league-light` et `readMode()` dans les pages | remplacé par `data-theme` + tokens (`ui/tokens.css`) | les pages n'utilisent plus que des tokens ; couleurs claires décidées |
+| `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (7 fichiers au 2026-12-07 : LoginPage, ProPage, AppleProSection, ErrorState, AuthGateContext, chat/CreateRoomModal, chat/RoomList) |
+| Thème clair par page : `.profile-light`, `.home-light`, `.league-light` et `readMode()` dans les pages (`.bet-light` quitte le Coupon le 2026-12-07, voir section 1) | remplacé par `data-theme` + tokens (`ui/tokens.css`) | les pages n'utilisent plus que des tokens ; couleurs claires décidées |
 | `useSport().theme.accent` et `style={{ color: accent }}` | le bleu d'action est le token `action` (`text-action`, `var(--ui-action)`) | 0 fichier avec `theme.accent` (17 → 15 au 2026-12-06) |
 | Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_PAGE`, `BG_CARD`, `BG_CELL`, `selectCls`) | depuis le 2026-12-06 ce ne sont plus que des ALIAS des tokens (fond commun, décision du user) ; `BG_HEADER` est supprimé | remplacer les ~110 `style={{ background: BG_… }}` par des classes (`bg-page`, et un token opaque pour les colonnes collantes), puis supprimer (`grep -rn "BG_CARD\|BG_CELL\|BG_PAGE" src`) |
 | `SearchInput` (`pages/charts/ChartControls.tsx`) | enveloppe de `ui/SearchField`, gardée pour ses appelants | remplacer chaque `<SearchInput` par `<SearchField` puis supprimer |
@@ -65,12 +82,12 @@ Ajouts du 2026-12-07 (bouton Statistiques des pages Prédiction, hub Stats) :
 
 ## 3. Compteurs de migration (mesurés sur `client/src/app`, .tsx seulement)
 
-| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Objectif |
-|---|---|---|---|---|---|
-| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | seulement les données (couleurs d'équipe, paliers de risque) |
-| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 0 |
-| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | seulement dans `ui/` et les composants très spécifiques |
-| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | redirections seulement |
+| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Objectif |
+|---|---|---|---|---|---|---|---|
+| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | seulement les données (couleurs d'équipe, paliers de risque) |
+| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 0 |
+| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | seulement dans `ui/` et les composants très spécifiques |
+| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | redirections seulement |
 
 Commandes (depuis `client/src/app`) :
 ```
@@ -89,10 +106,10 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - [x] Pages de prédiction (match, équipe, joueur) — `PredictionPage.tsx`, `pages/prediction/*` (2026-12-06) · reste l'INTÉRIEUR de la fiche d'un pari (cartes ML / Règles / LLM de `PredictionSheet.tsx`, ~30 hex) et `components/MLPredictionCard.tsx`
 - [x] Hub Stats `/stats/chart` — listes Équipes · Matchs · Joueurs (`ChartsHome`, `AllTeamsCharts`, `AllGamesCharts`, `AllPlayersCharts`) : tri par l'en-tête, un seul « Comparer », « Filtres », Réessayer, 2 colonnes (2026-12-07)
 - [x] Pages de graphiques (match, espace d'un club, joueur, comparaisons, listes) — `ChartPage.tsx`, `pages/charts/*` (2026-12-06) · restent : les 18 couleurs de DONNÉES (séries, camemberts, côté B des comparaisons) et les `style={{ background: BG_… }}` (alias de tokens, section 2)
-- [ ] Calendrier — `SchedulePage.tsx`
+- [x] Calendrier — `SchedulePage.tsx` (2026-12-07) : `PageHeader` + retour avec repli sur Prédiction (onglet allumé), semaines en `ChipTabs` (« 7–13 déc. »), « Aujourd'hui », carte de l'accueil `UpcomingGameRow` (une seule carte de match), 2 colonnes ≥ 1024 px, `EmptyState` juste (« cette semaine »)
 - [ ] Prédictions NHL (page SEO) — `NHLPredictionsPage.tsx`
 - [ ] Paris joueur — `PlayerBetsPage.tsx`
-- [ ] Coupon — `BetBuilderPage.tsx`, `pages/bet/*`
+- [x] Coupon — `BetBuilderPage.tsx`, `pages/bet/*` (2026-12-07) : `PageHeader` « Coupon », rondelle en liens, 2 colonnes ≥ 768 px (bloc Verrouiller `sticky` dans la colonne), % du modèle violet, un seul arrondi (`formatChance`), `ui/Dialog` (succès, salle), `ui/Notice`, icônes nommées, sélections en liens, dates traduites, toasts · restent les 2 boutons de DONNÉES (couleurs du livre, salons) et les feuilles partagées qu'elle ouvre (`MarketSelectorSheet`, `ConfirmDialog`, lanceurs IA / scan)
 - [ ] Communauté — `pages/league/*`
 - [ ] Profil et réglages — `pages/profile/*`
 - [ ] Pro — `ProPage.tsx`, `ProSuccessPage.tsx`, `pages/pro/*`
@@ -118,4 +135,13 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - Un tableau triable se trie par ses EN-TÊTES (`SortHead`, `aria-pressed`) avec la phrase `chart.sortHint` sous le titre ; pas de rangée de puces de tri en double (décision du user, 2026-12-07).
 - Des critères de filtre nombreux se replient derrière un bouton « Filtres » (`aria-expanded`, compteur des filtres actifs) ; la période reste visible.
 - Image avec repli (`onError` → autre `src`) : ne remplacer qu'UNE fois (`img.dataset.fallback`), sinon un repli qui échoue lui aussi boucle sans fin (vu sur les photos de joueurs, corrigé le 2026-12-06).
+- Une page secondaire ouverte depuis un onglet allume CET onglet dans `BottomNav` (`/schedule` → Prédiction, décision du user du 2026-12-07) et son retour revient à l'historique, sinon à cet onglet.
+- Un match s'affiche TOUJOURS avec `UpcomingGameRow` (`pages/landing/LandingCards.tsx`), données par `toDisplayGameBase` (+ `applyOdds` pour les prix du livre). Elle gère depuis le 2026-12-07 l'état en cours (`DisplayGame.live` : EN DIRECT, période, score, pas de « + ») — l'accueil et Prédiction en profitent aussi.
+- ⚠️ `components/MarketSelectorSheet.tsx` (ouverte par le « + » de chaque carte de match) : pas de `role="dialog"` / `aria-modal`, pas de fermeture par Échap, ~hex en dur. À traiter avec les feuilles partagées (page 11).
+- Le badge « Séries » des matchs éliminatoires a disparu avec la carte du Calendrier ; `DisplayGame` ne porte pas `gameType`. À réintroduire dans `UpcomingGameRow` avant avril 2027 si voulu.
+- Une fenêtre modale ou une feuille passe par `ui/Dialog` (portail, `role="dialog"`, Échap, focus). Toute feuille `fixed` rendue dans une `Card` est piégée : vu le 2026-12-07 sur « Envoyer en salle » (356 × 258 px dans la carte). `components/ConfirmDialog.tsx` n'a NI `role="dialog"` NI Échap : à reposer sur `ui/Dialog` avec les feuilles partagées (page 11).
+- Le % du modèle est VIOLET (`text-ml`) partout, Coupon compris (décision du user du 2026-12-07, remplace le bleu du 2026-09-30) ; la cote du livre est VERTE (`text-ok`) ; le bleu (`action`) = ce qui se touche.
+- Onglets de page avec la rondelle (`.puck-tabs`) : des `<Link>` (`replace`, `aria-current`, `flex items-center justify-center min-h-9`), pas des boutons — fait sur le Coupon, à reprendre sur la Communauté.
+- Deux `IconButton` côte à côte : `gap-3` au moins (leur `tap-44` déborde de 6 px de chaque côté).
+- La page défile dans un conteneur INTERNE (`AppShell`), pas dans la fenêtre : un test qui fait `window.scrollTo` ne bouge rien — défiler à la molette (`page.mouse.wheel`).
 - Toute nouvelle page reprend le gabarit `max-w-[430px] md:max-w-5xl mx-auto w-full` et la marge basse `pb-[calc(6rem+env(safe-area-inset-bottom,0px))]` (barre du bas).

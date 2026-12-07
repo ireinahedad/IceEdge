@@ -16,6 +16,8 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | `LinkTabs.tsx` | Onglets qui changent d'URL (sous-sections d'une page : Aperçu \| Matchs \| Joueurs) |
 | `ChipTabs.tsx` | Rangée défilante de pastilles, une choisie (bande de dates) |
 | `EmptyState.tsx` | « Rien à afficher » (une erreur, c'est `components/ErrorState.tsx`) |
+| `Dialog.tsx` | Fenêtre modale : rendue dans `body` (portail), `role="dialog"`, Échap, focus gardé — centrée ou feuille du bas (`placement="bottom"`) |
+| `Notice.tsx` | Encadré dans la page : `info`, `warn` (à remarquer), `danger` (une action a échoué, `role="alert"`) |
 | `Spinner.tsx` | Indicateur de chargement |
 | `LEGACY.md` | Ce qui reste à supprimer, et l'état de la migration page par page |
 
@@ -54,6 +56,8 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | Sous-sections d'une page de détail (changer d'URL) | `<LinkTabs>` |
 | Titre de section | `<SectionHeader>` — jamais un `<h2>` stylé à la main |
 | Rien à afficher / erreur | `<EmptyState>` / `components/ErrorState` |
+| Une fenêtre modale, une feuille du bas | `<Dialog>` — jamais un `fixed` maison : rendu dans une `Card`, il s'y retrouve piégé (`backdrop-filter`) |
+| Un avertissement ou un échec dans la page | `<Notice tone="warn" / "danger">` — un message éphémère, c'est `toast` |
 
 ## Couleurs : quel token
 
