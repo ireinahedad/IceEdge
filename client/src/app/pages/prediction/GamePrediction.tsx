@@ -21,9 +21,9 @@ import { BetTabs } from "./betTabs";
 import { LiveGameView, MLProps, MktGroup, mlBundleKey } from "./gameMarkets";
 import { fetchGameMlBundle, fetchGameLive, type GameMlBundle } from "../../services/mlApi";
 import type { NHLGame } from "../../types/bet";
-import { BetOddsCtx, GameLiveCtx, HeadToHead, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, SkeletonBlocks, StatsBanner, useGameOdds, usePredictionTitle, useServerGroups } from "./predictionShared";
+import { BetOddsCtx, GameLiveCtx, HeadToHead, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, SkeletonBlocks, useGameOdds, usePredictionTitle, useServerGroups } from "./predictionShared";
 import { mainTotalLine } from "../../services/gameOdds";
-import { Button, Card } from "../../ui";
+import { Card } from "../../ui";
 
 /**
  * Rythme des rappels pendant un match : celui de la feuille de match côté
@@ -318,9 +318,9 @@ export function GamePrediction({ gameId }: { gameId: string }) {
         </div>
       </Card>
 
-      {/* Statistiques : bannière ici et bouton en bas des paris — les deux
-          gardés (décision du user, 2026-12-06), tous deux des liens. */}
-      <StatsBanner type="game" id={gameId} />
+      {/* Statistiques : un seul bouton, en haut à droite de l'en-tête, comme
+          « Prédiction » sur les pages Stats (décision du user, 2026-12-06 —
+          remplace la bannière et le bouton du bas). Voir PredictionPage.tsx. */}
 
       {/* Contexte d'avant-match, déplié (décision du user, 2026-12-06) :
           confrontations, nouvelles, vote — même carte, même en-tête. */}
@@ -362,12 +362,6 @@ export function GamePrediction({ gameId }: { gameId: string }) {
         </RevealModeCtx.Provider>
       </BetOddsCtx.Provider>
       </GameLiveCtx.Provider>
-
-      {/* Les lignes de saison complètes vivent sur la page Statistiques, qui
-          est faite pour ça — pas un tableau de plus en bas des paris. */}
-      <Button variant="secondary" fullWidth to={`/stats/chart/game/${gameId}`}>
-        {t("pred.viewRoster")}
-      </Button>
     </>
   );
 

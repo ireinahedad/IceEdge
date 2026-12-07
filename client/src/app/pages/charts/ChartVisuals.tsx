@@ -54,20 +54,20 @@ export function PlayerLineChart({
   }
 
   return (
-    <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-      <div className="px-4 pt-3 pb-2 border-b border-white/10">
-        <p className="text-white text-sm font-semibold">{title}</p>
-        <p className="text-[#8a9ea6] text-[11px]">{note}</p>
+    <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+      <div className="px-4 pt-3 pb-2 border-b border-line">
+        <h2 className="text-fg text-sm font-semibold">{title}</h2>
+        <p className="text-fg-3 text-caption">{note}</p>
       </div>
       <div className="px-2 py-3">
         <ResponsiveContainer width="100%" height={260}>
           <LineChart data={data} margin={{ top: 8, right: 10, left: -18, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-            <XAxis dataKey="g" tick={{ fill: "#8a9ea6", fontSize: 10 }} stroke="rgba(255,255,255,0.15)" />
-            <YAxis tick={{ fill: "#8a9ea6", fontSize: 10 }} stroke="rgba(255,255,255,0.15)" width={34} />
+            <XAxis dataKey="g" tick={{ fill: "var(--ui-fg-3)", fontSize: 10 }} stroke="rgba(255,255,255,0.15)" />
+            <YAxis tick={{ fill: "var(--ui-fg-3)", fontSize: 10 }} stroke="rgba(255,255,255,0.15)" width={34} />
             <Tooltip
               contentStyle={{ background: BG_CELL, border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8, fontSize: 12 }}
-              labelStyle={{ color: "#c8d3cc" }}
+              labelStyle={{ color: "var(--ui-fg-2)" }}
             />
             <Legend wrapperStyle={{ fontSize: 11 }} />
             {arr.map((sp, i) => (
@@ -118,10 +118,10 @@ export function StackedTotalsBar({
   const chartHeight = height ?? Math.max(300, rows.length * 22 + 60);
 
   return (
-    <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-      <div className="px-4 pt-3 pb-2 border-b border-white/10">
-        <p className="text-white text-sm font-semibold">{title}</p>
-        <p className="text-[#8a9ea6] text-[11px]">{note}</p>
+    <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+      <div className="px-4 pt-3 pb-2 border-b border-line">
+        <h2 className="text-fg text-sm font-semibold">{title}</h2>
+        <p className="text-fg-3 text-caption">{note}</p>
       </div>
       <div className="px-2 py-3">
         {/* Horizontal layout: value along X, one row per player down Y — names
@@ -131,13 +131,13 @@ export function StackedTotalsBar({
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" horizontal={false} />
             <XAxis
               type="number"
-              tick={{ fill: "#8a9ea6", fontSize: 10 }}
+              tick={{ fill: "var(--ui-fg-3)", fontSize: 10 }}
               stroke="rgba(255,255,255,0.15)"
             />
             <YAxis
               type="category"
               dataKey="short"
-              tick={{ fill: "#8a9ea6", fontSize: 10 }}
+              tick={{ fill: "var(--ui-fg-3)", fontSize: 10 }}
               stroke="rgba(255,255,255,0.15)"
               interval={0}
               width={82}
@@ -145,7 +145,7 @@ export function StackedTotalsBar({
             <Tooltip
               cursor={{ fill: "rgba(255,255,255,0.04)" }}
               contentStyle={{ background: BG_CELL, border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8, fontSize: 12 }}
-              labelStyle={{ color: "#c8d3cc" }}
+              labelStyle={{ color: "var(--ui-fg-2)" }}
               // The axis shows surnames to stay readable; the tooltip shows the full name.
               labelFormatter={(label, payload) =>
                 (payload?.[0]?.payload as { name?: string })?.name ?? String(label)
@@ -227,12 +227,12 @@ export function PieBreakdowns({
   if (pies.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-white/20 p-4" style={{ background: BG_CARD }}>
-      <p className="text-white text-sm font-semibold mb-3" style={{ color: accent }}>{title}</p>
+    <div className="rounded-2xl border border-line-strong p-4" style={{ background: BG_CARD }}>
+      <p className="text-fg text-sm font-semibold mb-3" style={{ color: accent }}>{title}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {pies.map((pie) => (
           <div key={pie.title} className="rounded-xl p-3" style={{ background: BG_CELL }}>
-            <p className="text-[#c8d3cc] text-xs font-semibold mb-2 text-center">{pie.title}</p>
+            <p className="text-fg-2 text-label font-semibold mb-2 text-center">{pie.title}</p>
             <FactorPie slices={pie.slices} vertical size={120} thickness={18} centerLabel={pie.center} centerSub={pie.sub} />
           </div>
         ))}
@@ -272,7 +272,7 @@ export function TeamStatsTable({
   return (
     <TableCard title={title} loading={!teamSeason} empty={rows.length === 0} noData={t("chart.noData")}>
       <thead>
-        <tr className="text-[#8a9ea6]">
+        <tr className="text-fg-3">
           <th className="text-left font-semibold px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>&nbsp;</th>
           <th className="font-semibold px-3 py-2 text-center">{t("chart.col.total")}</th>
           <th className="font-semibold px-3 py-2 text-center">{t("chart.col.perGame")}</th>
@@ -280,12 +280,12 @@ export function TeamStatsTable({
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.label} className="border-t border-white/[0.06]">
-            <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-white font-medium" style={{ background: BG_CARD }}>
+          <tr key={r.label} className="border-t border-line">
+            <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-fg font-medium" style={{ background: BG_CARD }}>
               {r.label}
             </td>
-            <td className="px-3 py-2.5 text-center tabular-nums text-white">{r.total}</td>
-            <td className="px-3 py-2.5 text-center tabular-nums text-[#c8d3cc]">{r.avg}</td>
+            <td className="px-3 py-2.5 text-center tabular-nums text-fg">{r.total}</td>
+            <td className="px-3 py-2.5 text-center tabular-nums text-fg-2">{r.avg}</td>
           </tr>
         ))}
       </tbody>
@@ -335,18 +335,18 @@ export function TeamTrendsTable({
     <TableCard title={title} loading={!teamSeason} empty={rows.length === 0} noData={t("chart.noData")}
       footnote={o ? t("chart.mpCredit") : undefined}>
       <thead>
-        <tr className="text-[#8a9ea6]">
+        <tr className="text-fg-3">
           <th className="text-left font-semibold px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>&nbsp;</th>
           <th className="font-semibold px-3 py-2 text-center">{t("chart.col.season")}</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.label} className="border-t border-white/[0.06]">
-            <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-white font-medium" style={{ background: BG_CARD }}>
+          <tr key={r.label} className="border-t border-line">
+            <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-fg font-medium" style={{ background: BG_CARD }}>
               {r.label}
             </td>
-            <td className="px-3 py-2.5 text-center tabular-nums text-white">{r.season}</td>
+            <td className="px-3 py-2.5 text-center tabular-nums text-fg">{r.season}</td>
           </tr>
         ))}
       </tbody>
@@ -403,12 +403,12 @@ export function CompareRow({
   const dim = (side: "left" | "right") => (better && better !== side ? 0.55 : 1);
 
   return (
-    <div className="px-4 py-2 border-t border-white/[0.06]">
-      <div className="flex items-center justify-between text-xs mb-1 gap-2">
+    <div className="px-4 py-2 border-t border-line">
+      <div className="flex items-center justify-between text-label mb-1 gap-2">
         <span className="tabular-nums font-semibold" style={{ color: leftColor, opacity: dim("left") }}>
           {item.leftText ?? a ?? DASH}
         </span>
-        <span className="text-[#8a9ea6] text-center truncate">{item.label}</span>
+        <span className="text-fg-3 text-center truncate">{item.label}</span>
         <span className="tabular-nums font-semibold" style={{ color: rightColor, opacity: dim("right") }}>
           {item.rightText ?? b ?? DASH}
         </span>
@@ -439,12 +439,12 @@ export function CompareBars({
 }) {
   if (items.length === 0) return null;
   return (
-    <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-      <div className="px-4 pt-3 pb-2 border-b border-white/10 flex items-center justify-between gap-2">
-        <p className="text-white text-sm font-semibold shrink-0">{title}</p>
-        <span className="text-[11px] font-semibold min-w-0 truncate">
+    <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+      <div className="px-4 pt-3 pb-2 border-b border-line flex items-center justify-between gap-2">
+        <h2 className="text-fg text-sm font-semibold shrink-0">{title}</h2>
+        <span className="text-caption font-semibold min-w-0 truncate">
           <span style={{ color: leftColor }}>{leftLabel}</span>
-          <span className="text-[#5c6f63] mx-1">/</span>
+          <span className="text-fg-3 mx-1">/</span>
           <span style={{ color: rightColor }}>{rightLabel}</span>
         </span>
       </div>
@@ -473,9 +473,9 @@ function TableCard({
   footnote?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-      <div className="px-4 pt-3 pb-2 border-b border-white/10">
-        <p className="text-white text-sm font-semibold">{title}</p>
+    <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+      <div className="px-4 pt-3 pb-2 border-b border-line">
+        <h2 className="text-fg text-sm font-semibold">{title}</h2>
       </div>
       {loading ? (
         <div className="px-4 py-6 flex flex-col gap-2">
@@ -484,16 +484,16 @@ function TableCard({
           ))}
         </div>
       ) : empty ? (
-        <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{noData}</p>
+        <p className="px-4 py-6 text-center text-fg-3 text-sm">{noData}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-xs">
+          <table className="w-full border-collapse text-label">
             {children}
           </table>
         </div>
       )}
       {footnote && !loading && !empty && (
-        <p className="px-4 py-2 border-t border-white/[0.06] text-[#5c6f63] text-[11px]">{footnote}</p>
+        <p className="px-4 py-2 border-t border-line text-fg-3 text-caption">{footnote}</p>
       )}
     </div>
   );

@@ -10,8 +10,9 @@
    à retoucher chaque tableau un par un.
    ───────────────────────────────────────────────────────────── */
 
+/* 2026-12-06 : 10 → 11 px, la plus petite taille du système (ui/README.md). */
 .chart-tables table thead th {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.15;
   white-space: normal;
   vertical-align: bottom;

@@ -27,7 +27,15 @@ function distance(a: string, b: string): number {
   return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
 }
 
-/** La couleur du club la plus lisible sur fond sombre ; bleu glace si les deux sont trop foncées. */
+/**
+ * La couleur du club la plus lisible sur fond sombre ; bleu glace si les deux
+ * sont trop foncées. Exportée le 2026-12-06 pour l'onglet actif de l'espace
+ * d'un club (Statistiques) : `teamAccent` y donnait un bleu marine illisible.
+ */
+export function readableTeamColor(abbr: string): string {
+  return readable(abbr);
+}
+
 function readable(abbr: string): string {
   const { primary, secondary } = teamColors(abbr);
   if (luminance(primary) >= 0.07) return primary;

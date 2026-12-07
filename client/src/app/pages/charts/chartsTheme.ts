@@ -15,13 +15,16 @@ export const SERIES_COLORS = [
 ];
 
 /* ── Palette ───────────────────────────────────────────────
- * Same visual language as the prediction page, but every surface is nudged a
- * shade lighter so the user recognises they are on the Charts page.
+ * 2026-12-06 (décision du user) : fond COMMUN de l'app. La teinte verte propre
+ * aux graphiques (#12180F / #1A2216) est retirée ; ces constantes ne sont plus
+ * que des alias des tokens (`ui/tokens.css`), gardés pour leurs nombreux
+ * appelants (voir ui/LEGACY.md section 2).
+ * `BG_CARD` reste OPAQUE (mélange de `surface` sur `page`) : les colonnes
+ * collantes des tableaux doivent masquer ce qui défile sous elles.
  */
-export const BG_PAGE = "#12180F";
-export const BG_HEADER = "rgba(18,24,15,0.92)";
-export const BG_CARD = "#1A2216";
-export const BG_CELL = "#12180F";
+export const BG_PAGE = "var(--ui-page)";
+export const BG_CARD = "color-mix(in srgb, var(--ui-fg) 4%, var(--ui-page))";
+export const BG_CELL = "var(--ui-page)";
 
 export type View = "skater" | "goalie";
 export type PosFilter = "all" | "forwards" | "defense";
@@ -29,8 +32,9 @@ export type SortCol = "name" | "total" | "avg";
 export type SortDir = "asc" | "desc";
 export const DASH = "—";
 
+// 2026-12-06 : plus de `outline-none` (l'anneau de focus doit se voir).
 export const selectCls =
-  "rounded-full px-3 py-1.5 text-xs font-semibold border border-white/15 outline-none";
+  "rounded-full px-3 py-1.5 text-label font-semibold border border-line-strong";
 
 /** 20252026 → "25/26" */
 export function seasonLabel(id: number): string {

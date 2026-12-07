@@ -18,7 +18,7 @@ import { nhlLogoUrl } from "../../data/teamEmoji";
 import { MarketGroup, PredictionsRevealBar } from "./PredictionSheet";
 import { TopBetsSection } from "./topBets";
 import { BetOpt, MktGroup, RuleFactor, mlBundleKey } from "./gameMarkets";
-import { GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, StatsBanner, SubjectHeader, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
+import { GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, SubjectHeader, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
 
 
 /* ─── Player Prediction ──────────────────────── */
@@ -296,7 +296,9 @@ export function PlayerPrediction({ playerId }: { playerId: string }) {
             ]} />
       </SubjectHeader>
 
-      <StatsBanner type="player" id={playerId} />
+      {/* Statistiques : un seul bouton, en haut à droite de l'en-tête, comme
+          « Prédiction » sur les pages Stats (décision du user, 2026-12-06 —
+          remplace la bannière et le bouton du bas). Voir PredictionPage.tsx. */}
     </>
   );
 

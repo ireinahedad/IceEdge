@@ -6,14 +6,18 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate } from "react-router";
-import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useEffect, useId, useState } from "react";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
-import { nhlLogoUrl, teamAccent } from "../../data/teamEmoji";
+import { nhlLogoUrl } from "../../data/teamEmoji";
+import { readableTeamColor } from "../../data/teamContrast";
 import { nhlApiService, type PastGamesPage, type PastGamesQuery } from "../../services/nhlApiService";
 import type { NHLGame } from "../../types/bet";
-import { MetricChips, RowsSkeleton, SortHead } from "./ChartControls";
+import { RowsSkeleton, SortHead } from "./ChartControls";
+import { ErrorState } from "../../components/ErrorState";
+import { Button, IconButton, SegmentedControl } from "../../ui";
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { BG_CARD, BG_CELL, DASH, SortDir, selectCls } from "./chartsTheme";
 import { formatRecord, useTeamRecords } from "./teamSpace";
 
@@ -157,6 +161,12 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
   const [pPageKey, setPPageKey] = useState("");
   const [pLoading, setPLoading] = useState(false);
   const [pError, setPError] = useState(false);
+  // « Réessayer » relance l'ancrage, la fenêtre de matchs et la recherche Passé.
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt((a) => a + 1);
+  // Filtres repliés derrière un bouton (décision du user, 2026-12-07).
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersId = useId();
 
   useEffect(() => {
     let alive = true;
@@ -213,7 +223,7 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
       // off the games fetch below, so clearing it here would flash "no games".
       .catch(() => { if (alive) { setError(true); setLoading(false); } });
     return () => { alive = false; };
-  }, []);
+  }, [attempt]);
 
   // The fetch window: a rolling N days from today, or a whole calendar month.
   const win = (() => {
@@ -234,7 +244,7 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
     // `win` is derived, so depend on its primitive bounds rather than identity.
-  }, [win?.start, win?.end]);
+  }, [win?.start, win?.end, attempt]);
 
   // Critères « Passé » → requête. Sans équipe, seul le jour est permis ;
   // lieu et résultat n'ont de sens que vus d'une équipe. `null` = il manque un
@@ -278,7 +288,7 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
       .finally(() => { if (!ctrl.signal.aborted) setPLoading(false); });
     return () => ctrl.abort();
     // `pastQuery` est dérivé : on dépend de sa forme sérialisée.
-  }, [mode, pastKey]);
+  }, [mode, pastKey, attempt]);
 
   const pBounds = pSeason ? seasonBounds(pSeason, today) : null;
   const pickSeason = (id: string) => {
@@ -379,30 +389,35 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
           : `${pOpp ? `vs ${pOpp}` : t("chart.gm.scopeOpp")} · ${seasonLabel(pSeason)}`;
 
   // Domicile d'abord (le « H » de l'en-tête), visiteur ensuite.
+  // 2026-12-06 : l'affiche est un LIEN vers le match (la ligne entière était
+  // cliquable, sans clavier ni clic du milieu).
   const matchupCell = (g: NHLGame) => (
-    <td className="px-3 py-2.5 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
-      <img src={nhlLogoUrl(g.homeTeam.abbreviation)} alt={g.homeTeam.abbreviation} className="w-4 h-4 object-contain inline-block mr-1 align-text-bottom" />
-      <span className="text-white font-medium">{g.homeTeam.abbreviation}</span>
-      <span className="text-[#5c6f63] mx-1.5">vs</span>
-      <img src={nhlLogoUrl(g.awayTeam.abbreviation)} alt={g.awayTeam.abbreviation} className="w-4 h-4 object-contain inline-block mr-1 align-text-bottom" />
-      <span className="text-white font-medium">{g.awayTeam.abbreviation}</span>
+    <td className="p-0 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
+      <Link to={`/stats/chart/game/${g.id}`} state={openState?.state} className="block min-w-full w-max px-3 py-2.5">
+        <img src={nhlLogoUrl(g.awayTeam.abbreviation)} alt="" className="w-4 h-4 object-contain inline-block mr-1 align-text-bottom" />
+        <span className="text-fg font-medium">{g.awayTeam.abbreviation}</span>
+        <span className="text-fg-3 mx-1.5">@</span>
+        <img src={nhlLogoUrl(g.homeTeam.abbreviation)} alt="" className="w-4 h-4 object-contain inline-block mr-1 align-text-bottom" />
+        <span className="text-fg font-medium">{g.homeTeam.abbreviation}</span>
+      </Link>
     </td>
   );
   const matchupHead = (
     <th
       className="text-left font-semibold px-3 py-2 sticky left-0 z-10"
       style={{ background: BG_CARD }}
-      title={t("home.homeTeam")}
     >
-      H
+      {/* 2026-12-07 : « visiteur @ domicile », la convention du reste de l'app
+          (« MTL @ TOR ») ; la colonne s'appelait « H » (domicile d'abord). */}
+      {t("chart.gm.matchup")}
     </th>
   );
   // Fiches de la saison en cours, domicile · visiteur (même ordre que l'affiche).
   const recordsCell = (g: NHLGame) => (
-    <td className="px-3 py-2.5 text-left text-[#8a9ea6] whitespace-nowrap tabular-nums">
-      {formatRecord(records, g.homeTeam.abbreviation)}
-      <span className="text-[#5c6f63] mx-1.5">·</span>
+    <td className="px-3 py-2.5 text-left text-fg-3 whitespace-nowrap tabular-nums">
       {formatRecord(records, g.awayTeam.abbreviation)}
+      <span className="text-fg-3 mx-1.5">·</span>
+      {formatRecord(records, g.homeTeam.abbreviation)}
     </td>
   );
 
@@ -413,66 +428,65 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
 
   const skeleton = <RowsSkeleton count={6} />;
 
+  // Filtres actifs (le club d'un espace de club n'en est pas un : c'est l'espace).
+  const activeFilters = [
+    !scopedTeam && !!pickedTeam,
+    mode === "past" && !!team && pScope !== "month",
+    mode === "past" && !!pOpp,
+    mode === "past" && !!pVenue,
+    mode === "past" && !!pResult,
+    mode === "past" && !!pDecision,
+  ].filter(Boolean).length;
+
   // Ouvert depuis un club : la fiche du match doit savoir d'où l'on vient. Son
   // URL est la même partout, elle ne peut pas le déduire seule.
   const openState = scopedTeam ? { state: { fromTeam: scopedTeam.toLowerCase() } } : undefined;
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Header + range + team filter */}
-      <div className="rounded-2xl border border-white/20 p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
+      {/* Header + période + filtres.
+          2026-12-07 (décisions du user) : les bascules passent sur
+          `ui/SegmentedControl`, et les critères (équipe, adversaire, lieu,
+          résultat, décision) se replient derrière un bouton « Filtres » qui
+          compte ceux qui sont actifs. La période (saison, mois, jour) reste
+          visible : elle dit QUELS matchs on regarde. */}
+      <div className="rounded-2xl border border-line-strong p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
         <div className="min-w-0">
-          <p className="text-white font-bold text-base">{t("chart.allGames.title")}</p>
-          <p className="text-[#8a9ea6] text-xs">
+          {/* Titre retiré le 2026-12-06 : le sélecteur du hub et l'en-tête de la page le disent déjà. */}
+          <p className="text-fg-3 text-label">
             {mode === "past"
               ? t("chart.gm.pastNote", { n: pastGames.length, scope: pastScopeLabel })
               : t("chart.allGames.note", { n: games.length, month: rangeLabel })}
-            {scopedTeam && <span style={{ color: teamAccent(scopedTeam) }}> · {t("chart.teamSpace.only")}</span>}
+            {scopedTeam && <span style={{ color: readableTeamColor(scopedTeam) }}> · {t("chart.teamSpace.only")}</span>}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Futur / Passé */}
-          <div className="inline-flex rounded-full p-0.5 border border-white/15" style={{ background: BG_CELL }}>
-            {([
-              { key: "future" as Mode, label: t("chart.gm.future") },
-              { key: "past" as Mode,   label: t("chart.gm.past") },
-            ]).map((r) => {
-              const isActive = mode === r.key;
-              return (
-                <button
-                  key={r.key}
-                  onClick={() => setMode(r.key)}
-                  aria-pressed={isActive}
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap"
-                  style={isActive ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
-                >
-                  {r.label}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl<Mode>
+            label={t("chart.gm.modeLabel")}
+            size="md"
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "future", label: t("chart.gm.future") },
+              { value: "past", label: t("chart.gm.past") },
+            ]}
+          />
 
           {mode === "future" && (
-          <div className="inline-flex rounded-full p-0.5 border border-white/15" style={{ background: BG_CELL }}>
-            {([
-              { key: "5d" as GameRange,    label: t("chart.gm.next5") },
-              { key: "10d" as GameRange,   label: t("chart.gm.next10") },
-              { key: "month" as GameRange, label: t("chart.gm.month") },
-            ]).map((r) => {
-              const isActive = range === r.key;
-              return (
-                <button
-                  key={r.key}
-                  onClick={() => setRange(r.key)}
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap"
-                  style={isActive ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
-                >
-                  {r.label}
-                </button>
-              );
-            })}
-          </div>
+            <SegmentedControl<GameRange>
+              label={t("chart.gm.rangeLabel")}
+              size="md"
+              value={range}
+              onChange={setRange}
+              options={[
+                // Libellés courts : « 5 prochains jours | 10 prochains jours |
+                // Mois » dépassait la carte à 360 px (2026-12-07).
+                { value: "5d", label: t("chart.gm.next5Short") },
+                { value: "10d", label: t("chart.gm.next10Short") },
+                { value: "month", label: t("chart.gm.month") },
+              ]}
+            />
           )}
 
           {/* Only relevant when browsing a whole month. */}
@@ -484,7 +498,7 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
                 setCursor({ y, m });
               }}
               className={selectCls}
-              style={{ background: BG_CELL, color: "#c8d3cc" }}
+              style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
               aria-label={t("chart.gm.month")}
             >
               {months.map((x) => (
@@ -499,7 +513,7 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
               value={pSeason}
               onChange={(e) => pickSeason(e.target.value)}
               className={selectCls}
-              style={{ background: BG_CELL, color: "#c8d3cc" }}
+              style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
               aria-label={t("chart.gm.season")}
             >
               {seasons.map((id) => (
@@ -509,15 +523,13 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
           )}
           {mode === "past" && !team && pBounds && (
             <div className="inline-flex items-center gap-1">
-              <button
+              <IconButton
+                label={t("chart.gm.prevDay")}
+                icon={<ChevronLeft size={16} aria-hidden />}
+                size="md"
                 onClick={() => stepDay(-1)}
                 disabled={!pDate || pDate <= pBounds.min}
-                className="w-8 h-8 rounded-full border border-white/15 text-sm disabled:opacity-40"
-                style={{ background: BG_CELL, color: "#c8d3cc" }}
-                aria-label={t("chart.gm.prevDay")}
-              >
-                ‹
-              </button>
+              />
               <input
                 type="date"
                 value={pDate}
@@ -525,156 +537,162 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
                 max={pBounds.max}
                 onChange={(e) => { if (e.target.value) pickDate(e.target.value); }}
                 className={selectCls}
-                style={{ background: BG_CELL, color: accent, colorScheme: "dark" }}
+                style={{ background: BG_CELL, color: "var(--ui-fg)", colorScheme: "dark" }}
                 aria-label={t("chart.gm.day")}
               />
-              <button
+              <IconButton
+                label={t("chart.gm.nextDay")}
+                icon={<ChevronRight size={16} aria-hidden />}
+                size="md"
                 onClick={() => stepDay(1)}
                 disabled={!pDate || pDate >= pBounds.max}
-                className="w-8 h-8 rounded-full border border-white/15 text-sm disabled:opacity-40"
-                style={{ background: BG_CELL, color: "#c8d3cc" }}
-                aria-label={t("chart.gm.nextDay")}
-              >
-                ›
-              </button>
+              />
             </div>
           )}
 
-          {/* Futur : filtre ce qui est déjà chargé, sans nouvelle requête.
-              Passé : critère de la recherche. Dans l'espace d'un club, le même
-              sélecteur change d'espace : voir l'en-tête. */}
-          <select
-            value={team}
-            onChange={(e) => {
-              const next = e.target.value;
-              setPOpp("");
-              if (!scopedTeam) { setPickedTeam(next); return; }
-              navigate(next ? `/stats/chart/team/${next.toLowerCase()}/games` : "/stats/chart/all-games");
-            }}
-            className={selectCls}
-            style={{ background: BG_CELL, color: team ? accent : "#8a9ea6" }}
-            aria-label={t("chart.team")}
+          <Button
+            variant="tertiary"
+            size="sm"
+            className="ml-auto"
+            icon={<SlidersHorizontal size={14} aria-hidden />}
+            aria-expanded={filtersOpen}
+            aria-controls={filtersId}
+            onClick={() => setFiltersOpen((o) => !o)}
           >
-            <option value="">{t("chart.gm.allTeams")}</option>
-            {teamOptions.map((abbr) => (
-              <option key={abbr} value={abbr}>{abbr}</option>
-            ))}
-          </select>
-
-          {/* Passé, vu d'une équipe : un mois, ses séries ou un adversaire —
-              puis lieu et résultat, qui ne font que réduire. */}
-          {mode === "past" && team && (
-            <>
-              <div className="inline-flex rounded-full p-0.5 border border-white/15" style={{ background: BG_CELL }}>
-                {([
-                  { key: "month" as TeamScope,    label: t("chart.gm.month") },
-                  { key: "playoffs" as TeamScope, label: t("chart.gm.typePlayoff") },
-                  { key: "opp" as TeamScope,      label: t("chart.gm.scopeOpp") },
-                ]).map((r) => {
-                  const isActive = pScope === r.key;
-                  return (
-                    <button
-                      key={r.key}
-                      onClick={() => setPScope(r.key)}
-                      aria-pressed={isActive}
-                      className="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap"
-                      style={isActive ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
-                    >
-                      {r.label}
-                    </button>
-                  );
-                })}
-              </div>
-              {pScope === "month" && (
-                <select
-                  value={pMonth}
-                  onChange={(e) => setPMonth(e.target.value)}
-                  className={selectCls}
-                  style={{ background: BG_CELL, color: accent }}
-                  aria-label={t("chart.gm.month")}
-                >
-                  {pastMonths.map((x) => (
-                    <option key={ymKey(x.y, x.m)} value={ymKey(x.y, x.m)}>{monthLabel(x)}</option>
-                  ))}
-                </select>
-              )}
-              {pScope === "opp" && (
-                <select
-                  value={pOpp}
-                  onChange={(e) => setPOpp(e.target.value)}
-                  className={selectCls}
-                  style={{ background: BG_CELL, color: pOpp ? accent : "#8a9ea6" }}
-                  aria-label={t("chart.gm.scopeOpp")}
-                >
-                  <option value="">{t("chart.gm.anyOpp")}</option>
-                  {teamOptions.filter((abbr) => abbr !== team).map((abbr) => (
-                    <option key={abbr} value={abbr}>vs {abbr}</option>
-                  ))}
-                </select>
-              )}
-              <select
-                value={pVenue}
-                onChange={(e) => setPVenue(e.target.value as "" | "home" | "away")}
-                className={selectCls}
-                style={{ background: BG_CELL, color: pVenue ? accent : "#8a9ea6" }}
-                aria-label={t("chart.gm.venueAll")}
-              >
-                <option value="">{t("chart.gm.venueAll")}</option>
-                <option value="home">{t("chart.gm.venueHome")}</option>
-                <option value="away">{t("chart.gm.venueAway")}</option>
-              </select>
-              <select
-                value={pResult}
-                onChange={(e) => setPResult(e.target.value as "" | "W" | "L")}
-                className={selectCls}
-                style={{ background: BG_CELL, color: pResult ? accent : "#8a9ea6" }}
-                aria-label={t("chart.gm.resultAll")}
-              >
-                <option value="">{t("chart.gm.resultAll")}</option>
-                <option value="W">{t("chart.gm.resultW")}</option>
-                <option value="L">{t("chart.gm.resultL")}</option>
-              </select>
-            </>
-          )}
-
-          {mode === "past" && (
-            <select
-              value={pDecision}
-              onChange={(e) => setPDecision(e.target.value as "" | "REG" | "OT" | "SO")}
-              className={selectCls}
-              style={{ background: BG_CELL, color: pDecision ? accent : "#8a9ea6" }}
-              aria-label={t("chart.gm.decAll")}
-            >
-              <option value="">{t("chart.gm.decAll")}</option>
-              <option value="REG">{t("chart.gm.decREG")}</option>
-              <option value="OT">{t("chart.gm.decOT")}</option>
-              <option value="SO">{t("chart.gm.decSO")}</option>
-            </select>
-          )}
+            {t("chart.filters")}
+            {activeFilters > 0 && (
+              <span className="ml-0.5 text-caption font-bold tabular-nums rounded-full bg-action text-on-action px-1.5">{activeFilters}</span>
+            )}
+          </Button>
         </div>
+
+        {filtersOpen && (
+          <div id={filtersId} className="flex flex-wrap items-center gap-2 pt-3 border-t border-line">
+            {/* Futur : filtre ce qui est déjà chargé, sans nouvelle requête.
+                Passé : critère de la recherche. Dans l'espace d'un club, le même
+                sélecteur change d'espace : voir l'en-tête. */}
+            <select
+              value={team}
+              onChange={(e) => {
+                const next = e.target.value;
+                setPOpp("");
+                if (!scopedTeam) { setPickedTeam(next); return; }
+                navigate(next ? `/stats/chart/team/${next.toLowerCase()}/games` : "/stats/chart/all-games");
+              }}
+              className={selectCls}
+              style={{ background: BG_CELL, color: team ? "var(--ui-fg)" : "var(--ui-fg-3)" }}
+              aria-label={t("chart.team")}
+            >
+              <option value="">{t("chart.gm.allTeams")}</option>
+              {teamOptions.map((abbr) => (
+                <option key={abbr} value={abbr}>{abbr}</option>
+              ))}
+            </select>
+
+            {/* Passé, vu d'une équipe : un mois, ses séries ou un adversaire —
+                puis lieu et résultat, qui ne font que réduire. */}
+            {mode === "past" && team && (
+              <>
+                <SegmentedControl<TeamScope>
+                  label={t("chart.gm.scopeLabel")}
+                  size="md"
+                  value={pScope}
+                  onChange={setPScope}
+                  options={[
+                    { value: "month", label: t("chart.gm.month") },
+                    { value: "playoffs", label: t("chart.gm.typePlayoff") },
+                    { value: "opp", label: t("chart.gm.scopeOpp") },
+                  ]}
+                />
+                {pScope === "month" && (
+                  <select
+                    value={pMonth}
+                    onChange={(e) => setPMonth(e.target.value)}
+                    className={selectCls}
+                    style={{ background: BG_CELL, color: "var(--ui-fg)" }}
+                    aria-label={t("chart.gm.month")}
+                  >
+                    {pastMonths.map((x) => (
+                      <option key={ymKey(x.y, x.m)} value={ymKey(x.y, x.m)}>{monthLabel(x)}</option>
+                    ))}
+                  </select>
+                )}
+                {pScope === "opp" && (
+                  <select
+                    value={pOpp}
+                    onChange={(e) => setPOpp(e.target.value)}
+                    className={selectCls}
+                    style={{ background: BG_CELL, color: pOpp ? "var(--ui-fg)" : "var(--ui-fg-3)" }}
+                    aria-label={t("chart.gm.scopeOpp")}
+                  >
+                    <option value="">{t("chart.gm.anyOpp")}</option>
+                    {teamOptions.filter((abbr) => abbr !== team).map((abbr) => (
+                      <option key={abbr} value={abbr}>vs {abbr}</option>
+                    ))}
+                  </select>
+                )}
+                <select
+                  value={pVenue}
+                  onChange={(e) => setPVenue(e.target.value as "" | "home" | "away")}
+                  className={selectCls}
+                  style={{ background: BG_CELL, color: pVenue ? "var(--ui-fg)" : "var(--ui-fg-3)" }}
+                  aria-label={t("chart.gm.venueAll")}
+                >
+                  <option value="">{t("chart.gm.venueAll")}</option>
+                  <option value="home">{t("chart.gm.venueHome")}</option>
+                  <option value="away">{t("chart.gm.venueAway")}</option>
+                </select>
+                <select
+                  value={pResult}
+                  onChange={(e) => setPResult(e.target.value as "" | "W" | "L")}
+                  className={selectCls}
+                  style={{ background: BG_CELL, color: pResult ? "var(--ui-fg)" : "var(--ui-fg-3)" }}
+                  aria-label={t("chart.gm.resultAll")}
+                >
+                  <option value="">{t("chart.gm.resultAll")}</option>
+                  <option value="W">{t("chart.gm.resultW")}</option>
+                  <option value="L">{t("chart.gm.resultL")}</option>
+                </select>
+              </>
+            )}
+
+            {mode === "past" && (
+              <select
+                value={pDecision}
+                onChange={(e) => setPDecision(e.target.value as "" | "REG" | "OT" | "SO")}
+                className={selectCls}
+                style={{ background: BG_CELL, color: pDecision ? "var(--ui-fg)" : "var(--ui-fg-3)" }}
+                aria-label={t("chart.gm.decAll")}
+              >
+                <option value="">{t("chart.gm.decAll")}</option>
+                <option value="REG">{t("chart.gm.decREG")}</option>
+                <option value="OT">{t("chart.gm.decOT")}</option>
+                <option value="SO">{t("chart.gm.decSO")}</option>
+              </select>
+            )}
+          </div>
+        )}
       </div>
 
       {mode === "past" ? (
         pError ? (
-          <div className="rounded-2xl border border-white/20 p-6 text-center" style={{ background: BG_CARD }}>
-            <p className="text-[#8a9ea6] text-sm">{t("schedule.error")}</p>
-          </div>
+          <ErrorState onRetry={retry} title={t("schedule.error")} />
         ) : (
-          <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-            <div className="px-4 pt-3 pb-2 border-b border-white/10">
-              <p className="text-white text-sm font-semibold mb-2">{t("chart.gm.results")}</p>
-              <MetricChips metrics={metrics} activeKey={metric.key} dir={sort.dir} onToggle={toggleSort} accent={accent} />
+          <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+            <div className="px-4 pt-3 pb-2 border-b border-line">
+              <h2 className="text-fg text-sm font-semibold">{t("chart.gm.results")}</h2>
+              <p className="text-fg-3 text-caption mt-0.5">{t("chart.sortHint")}</p>
             </div>
 
             {pLoading || !pSeason ? skeleton : !pastQuery && team && pScope === "opp" ? (
-              <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.gm.pickOpp")}</p>
+              <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.gm.pickOpp")}</p>
             ) : pastGames.length === 0 ? (
-              <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.gm.noPast")}</p>
+              <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.gm.noPast")}</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-xs">
+                <table className="w-full border-collapse text-label">
                   <thead>
-                    <tr className="text-[#8a9ea6]">
+                    <tr className="text-fg-3">
                       {matchupHead}
                       <th className="px-3 py-2 whitespace-nowrap">
                         <SortHead label={t("chart.gm.date")} active={metric.key === "date"} dir={sort.dir} onClick={() => toggleSort("date")} accent={accent} />
@@ -691,31 +709,27 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
                   </thead>
                   <tbody>
                     {pastGames.map((g) => (
-                      <tr
-                        key={g.id}
-                        onClick={() => navigate(`/stats/chart/game/${g.id}`, openState)}
-                        className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                      >
+                      <tr key={g.id} className="border-t border-line hover:bg-surface transition-colors">
                         {matchupCell(g)}
                         <td
                           className="px-3 py-2.5 text-center tabular-nums whitespace-nowrap"
-                          style={metric.key === "date" ? { color: accent, fontWeight: 600 } : { color: "#c8d3cc" }}
+                          style={metric.key === "date" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg-2)" }}
                         >
                           {pastDayLabel(g.gameDate)}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums text-white whitespace-nowrap">
-                          {g.homeTeam.score} – {g.awayTeam.score}
+                        <td className="px-3 py-2.5 text-center tabular-nums text-fg whitespace-nowrap">
+                          {g.awayTeam.score} – {g.homeTeam.score}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "total" ? { color: accent, fontWeight: 600 } : { color: "#fff" }}>
+                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "total" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg)" }}>
                           {totalOf(g) ?? DASH}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "margin" ? { color: accent, fontWeight: 600 } : { color: "#fff" }}>
+                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "margin" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg)" }}>
                           {marginOf(g) ?? DASH}
                         </td>
-                        <td className="px-3 py-2.5 text-left text-[#8a9ea6] whitespace-nowrap">
+                        <td className="px-3 py-2.5 text-left text-fg-3 whitespace-nowrap">
                           {endLabel(g)}
                           {(g.gameType === "playoff" || g.gameType === "preseason") && (
-                            <span className="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold" style={{ background: accent + "22", color: accent }}>
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded text-caption font-semibold" style={{ background: accent + "22", color: accent }}>
                               {t(g.gameType === "playoff" ? "chart.gm.typePlayoff" : "chart.gm.typePre")}
                             </span>
                           )}
@@ -730,24 +744,22 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
           </div>
         )
       ) : error ? (
-        <div className="rounded-2xl border border-white/20 p-6 text-center" style={{ background: BG_CARD }}>
-          <p className="text-[#8a9ea6] text-sm">{t("schedule.error")}</p>
-        </div>
+        <ErrorState onRetry={retry} title={t("schedule.error")} />
       ) : (
         <>
           {/* ── Upcoming (not yet final) — always soonest first ── */}
-          <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-            <div className="px-4 pt-3 pb-2 border-b border-white/10">
-              <p className="text-white text-sm font-semibold">{t("chart.gm.upcoming")}</p>
+          <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+            <div className="px-4 pt-3 pb-2 border-b border-line">
+              <h2 className="text-fg text-sm font-semibold">{t("chart.gm.upcoming")}</h2>
             </div>
 
             {loading ? skeleton : upcoming.length === 0 ? (
-              <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.gm.noUpcoming")}</p>
+              <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.gm.noUpcoming")}</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-xs">
+                <table className="w-full border-collapse text-label">
                   <thead>
-                    <tr className="text-[#8a9ea6]">
+                    <tr className="text-fg-3">
                       {matchupHead}
                       <th className="font-semibold px-3 py-2 text-center">{t("chart.gm.date")}</th>
                       <th className="font-semibold px-3 py-2 text-center">{t("chart.gm.time")}</th>
@@ -757,20 +769,16 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
                   </thead>
                   <tbody>
                     {upcoming.map((g) => (
-                      <tr
-                        key={g.id}
-                        onClick={() => navigate(`/stats/chart/game/${g.id}`, openState)}
-                        className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                      >
+                      <tr key={g.id} className="border-t border-line hover:bg-surface transition-colors">
                         {matchupCell(g)}
-                        <td className="px-3 py-2.5 text-center tabular-nums text-[#c8d3cc] whitespace-nowrap">{dayLabel(g.gameDate)}</td>
-                        <td className="px-3 py-2.5 text-center tabular-nums text-white whitespace-nowrap">{g.startTime || DASH}</td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-fg-2 whitespace-nowrap">{dayLabel(g.gameDate)}</td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-fg whitespace-nowrap">{g.startTime || DASH}</td>
                         <td className="px-3 py-2.5 text-center whitespace-nowrap">
                           <span
-                            className="px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                            className="px-2 py-0.5 rounded-full text-caption font-semibold"
                             style={
                               g.status === "live"
-                                ? { background: "#f8717122", color: "#f87171" }
+                                ? { background: "color-mix(in srgb, var(--ui-live) 13%, transparent)", color: "var(--ui-live)" }
                                 : { background: accent + "22", color: accent }
                             }
                           >
@@ -787,19 +795,19 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
           </div>
 
           {/* ── Results (games already played) ── */}
-          <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-            <div className="px-4 pt-3 pb-2 border-b border-white/10">
-              <p className="text-white text-sm font-semibold mb-2">{t("chart.gm.results")}</p>
-              <MetricChips metrics={metrics} activeKey={metric.key} dir={sort.dir} onToggle={toggleSort} accent={accent} />
+          <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+            <div className="px-4 pt-3 pb-2 border-b border-line">
+              <h2 className="text-fg text-sm font-semibold">{t("chart.gm.results")}</h2>
+              <p className="text-fg-3 text-caption mt-0.5">{t("chart.sortHint")}</p>
             </div>
 
             {loading ? skeleton : past.length === 0 ? (
-              <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.gm.noResults")}</p>
+              <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.gm.noResults")}</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-xs">
+                <table className="w-full border-collapse text-label">
                   <thead>
-                    <tr className="text-[#8a9ea6]">
+                    <tr className="text-fg-3">
                       {matchupHead}
                       <th className="px-3 py-2 whitespace-nowrap">
                         <SortHead label={t("chart.gm.date")} active={metric.key === "date"} dir={sort.dir} onClick={() => toggleSort("date")} accent={accent} />
@@ -816,25 +824,21 @@ export function AllGamesCharts({ teamSpace }: { teamSpace?: string }) {
                   </thead>
                   <tbody>
                     {past.map((g) => (
-                      <tr
-                        key={g.id}
-                        onClick={() => navigate(`/stats/chart/game/${g.id}`, openState)}
-                        className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                      >
+                      <tr key={g.id} className="border-t border-line hover:bg-surface transition-colors">
                         {matchupCell(g)}
                         <td
                           className="px-3 py-2.5 text-center tabular-nums whitespace-nowrap"
-                          style={metric.key === "date" ? { color: accent, fontWeight: 600 } : { color: "#c8d3cc" }}
+                          style={metric.key === "date" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg-2)" }}
                         >
                           {dayLabel(g.gameDate)}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums text-white whitespace-nowrap">
-                          {g.homeTeam.score} – {g.awayTeam.score}
+                        <td className="px-3 py-2.5 text-center tabular-nums text-fg whitespace-nowrap">
+                          {g.awayTeam.score} – {g.homeTeam.score}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "total" ? { color: accent, fontWeight: 600 } : { color: "#fff" }}>
+                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "total" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg)" }}>
                           {totalOf(g) ?? DASH}
                         </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "margin" ? { color: accent, fontWeight: 600 } : { color: "#fff" }}>
+                        <td className="px-3 py-2.5 text-center tabular-nums" style={metric.key === "margin" ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg)" }}>
                           {marginOf(g) ?? DASH}
                         </td>
                         {recordsCell(g)}

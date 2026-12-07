@@ -18,8 +18,7 @@ import { TopBetsSection } from "./topBets";
 import { BetTabs } from "./betTabs";
 import { BetOpt, MLProps, MktGroup, RuleFactor, mlBundleKey } from "./gameMarkets";
 import { fetchGameMlBundle, type GameMlBundle, type MLPredictionResult } from "../../components/MLPredictionCard";
-import { BetOddsCtx, GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, StatsBanner, SubjectHeader, useGameOdds, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
-import { Button } from "../../ui";
+import { BetOddsCtx, GameSelector, LoadingSkeleton, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, StatCells, SubjectHeader, useGameOdds, usePredictionTitle, useSelectedGame, useServerGroups, useUpcomingGames } from "./predictionShared";
 
 
 /* ─── Team Prediction ─────────────────────────── */
@@ -446,9 +445,9 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
         ]} />
       </SubjectHeader>
 
-      {/* Statistiques : bannière + bouton en bas, gardés tous les deux
-          (décision du user, 2026-12-06). */}
-      <StatsBanner type="team" id={teamId} />
+      {/* Statistiques : un seul bouton, en haut à droite de l'en-tête, comme
+          « Prédiction » sur les pages Stats (décision du user, 2026-12-06 —
+          remplace la bannière et le bouton du bas). Voir PredictionPage.tsx. */}
     </>
   );
 
@@ -478,11 +477,6 @@ export function TeamPrediction({ teamId }: { teamId: string }) {
           />
         </RevealModeCtx.Provider>
       </BetOddsCtx.Provider>
-
-      {/* Les lignes de saison complètes vivent sur la page Statistiques. */}
-      <Button variant="secondary" fullWidth to={`/stats/chart/team/${teamId}`}>
-        {t("pred.viewRoster")}
-      </Button>
     </>
   );
 

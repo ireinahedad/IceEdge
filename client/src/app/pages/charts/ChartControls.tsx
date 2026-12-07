@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState, type ReactNode } from "react";
-import { SearchField } from "../../ui";
+import { ChipTabs, SearchField } from "../../ui";
 import { useI18n } from "../../i18n";
 import { nhlApiService } from "../../services/nhlApiService";
 import type { NHLTeamInfo, NHLPlayerInfo } from "../../types/bet";
@@ -32,12 +32,14 @@ export function SortHead({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={`w-full flex items-center gap-1 ${align === "left" ? "justify-start" : "justify-center"}`}
       style={{ color: active ? accent : undefined }}
     >
       <span className="font-semibold">{label}</span>
-      <span className="text-[11px] w-2">{active ? (dir === "asc" ? "▲" : "▼") : ""}</span>
+      <span className="text-caption w-2">{active ? (dir === "asc" ? "▲" : "▼") : ""}</span>
     </button>
   );
 }
@@ -86,26 +88,26 @@ export function PlayerSearchBox({
 
       {query.trim().length >= 2 && (
         <div
-          className="absolute left-0 right-0 top-full mt-1 z-20 max-h-60 overflow-y-auto rounded-xl border border-white/15 shadow-xl"
-          style={{ background: "#1A2216" }}
+          className="absolute left-0 right-0 top-full mt-1 z-20 max-h-60 overflow-y-auto rounded-xl border border-line-strong shadow-xl"
+          style={{ background: BG_CARD }}
         >
           {searching ? (
-            <p className="text-[#5c6f63] text-[11px] text-center py-3">…</p>
+            <p className="text-fg-3 text-caption text-center py-3">…</p>
           ) : shown.length > 0 ? (
             shown.map((p) => (
               <button
                 key={String(p.id)}
                 onClick={() => { onPick(p); setQuery(""); setResults([]); }}
-                className="w-full flex items-center justify-between gap-2 px-3 py-2 text-left hover:bg-white/[0.06] transition-colors"
+                className="w-full flex items-center justify-between gap-2 px-3 py-2 text-left hover:bg-surface-2 transition-colors"
               >
-                <span className="text-white text-[12px] font-medium truncate">{p.name}</span>
-                <span className="text-[#8a9ea6] text-[11px] flex-shrink-0">
+                <span className="text-fg text-label font-medium truncate">{p.name}</span>
+                <span className="text-fg-3 text-caption flex-shrink-0">
                   {String((p as unknown as { teamId?: string }).teamId ?? "").toUpperCase()} · {p.position}
                 </span>
               </button>
             ))
           ) : (
-            <p className="text-[#5c6f63] text-[11px] text-center py-3">{t("chart.noResults")}</p>
+            <p className="text-fg-3 text-caption text-center py-3">{t("chart.noResults")}</p>
           )}
         </div>
       )}
@@ -143,7 +145,7 @@ export function SeasonSelect({ season, onChange }: { season: number; onChange: (
       value={season}
       onChange={(e) => onChange(Number(e.target.value))}
       className={selectCls}
-      style={{ background: BG_CELL, color: "#c8d3cc" }}
+      style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
       aria-label={t("chart.season")}
     >
       {RECENT_SEASONS.map((sid) => (
@@ -175,15 +177,15 @@ export function MetricChips({
           <button
             key={m.key}
             onClick={() => onToggle(m.key)}
-            className="px-3 py-1 rounded-full text-[11px] font-semibold transition-colors"
+            className="px-3 py-1 rounded-full text-caption font-semibold transition-colors"
             style={
               isActive
                 ? { background: accent + "22", color: accent, border: `1px solid ${accent}66` }
-                : { background: BG_CELL, color: "#8a9ea6", border: "1px solid transparent" }
+                : { background: BG_CELL, color: "var(--ui-fg-3)", border: "1px solid transparent" }
             }
           >
             {m.label}
-            {isActive && <span className="ml-1 text-[11px]">{dir === "asc" ? "▲" : "▼"}</span>}
+            {isActive && <span className="ml-1 text-caption">{dir === "asc" ? "▲" : "▼"}</span>}
           </button>
         );
       })}
@@ -205,7 +207,7 @@ export function RowsSkeleton({ count }: { count: number }) {
 /** Emplacement du graphique à barres empilées pendant le chargement. */
 export function BarSkeleton() {
   return (
-    <div className="rounded-2xl border border-white/20 p-4" style={{ background: BG_CARD }}>
+    <div className="rounded-2xl border border-line-strong p-4" style={{ background: BG_CARD }}>
       <div className="h-4 w-40 rounded animate-pulse mb-3" style={{ background: BG_CELL }} />
       <div className="h-[280px] rounded-xl animate-pulse" style={{ background: BG_CELL }} />
     </div>
@@ -217,10 +219,13 @@ export function TeamSelect({
   value,
   onChange,
   teams,
+  className = "",
 }: {
   value: string;
   onChange: (abbrLower: string) => void;
   teams: NHLTeamInfo[];
+  /** Ex. une largeur fixe : sinon le menu prend la largeur de sa plus longue option. */
+  className?: string;
 }) {
   const { t } = useI18n();
   const opt = (x: NHLTeamInfo) => (
@@ -232,8 +237,8 @@ export function TeamSelect({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={selectCls}
-      style={{ background: BG_CELL, color: value ? "#c8d3cc" : "#8a9ea6" }}
+      className={`${selectCls} ${className}`}
+      style={{ background: BG_CELL, color: value ? "var(--ui-fg-2)" : "var(--ui-fg-3)" }}
       aria-label={t("chart.team")}
     >
       <option value="">{t("chart.noTeam")}</option>
@@ -256,8 +261,8 @@ export function TeamSelect({
 /** Carte de message centrée (invite à choisir, aucune donnée…). */
 export function ChartMessage({ children, large = false }: { children: ReactNode; large?: boolean }) {
   return (
-    <div className={`rounded-2xl border border-white/10 ${large ? "p-8" : "p-6"} text-center`} style={{ background: BG_CARD }}>
-      <p className="text-[#8a9ea6] text-sm">{children}</p>
+    <div className={`rounded-2xl border border-line ${large ? "p-8" : "p-6"} text-center`} style={{ background: BG_CARD }}>
+      <p className="text-fg-3 text-sm">{children}</p>
     </div>
   );
 }
@@ -281,42 +286,25 @@ export function CardsSkeleton() {
 export function DivisionFilter({
   value,
   onChange,
-  accent,
 }: {
   value: Division | null;
   onChange: (d: Division | null) => void;
-  accent: string;
+  /** Plus utilisé (couleurs du système) ; gardé pour les appelants. */
+  accent?: string;
 }) {
+  // 2026-12-07 : `ui/ChipTabs` (flèches du clavier, aria-checked), le même
+  // sélecteur que la bande de dates de l'accueil, au lieu de puces maison.
   const { t } = useI18n();
-  const chip = (key: string, label: string, active: boolean, onClick: () => void, extra = "") => (
-    <button
-      key={key}
-      onClick={onClick}
-      aria-pressed={active}
-      className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${extra}`}
-      style={
-        active
-          ? { background: accent + "22", color: accent, border: `1px solid ${accent}66` }
-          : { background: BG_CELL, color: "#8a9ea6", border: "1px solid transparent" }
-      }
-    >
-      {label}
-    </button>
-  );
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("div.filter")}>
-      {chip("all", t("div.all"), value == null, () => onChange(null))}
-      {DIVISIONS.map((d, i) =>
-        chip(
-          d.key,
-          t(divisionLabelKey(d.key)),
-          value === d.key,
-          () => onChange(value === d.key ? null : d.key),
-          // Petit écart entre la dernière division de l'Est et la première de l'Ouest.
-          i > 0 && DIVISIONS[i - 1].conference !== d.conference ? "ml-2" : "",
-        ),
-      )}
-    </div>
+    <ChipTabs<string>
+      label={t("div.filter")}
+      value={value ?? "all"}
+      onChange={(v) => onChange(v === "all" ? null : (v as Division))}
+      options={[
+        { value: "all", label: t("div.all") },
+        ...DIVISIONS.map((d) => ({ value: d.key, label: t(divisionLabelKey(d.key)) })),
+      ]}
+    />
   );
 }
 
@@ -327,10 +315,37 @@ export function DivisionTag({ abbr }: { abbr?: string }) {
   if (!d) return null;
   return (
     <span
-      className="inline-block rounded px-1 py-px text-[9px] font-bold tracking-wider leading-none border border-white/15 text-[#8a9ea6] align-middle"
+      className="inline-block rounded px-1 py-px text-caption font-bold tracking-wider leading-none border border-line-strong text-fg-3 align-middle"
       title={t(divisionLabelKey(d))}
     >
       {t(divisionShortKey(d))}
     </span>
+  );
+}
+
+/* Cellule-lien d'un tableau (nom d'un joueur, d'un club, d'un match) :
+ * `block min-w-full w-max`. Sans `w-max`, la table comprimait la colonne sous
+ * la largeur de son contenu et le texte passait sous la colonne voisine
+ * (« MTL @ TOR » chevauché par la date, vu le 2026-12-07). */
+
+/* ── Deux colonnes : diagrammes à gauche, tableaux à droite ───────────────────
+ * Décision du user (2026-12-06) : sur ordinateur (md, 768 px et plus), les
+ * diagrammes de stats vont à GAUCHE et les tableaux à droite. Sur téléphone,
+ * une colonne ; `chartsFirst` dit si les diagrammes passent avant les
+ * tableaux (match : oui ; club, joueur, comparaison : les tableaux d'abord,
+ * comme avant la refonte).
+ */
+export function StatsColumns({ charts, tables, chartsFirst = false }: {
+  /** `null` = aucun diagramme : les tableaux prennent toute la largeur. */
+  charts: ReactNode;
+  tables: ReactNode;
+  chartsFirst?: boolean;
+}) {
+  if (charts == null || charts === false) return <div className="flex flex-col gap-4">{tables}</div>;
+  return (
+    <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:items-start">
+      <div className={`flex flex-col gap-4 min-w-0 ${chartsFirst ? "" : "order-2 md:order-1"}`}>{charts}</div>
+      <div className={`flex flex-col gap-4 min-w-0 ${chartsFirst ? "" : "order-1 md:order-2"}`}>{tables}</div>
+    </div>
   );
 }

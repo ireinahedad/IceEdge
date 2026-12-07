@@ -20,6 +20,12 @@
  * passe en sous-titre. Retour : la page d'avant, ou l'onglet Prédiction si la
  * page a été ouverte directement (lien partagé, moteur de recherche).
  *
+ * 2026-12-06 (décisions du user) : bouton « Statistiques » en haut à droite —
+ * le même que « Prédiction » sur les pages Stats — à la place de la bannière
+ * et du bouton du bas. Il REMPLACE l'entrée d'historique (`replace`) : passer
+ * dix fois de Prédiction à Statistiques et retour ne demande qu'UN retour pour
+ * revenir où l'on était avant. ChartPage fait de même dans l'autre sens.
+ *
  * `PredictionPage` reste le seul export public : `routes.tsx` est inchangé.
  */
 
@@ -28,7 +34,7 @@ import { useParams, useNavigate } from "react-router";
 import { BottomNav } from "../components/BottomNav";
 import "../components/rink-theme.css";
 import { useI18n } from "../i18n";
-import { PageHeader } from "../ui";
+import { Button, PageHeader } from "../ui";
 import { GamePrediction } from "./prediction/GamePrediction";
 import { PlayerPrediction } from "./prediction/PlayerPrediction";
 import { TeamPrediction } from "./prediction/TeamPrediction";
@@ -46,6 +52,11 @@ export function PredictionPage() {
   const [title, setTitle] = useState<{ key: string; text: string } | null>(null);
   const subjectTitle = title?.key === key ? title.text : null;
   const setSubjectTitle = useCallback((text: string) => setTitle({ key, text }), [key]);
+
+  // La page Statistiques du même sujet (club : son espace, joueur, match).
+  const statsTo = id && (type === "game" || type === "team" || type === "player")
+    ? `/stats/chart/${type}/${type === "team" ? id.toLowerCase() : id}`
+    : undefined;
 
   const goBack = () => {
     // `idx` 0 = première page ouverte dans l'app : rien à quoi revenir.
@@ -72,6 +83,9 @@ export function PredictionPage() {
             title={subjectTitle ?? t("pred.title")}
             subtitle={subjectTitle ? t("pred.title") : undefined}
             back={{ label: t("common.back"), onClick: goBack }}
+            actions={statsTo ? (
+              <Button variant="secondary" size="sm" to={statsTo} replace>{t("stats.statistics")}</Button>
+            ) : undefined}
           />
 
           <div className="flex-1 px-4 py-4">

@@ -775,7 +775,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chart.pie.assistShare":   { en: "Assists share by player", fr: "Part des passes par joueur" },
   "chart.bar.decisions":     { en: "Decisions breakdown", fr: "Répartition des décisions" },
   "chart.allTeams":          { en: "All teams",         fr: "Toutes les équipes" },
-  "chart.allGames.title":    { en: "All Games",         fr: "Tous les matchs" },
   "chart.allGames.note":     { en: "{n} games · {month}", fr: "{n} matchs · {month}" },
   "chart.gm.date":           { en: "Date",              fr: "Date" },
   "chart.gm.score":          { en: "Score",             fr: "Pointage" },
@@ -839,7 +838,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chart.gm.scheduled":      { en: "Scheduled",         fr: "À venir" },
   "chart.gm.live":           { en: "Live",              fr: "En direct" },
   "chart.gm.final":          { en: "Final",             fr: "Terminé" },
-  "chart.allTeams.title":    { en: "All Teams",         fr: "Toutes les équipes" },
   "chart.allTeams.note":     { en: "League performance · {n} teams", fr: "Performance de la ligue · {n} équipes" },
   "chart.searchPlayer":      { en: "Search a player…",  fr: "Rechercher un joueur…" },
   "chart.searchTeam":        { en: "Search a team…",    fr: "Rechercher une équipe…" },
@@ -854,7 +852,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chart.pie.winShare":      { en: "Wins share by goalie",    fr: "Part des victoires par gardien" },
   "chart.pie.shutoutShare":  { en: "Shutouts share by goalie", fr: "Part des blanchissages par gardien" },
   "chart.pie.gpShare":       { en: "Games played share",      fr: "Part des matchs joués" },
-  "chart.allPlayers.title":  { en: "Top Players",       fr: "Meilleurs joueurs" },
   "chart.allPlayers.note":   { en: "Top {n} by {metric}", fr: "Top {n} par {metric}" },
   "chart.rank":              { en: "#",                 fr: "#" },
 
@@ -864,11 +861,22 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // expliquées. Les mêmes libellés servent aux pastilles (`chart.team`,
   // `chart.game`, `chart.player`) — un bouton ne doit pas changer de nom
   // entre l'accueil et l'en-tête.
-  "chart.home":              { en: "Statistics home",   fr: "Accueil statistiques" },
 
   // ── Espace d'une équipe (/stats/chart/team/:abbr/…) ──
-  "chart.teamSpace.games":   { en: "{team} · games",    fr: "{team} · matchs" },
-  "chart.teamSpace.players": { en: "{team} · players",  fr: "{team} · joueurs" },
+  "chart.loadError":         { en: "This game could not be loaded.", fr: "Ce match n'a pas pu être chargé." },
+  "chart.sortHint":          { en: "Tap a column header to sort.", fr: "Touchez l'en-tête d'une colonne pour trier." },
+  "chart.listError":         { en: "This list could not be loaded.", fr: "Cette liste n'a pas pu être chargée." },
+  "chart.filters":           { en: "Filters",           fr: "Filtres" },
+  "chart.gm.next5Short":     { en: "5 days",            fr: "5 jours" },
+  "chart.gm.next10Short":    { en: "10 days",           fr: "10 jours" },
+  "chart.gm.matchup":        { en: "Game",              fr: "Match" },
+  "chart.gm.modeLabel":      { en: "Upcoming or past games", fr: "Matchs à venir ou passés" },
+  "chart.gm.rangeLabel":     { en: "Period",            fr: "Période" },
+  "chart.gm.scopeLabel":     { en: "Which games",       fr: "Quels matchs" },
+  "chart.teamTab.label":     { en: "Club sections",     fr: "Sections du club" },
+  "chart.teamTab.overview":  { en: "Overview",          fr: "Aperçu" },
+  "chart.teamTab.games":     { en: "Games",             fr: "Matchs" },
+  "chart.teamTab.players":   { en: "Players",           fr: "Joueurs" },
   "chart.teamSpace.only":    { en: "This club only",    fr: "Ce club seulement" },
   "pred.llmAnalysis":    { en: "LLM Analysis",          fr: "Analyse LLM" },
   "pred.an.decimal": { en: ".", fr: "," },
@@ -977,7 +985,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.noUpcoming":     { en: "No game scheduled in the next 14 days", fr: "Aucun match prévu dans les 14 prochains jours" },
   "pred.playersTable":   { en: "Players",               fr: "Joueurs" },
   "pred.seasonStats":    { en: "Season stats",          fr: "Stats de la saison" },
-  "pred.viewRoster":     { en: "View full roster stats →", fr: "Voir les stats de l'effectif →" },
   // 2026-12-06 : titre et badge raccourcis — ils se coupaient en titre de
   // section (majuscules) sur téléphone.
   "news.title":         { en: "News",                  fr: "Nouvelles" },
@@ -1629,7 +1636,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "players.assistsShort": { en: "A", fr: "A" },
   "players.ptsShort":     { en: "PTS", fr: "PTS" },
   "chart.viewLabel":   { en: "Statistics shown", fr: "Statistiques affichées" },
-  "chart.compareLabel": { en: "Compare", fr: "Comparer" },
   "home.noRealMoney":  { en: "No real money involved.", fr: "Aucun argent réel en jeu." },
   "home.noRealMoneyHint": { en: "ArakIce is an analytics tool: the bets in your slip are virtual, for fun and the leaderboard.", fr: "ArakIce est un outil d'analyse : les paris de votre coupon sont virtuels, pour le plaisir et le classement." },
   "home.proHeadline":  { en: "Go Pro",         fr: "Passez à Pro" },

@@ -139,10 +139,10 @@ export function TeamSpaceNav({ abbr, section }: { abbr: string; section: TeamSec
             key={it.key}
             onClick={() => navigate(teamSectionPath(abbr, it.key))}
             aria-current={active ? "page" : undefined}
-            className="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-colors"
+            className="px-2.5 py-1 rounded-md text-caption font-bold uppercase tracking-wider transition-colors"
             style={
               active
-                ? { background: accent, color: "#0A0E0C" }
+                ? { background: accent, color: "var(--ui-on-action)" }
                 : { background: `${accent}24`, color: accent }
             }
           >
@@ -161,7 +161,7 @@ export function TeamSpaceIdentity({ abbr }: { abbr: string }) {
   return (
     <span className="flex items-center gap-1.5 min-w-0">
       <img src={nhlLogoUrl(abbr)} alt="" className="w-4 h-4 object-contain shrink-0" aria-hidden />
-      <span className="text-[11px] font-bold uppercase tracking-wider truncate" style={{ color: accent }}>
+      <span className="text-caption font-bold uppercase tracking-wider truncate" style={{ color: accent }}>
         {name}
       </span>
     </span>

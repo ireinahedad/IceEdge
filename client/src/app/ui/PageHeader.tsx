@@ -34,7 +34,9 @@ export function PageHeader({ title, subtitle, back, actions, children, className
           <IconButton label={back.label} icon={<ChevronLeft size={18} />} onClick={back.onClick} size="lg" />
         )}
         <div className="flex-1 min-w-0">
-          <h1 className="font-title text-fg text-xl font-bold uppercase leading-tight truncate">{title}</h1>
+          {/* Deux lignes au plus (2026-12-06) : un nom de club long à côté d'un
+              bouton d'action était coupé (« TORONTO MAPLE L… ») à 360 px. */}
+          <h1 className="font-title text-fg text-xl font-bold uppercase leading-tight line-clamp-2 break-words">{title}</h1>
           {subtitle && <p className="text-caption text-fg-3 truncate">{subtitle}</p>}
         </div>
         {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}

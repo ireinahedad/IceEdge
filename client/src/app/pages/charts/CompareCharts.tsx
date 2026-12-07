@@ -17,7 +17,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { X } from "lucide-react";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
@@ -25,7 +25,7 @@ import { nhlLogoUrl } from "../../data/teamEmoji";
 import { nhlApiService } from "../../services/nhlApiService";
 import type { AllTeamsSeason, PlayerSeasons } from "../../services/nhlApiService";
 import type { NHLPlayerInfo, NHLTeamInfo } from "../../types/bet";
-import { CardsSkeleton, ChartMessage, PlayerSearchBox, SeasonSelect, TeamSelect } from "./ChartControls";
+import { CardsSkeleton, ChartMessage, PlayerSearchBox, SeasonSelect, StatsColumns, TeamSelect } from "./ChartControls";
 import { COMPARE_B_COLOR, CompareBars } from "./ChartVisuals";
 import {
   buildGoalieExtraMetrics, buildGoalieMetrics, buildSkaterExtraMetrics, buildSkaterMetrics,
@@ -63,14 +63,14 @@ function CompareTable({
   rows: { key: string; label: string; left: string; right: string }[];
 }) {
   return (
-    <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-      <div className="px-4 pt-3 pb-2 border-b border-white/10">
-        <p className="text-white text-sm font-semibold">{title}</p>
+    <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+      <div className="px-4 pt-3 pb-2 border-b border-line">
+        <h2 className="text-fg text-sm font-semibold">{title}</h2>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-xs">
+        <table className="w-full border-collapse text-label">
           <thead>
-            <tr className="text-[#8a9ea6]">
+            <tr className="text-fg-3">
               <th className="text-left font-semibold px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>&nbsp;</th>
               <th className="font-semibold px-3 py-2 text-center truncate max-w-[8rem]" style={{ color: leftColor }}>{leftLabel}</th>
               <th className="font-semibold px-3 py-2 text-center truncate max-w-[8rem]" style={{ color: COMPARE_B_COLOR }}>{rightLabel}</th>
@@ -78,8 +78,8 @@ function CompareTable({
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.key} className="border-t border-white/[0.06]">
-                <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-white font-medium" style={{ background: BG_CARD }}>
+              <tr key={r.key} className="border-t border-line">
+                <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap text-fg font-medium" style={{ background: BG_CARD }}>
                   {r.label}
                 </td>
                 <td className="px-3 py-2.5 text-center tabular-nums" style={{ color: leftColor }}>{r.left}</td>
@@ -120,7 +120,6 @@ function PickedSlot({
   /** Page de prédiction (le bouton « Prédiction » y mène). */
   predictionTo: string;
 }) {
-  const navigate = useNavigate();
   const { t } = useI18n();
   return (
     <div className="rounded-xl border p-2.5 flex items-center gap-2.5 min-w-0" style={{ background: BG_CELL, borderColor: `${color}66` }}>
@@ -128,26 +127,26 @@ function PickedSlot({
         src={img || fallbackImg}
         alt=""
         className="w-10 h-10 rounded-full object-cover bg-black/20 shrink-0"
-        onError={(e) => { (e.currentTarget as HTMLImageElement).src = fallbackImg; }}
+        onError={(e) => { const img = e.currentTarget as HTMLImageElement; if (img.dataset.fallback) return; img.dataset.fallback = "1"; img.src = fallbackImg; /* une seule fois : si le repli échoue aussi, plus de boucle (2026-12-06) */ }}
       />
       <div className="flex-1 min-w-0">
-        <button
-          onClick={() => navigate(statsTo)}
+        <Link
+          to={statsTo}
           className="block max-w-full text-left text-sm font-bold truncate hover:underline underline-offset-2"
           style={{ color }}
         >
-          {name} <span className="text-[#5c6f63]">›</span>
-        </button>
-        <p className="text-[#8a9ea6] text-[11px] truncate">{sub}</p>
+          {name} <span className="text-fg-3" aria-hidden>›</span>
+        </Link>
+        <p className="text-fg-3 text-caption truncate">{sub}</p>
       </div>
-      <button
-        onClick={() => navigate(predictionTo)}
-        className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors active:scale-95"
+      <Link
+        to={predictionTo}
+        className="shrink-0 rounded-full px-2.5 py-1 text-caption font-semibold border transition-colors active:scale-95"
         style={{ color, borderColor: `${color}66`, background: `${color}14` }}
       >
         {t("pred.title")}
-      </button>
-      <button onClick={onClear} className="tap-44 text-[#8a9ea6] hover:text-white transition-colors shrink-0" aria-label={clearLabel}>
+      </Link>
+      <button type="button" onClick={onClear} className="tap-44 text-fg-3 hover:text-fg transition-colors shrink-0" aria-label={clearLabel} title={clearLabel}>
         <X size={14} />
       </button>
     </div>
@@ -256,11 +255,9 @@ export function ComparePlayersCharts() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-2xl border border-white/20 p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
-        <div className="min-w-0">
-          <p className="text-white font-bold text-base">{t("chart.compare.players")}</p>
-          <p className="text-[#8a9ea6] text-xs">{t("chart.compare.playersDesc")}</p>
-        </div>
+      <div className="rounded-2xl border border-line-strong p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
+        {/* Le titre est dans l'en-tête de la page (2026-12-06) : ici, l'explication. */}
+        <p className="text-fg-3 text-label">{t("chart.compare.playersDesc")}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {slot("a", a, A, B, b, accent)}
           {slot("b", b, B, A, a, COMPARE_B_COLOR)}
@@ -284,7 +281,7 @@ export function ComparePlayersCharts() {
               value={activeSeason}
               onChange={(e) => setSeason(Number(e.target.value))}
               className={selectCls}
-              style={{ background: BG_CELL, color: "#c8d3cc" }}
+              style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
               aria-label={t("chart.season")}
             >
               {common.map((sid) => (
@@ -293,33 +290,39 @@ export function ComparePlayersCharts() {
             </select>
           </div>
 
-          <CompareTable
-            title={t("chart.playerStats")}
-            leftLabel={nameA}
-            rightLabel={nameB}
-            leftColor={accent}
-            rows={[
-              { key: "gp", label: "GP", left: int(statA.gp), right: int(statB.gp) },
-              ...metrics.map((m) => ({ key: m.key, label: m.label, left: m.total(statA), right: m.total(statB) })),
-            ]}
-          />
-
-          <CompareBars
-            title={t("chart.compare.chart")}
-            leftLabel={nameA}
-            rightLabel={nameB}
-            leftColor={accent}
-            items={metrics
-              .filter((m) => mainKeys.has(m.key))
-              .map((m) => ({
-                key: m.key,
-                label: m.label,
-                left: m.totalNum(statA),
-                right: m.totalNum(statB),
-                leftText: m.total(statA),
-                rightText: m.total(statB),
-                lowBetter: playerLowBetter(m.key),
-              }))}
+          {/* Diagramme à gauche, tableau à droite sur ordinateur (2026-12-06). */}
+          <StatsColumns
+            tables={
+              <CompareTable
+                title={t("chart.playerStats")}
+                leftLabel={nameA}
+                rightLabel={nameB}
+                leftColor={accent}
+                rows={[
+                  { key: "gp", label: "GP", left: int(statA.gp), right: int(statB.gp) },
+                  ...metrics.map((m) => ({ key: m.key, label: m.label, left: m.total(statA), right: m.total(statB) })),
+                ]}
+              />
+            }
+            charts={
+              <CompareBars
+                title={t("chart.compare.chart")}
+                leftLabel={nameA}
+                rightLabel={nameB}
+                leftColor={accent}
+                items={metrics
+                  .filter((m) => mainKeys.has(m.key))
+                  .map((m) => ({
+                    key: m.key,
+                    label: m.label,
+                    left: m.totalNum(statA),
+                    right: m.totalNum(statB),
+                    leftText: m.total(statA),
+                    rightText: m.total(statB),
+                    lowBetter: playerLowBetter(m.key),
+                  }))}
+              />
+            }
           />
         </>
       )}
@@ -427,11 +430,8 @@ export function CompareTeamsCharts() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-2xl border border-white/20 p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
-        <div className="min-w-0">
-          <p className="text-white font-bold text-base">{t("chart.compare.teams")}</p>
-          <p className="text-[#8a9ea6] text-xs">{t("chart.compare.teamsDesc")}</p>
-        </div>
+      <div className="rounded-2xl border border-line-strong p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
+        <p className="text-fg-3 text-label">{t("chart.compare.teamsDesc")}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {slot("a", a, b, accent)}
           {slot("b", b, a, COMPARE_B_COLOR)}
@@ -447,7 +447,7 @@ export function CompareTeamsCharts() {
           </div>
 
           {fellBackFrom && (
-            <p className="text-[#8a9ea6] text-xs -mt-2">
+            <p className="text-fg-3 text-label -mt-2">
               {t("chart.compare.fellBack", { team: nameOf(fellBackFrom.team), from: seasonLabel(fellBackFrom.season), to: seasonLabel(season) })}
             </p>
           )}
@@ -461,42 +461,47 @@ export function CompareTeamsCharts() {
               {/* Une seule équipe sans match cette saison : on garde le
                   tableau (ses valeurs à « — ») plutôt que de tout masquer. */}
               {(!rowA || !rowB) && (
-                <p className="text-[#8a9ea6] text-xs -mt-2">
+                <p className="text-fg-3 text-label -mt-2">
                   {t("chart.compare.noGames", { team: nameOf(!rowA ? a : b), season: seasonLabel(season) })}
                 </p>
               )}
-              <CompareTable
-                title={t("chart.teamStats")}
-                leftLabel={abbrA}
-                rightLabel={abbrB}
-                leftColor={accent}
-                rows={[
-                  { key: "gp", label: "GP", left: int(rowA?.gamesPlayed), right: int(rowB?.gamesPlayed) },
-                  { key: "record", label: `${t("chart.tm.record")} ${t("chart.recordLegend")}`, left: rec(rowA), right: rec(rowB) },
-                  ...metrics.map((m) => ({ key: m.key, label: m.label, left: rowA ? m.fmt(rowA) : DASH, right: rowB ? m.fmt(rowB) : DASH })),
-                ]}
+              <StatsColumns
+                tables={<>
+                  <CompareTable
+                    title={t("chart.teamStats")}
+                    leftLabel={abbrA}
+                    rightLabel={abbrB}
+                    leftColor={accent}
+                    rows={[
+                      { key: "gp", label: "GP", left: int(rowA?.gamesPlayed), right: int(rowB?.gamesPlayed) },
+                      { key: "record", label: `${t("chart.tm.record")} ${t("chart.recordLegend")}`, left: rec(rowA), right: rec(rowB) },
+                      ...metrics.map((m) => ({ key: m.key, label: m.label, left: rowA ? m.fmt(rowA) : DASH, right: rowB ? m.fmt(rowB) : DASH })),
+                    ]}
+                  />
+                  <p className="text-fg-3 text-caption -mt-2 px-1">{t("chart.mpCredit")}</p>
+                </>}
+                charts={rowA && rowB ? (
+                  <CompareBars
+                    title={t("chart.compare.chart")}
+                    leftLabel={abbrA}
+                    rightLabel={abbrB}
+                    leftColor={accent}
+                    items={metrics
+                      .filter((m) => TEAM_CHART_KEYS.has(m.key))
+                      // Corsi/Fenwick absents (−1) : pas de barre plutôt qu'une barre fausse.
+                      .filter((m) => m.num(rowA) >= 0 && m.num(rowB) >= 0)
+                      .map((m) => ({
+                        key: m.key,
+                        label: m.label,
+                        left: m.num(rowA),
+                        right: m.num(rowB),
+                        leftText: m.fmt(rowA),
+                        rightText: m.fmt(rowB),
+                        lowBetter: m.lowBetter,
+                      }))}
+                  />
+                ) : null}
               />
-              <p className="text-[#5c6f63] text-[11px] -mt-2 px-1">{t("chart.mpCredit")}</p>
-
-              {rowA && rowB && <CompareBars
-                title={t("chart.compare.chart")}
-                leftLabel={abbrA}
-                rightLabel={abbrB}
-                leftColor={accent}
-                items={metrics
-                  .filter((m) => TEAM_CHART_KEYS.has(m.key))
-                  // Corsi/Fenwick absents (−1) : pas de barre plutôt qu'une barre fausse.
-                  .filter((m) => m.num(rowA) >= 0 && m.num(rowB) >= 0)
-                  .map((m) => ({
-                    key: m.key,
-                    label: m.label,
-                    left: m.num(rowA),
-                    right: m.num(rowB),
-                    leftText: m.fmt(rowA),
-                    rightText: m.fmt(rowB),
-                    lowBetter: m.lowBetter,
-                  }))}
-              />}
             </>
           )}
         </>

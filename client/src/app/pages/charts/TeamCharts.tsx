@@ -6,7 +6,7 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
@@ -14,7 +14,8 @@ import { nhlLogoUrl } from "../../data/teamEmoji";
 import { nhlApiService } from "../../services/nhlApiService";
 import type { TeamPlayerSeasons, PlayerSeasons, PlayerSeasonStat, TeamOpponentSplits, TeamSeasonOfficial } from "../../services/nhlApiService";
 import type { NHLTeamInfo } from "../../types/bet";
-import { CardsSkeleton, ChartMessage, DivisionTag, SortHead, TeamSelect } from "./ChartControls";
+import { CardsSkeleton, ChartMessage, DivisionTag, SortHead, StatsColumns, TeamSelect } from "./ChartControls";
+import { SegmentedControl } from "../../ui";
 import { COMPARE_B_COLOR, PieBreakdowns, PlayerLineChart, TeamStatsTable, TeamTrendsTable } from "./ChartVisuals";
 import { buildGoalieMetrics, buildSkaterMetrics } from "./chartsMetrics";
 import { BG_CARD, BG_CELL, PosFilter, SortCol, SortDir, View, currentSeasonId, seasonLabel, selectCls } from "./chartsTheme";
@@ -156,57 +157,54 @@ export function TeamCharts({ teamId }: { teamId?: string }) {
     <div className="flex flex-col gap-4">
       {/* Team hero + team picker */}
       <div
-        className="rounded-2xl border border-white/20 p-4 flex items-center gap-3"
+        className="rounded-2xl border border-line-strong p-4 flex items-center gap-3"
         style={{ background: BG_CARD }}
       >
         {teamId ? (
           <>
             <img src={nhlLogoUrl(abbr)} alt={teamName} className="w-12 h-12 object-contain" />
             <div className="flex-1 min-w-0">
-              <p className="text-white font-bold text-base truncate">{teamName}</p>
-              <p className="text-[#8a9ea6] text-xs flex items-center gap-1.5">
+              {/* Le nom passe à la ligne au lieu d'être coupé (2026-12-06). */}
+              <p className="text-fg font-bold text-base leading-tight">{teamName}</p>
+              <p className="text-fg-3 text-label flex items-center gap-1.5">
                 <DivisionTag abbr={abbr} />
                 <span className="truncate">{t("chart.last6")}</span>
               </p>
-              <p className="text-xs mt-0.5 leading-snug">
-                <span className="text-[#8a9ea6]">{t("chart.recordSeason", { season: seasonLabel(currentSeasonId) })} </span>
-                <span className="text-white font-bold tabular-nums whitespace-nowrap">{formatRecord(records, abbr)}</span>
-                <span className="text-[#5c6f63] ml-1">{t("chart.recordLegend")}</span>
+              <p className="text-label mt-0.5 leading-snug">
+                <span className="text-fg-3">{t("chart.recordSeason", { season: seasonLabel(currentSeasonId) })} </span>
+                <span className="text-fg font-bold tabular-nums whitespace-nowrap">{formatRecord(records, abbr)}</span>
+                <span className="text-fg-3 ml-1">{t("chart.recordLegend")}</span>
               </p>
             </div>
           </>
         ) : (
           <div className="flex-1 min-w-0">
-            <p className="text-white font-bold text-base">{t("chart.title")}</p>
-            <p className="text-[#8a9ea6] text-xs">{t("chart.noTeam")}</p>
+            <p className="text-fg font-bold text-base">{t("chart.title")}</p>
+            <p className="text-fg-3 text-label">{t("chart.noTeam")}</p>
           </div>
         )}
+        {/* « Toutes les équipes » retiré le 2026-12-06 : le retour de l'en-tête
+            y mène déjà. Le sélecteur reste : il change de club sur place. */}
         <div className="flex flex-col gap-1.5 shrink-0">
           <TeamSelect
             value={teamId ? teamId.toLowerCase() : ""}
             onChange={(abbr) => navigate(abbr ? `/stats/chart/team/${abbr}` : "/stats/chart/team")}
             teams={teamOptions}
+            className="w-24"
           />
-          <button
-            onClick={() => navigate("/stats/chart/all-teams")}
-            className={selectCls}
-            style={{ background: BG_CELL, color: accent, borderColor: accent + "66" }}
-          >
-            {t("chart.allTeams")}
-          </button>
         </div>
       </div>
 
       {/* Vers la comparaison équipe-équipe, ce club déjà posé à gauche (2026-09-29).
           Pleine largeur sous la carte : dans la colonne des sélecteurs, son
           libellé écrasait le nom. Remplace l'ancienne colonne « Comparer ». */}
-      <button
-        onClick={() => navigate(`/stats/chart/compare-teams${teamId ? `?a=${teamId.toLowerCase()}` : ""}`)}
-        className={`${selectCls} w-full py-2`}
+      <Link
+        to={`/stats/chart/compare-teams${teamId ? `?a=${teamId.toLowerCase()}` : ""}`}
+        className={`${selectCls} w-full py-2 text-center`}
         style={{ background: BG_CELL, color: COMPARE_B_COLOR, borderColor: COMPARE_B_COLOR + "66" }}
       >
         {t("chart.compare.ctaTeam")}
-      </button>
+      </Link>
 
       {!teamId ? (
         <ChartMessage large>{t("chart.choosePrompt")}</ChartMessage>
@@ -225,7 +223,7 @@ export function TeamCharts({ teamId }: { teamId?: string }) {
               value={season ?? ""}
               onChange={(e) => setSeason(Number(e.target.value))}
               className={selectCls}
-              style={{ background: BG_CELL, color: "#c8d3cc" }}
+              style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
               aria-label={t("chart.season")}
             >
               {playerSeasons.seasonIds.map((id) => (
@@ -236,150 +234,150 @@ export function TeamCharts({ teamId }: { teamId?: string }) {
             </select>
           </div>
 
-          {/* ── Team Stats table (per-game counting stats) ── */}
-          <TeamStatsTable
-            title={t("chart.teamStats")}
-            teamSeason={teamSeason}
-            accent={accent}
-            t={t}
-          />
+          {/* Diagrammes à gauche, tableaux à droite sur ordinateur (décision du
+              user, 2026-12-06) ; sur téléphone, les tableaux d'abord, comme avant. */}
+          <StatsColumns
+            tables={<>
+              {/* ── Team Stats table (per-game counting stats) ── */}
+              <TeamStatsTable
+                title={t("chart.teamStats")}
+                teamSeason={teamSeason}
+                accent={accent}
+                t={t}
+              />
 
-          {/* ── Team Trends table (rate + record stats) ── */}
-          <TeamTrendsTable
-            title={t("chart.teamTrends")}
-            teamSeason={teamSeason}
-            accent={accent}
-            t={t}
-          />
+              {/* ── Team Trends table (rate + record stats) ── */}
+              <TeamTrendsTable
+                title={t("chart.teamTrends")}
+                teamSeason={teamSeason}
+                accent={accent}
+                t={t}
+              />
 
-          {/* ── Player Stats table (below the team tables) ── */}
-          <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-            <div className="px-4 pt-3 pb-2 border-b border-white/10">
-              <p className="text-white text-sm font-semibold mb-2">{t("chart.playerStats")}</p>
-              {/* Patineurs / Gardiens, posé AU-DESSUS des puces de métrique :
-                  c'est lui qui décide quelles puces existent. */}
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <div className="inline-flex rounded-full p-0.5 border border-white/15" style={{ background: BG_CELL }}>
-                  {(["skater", "goalie"] as View[]).map((v) => {
-                    const active = view === v;
-                    return (
-                      <button
-                        key={v}
-                        onClick={() => setView(v)}
-                        aria-pressed={active}
-                        className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors"
-                        style={active ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
+              {/* ── Player Stats table (below the team tables) ── */}
+              <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+                <div className="px-4 pt-3 pb-2 border-b border-line">
+                  <h2 className="text-fg text-sm font-semibold mb-2">{t("chart.playerStats")}</h2>
+                  {/* Patineurs / Gardiens, posé AU-DESSUS des puces de métrique :
+                      c'est lui qui décide quelles puces existent. */}
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <SegmentedControl<View>
+                      label={t("chart.playerStats")}
+                      size="md"
+                      value={view}
+                      onChange={setView}
+                      options={[
+                        { value: "skater", label: t("chart.skaters") },
+                        { value: "goalie", label: t("chart.goalies") },
+                      ]}
+                    />
+                    {view === "skater" && (
+                      <select
+                        value={posFilter}
+                        onChange={(e) => setPosFilter(e.target.value as PosFilter)}
+                        className={selectCls}
+                        style={{ background: BG_CELL, color: posFilter === "all" ? "var(--ui-fg-3)" : accent }}
+                        aria-label={t("chart.position")}
                       >
-                        {v === "skater" ? t("chart.skaters") : t("chart.goalies")}
-                      </button>
-                    );
-                  })}
+                        <option value="all">{t("chart.pos.all")}</option>
+                        <option value="forwards">{t("chart.pos.forwards")}</option>
+                        <option value="defense">{t("chart.pos.defense")}</option>
+                      </select>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {metrics.map((m) => {
+                      const active = m.key === metric.key;
+                      return (
+                        <button
+                          key={m.key}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setMetricKey(m.key)}
+                          className="px-3 py-1 rounded-full text-caption font-semibold transition-colors"
+                          style={
+                            active
+                              ? { background: accent + "22", color: accent, border: `1px solid ${accent}66` }
+                              : { background: BG_CELL, color: "var(--ui-fg-3)", border: "1px solid transparent" }
+                          }
+                        >
+                          {m.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-                {view === "skater" && (
-                  <select
-                    value={posFilter}
-                    onChange={(e) => setPosFilter(e.target.value as PosFilter)}
-                    className={selectCls}
-                    style={{ background: BG_CELL, color: posFilter === "all" ? "#8a9ea6" : accent }}
-                    aria-label={t("chart.position")}
-                  >
-                    <option value="all">{t("chart.pos.all")}</option>
-                    <option value="forwards">{t("chart.pos.forwards")}</option>
-                    <option value="defense">{t("chart.pos.defense")}</option>
-                  </select>
-                )}
+
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-label">
+                    <thead>
+                      <tr className="text-fg-3">
+                        <th className="px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
+                          <SortHead label={t("chart.player")} align="left" active={sortCol === "name"} dir={sortDir} onClick={() => toggleSort("name")} accent={accent} />
+                        </th>
+                        <th className="px-3 py-2 whitespace-nowrap">
+                          <SortHead label={metric.label} active={sortCol === "total"} dir={sortDir} onClick={() => toggleSort("total")} accent={accent} />
+                        </th>
+                        <th className="px-3 py-2 whitespace-nowrap">
+                          <SortHead label={t("chart.col.perGame")} active={sortCol === "avg"} dir={sortDir} onClick={() => toggleSort("avg")} accent={accent} />
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map(({ p, s }) => (
+                        <tr key={p.id} className="border-t border-line hover:bg-surface transition-colors">
+                          <td className="p-0 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
+                            {/* On est chez un club : sa fiche joueur reste chez lui
+                                (`?player=`), pour garder ses onglets et un retour
+                                qui remonte au club. Sans club, la fiche ligue.
+                                Un lien depuis le 2026-12-06 (ligne cliquable avant). */}
+                            <Link
+                              to={teamId
+                                ? `/stats/chart/team/${teamId.toLowerCase()}/players?player=${p.id}`
+                                : `/stats/chart/player/${p.id}`}
+                              className="block min-w-full w-max px-4 py-2.5"
+                            >
+                              <span className="text-fg font-medium">{p.name}</span>
+                              <span className="text-fg-3 ml-1.5">{p.position}</span>
+                              <span className="text-fg-3 ml-1.5" aria-hidden>›</span>
+                            </Link>
+                          </td>
+                          <td className="px-3 py-2.5 text-center tabular-nums text-fg">{metric.total(s)}</td>
+                          <td className="px-3 py-2.5 text-center tabular-nums text-fg-2">{metric.avg(s)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {metrics.map((m) => {
-                  const active = m.key === metric.key;
-                  return (
-                    <button
-                      key={m.key}
-                      onClick={() => setMetricKey(m.key)}
-                      className="px-3 py-1 rounded-full text-[11px] font-semibold transition-colors"
-                      style={
-                        active
-                          ? { background: accent + "22", color: accent, border: `1px solid ${accent}66` }
-                          : { background: BG_CELL, color: "#8a9ea6", border: "1px solid transparent" }
-                      }
-                    >
-                      {m.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            </>}
+            charts={<>
+              {/* ── Player line chart — loads after the stats tables ── */}
+              {splitsLoading ? (
+                <div className="rounded-2xl border border-line-strong p-4" style={{ background: BG_CARD }}>
+                  <div className="h-4 w-40 rounded animate-pulse mb-3" style={{ background: BG_CELL }} />
+                  <div className="h-[240px] rounded-xl animate-pulse" style={{ background: BG_CELL }} />
+                </div>
+              ) : (
+                <PlayerLineChart
+                  players={chartPlayers}
+                  seriesById={seriesById}
+                  metric={metric}
+                  title={`${metric.label} ${t("chart.byGame")}`}
+                  note={t("chart.cumNote", { n: chartPlayers.length })}
+                />
+              )}
 
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-xs">
-                <thead>
-                  <tr className="text-[#8a9ea6]">
-                    <th className="px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
-                      <SortHead label={t("chart.player")} align="left" active={sortCol === "name"} dir={sortDir} onClick={() => toggleSort("name")} accent={accent} />
-                    </th>
-                    <th className="px-3 py-2 whitespace-nowrap">
-                      <SortHead label={metric.label} active={sortCol === "total"} dir={sortDir} onClick={() => toggleSort("total")} accent={accent} />
-                    </th>
-                    <th className="px-3 py-2 whitespace-nowrap">
-                      <SortHead label={t("chart.col.perGame")} active={sortCol === "avg"} dir={sortDir} onClick={() => toggleSort("avg")} accent={accent} />
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map(({ p, s }) => (
-                    <tr
-                      key={p.id}
-                      onClick={() =>
-                        navigate(
-                          // On est chez un club : sa fiche joueur reste chez
-                          // lui (`?player=`), pour garder les couleurs de
-                          // l'en-tête et un retour qui remonte au club. Sans
-                          // club (sélecteur vide), la fiche ligue fait foi.
-                          teamId
-                            ? `/stats/chart/team/${teamId.toLowerCase()}/players?player=${p.id}`
-                            : `/stats/chart/player/${p.id}`,
-                        )
-                      }
-                      className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                    >
-                      <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
-                        <span className="text-white font-medium">{p.name}</span>
-                        <span className="text-[#5c6f63] ml-1.5">{p.position}</span>
-                        <span className="text-[#5c6f63] ml-1.5">›</span>
-                      </td>
-                      <td className="px-3 py-2.5 text-center tabular-nums text-white">{metric.total(s)}</td>
-                      <td className="px-3 py-2.5 text-center tabular-nums text-[#c8d3cc]">{metric.avg(s)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* ── Player line chart — loads after the stats tables ── */}
-          {splitsLoading ? (
-            <div className="rounded-2xl border border-white/20 p-4" style={{ background: BG_CARD }}>
-              <div className="h-4 w-40 rounded animate-pulse mb-3" style={{ background: BG_CELL }} />
-              <div className="h-[240px] rounded-xl animate-pulse" style={{ background: BG_CELL }} />
-            </div>
-          ) : (
-            <PlayerLineChart
-              players={chartPlayers}
-              seriesById={seriesById}
-              metric={metric}
-              title={`${metric.label} ${t("chart.byGame")}`}
-              note={t("chart.cumNote", { n: chartPlayers.length })}
-            />
-          )}
-
-          {/* ── Pie breakdowns (under everything) ── */}
-          <PieBreakdowns
-            title={t("chart.breakdowns")}
-            teamSeason={teamSeason}
-            skaters={playerSeasons.skaters}
-            season={season}
-            accent={accent}
-            t={t}
+              {/* ── Pie breakdowns (under everything) ── */}
+              <PieBreakdowns
+                title={t("chart.breakdowns")}
+                teamSeason={teamSeason}
+                skaters={playerSeasons.skaters}
+                season={season}
+                accent={accent}
+                t={t}
+              />
+            </>}
           />
         </>
       )}

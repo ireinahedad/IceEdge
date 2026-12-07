@@ -6,7 +6,7 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useState, useRef } from "react";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
@@ -15,7 +15,8 @@ import { nhlApiService } from "../../services/nhlApiService";
 import type { TeamPlayerSeasons } from "../../services/nhlApiService";
 import type { NHLTeamInfo } from "../../types/bet";
 import { FactorPie } from "../../components/FactorPie";
-import { CardsSkeleton, ChartMessage, TeamSelect } from "./ChartControls";
+import { CardsSkeleton, ChartMessage, StatsColumns, TeamSelect } from "./ChartControls";
+import { useChartHeader } from "./chartHeader";
 import { buildGoalieExtraMetrics, buildGoalieMetrics, buildSkaterExtraMetrics, buildSkaterMetrics } from "./chartsMetrics";
 import { COMPARE_B_COLOR } from "./ChartVisuals";
 import { BG_CARD, BG_CELL, int, seasonLabel, selectCls } from "./chartsTheme";
@@ -136,6 +137,12 @@ export function PlayerCharts({
   // Selected player's current-season stat.
   const stat = selected?.seasons.find((s) => s.seasonId === season) ?? null;
 
+  // En-tête (2026-12-06) : le nom du joueur et le lien vers sa prédiction.
+  useChartHeader(selected ? {
+    title: selected.name,
+    predictionTo: `/stats/prediction/player/${selected.id}`,
+  } : null);
+
   const headshot =
     selected && season != null && abbr
       ? `https://assets.nhle.com/mugs/nhl/${season}/${abbr}/${selected.id}.png`
@@ -145,7 +152,7 @@ export function PlayerCharts({
     <div className="flex flex-col gap-4">
       {/* Identity + team/player pickers */}
       <div
-        className="rounded-2xl border border-white/20 p-4 flex items-center gap-3"
+        className="rounded-2xl border border-line-strong p-4 flex items-center gap-3"
         style={{ background: BG_CARD }}
       >
         {selected ? (
@@ -154,19 +161,19 @@ export function PlayerCharts({
               src={headshot || nhlLogoUrl(abbr)}
               alt={selected.name}
               className="w-12 h-12 rounded-full object-cover bg-black/20"
-              onError={(e) => { (e.currentTarget as HTMLImageElement).src = nhlLogoUrl(abbr); }}
+              onError={(e) => { const img = e.currentTarget as HTMLImageElement; if (img.dataset.fallback) return; img.dataset.fallback = "1"; img.src = nhlLogoUrl(abbr); /* une seule fois : si le repli échoue aussi, plus de boucle (2026-12-06) */ }}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-white font-bold text-base truncate">{selected.name}</p>
-              <p className="text-[#8a9ea6] text-xs">
+              <p className="text-fg font-bold text-base truncate">{selected.name}</p>
+              <p className="text-fg-3 text-label">
                 {[selected.position, selected.number ? `#${selected.number}` : "", abbr].filter(Boolean).join(" · ")}
               </p>
             </div>
           </>
         ) : (
           <div className="flex-1 min-w-0">
-            <p className="text-white font-bold text-base">{t("chart.title")}</p>
-            <p className="text-[#8a9ea6] text-xs">{t("chart.choosePlayerPrompt")}</p>
+            <p className="text-fg font-bold text-base">{t("chart.title")}</p>
+            <p className="text-fg-3 text-label">{t("chart.choosePlayerPrompt")}</p>
           </div>
         )}
         <div className="flex flex-col gap-1.5 shrink-0">
@@ -183,7 +190,7 @@ export function PlayerCharts({
             onChange={(e) => setPlayerId(e.target.value)}
             disabled={!playerSeasons}
             className={selectCls}
-            style={{ background: BG_CELL, color: playerId ? "#c8d3cc" : "#8a9ea6", opacity: playerSeasons ? 1 : 0.5, maxWidth: "10rem" }}
+            style={{ background: BG_CELL, color: playerId ? "var(--ui-fg-2)" : "var(--ui-fg-3)", opacity: playerSeasons ? 1 : 0.5, maxWidth: "10rem" }}
             aria-label={t("chart.player")}
           >
             <option value="">{t("chart.noPlayer")}</option>
@@ -202,26 +209,20 @@ export function PlayerCharts({
               </optgroup>
             )}
           </select>
-          <button
-            onClick={() => navigate("/stats/chart/all-players")}
-            className={selectCls}
-            style={{ background: BG_CELL, color: accent, borderColor: accent + "66" }}
-          >
-            {t("chart.allPlayers")}
-          </button>
+          {/* « Tous les joueurs » retiré le 2026-12-06 : le retour de l'en-tête y mène. */}
         </div>
       </div>
 
       {/* Vers la comparaison joueur-joueur, ce joueur déjà posé à gauche (2026-09-29).
           Pleine largeur sous la carte : dans la colonne des sélecteurs, son
           libellé écrasait le nom. Remplace l'ancienne colonne « Comparer ». */}
-      <button
-        onClick={() => navigate(`/stats/chart/compare-players${playerId ? `?a=${playerId}` : ""}`)}
-        className={`${selectCls} w-full py-2`}
+      <Link
+        to={`/stats/chart/compare-players${playerId ? `?a=${playerId}` : ""}`}
+        className={`${selectCls} w-full py-2 text-center`}
         style={{ background: BG_CELL, color: COMPARE_B_COLOR, borderColor: COMPARE_B_COLOR + "66" }}
       >
         {t("chart.compare.ctaPlayer")}
-      </button>
+      </Link>
 
       {!teamAbbr ? (
         <ChartMessage large>{t("chart.choosePlayerPrompt")}</ChartMessage>
@@ -239,7 +240,7 @@ export function PlayerCharts({
               value={season ?? ""}
               onChange={(e) => setSeason(Number(e.target.value))}
               className={selectCls}
-              style={{ background: BG_CELL, color: "#c8d3cc" }}
+              style={{ background: BG_CELL, color: "var(--ui-fg-2)" }}
               aria-label={t("chart.season")}
             >
               {playerSeasons.seasonIds.map((sid) => (
@@ -248,71 +249,86 @@ export function PlayerCharts({
             </select>
           </div>
 
-          {/* Current-season breakdown: rows = metrics, cols = Total / per-game. */}
-          <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-            <div className="px-4 pt-3 pb-2 border-b border-white/10">
-              <p className="text-white text-sm font-semibold">{t("chart.playerStats")}</p>
-            </div>
-            {!stat ? (
-              <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.noData")}</p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-xs">
-                  <thead>
-                    <tr className="text-[#8a9ea6]">
-                      <th className="text-left font-semibold px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
-                        GP {int(stat.gp)}
-                      </th>
-                      <th className="font-semibold px-3 py-2 text-center">{t("chart.col.total")}</th>
-                      <th className="font-semibold px-3 py-2 text-center">{t("chart.col.perGame")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {metrics.map((m) => {
-                      const active = m.key === metric.key;
-                      return (
-                        <tr
-                          key={m.key}
-                          onClick={() => setMetricKey(m.key)}
-                          className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                          style={active ? { background: accent + "12" } : undefined}
-                        >
-                          <td className="px-4 py-2.5 sticky left-0 z-10 whitespace-nowrap font-medium" style={{ background: active ? undefined : BG_CARD, color: active ? accent : "#fff" }}>
-                            {m.label}
-                          </td>
-                          <td className="px-3 py-2.5 text-center tabular-nums text-white">{m.total(stat)}</td>
-                          <td className="px-3 py-2.5 text-center tabular-nums text-[#c8d3cc]">{m.avg(stat)}</td>
+          {/* Diagramme à gauche, tableau à droite sur ordinateur (2026-12-06). */}
+          <StatsColumns
+            tables={<>
+              {/* Current-season breakdown: rows = metrics, cols = Total / per-game. */}
+              <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+                <div className="px-4 pt-3 pb-2 border-b border-line">
+                  <h2 className="text-fg text-sm font-semibold">{t("chart.playerStats")}</h2>
+                </div>
+                {!stat ? (
+                  <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.noData")}</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-label">
+                      <thead>
+                        <tr className="text-fg-3">
+                          <th className="text-left font-semibold px-4 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
+                            GP {int(stat.gp)}
+                          </th>
+                          <th className="font-semibold px-3 py-2 text-center">{t("chart.col.total")}</th>
+                          <th className="font-semibold px-3 py-2 text-center">{t("chart.col.perGame")}</th>
                         </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-                {!isGoalie && (
-                  <p className="px-4 py-2 border-t border-white/[0.06] text-[#5c6f63] text-[11px]">{t("chart.mpCredit")}</p>
+                      </thead>
+                      <tbody>
+                        {metrics.map((m) => {
+                          const active = m.key === metric.key;
+                          return (
+                            <tr
+                              key={m.key}
+                              className="border-t border-line hover:bg-surface transition-colors"
+                              style={active ? { background: accent + "12" } : undefined}
+                            >
+                              {/* Choisir la statistique : un bouton (clavier,
+                                  aria-pressed) au lieu de la ligne cliquable (2026-12-06). */}
+                              <td className="p-0 sticky left-0 z-10 whitespace-nowrap font-medium" style={{ background: active ? undefined : BG_CARD }}>
+                                <button
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => setMetricKey(m.key)}
+                                  className="w-full text-left px-4 py-2.5 font-medium"
+                                  style={{ color: active ? accent : "var(--ui-fg)" }}
+                                >
+                                  {m.label}
+                                </button>
+                              </td>
+                              <td className="px-3 py-2.5 text-center tabular-nums text-fg">{m.total(stat)}</td>
+                              <td className="px-3 py-2.5 text-center tabular-nums text-fg-2">{m.avg(stat)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                    {!isGoalie && (
+                      <p className="px-4 py-2 border-t border-line text-fg-3 text-caption">{t("chart.mpCredit")}</p>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-
-          {/* ── Points breakdown (skaters only): share of points from goals vs assists ── */}
-          {!isGoalie && stat && (stat.points ?? 0) > 0 && (
-            <div className="rounded-2xl border border-white/20 p-4" style={{ background: BG_CARD }}>
-              <p className="text-white text-sm font-semibold mb-3">{t("chart.pie.pointsBreakdown")}</p>
-              <div className="rounded-xl p-3" style={{ background: BG_CELL }}>
-                <FactorPie
-                  slices={[
-                    { label: t("chart.m.goals"), value: stat.goals ?? 0, color: "#4ade80" },
-                    { label: t("chart.m.assists"), value: stat.assists ?? 0, color: "#86d1ea" },
-                  ]}
-                  vertical
-                  size={140}
-                  thickness={20}
-                  centerLabel={String(stat.points ?? 0)}
-                  centerSub={t("chart.pie.pts")}
-                />
-              </div>
-            </div>
-          )}
+            </>}
+            charts={!isGoalie && stat && (stat.points ?? 0) > 0 ? <>
+              {/* ── Points breakdown (skaters only): share of points from goals vs assists ── */}
+              {!isGoalie && stat && (stat.points ?? 0) > 0 && (
+                <div className="rounded-2xl border border-line-strong p-4" style={{ background: BG_CARD }}>
+                  <h2 className="text-fg text-sm font-semibold mb-3">{t("chart.pie.pointsBreakdown")}</h2>
+                  <div className="rounded-xl p-3" style={{ background: BG_CELL }}>
+                    <FactorPie
+                      slices={[
+                        { label: t("chart.m.goals"), value: stat.goals ?? 0, color: "#4ade80" },
+                        { label: t("chart.m.assists"), value: stat.assists ?? 0, color: "#86d1ea" },
+                      ]}
+                      vertical
+                      size={140}
+                      thickness={20}
+                      centerLabel={String(stat.points ?? 0)}
+                      centerSub={t("chart.pie.pts")}
+                    />
+                  </div>
+                </div>
+              )}
+            </> : null}
+          />
         </>
       )}
     </div>

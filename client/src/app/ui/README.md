@@ -13,6 +13,7 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | `SearchField.tsx` | LE champ de recherche |
 | `SectionHeader.tsx` | En-tête de section (titre, icône, compteur, repli, actions) — titres en majuscules : courts |
 | `SegmentedControl.tsx` | Choisir UNE vue parmi 2 à 4 (« Vainqueur \| Handicap ») |
+| `LinkTabs.tsx` | Onglets qui changent d'URL (sous-sections d'une page : Aperçu \| Matchs \| Joueurs) |
 | `ChipTabs.tsx` | Rangée défilante de pastilles, une choisie (bande de dates) |
 | `EmptyState.tsx` | « Rien à afficher » (une erreur, c'est `components/ErrorState.tsx`) |
 | `Spinner.tsx` | Indicateur de chargement |
@@ -50,6 +51,7 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | Changer la vue affichée (2 à 4 choix) | `<SegmentedControl>` |
 | Choisir un élément dans une longue liste horizontale (jours, équipes) | `<ChipTabs>` |
 | Onglets de PAGE (changer d'URL) | `.puck-tabs` (la rondelle, identité de l'app) |
+| Sous-sections d'une page de détail (changer d'URL) | `<LinkTabs>` |
 | Titre de section | `<SectionHeader>` — jamais un `<h2>` stylé à la main |
 | Rien à afficher / erreur | `<EmptyState>` / `components/ErrorState` |
 

@@ -19,27 +19,22 @@
  * `ChartPage` reste le seul export public : trois routes y mènent
  * (`/stats/chart`, `/stats/chart/:type/:id?`, `/stats/chart/team/:id/:section`).
  *
- * ── Deux niveaux de navigation ──────────────────────────────
- * La section se lit sur deux étages, et les trois mêmes boutons servent aux
- * deux — c'est voulu, le geste est le même :
- *
- *   ligue   accueil → toutes les équipes / tous les matchs / tous les joueurs
- *           pastilles à l'ACCENT DE L'APPLICATION
- *   club    un club → ses matchs / ses joueurs
- *           pastilles à la COULEUR DU CLUB (voir charts/teamSpace.tsx)
- *
- * La couleur est le seul signal qui distingue les deux barres. Le fil d'Ariane
- * plus bas monte d'un cran à la fois — joueur du club → club → toutes les
- * équipes → accueil — pour qu'on puisse toujours remonter sans la flèche.
+ * ── Navigation (2026-12-06, refonte UX — décision du user) ────
+ * L'en-tête de détail est `ui/PageHeader` : titre = le sujet (club, affiche,
+ * joueur, ou la liste), « Statistiques » en sous-titre, retour, et un bouton
+ * « Prédiction » vers la prédiction du même sujet. Dans l'espace d'un club,
+ * des onglets `LinkTabs` Aperçu | Matchs | Joueurs, à la couleur du club.
+ * Retirés : le cadre animé « STATISTIQUES », le fil d'Ariane et les pastilles
+ * Équipe · Match · Joueur (doublon du sélecteur du hub, et mêmes mots pour
+ * deux niveaux différents). Le fil d'Ariane survit comme destination du
+ * retour quand la page a été ouverte directement (`parent`).
  */
 
+import { useCallback, useState } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams } from "react-router";
-import { ChevronLeft } from "lucide-react";
 import { BottomNav } from "../components/BottomNav";
-import { FramedLabel } from "../components/brand/FramedLabel";
-import { useSport } from "../context/SportContext";
 import { useI18n } from "../i18n";
-import { teamAccent } from "../data/teamEmoji";
+import { readableTeamColor } from "../data/teamContrast";
 import { AllGamesCharts } from "./charts/AllGamesCharts";
 import { AllPlayersCharts } from "./charts/AllPlayersCharts";
 import { AllTeamsCharts } from "./charts/AllTeamsCharts";
@@ -48,60 +43,15 @@ import { ComparePlayersCharts, CompareTeamsCharts } from "./charts/CompareCharts
 import { GameCharts } from "./charts/GameCharts";
 import { PlayerCharts } from "./charts/PlayerCharts";
 import { TeamCharts } from "./charts/TeamCharts";
-import { TeamSpaceIdentity, TeamSpaceNav, teamSectionPath, toTeamSection, useTeamName } from "./charts/teamSpace";
-import { BG_HEADER, BG_PAGE } from "./charts/chartsTheme";
-import { PageHeader } from "../ui";
+import { teamSectionPath, toTeamSection, useTeamName } from "./charts/teamSpace";
+import { ChartHeaderCtx, type ChartHeaderInfo } from "./charts/chartHeader";
+import { Button, LinkTabs, PageHeader } from "../ui";
 import { AccountButton } from "../components/AccountButton";
+import { ChartMessage } from "./charts/ChartControls";
 import "../components/rink-theme.css";
 import "./charts/charts-tables.css";
 
-/* ── Section nav (Team / Game / Player) ────────────────────
- * Flat pills, deliberately plainer than the animated FramedLabel title so the
- * two don't compete. Each lands on that section's league-wide overview.
- *
- * Sur l'accueil (`type` absent) aucune n'est active : on n'est encore dans
- * aucune des trois, et les mêmes trois entrées occupent le corps de la page.
- */
-function ChartNav({ type }: { type?: string }) {
-  const navigate = useNavigate();
-  const { t } = useI18n();
-  const { theme } = useSport();
-  const accent = theme.accent;
-
-  const items = [
-    { key: "team",   label: t("chart.team"),   to: "/stats/chart/all-teams",   match: ["team", "all-teams"] },
-    { key: "game",   label: t("chart.game"),   to: "/stats/chart/all-games",   match: ["game", "all-games"] },
-    { key: "player", label: t("chart.player"), to: "/stats/chart/all-players", match: ["player", "all-players"] },
-  ];
-
-  return (
-    <nav className="flex items-center gap-1 ml-auto shrink-0">
-      {items.map((it) => {
-        const active = it.match.includes(type ?? "");
-        return (
-          <button
-            key={it.key}
-            onClick={() => navigate(it.to)}
-            aria-current={active ? "page" : undefined}
-            className="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-colors"
-            style={
-              active
-                ? { background: accent, color: "#0A0E0C" }
-                : { background: "rgba(255,255,255,0.06)", color: "#8a9ea6" }
-            }
-          >
-            {it.label}
-          </button>
-        );
-      })}
-    </nav>
-  );
-}
-
-/* ── Charts page shell ─────────────────────────────────────
- * Mirrors the prediction page layout on the lighter Charts palette, with the
- * framed STATISTICS label reused as the page title.
- */
+/* ── Charts page shell ───────────────────────────────────── */
 export function ChartPage() {
   const { type, id, section: sectionParam } = useParams<{ type: string; id: string; section: string }>();
   const [searchParams] = useSearchParams();
@@ -121,34 +71,42 @@ export function ChartPage() {
   // (`/stats/chart/game/:id`), elle ne peut donc pas dire d'où l'on vient.
   const fromTeam = (location.state as { fromTeam?: string } | null)?.fromTeam;
 
-  // La flèche revient d'où l'on vient — la page prédiction d'un joueur, celle
-  // d'un match, Stats… Elle renvoyait toujours sur /stats jusqu'au 2026-09-04,
-  // par crainte des graphiques qui se lient entre eux ; c'est le fil d'Ariane
-  // ci-dessous (`parent`) qui règle ce cas, pas la flèche.
-  // `location.key` vaut "default" quand cette page est la PREMIÈRE entrée de
-  // l'historique (lien partagé, rechargement) : là il n'y a rien derrière, on
-  // retombe sur l'accueil de la section — ou sur Stats si on y est déjà.
-  const goBack = () =>
-    location.key === "default"
-      ? navigate(type ? "/stats/chart" : "/stats")
-      : navigate(-1);
-
-  // On a detail view, step up to that section's overview. The arrow beside the
-  // title leaves the charts section entirely; this one navigates within it.
-  // Un seul cran à la fois : joueur d'un club → club → toutes les équipes →
-  // accueil. Chaque niveau sait remonter au suivant, jamais sauter deux.
+  // Un cran au-dessus (ancien fil d'Ariane) : joueur d'un club → club →
+  // toutes les équipes → accueil. Sert de destination au retour quand la page
+  // est la PREMIÈRE de l'historique (lien partagé, rechargement).
   const parent =
-    !type ? null :
-    inTeamSpace && section !== "overview"
-      ? { to: teamSectionPath(id, "overview"), label: teamName } :
-    type === "team"   ? { to: "/stats/chart/all-teams",   label: t("chart.allTeams") } :
-    type === "player" ? (fromTeam
-      ? { to: teamSectionPath(fromTeam, "players"), label: t("chart.teamSpace.players", { team: fromTeam.toUpperCase() }) }
-      : { to: "/stats/chart/all-players", label: t("chart.allPlayers") }) :
-    type === "game"   ? (fromTeam
-      ? { to: teamSectionPath(fromTeam, "games"), label: t("chart.teamSpace.games", { team: fromTeam.toUpperCase() }) }
-      : { to: "/stats/chart/all-games", label: t("chart.gm.allGames") }) :
-    { to: "/stats/chart", label: t("chart.home") };
+    !type ? "/stats" :
+    inTeamSpace && section !== "overview" ? teamSectionPath(id, "overview") :
+    type === "team"   ? "/stats/chart" :
+    type === "player" ? (fromTeam ? teamSectionPath(fromTeam, "players") : "/stats/chart") :
+    type === "game"   ? (fromTeam ? teamSectionPath(fromTeam, "games") : "/stats/chart") :
+    "/stats/chart";
+
+  // La flèche revient d'où l'on vient — la page prédiction d'un joueur, celle
+  // d'un match, Stats… `location.key` vaut "default" quand cette page est la
+  // PREMIÈRE entrée de l'historique : là il n'y a rien derrière, on monte d'un cran.
+  const goBack = () => (location.key === "default" ? navigate(parent) : navigate(-1));
+
+  // Titre et lien « Prédiction » : valeur par défaut ici, remplacée par la vue
+  // quand elle en sait plus (affiche d'un match, nom d'un joueur).
+  const key = location.pathname + location.search;
+  const [override, setOverride] = useState<{ key: string; info: ChartHeaderInfo } | null>(null);
+  const setHeader = useCallback(
+    (info: ChartHeaderInfo | null) => setOverride(info ? { key, info } : null),
+    [key],
+  );
+  const own = override?.key === key ? override.info : null;
+  const fallbackTitle =
+    inTeamSpace ? teamName :
+    type === "all-teams" ? t("chart.allTeams") :
+    type === "all-games" ? t("chart.gm.allGames") :
+    type === "all-players" ? t("chart.allPlayers") :
+    type === "compare-players" ? t("chart.compare.players") :
+    type === "compare-teams" ? t("chart.compare.teams") :
+    t("chart.title");
+  const title = own?.title ?? fallbackTitle;
+  const predictionTo = own?.predictionTo
+    ?? (inTeamSpace ? `/stats/prediction/team/${id.toLowerCase()}` : undefined);
 
   const content =
     !type ? (
@@ -172,90 +130,52 @@ export function ChartPage() {
         <AllGamesCharts teamSpace={id} />
       ) : inTeamSpace && section === "players" ? (
         // Le joueur regardé vit dans la query string plutôt que dans le chemin :
-        // l'URL doit rester celle du CLUB pour que sa barre garde ses couleurs
+        // l'URL doit rester celle du CLUB pour que ses onglets restent affichés
         // et que le retour remonte chez lui, pas vers « tous les joueurs ».
         <PlayerCharts teamSpace={id} initialPlayerId={searchParams.get("player") ?? undefined} />
       ) : (
         <TeamCharts teamId={id} />
       )
     ) : (
-      <div className="py-24 text-center">
-        <p className="text-[#8a9ea6] text-sm">{t("chart.noData")}</p>
-      </div>
+      <ChartMessage>{t("chart.noData")}</ChartMessage>
     );
 
   return (
-    <div className="flex flex-col min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full" style={{ background: BG_PAGE }}>
-      {/* L'accueil de la section (`/stats/chart`) est l'onglet « Statistiques »
-          de Stats & prédiction (2026-09-29) : même en-tête que /stats, titre et
-          rondelle seulement. Les vues de détail gardent l'en-tête ci-dessous. */}
+    <ChartHeaderCtx.Provider value={setHeader}>
+    <div className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
       {/* 2026-12-06 : l'accueil de la section est l'onglet « Stats » de la barre
-          du bas — un vrai titre et l'avatar du compte, plus de commutateur
-          Prédiction / Statistiques (chacun a son onglet). */}
+          du bas — un vrai titre et l'avatar du compte. */}
       {!type ? <PageHeader title={t("chart.title")} actions={<AccountButton />} /> : (
-      <div
-        className="sticky top-0 z-40"
-        style={{
-          background: BG_HEADER,
-          backdropFilter: "blur(16px)",
-          paddingTop: "env(safe-area-inset-top, 0px)",
-          // Le liseré du club ferme l'en-tête : visible même quand le fil
-          // d'Ariane est défilé hors de vue.
-          borderBottom: inTeamSpace ? `2px solid ${teamAccent(id)}` : undefined,
-        }}
-      >
-        <div className="px-4 pt-3 pb-3">
-        {/* Rangée 1 (2026-09-25) — deux boutons DISTINCTS, qui ne font pas la
-            même chose :
-              ‹  Retour        la page d'avant, d'où qu'on vienne (goBack) ;
-              STATISTIQUES     l'accueil de la section, toujours (/stats/chart).
-            Ils étaient collés l'un à l'autre et la flèche, minuscule, portait
-            l'étiquette « Statistiques » : on ne savait pas lequel faisait quoi.
-            Le titre est centré par une grille 1fr · auto · 1fr — la colonne de
-            droite (identité du club, ou vide) équilibre celle de la flèche. */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <div className="flex justify-start">
-            <button
-              onClick={goBack}
-              className="w-11 h-11 rounded-xl border border-white/15 bg-white/[0.06] text-white flex items-center justify-center active:scale-95 transition-transform"
-              aria-label={t("common.back")}
-              title={t("common.back")}
-            >
-              <ChevronLeft size={24} strokeWidth={2.5} />
-            </button>
-          </div>
-          <FramedLabel
-            text={t("chart.title")}
-            onClick={() => navigate("/stats/chart")}
-            ariaLabel={t("chart.home")}
-          />
-          <div className="flex justify-end min-w-0">
-            {inTeamSpace && <TeamSpaceIdentity abbr={id} />}
-          </div>
-        </div>
-
-        {/* Rangée 2 — le fil d'Ariane (un cran vers le haut) et les pastilles
-            Équipe · Match · Joueur, sorties de la rangée du titre pour lui
-            laisser le centre. */}
-        <div className="mt-2 flex items-center justify-between gap-2">
-          {parent ? (
-            <button
-              onClick={() => navigate(parent.to)}
-              className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8a9ea6] hover:text-white transition-colors min-w-0"
-            >
-              <span className="text-sm leading-none shrink-0">←</span>
-              <span className="truncate">{parent.label}</span>
-            </button>
-          ) : <span />}
-          {inTeamSpace ? <TeamSpaceNav abbr={id} section={section} /> : <ChartNav type={type} />}
-        </div>
-        </div>
-      </div>
+        <PageHeader
+          title={title}
+          subtitle={t("chart.title")}
+          back={{ label: t("common.back"), onClick: goBack }}
+          actions={predictionTo ? (
+            // `replace` (décision du user, 2026-12-06) : les allers-retours
+            // Statistiques ↔ Prédiction ne s'empilent pas dans l'historique.
+            <Button variant="secondary" size="sm" to={predictionTo} replace>{t("pred.title")}</Button>
+          ) : undefined}
+        >
+          {inTeamSpace && (
+            <LinkTabs
+              label={t("chart.teamTab.label")}
+              fullWidth
+              replace
+              color={readableTeamColor(id)}
+              items={[
+                { to: teamSectionPath(id, "overview"), label: t("chart.teamTab.overview"), active: section === "overview" },
+                { to: teamSectionPath(id, "games"),    label: t("chart.teamTab.games"),    active: section === "games" },
+                { to: teamSectionPath(id, "players"),  label: t("chart.teamTab.players"),  active: section === "players" },
+              ]}
+            />
+          )}
+        </PageHeader>
       )}
 
-      <div className="chart-tables flex-1 overflow-y-auto px-4 py-4">{content}</div>
+      <div className="chart-tables flex-1 px-4 py-4">{content}</div>
 
       <BottomNav />
     </div>
+    </ChartHeaderCtx.Provider>
   );
 }

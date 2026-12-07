@@ -34,6 +34,22 @@ Ajouts du 2026-12-06 (pages de détail de prédiction) :
 | Paramètre `accent` de `MatchNews` et `MatchPickem` | `pages/prediction/MatchNews.tsx`, `MatchPickem.tsx` (props optionnelles, plus lues) | retirer la prop ET l'argument aux appelants (`grep -rn "<MatchNews\|<MatchPickem" src`) |
 | Ancienne préférence de repli des nouvelles | clé `localStorage` `pred.news` (remplacée par `pred.news2`, nouveau défaut « déplié ») | rien à supprimer dans le code ; la clé reste orpheline chez les utilisateurs |
 
+Ajouts du 2026-12-06 (pages de détail des statistiques) :
+
+| Quoi | Où | Vérifier avant de supprimer |
+|---|---|---|
+| Pastilles et identité de l'ancien en-tête d'un club | `pages/charts/teamSpace.tsx` : `TeamSpaceNav`, `TeamSpaceIdentity` | `grep -rn "TeamSpaceNav\|TeamSpaceIdentity" src --include=*.tsx` → seulement leur définition. ⚠️ GARDER dans ce fichier `toTeamSection`, `teamSectionPath`, `useTeamName`, `loadTeamDirectory`, `useTeamRecords`, `formatRecord` |
+| `teamAccent` n'a plus d'appelant dans les pages de stats | `data/teamEmoji.ts` | re-vérifier `grep -rn "teamAccent(" src` avant d'y toucher : d'autres pages l'utilisent |
+
+Ajouts du 2026-12-07 (bouton Statistiques des pages Prédiction, hub Stats) :
+
+| Quoi | Où | Vérifier avant de supprimer |
+|---|---|---|
+| Bannière « Statistiques » des pages Prédiction | `pages/prediction/predictionShared.tsx` : `StatsBanner` | `grep -rn "StatsBanner" src --include=*.tsx` → seulement sa définition |
+| Variante bannière et variante lien du cadre animé | `components/brand/FramedLabel.css` : `.framed-label--banner` ; `components/brand/FramedLabel.tsx` : la prop `to` (ajoutée le 2026-12-06 pour la bannière) | `grep -rn "framed-label--banner\|<FramedLabel[^>]*to=" src` → rien. ⚠️ GARDER `FramedLabel` (« ML » dans MLPredictionCard, RuleFactorEditor) |
+| Puces de tri des listes | `pages/charts/ChartControls.tsx` : `MetricChips` | `grep -rn "MetricChips" src --include=*.tsx` → seulement sa définition |
+| Paramètre `accent` de `DivisionFilter` | `pages/charts/ChartControls.tsx` (optionnel, plus lu) | retirer la prop et l'argument dans `AllTeamsCharts.tsx` |
+
 ## 2. À supprimer quand toutes les pages auront migré
 
 | Quoi | Pourquoi | Condition |
@@ -41,7 +57,7 @@ Ajouts du 2026-12-06 (pages de détail de prédiction) :
 | `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (7 fichiers au 2026-12-06 : Login, Pro, AppleProSection, ErrorState, AuthGateContext, betParts, chat) |
 | Thème clair par page : `.profile-light`, `.bet-light`, `.home-light`, `.league-light` et `readMode()` dans les pages | remplacé par `data-theme` + tokens (`ui/tokens.css`) | les pages n'utilisent plus que des tokens ; couleurs claires décidées |
 | `useSport().theme.accent` et `style={{ color: accent }}` | le bleu d'action est le token `action` (`text-action`, `var(--ui-action)`) | 0 fichier avec `theme.accent` (17 → 15 au 2026-12-06) |
-| Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_PAGE`, `BG_HEADER`, `BG_CARD`, `BG_CELL`, `selectCls`) | doublon des tokens `page` / `surface` / `line` | toutes les pages de graphiques migrées (`grep -rn "BG_CARD\|BG_CELL" src`) |
+| Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_PAGE`, `BG_CARD`, `BG_CELL`, `selectCls`) | depuis le 2026-12-06 ce ne sont plus que des ALIAS des tokens (fond commun, décision du user) ; `BG_HEADER` est supprimé | remplacer les ~110 `style={{ background: BG_… }}` par des classes (`bg-page`, et un token opaque pour les colonnes collantes), puis supprimer (`grep -rn "BG_CARD\|BG_CELL\|BG_PAGE" src`) |
 | `SearchInput` (`pages/charts/ChartControls.tsx`) | enveloppe de `ui/SearchField`, gardée pour ses appelants | remplacer chaque `<SearchInput` par `<SearchField` puis supprimer |
 | Tokens shadcn de `styles/theme.css` (`--primary`, `--card`, `--sidebar*`, `--chart-*`…) | jamais utilisés par l'app (0 classe `bg-primary`, `text-muted-foreground`… au 2026-12-06) | re-vérifier, puis retirer `:root`, `.dark` et leur `@theme inline` (GARDER le bloc `.tap-44` et les règles 16 px hors couche) |
 | `onClick={() => navigate(...)}` pour aller sur une page | remplacé par `<Button to>`, `<Card to>`, `<Link>` | ne garder `navigate()` que pour les redirections après une action (connexion, paiement…) |
@@ -49,12 +65,12 @@ Ajouts du 2026-12-06 (pages de détail de prédiction) :
 
 ## 3. Compteurs de migration (mesurés sur `client/src/app`, .tsx seulement)
 
-| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Objectif |
-|---|---|---|---|---|
-| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | seulement les données (couleurs d'équipe, paliers de risque) |
-| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 0 |
-| `<button` bruts | 305 | 294 | 275 | seulement dans `ui/` et les composants très spécifiques |
-| `navigate(` | 123 | 115 | 112 | redirections seulement |
+| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Objectif |
+|---|---|---|---|---|---|
+| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | seulement les données (couleurs d'équipe, paliers de risque) |
+| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 0 |
+| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | seulement dans `ui/` et les composants très spécifiques |
+| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | redirections seulement |
 
 Commandes (depuis `client/src/app`) :
 ```
@@ -71,7 +87,8 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - [x] Onglet Stats (accueil de l'onglet) — `ChartPage.tsx` (en-tête du hub), `pages/charts/ChartsHome.tsx` (2026-12-06)
 - [x] Barre du bas — `components/BottomNav.tsx` (5 onglets, 2026-12-06) · avatar `components/AccountButton.tsx` sur les 5 écrans racines
 - [x] Pages de prédiction (match, équipe, joueur) — `PredictionPage.tsx`, `pages/prediction/*` (2026-12-06) · reste l'INTÉRIEUR de la fiche d'un pari (cartes ML / Règles / LLM de `PredictionSheet.tsx`, ~30 hex) et `components/MLPredictionCard.tsx`
-- [ ] Pages de graphiques (détail, espace d'équipe, comparaisons) — en-tête de détail de `ChartPage.tsx`, `pages/charts/*` (~3 000 lignes) ; les listes `AllTeamsCharts` / `AllGamesCharts` / `AllPlayersCharts` ont encore leur carte-titre (« Toutes les équipes »), redondante avec le sélecteur du hub
+- [x] Hub Stats `/stats/chart` — listes Équipes · Matchs · Joueurs (`ChartsHome`, `AllTeamsCharts`, `AllGamesCharts`, `AllPlayersCharts`) : tri par l'en-tête, un seul « Comparer », « Filtres », Réessayer, 2 colonnes (2026-12-07)
+- [x] Pages de graphiques (match, espace d'un club, joueur, comparaisons, listes) — `ChartPage.tsx`, `pages/charts/*` (2026-12-06) · restent : les 18 couleurs de DONNÉES (séries, camemberts, côté B des comparaisons) et les `style={{ background: BG_… }}` (alias de tokens, section 2)
 - [ ] Calendrier — `SchedulePage.tsx`
 - [ ] Prédictions NHL (page SEO) — `NHLPredictionsPage.tsx`
 - [ ] Paris joueur — `PlayerBetsPage.tsx`
@@ -94,5 +111,11 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - Une page de DÉTAIL pose son sujet en titre (`PageHeader title="MTL @ TOR"`, le genre de page en sous-titre) et son retour mène à la page d'avant, ou à l'onglet si la page a été ouverte directement (`window.history.state.idx === 0`, voir `PredictionPage.tsx`).
 - ⚠️ `Card` (verre givré) porte un `backdrop-filter`, qui devient le bloc conteneur des éléments `position: fixed` : une feuille, un dialogue ou une infobulle `fixed` rendu DANS une carte s'affiche dans la carte. Le rendre par `createPortal(…, document.body)` (fait pour la fiche d'un pari, 2026-12-06). À vérifier à chaque migration de page.
 - `SectionHeader` repliable : corrigé le 2026-12-06 (`max-w-full` sur le bouton) — un titre long passait sous les `actions`. Les titres de section sont en MAJUSCULES : viser ≤ 15 caractères avec des `actions`, sinon raccourcir le libellé.
-- Ordinateur (md+) : une page de détail met le contexte à gauche et l'action à droite (`PredictionLayout`, 2 : 3), décision du user du 2026-12-06.
+- Ordinateur (md+) : une page de détail met le contexte à gauche et l'action à droite (`PredictionLayout`, 2 : 3), décision du user du 2026-12-06. Pages de STATISTIQUES : diagrammes à gauche, tableaux à droite (`StatsColumns`, `pages/charts/ChartControls.tsx`), même jour.
+- Sous-sections d'une page qui ont chacune leur URL : `ui/LinkTabs` (vrais liens, `aria-current`), pas des boutons `navigate()`. Couleur d'un club sur fond sombre : `readableTeamColor` (`data/teamContrast.ts`) — `teamAccent` peut être illisible (bleu marine de Toronto).
+- Un tableau ne rend jamais sa LIGNE cliquable (`<tr onClick>`) : la cellule du nom porte le lien (`<Link className="block min-w-full w-max …">` dans une `<td className="p-0">`). Sans `w-max`, la table comprime la colonne et le texte passe sous la voisine.
+- Pages « jumelles » d'un même sujet (Prédiction ↔ Statistiques) : le bouton qui passe de l'une à l'autre est un `Button to … replace`, dans l'en-tête (`PageHeader actions`) — les allers-retours ne s'empilent pas dans l'historique (décision du user, 2026-12-07).
+- Un tableau triable se trie par ses EN-TÊTES (`SortHead`, `aria-pressed`) avec la phrase `chart.sortHint` sous le titre ; pas de rangée de puces de tri en double (décision du user, 2026-12-07).
+- Des critères de filtre nombreux se replient derrière un bouton « Filtres » (`aria-expanded`, compteur des filtres actifs) ; la période reste visible.
+- Image avec repli (`onError` → autre `src`) : ne remplacer qu'UNE fois (`img.dataset.fallback`), sinon un repli qui échoue lui aussi boucle sans fin (vu sur les photos de joueurs, corrigé le 2026-12-06).
 - Toute nouvelle page reprend le gabarit `max-w-[430px] md:max-w-5xl mx-auto w-full` et la marge basse `pb-[calc(6rem+env(safe-area-inset-bottom,0px))]` (barre du bas).

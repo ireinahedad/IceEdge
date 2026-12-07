@@ -13,6 +13,11 @@
  * endroit.
  *
  * La vue choisie est gardée dans `sessionStorage`, comme l'onglet Prédiction.
+ *
+ * 2026-12-07 (décision du user) : UN seul bouton « Comparer », qui suit la vue
+ * (« Comparer des équipes » sur Équipes, « Comparer des joueurs » sur Joueurs,
+ * rien sur Matchs). Les deux boutons « Équipes · Joueurs » répétaient les mots
+ * du sélecteur juste au-dessus.
  */
 
 import { useState } from "react";
@@ -56,13 +61,17 @@ export function ChartsHome() {
         ]}
       />
       {/* Comparer : la suite naturelle d'une liste, jamais l'entrée principale. */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-caption text-fg-3 flex items-center gap-1.5">
-          <GitCompare size={13} aria-hidden />{t("chart.compareLabel")}
-        </span>
-        <Button variant="secondary" size="sm" to="/stats/chart/compare-teams">{t("stats.segTeams")}</Button>
-        <Button variant="secondary" size="sm" to="/stats/chart/compare-players">{t("stats.segPlayers")}</Button>
-      </div>
+      {view !== "games" && (
+        <Button
+          variant="secondary"
+          size="sm"
+          className="self-start"
+          icon={<GitCompare size={14} aria-hidden />}
+          to={view === "teams" ? "/stats/chart/compare-teams" : "/stats/chart/compare-players"}
+        >
+          {view === "teams" ? t("chart.compare.teams") : t("chart.compare.players")}
+        </Button>
+      )}
 
       {view === "teams" && <AllTeamsCharts />}
       {view === "games" && <AllGamesCharts />}

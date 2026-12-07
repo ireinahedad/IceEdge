@@ -6,7 +6,7 @@
  * seuls les imports et les mots-clés `export` ont été ajoutés.
  */
 
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
@@ -14,7 +14,9 @@ import { nhlApiService } from "../../services/nhlApiService";
 import type { PlayerSeasonStat, PlayerLeaders } from "../../services/nhlApiService";
 import { FactorPie } from "../../components/FactorPie";
 import type { PieSlice } from "../../components/FactorPie";
-import { BarSkeleton, MetricChips, PlayerSearchBox, RowsSkeleton, SeasonSelect, SortHead } from "./ChartControls";
+import { BarSkeleton, PlayerSearchBox, RowsSkeleton, SeasonSelect, SortHead, StatsColumns } from "./ChartControls";
+import { ErrorState } from "../../components/ErrorState";
+import { SegmentedControl } from "../../ui";
 import { StackPart, StackRow, StackedTotalsBar } from "./ChartVisuals";
 import { buildGoalieExtraMetrics, buildGoalieMetrics, buildSkaterExtraMetrics, buildSkaterMetrics, naturalSortDir } from "./chartsMetrics";
 import { BG_CARD, BG_CELL, SERIES_COLORS, SortDir, View, currentSeasonId, int } from "./chartsTheme";
@@ -47,6 +49,7 @@ export function AllPlayersCharts() {
   const [data, setData] = useState<PlayerLeaders | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const isGoalieView = view === "goalie";
   const activeSort = isGoalieView ? goalieSort : skaterSort;
@@ -101,7 +104,7 @@ export function AllPlayersCharts() {
         .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     }, delay);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [view, sortKey, season]);
+  }, [view, sortKey, season, attempt]);
 
   // Rows arrive already sorted by the server in the metric's natural direction,
   // so rank is just position here. Rank stays pinned to the player, meaning
@@ -171,11 +174,11 @@ export function AllPlayersCharts() {
   return (
     <div className="flex flex-col gap-4">
       {/* Header + controls */}
-      <div className="rounded-2xl border border-white/20 p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
+      <div className="rounded-2xl border border-line-strong p-4 flex flex-col gap-3" style={{ background: BG_CARD }}>
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-white font-bold text-base">{t("chart.allPlayers.title")}</p>
-            <p className="text-[#8a9ea6] text-xs">
+            {/* Titre retiré le 2026-12-06 : le sélecteur du hub et l'en-tête de la page le disent déjà. */}
+            <p className="text-fg-3 text-label">
               {t("chart.allPlayers.note", { n: LIMIT, metric: metric.label })}
             </p>
           </div>
@@ -187,115 +190,123 @@ export function AllPlayersCharts() {
           onPick={(p) => navigate(`/stats/chart/player/${p.id}`)}
         />
 
-        <div className="inline-flex self-start rounded-full p-0.5 border border-white/15" style={{ background: BG_CELL }}>
-          {(["skater", "goalie"] as View[]).map((v) => {
-            const isActive = view === v;
-            return (
-              <button
-                key={v}
-                onClick={() => setView(v)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors"
-                style={isActive ? { background: accent, color: "#0A0E0C" } : { color: "#8a9ea6" }}
-              >
-                {v === "skater" ? t("chart.skaters") : t("chart.goalies")}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Leaderboard */}
-      <div className="rounded-2xl border border-white/20 overflow-hidden" style={{ background: BG_CARD }}>
-        <div className="px-4 pt-3 pb-2 border-b border-white/10">
-          <p className="text-white text-sm font-semibold mb-2">{t("chart.playerStats")}</p>
-          <MetricChips metrics={metrics} activeKey={metric.key} dir={sortDir} onToggle={toggleSort} accent={accent} />
-        </div>
-
-        {loading ? (
-          <RowsSkeleton count={8} />
-        ) : error || !data || data.players.length === 0 ? (
-          <p className="px-4 py-6 text-center text-[#8a9ea6] text-sm">{t("chart.noData")}</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-xs">
-              <thead>
-                <tr className="text-[#8a9ea6]">
-                  <th className="text-left font-semibold px-3 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
-                    {t("chart.rank")} {t("chart.player")}
-                  </th>
-                  <th className="font-semibold px-3 py-2 text-center">{t("chart.m.gp")}</th>
-                  {metrics.map((m) => (
-                    <th key={m.key} className="px-3 py-2 whitespace-nowrap">
-                      <SortHead
-                        label={m.label}
-                        active={m.key === metric.key}
-                        dir={sortDir}
-                        onClick={() => toggleSort(m.key)}
-                        accent={accent}
-                      />
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {displayRows.map((p) => (
-                  <tr
-                    key={p.id}
-                    onClick={() => navigate(`/stats/chart/player/${p.id}`)}
-                    className="border-t border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors"
-                  >
-                    <td className="px-3 py-2.5 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
-                      <span className="text-[#5c6f63] tabular-nums mr-2">{p.rank}</span>
-                      <span className="text-white font-medium">{p.name}</span>
-                      <span className="text-[#5c6f63] ml-1.5">{p.teamAbbr}</span>
-                      <span className="text-[#5c6f63] ml-1.5">{p.position}</span>
-                    </td>
-                    <td className="px-3 py-2.5 text-center tabular-nums text-[#c8d3cc]">{int(p.stat.gp)}</td>
-                    {metrics.map((m) => (
-                      <td
-                        key={m.key}
-                        className="px-3 py-2.5 text-center tabular-nums"
-                        style={m.key === metric.key ? { color: accent, fontWeight: 600 } : { color: "#fff" }}
-                      >
-                        {m.total(p.stat)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* ── Stacked bars: what each top-10 player's total is made of ── */}
-      {loading ? (
-        <BarSkeleton />
-      ) : (
-        <StackedTotalsBar
-          rows={barRows}
-          parts={barParts}
-          title={isGoalieView ? t("chart.bar.decisions") : t("chart.pie.pointsBreakdown")}
-          note={t("chart.bar.note", { n: barRows.length })}
+        {/* 2026-12-07 : `ui/SegmentedControl`, comme partout ailleurs. */}
+        <SegmentedControl<View>
+          label={t("chart.playerStats")}
+          size="md"
+          className="self-start"
+          value={view}
+          onChange={setView}
+          options={[
+            { value: "skater", label: t("chart.skaters") },
+            { value: "goalie", label: t("chart.goalies") },
+          ]}
         />
-      )}
+      </div>
 
-      {/* ── Share breakdowns across the top 10 ── */}
-      {pies.length > 0 && (
-        <div className="rounded-2xl border border-white/20 p-4" style={{ background: BG_CARD }}>
-          <p className="text-white text-sm font-semibold mb-3" style={{ color: accent }}>
-            {t("chart.breakdowns")}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pies.map((pie) => (
-              <div key={pie.title} className="rounded-xl p-3" style={{ background: BG_CELL }}>
-                <p className="text-[#c8d3cc] text-xs font-semibold mb-2 text-center">{pie.title}</p>
-                <FactorPie slices={pie.slices} vertical size={120} thickness={18} />
+      {/* Diagrammes à gauche, tableau à droite sur ordinateur (2026-12-07) ;
+          sur téléphone, le tableau d'abord. */}
+      <StatsColumns
+        tables={<>
+          {/* Leaderboard */}
+          <div className="rounded-2xl border border-line-strong overflow-hidden" style={{ background: BG_CARD }}>
+            <div className="px-4 pt-3 pb-2 border-b border-line">
+              <h2 className="text-fg text-sm font-semibold">{t("chart.playerStats")}</h2>
+              {/* Plus de puces de tri (décision du user, 2026-12-07) : on trie en
+                  touchant l'en-tête d'une colonne. */}
+              <p className="text-fg-3 text-caption mt-0.5">{t("chart.sortHint")}</p>
+            </div>
+
+            {loading ? (
+              <RowsSkeleton count={8} />
+            ) : error ? (
+              <div className="p-3"><ErrorState onRetry={() => setAttempt((a) => a + 1)} title={t("chart.listError")} compact /></div>
+            ) : !data || data.players.length === 0 ? (
+              <p className="px-4 py-6 text-center text-fg-3 text-sm">{t("chart.noData")}</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-label">
+                  <thead>
+                    <tr className="text-fg-3">
+                      <th className="text-left font-semibold px-3 py-2 sticky left-0 z-10" style={{ background: BG_CARD }}>
+                        {t("chart.rank")} {t("chart.player")}
+                      </th>
+                      <th className="font-semibold px-3 py-2 text-center">{t("chart.m.gp")}</th>
+                      {metrics.map((m) => (
+                        <th key={m.key} className="px-3 py-2 whitespace-nowrap">
+                          <SortHead
+                            label={m.label}
+                            active={m.key === metric.key}
+                            dir={sortDir}
+                            onClick={() => toggleSort(m.key)}
+                            accent={accent}
+                          />
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {displayRows.map((p) => (
+                      <tr key={p.id} className="border-t border-line hover:bg-surface transition-colors">
+                        {/* Le nom du joueur est un lien (2026-12-06 ; la ligne était cliquable). */}
+                        <td className="p-0 sticky left-0 z-10 whitespace-nowrap" style={{ background: BG_CARD }}>
+                          <Link to={`/stats/chart/player/${p.id}`} className="block min-w-full w-max px-3 py-2.5">
+                            <span className="text-fg-3 tabular-nums mr-2">{p.rank}</span>
+                            <span className="text-fg font-medium">{p.name}</span>
+                            <span className="text-fg-3 ml-1.5">{p.teamAbbr}</span>
+                            <span className="text-fg-3 ml-1.5">{p.position}</span>
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-fg-2">{int(p.stat.gp)}</td>
+                        {metrics.map((m) => (
+                          <td
+                            key={m.key}
+                            className="px-3 py-2.5 text-center tabular-nums"
+                            style={m.key === metric.key ? { color: accent, fontWeight: 600 } : { color: "var(--ui-fg)" }}
+                          >
+                            {m.total(p.stat)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            ))}
+            )}
           </div>
-        </div>
-      )}
+        </>}
+        charts={<>
+          {/* ── Stacked bars: what each top-10 player's total is made of ── */}
+          {loading ? (
+            <BarSkeleton />
+          ) : (
+            <StackedTotalsBar
+              rows={barRows}
+              parts={barParts}
+              title={isGoalieView ? t("chart.bar.decisions") : t("chart.pie.pointsBreakdown")}
+              note={t("chart.bar.note", { n: barRows.length })}
+            />
+          )}
+
+          {/* ── Share breakdowns across the top 10 ── */}
+          {pies.length > 0 && (
+            <div className="rounded-2xl border border-line-strong p-4" style={{ background: BG_CARD }}>
+              <h2 className="text-fg text-sm font-semibold mb-3">
+                {t("chart.breakdowns")}
+              </h2>
+              {/* Deux colonnes au plus : sur ordinateur, ce bloc vit dans la moitié gauche. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {pies.map((pie) => (
+                  <div key={pie.title} className="rounded-xl p-3" style={{ background: BG_CELL }}>
+                    <p className="text-fg-2 text-label font-semibold mb-2 text-center">{pie.title}</p>
+                    <FactorPie slices={pie.slices} vertical size={120} thickness={18} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>}
+      />
     </div>
   );
 }
