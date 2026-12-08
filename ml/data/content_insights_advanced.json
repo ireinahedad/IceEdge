@@ -4,31 +4,11 @@
       {
         "team": "FLA",
         "goalie": "Jacob Markstrom",
-        "n": 43,
-        "win_rate_with_goalie": 0.3023,
-        "team_base_win_rate": 0.5664,
-        "delta_pp": -26.4,
-        "p_value": 0.000261,
-        "significant": true
-      },
-      {
-        "team": "COL",
-        "goalie": "Scott Wedgewood",
-        "n": 63,
-        "win_rate_with_goalie": 0.746,
-        "team_base_win_rate": 0.5418,
-        "delta_pp": 20.4,
-        "p_value": 0.000678,
-        "significant": true
-      },
-      {
-        "team": "CBJ",
-        "goalie": "Daniil Tarasov",
-        "n": 59,
-        "win_rate_with_goalie": 0.322,
-        "team_base_win_rate": 0.5229,
-        "delta_pp": -20.1,
-        "p_value": 0.001041,
+        "n": 50,
+        "win_rate_with_goalie": 0.34,
+        "team_base_win_rate": 0.5643,
+        "delta_pp": -22.4,
+        "p_value": 0.000787,
         "significant": true
       },
       {
@@ -36,19 +16,39 @@
         "goalie": "Calvin Pickard",
         "n": 78,
         "win_rate_with_goalie": 0.359,
-        "team_base_win_rate": 0.5418,
-        "delta_pp": -18.3,
-        "p_value": 0.000618,
+        "team_base_win_rate": 0.5457,
+        "delta_pp": -18.7,
+        "p_value": 0.000495,
+        "significant": true
+      },
+      {
+        "team": "CBJ",
+        "goalie": "Daniil Tarasov",
+        "n": 59,
+        "win_rate_with_goalie": 0.322,
+        "team_base_win_rate": 0.5,
+        "delta_pp": -17.8,
+        "p_value": 0.00435,
+        "significant": true
+      },
+      {
+        "team": "COL",
+        "goalie": "Scott Wedgewood",
+        "n": 67,
+        "win_rate_with_goalie": 0.7164,
+        "team_base_win_rate": 0.5457,
+        "delta_pp": 17.1,
+        "p_value": 0.003382,
         "significant": true
       },
       {
         "team": "MTL",
         "goalie": "Jakub Dobes",
-        "n": 60,
-        "win_rate_with_goalie": 0.6167,
-        "team_base_win_rate": 0.4425,
-        "delta_pp": 17.4,
-        "p_value": 0.001526,
+        "n": 65,
+        "win_rate_with_goalie": 0.6154,
+        "team_base_win_rate": 0.4545,
+        "delta_pp": 16.1,
+        "p_value": 0.002326,
         "significant": true
       }
     ],
@@ -56,21 +56,11 @@
       {
         "team": "FLA",
         "goalie": "Jacob Markstrom",
-        "n": 43,
-        "goal_support": 2.16,
-        "team_base_goal_support": 3.3,
-        "delta": -1.14,
-        "p_value": 2e-06,
-        "significant": true
-      },
-      {
-        "team": "COL",
-        "goalie": "Darcy Kuemper",
-        "n": 53,
-        "goal_support": 3.75,
-        "team_base_goal_support": 2.99,
-        "delta": 0.76,
-        "p_value": 0.003486,
+        "n": 50,
+        "goal_support": 2.32,
+        "team_base_goal_support": 3.32,
+        "delta": -1.0,
+        "p_value": 7e-06,
         "significant": true
       },
       {
@@ -78,8 +68,8 @@
         "goalie": "Calvin Pickard",
         "n": 78,
         "goal_support": 2.24,
-        "team_base_goal_support": 2.99,
-        "delta": -0.75,
+        "team_base_goal_support": 3.05,
+        "delta": -0.81,
         "p_value": 0.0,
         "significant": true
       },
@@ -88,19 +78,29 @@
         "goalie": "Ville Husso",
         "n": 53,
         "goal_support": 3.79,
-        "team_base_goal_support": 3.04,
+        "team_base_goal_support": 3.05,
         "delta": 0.75,
-        "p_value": 0.000414,
+        "p_value": 0.000456,
         "significant": true
       },
       {
         "team": "COL",
-        "goalie": "Scott Wedgewood",
-        "n": 63,
-        "goal_support": 3.67,
-        "team_base_goal_support": 2.99,
-        "delta": 0.67,
-        "p_value": 0.004736,
+        "goalie": "Darcy Kuemper",
+        "n": 53,
+        "goal_support": 3.75,
+        "team_base_goal_support": 3.05,
+        "delta": 0.7,
+        "p_value": 0.007089,
+        "significant": true
+      },
+      {
+        "team": "LAK",
+        "goalie": "Anton Forsberg",
+        "n": 43,
+        "goal_support": 2.3,
+        "team_base_goal_support": 2.94,
+        "delta": -0.64,
+        "p_value": 0.00122,
         "significant": true
       }
     ],
@@ -108,41 +108,31 @@
       {
         "team": "FLA",
         "goalie": "Jacob Markstrom",
-        "n": 43,
-        "xgf_with_goalie": 2.507,
-        "team_base_xgf": 3.441,
-        "delta": -0.934,
+        "n": 50,
+        "xgf_with_goalie": 2.6,
+        "team_base_xgf": 3.453,
+        "delta": -0.853,
         "p_value": 0.0,
         "significant": true
       },
       {
         "team": "COL",
         "goalie": "Mackenzie Blackwood",
-        "n": 78,
-        "xgf_with_goalie": 3.437,
-        "team_base_xgf": 2.829,
-        "delta": 0.608,
+        "n": 89,
+        "xgf_with_goalie": 3.453,
+        "team_base_xgf": 2.868,
+        "delta": 0.586,
         "p_value": 0.0,
         "significant": true
       },
       {
         "team": "COL",
         "goalie": "Scott Wedgewood",
-        "n": 63,
-        "xgf_with_goalie": 3.414,
-        "team_base_xgf": 2.829,
-        "delta": 0.585,
-        "p_value": 0.0,
-        "significant": true
-      },
-      {
-        "team": "COL",
-        "goalie": "Darcy Kuemper",
-        "n": 53,
-        "xgf_with_goalie": 3.311,
-        "team_base_xgf": 2.829,
-        "delta": 0.482,
-        "p_value": 0.000101,
+        "n": 67,
+        "xgf_with_goalie": 3.365,
+        "team_base_xgf": 2.868,
+        "delta": 0.497,
+        "p_value": 4e-06,
         "significant": true
       },
       {
@@ -150,9 +140,19 @@
         "goalie": "Matt Murray",
         "n": 44,
         "xgf_with_goalie": 2.672,
-        "team_base_xgf": 3.145,
-        "delta": -0.473,
-        "p_value": 2.3e-05,
+        "team_base_xgf": 3.14,
+        "delta": -0.468,
+        "p_value": 2.8e-05,
+        "significant": true
+      },
+      {
+        "team": "COL",
+        "goalie": "Darcy Kuemper",
+        "n": 53,
+        "xgf_with_goalie": 3.311,
+        "team_base_xgf": 2.868,
+        "delta": 0.444,
+        "p_value": 0.000361,
         "significant": true
       }
     ]
@@ -161,109 +161,109 @@
     "most_volatile_xgf": [
       {
         "team": "TOR",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.992
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.989
       },
       {
         "team": "CAR",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.984
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.983
       },
       {
         "team": "VGK",
         "seasons": 10,
-        "std_xgf_last10_avg": 0.946
+        "std_xgf_last10_avg": 0.944
       },
       {
         "team": "PHI",
         "seasons": 19,
-        "std_xgf_last10_avg": 0.94
+        "std_xgf_last10_avg": 0.938
       },
       {
         "team": "PIT",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.94
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.938
       }
     ],
     "most_consistent_xgf": [
       {
         "team": "DET",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.814
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.815
       },
       {
         "team": "STL",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.82
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.818
       },
       {
         "team": "CHI",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.826
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.825
       },
       {
         "team": "BUF",
-        "seasons": 18,
+        "seasons": 19,
         "std_xgf_last10_avg": 0.826
       },
       {
         "team": "NSH",
-        "seasons": 18,
-        "std_xgf_last10_avg": 0.833
+        "seasons": 19,
+        "std_xgf_last10_avg": 0.83
       }
     ],
     "most_volatile_goal_diff": [
       {
         "team": "PIT",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.486
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.485
       },
       {
         "team": "EDM",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.481
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.48
       },
       {
         "team": "TBL",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.467
-      },
-      {
-        "team": "TOR",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.452
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.466
       },
       {
         "team": "VGK",
         "seasons": 10,
-        "std_goal_diff_last10_avg": 2.449
+        "std_goal_diff_last10_avg": 2.454
+      },
+      {
+        "team": "TOR",
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.452
       }
     ],
     "most_consistent_goal_diff": [
       {
         "team": "ANA",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.266
-      },
-      {
-        "team": "LAK",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.289
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.267
       },
       {
         "team": "BUF",
-        "seasons": 18,
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.289
+      },
+      {
+        "team": "LAK",
+        "seasons": 19,
         "std_goal_diff_last10_avg": 2.291
       },
       {
-        "team": "BOS",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.295
+        "team": "DET",
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.297
       },
       {
-        "team": "DET",
-        "seasons": 18,
-        "std_goal_diff_last10_avg": 2.3
+        "team": "BOS",
+        "seasons": 19,
+        "std_goal_diff_last10_avg": 2.301
       }
     ],
     "wildest_10game_stretch_ever": [
@@ -308,74 +308,74 @@
     "most_volatile_goalies": [
       {
         "goalie": "Devon Levi",
-        "n": 42,
-        "avg_gsax": 0.202,
-        "std_goalie_gsax": 1.961,
+        "n": 50,
+        "avg_gsax": 0.182,
+        "std_goalie_gsax": 1.925,
         "is_active": true
       },
       {
         "goalie": "Jakub Dobes",
-        "n": 60,
-        "avg_gsax": 0.402,
-        "std_goalie_gsax": 1.871,
+        "n": 65,
+        "avg_gsax": 0.395,
+        "std_goalie_gsax": 1.816,
         "is_active": true
       },
       {
         "goalie": "Arvid Soderblom",
-        "n": 108,
-        "avg_gsax": -0.254,
-        "std_goalie_gsax": 1.813,
+        "n": 110,
+        "avg_gsax": -0.272,
+        "std_goalie_gsax": 1.801,
+        "is_active": true
+      },
+      {
+        "goalie": "Devin Cooley",
+        "n": 43,
+        "avg_gsax": 0.416,
+        "std_goalie_gsax": 1.769,
         "is_active": true
       },
       {
         "goalie": "Karel Vejmelka",
-        "n": 256,
-        "avg_gsax": 0.096,
-        "std_goalie_gsax": 1.768,
-        "is_active": true
-      },
-      {
-        "goalie": "Samuel Ersson",
-        "n": 134,
-        "avg_gsax": -0.234,
-        "std_goalie_gsax": 1.741,
+        "n": 264,
+        "avg_gsax": 0.075,
+        "std_goalie_gsax": 1.769,
         "is_active": true
       }
     ],
     "most_steady_goalies": [
       {
         "goalie": "Akira Schmid",
-        "n": 74,
-        "avg_gsax": 0.03,
-        "std_goalie_gsax": 1.289,
+        "n": 81,
+        "avg_gsax": 0.025,
+        "std_goalie_gsax": 1.295,
+        "is_active": true
+      },
+      {
+        "goalie": "Joonas Korpisalo",
+        "n": 310,
+        "avg_gsax": -0.105,
+        "std_goalie_gsax": 1.361,
         "is_active": true
       },
       {
         "goalie": "Linus Ullmark",
-        "n": 333,
-        "avg_gsax": 0.164,
-        "std_goalie_gsax": 1.425,
+        "n": 338,
+        "avg_gsax": 0.17,
+        "std_goalie_gsax": 1.417,
         "is_active": true
       },
       {
-        "goalie": "Yaroslav Askarov",
-        "n": 61,
-        "avg_gsax": -0.147,
-        "std_goalie_gsax": 1.432,
+        "goalie": "Leevi Merilinen",
+        "n": 47,
+        "avg_gsax": -0.197,
+        "std_goalie_gsax": 1.437,
         "is_active": true
       },
       {
         "goalie": "Scott Wedgewood",
-        "n": 186,
-        "avg_gsax": 0.133,
-        "std_goalie_gsax": 1.434,
-        "is_active": true
-      },
-      {
-        "goalie": "Tristan Jarry",
-        "n": 304,
-        "avg_gsax": 0.047,
-        "std_goalie_gsax": 1.441,
+        "n": 190,
+        "avg_gsax": 0.122,
+        "std_goalie_gsax": 1.455,
         "is_active": true
       }
     ]
@@ -390,6 +390,13 @@
         "goal_diff": 10
       },
       {
+        "date": "2017-12-02",
+        "home": "MTL",
+        "away": "DET",
+        "score": "10-1",
+        "goal_diff": 9
+      },
+      {
         "date": "2021-03-17",
         "home": "NYR",
         "away": "PHI",
@@ -397,17 +404,10 @@
         "goal_diff": 9
       },
       {
-        "date": "2017-10-05",
-        "home": "CHI",
-        "away": "PIT",
-        "score": "10-1",
-        "goal_diff": 9
-      },
-      {
-        "date": "2016-12-10",
-        "home": "MTL",
-        "away": "COL",
-        "score": "10-1",
+        "date": "2023-11-02",
+        "home": "SJS",
+        "away": "VAN",
+        "score": "1-10",
         "goal_diff": 9
       },
       {

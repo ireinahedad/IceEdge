@@ -4,11 +4,11 @@
     "factor": "road_trip_len",
     "label": "longueur du road trip",
     "bucket": "(2.0, 14.0]",
-    "n": 14160,
+    "n": 14340,
     "save_pct": 0.8974,
-    "base_save_pct": 0.9,
-    "delta_pp": -0.26,
-    "p_value": 2e-06,
+    "base_save_pct": 0.8998,
+    "delta_pp": -0.25,
+    "p_value": 6e-06,
     "significant": true
   },
   {
@@ -16,11 +16,11 @@
     "factor": "days_away",
     "label": "jours loin de la maison",
     "bucket": "(3.0, 340.0]",
-    "n": 12684,
-    "save_pct": 0.8978,
-    "base_save_pct": 0.9,
+    "n": 12827,
+    "save_pct": 0.8977,
+    "base_save_pct": 0.8998,
     "delta_pp": -0.22,
-    "p_value": 0.000133,
+    "p_value": 0.000219,
     "significant": true
   },
   {
@@ -28,11 +28,11 @@
     "factor": "distance_km",
     "label": "distance parcourue",
     "bucket": "(-0.001, 185.427]",
-    "n": 15658,
-    "save_pct": 0.9021,
-    "base_save_pct": 0.9,
-    "delta_pp": 0.21,
-    "p_value": 4.3e-05,
+    "n": 15829,
+    "save_pct": 0.9018,
+    "base_save_pct": 0.8998,
+    "delta_pp": 0.2,
+    "p_value": 8.2e-05,
     "significant": true
   },
   {
@@ -40,11 +40,11 @@
     "factor": "alt_gain",
     "label": "gain d'altitude",
     "bucket": "(-2.0, 4.0]",
-    "n": 15431,
-    "save_pct": 0.9016,
-    "base_save_pct": 0.9,
-    "delta_pp": 0.15,
-    "p_value": 0.002536,
+    "n": 15600,
+    "save_pct": 0.9012,
+    "base_save_pct": 0.8998,
+    "delta_pp": 0.14,
+    "p_value": 0.005534,
     "significant": true
   },
   {
@@ -52,11 +52,11 @@
     "factor": "distance_km",
     "label": "distance parcourue",
     "bucket": "(857.916, 4469.161]",
-    "n": 15395,
-    "save_pct": 0.8988,
-    "base_save_pct": 0.9,
+    "n": 15588,
+    "save_pct": 0.8987,
+    "base_save_pct": 0.8998,
     "delta_pp": -0.12,
-    "p_value": 0.022492,
+    "p_value": 0.023993,
     "significant": true
   }
 ]

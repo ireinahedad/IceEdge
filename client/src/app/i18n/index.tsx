@@ -103,6 +103,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "common.close":   { en: "Close",        fr: "Fermer" },
   "common.back":    { en: "Back",         fr: "Retour" },
   "common.loading": { en: "Loading…",     fr: "Chargement…" },
+  "common.clear":   { en: "Clear",        fr: "Effacer" },
   "common.members": { en: "members",      fr: "membres" },
   "common.online":  { en: "online",       fr: "en ligne" },
   "common.retry":   { en: "Try again",    fr: "Réessayer" },
@@ -232,18 +233,20 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── League / leaderboard ──
   "league.rankings":   { en: "Rankings",             fr: "Classement" },
-  "league.chat":       { en: "Chat",                 fr: "Discussion" },
+  "league.chat":       { en: "Chat",                 fr: "Chat" },
+  "league.subtitle":   { en: "Rankings & chat",      fr: "Classement et chat" },
+  "league.tabsLabel":  { en: "Community sections",   fr: "Sections de la Communauté" },
+  "league.unread":     { en: "{n} unread messages",  fr: "{n} messages non lus" },
+  "league.sortLabel":  { en: "Sort the rankings",    fr: "Trier le classement" },
+  "league.hitRateShort": { en: "hit rate",           fr: "réussite" },
+  "league.openPlayer": { en: "Rank {rank}: {name}, open their page", fr: "Rang {rank} : {name}, ouvrir sa page" },
   "league.podium":     { en: "This Season's Podium", fr: "Podium de la saison" },
-  "league.podiumTap":  { en: "Tap a player to view their profile", fr: "Touchez un joueur pour voir son profil" },
   "league.searchPlayer": { en: "Search a player…",   fr: "Rechercher un joueur…" },
   "league.noPlayerFound": { en: "No player found", fr: "Aucun joueur trouvé" },
   "league.score":      { en: "Score",                fr: "Score" },
   "league.hitRate":    { en: "Hit Rate",             fr: "Réussite" },
   "league.volume":     { en: "Volume",               fr: "Volume" },
   "league.player":     { en: "Player",               fr: "Joueur" },
-  "league.recentSlips":{ en: "Recent slips",         fr: "Paris récents" },
-  "league.slipsPrivate": { en: "This player keeps their slips private", fr: "Ce joueur garde ses paris privés" },
-  "league.noSlips":    { en: "No slips yet",         fr: "Aucun pari pour l'instant" },
   "league.you":        { en: "you",                  fr: "vous" },
   "league.bets":       { en: "Bets",                 fr: "Paris" },
   "chat.noRoomsYet":   { en: "No rooms yet",         fr: "Aucun salon" },
@@ -440,7 +443,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "player.title":         { en: "Player",  fr: "Joueur" },
   "player.block":         { en: "Block",  fr: "Bloquer" },
   "player.slipsTitle":    { en: "Bets",   fr: "Paris" },
-  "player.viewAll":       { en: "See all their bets →", fr: "Voir tous ses paris →" },
   "player.single":        { en: "Single",  fr: "Simple" },
   "player.parlayLegs":    { en: "Parlay · {n} legs", fr: "Combiné · {n} paris" },
   "player.unlocksAt":     { en: "Picks revealed at {time}", fr: "Sélections dévoilées à {time}" },
@@ -1589,8 +1591,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "error.rateLimited":  { en: "Too many requests. Wait a moment, then try again.", fr: "Trop de requêtes. Patientez un instant, puis réessayez." },
 
   // ── League: Pro lock on other players' bets ──
-  "league.othersProTitle": { en: "See their bets with Pro", fr: "Voyez leurs paris avec Pro" },
-  "league.othersProDesc":  { en: "Viewing other players' bet slips is a Pro feature.", fr: "Voir les paris des autres joueurs est réservé aux Pro." },
 
   // ── Home: rink layout (jersey carousel + centre-ice live zone) ──
   "home.allTeams":     { en: "All Teams",   fr: "Toutes les équipes" },

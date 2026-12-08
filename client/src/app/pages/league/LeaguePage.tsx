@@ -1,8 +1,13 @@
-// pages/LeaguePage.tsx
+// pages/league/LeaguePage.tsx
+//
+// Lot A de la refonte (2026-12-08) : l'onglet vit dans l'URL (`?tab=chat`),
+// en-tête `PageHeader` (voir LeagueHeader), recherche en `ui/SearchField`,
+// classement sans fenêtre de profil (une ligne = un lien vers /player/:id).
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import { BottomNav } from "../../components/BottomNav";
-import { LeagueHeader } from "./LeagueHeader";
+import { LeagueHeader, type LeagueTab } from "./LeagueHeader";
 import { FullLeaderboard } from "./FullLeaderBoard";
 import { PlayerSearchBar, usePlayerSearch } from "./PlayerSearchBar";
 import { ChatTab } from "./chat/ChatTab";
@@ -11,11 +16,12 @@ import { ErrorState } from "../../components/ErrorState";
 import type { LeaderboardEntry, ChatRoom } from "../../types/user";
 import "./league-theme.css";
 
-type Tab = "leaderboard" | "chat";
-
 export function LeaguePage() {
   // 2026-11-22 : on arrive sur le classement (podium en tête), plus sur le chat.
-  const [tab, setTab] = useState<Tab>("leaderboard");
+  // 2026-12-08 : l'onglet est lu dans l'URL (`?tab=chat`), posé par les liens
+  // de l'en-tête — plus d'état React en double.
+  const [params] = useSearchParams();
+  const tab: LeagueTab = params.get("tab") === "chat" ? "chat" : "leaderboard";
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [rooms, setRooms] = useState<ChatRoom[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,14 +64,14 @@ export function LeaguePage() {
        retirés (2026-09-03) : il ne reste que la pénombre du bol en fond, et
        tout le reste est du mobilier de stade. Pas de glace ici — la page
        League n'est pas un match, c'est la foule autour du match. */
-    <div className="arena-stage flex flex-col min-h-screen text-white max-w-[430px] md:max-w-5xl mx-auto w-full">
-      <LeagueHeader tab={tab} setTab={setTab} totalUnread={totalUnread} />
+    <div className="arena-stage flex flex-col min-h-screen text-fg max-w-[430px] md:max-w-5xl mx-auto w-full">
+      <LeagueHeader tab={tab} totalUnread={totalUnread} />
 
       {/* Chercher quelqu'un est une action de PAGE : la barre est posée sous
           les onglets, au-dessus des deux panneaux, donc au-dessus de la
           recherche de salon. Sur Classement elle n'ouvre pas de liste — le
           tableau affiche déjà les résultats fusionnés à son classement. */}
-      <div className="relative z-30 px-4 pt-3 flex-shrink-0">
+      <div className="relative z-30 px-4 pt-2 flex-shrink-0">
         <PlayerSearchBar search={playerSearch} showResults={tab === "chat"} />
       </div>
 
@@ -86,9 +92,9 @@ export function LeaguePage() {
           className={`${tab === "leaderboard" ? "flex" : "hidden"} flex-col flex-1 min-h-0 overflow-hidden`}
         >
           {loading ? (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" aria-busy="true">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-14 bg-white/5 rounded-2xl animate-pulse" />
+                <div key={i} className="h-14 bg-surface rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : lbError ? (

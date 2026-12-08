@@ -1,0 +1,31 @@
+{
+  "variant": "A",
+  "m": 0.9526,
+  "n_games": 1338,
+  "seasons": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "measured": {
+    "delta": -0.00635,
+    "z": -2.08,
+    "z_saisons": -2.09,
+    "part_saisons": 0.75
+  },
+  "verdict": "ADOPTER",
+  "applies_to": "matchs de séries (gameType 3), hors tournoi à la ronde",
+  "elimination_rule": "une équipe à 3 victoires avant le match"
+}

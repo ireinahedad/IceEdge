@@ -4,41 +4,41 @@
 ## Synergie équipe / gardien
 
 ### Écart de taux de victoire selon le gardien titulaire
-- **FLA avec Jacob Markstrom** : 30.2% de victoires (moyenne équipe: 56.6%, écart -26.4 pts, n=43)
-- **COL avec Scott Wedgewood** : 74.6% de victoires (moyenne équipe: 54.2%, écart +20.4 pts, n=63)
-- **CBJ avec Daniil Tarasov** : 32.2% de victoires (moyenne équipe: 52.3%, écart -20.1 pts, n=59)
-- **COL avec Calvin Pickard** : 35.9% de victoires (moyenne équipe: 54.2%, écart -18.3 pts, n=78)
-- **MTL avec Jakub Dobes** : 61.7% de victoires (moyenne équipe: 44.2%, écart +17.4 pts, n=60)
+- **FLA avec Jacob Markstrom** : 34.0% de victoires (moyenne équipe: 56.4%, écart -22.4 pts, n=50)
+- **COL avec Calvin Pickard** : 35.9% de victoires (moyenne équipe: 54.6%, écart -18.7 pts, n=78)
+- **CBJ avec Daniil Tarasov** : 32.2% de victoires (moyenne équipe: 50.0%, écart -17.8 pts, n=59)
+- **COL avec Scott Wedgewood** : 71.6% de victoires (moyenne équipe: 54.6%, écart +17.1 pts, n=67)
+- **MTL avec Jakub Dobes** : 61.5% de victoires (moyenne équipe: 45.5%, écart +16.1 pts, n=65)
 
 ### Soutien offensif reçu selon le gardien (buts marqués par l'équipe)
-- **FLA devant Jacob Markstrom** : 2.16 buts/match (moyenne équipe: 3.30, écart -1.14, n=43)
-- **COL devant Darcy Kuemper** : 3.75 buts/match (moyenne équipe: 2.99, écart +0.76, n=53)
-- **COL devant Calvin Pickard** : 2.24 buts/match (moyenne équipe: 2.99, écart -0.75, n=78)
-- **STL devant Ville Husso** : 3.79 buts/match (moyenne équipe: 3.04, écart +0.75, n=53)
-- **COL devant Scott Wedgewood** : 3.67 buts/match (moyenne équipe: 2.99, écart +0.67, n=63)
+- **FLA devant Jacob Markstrom** : 2.32 buts/match (moyenne équipe: 3.32, écart -1.00, n=50)
+- **COL devant Calvin Pickard** : 2.24 buts/match (moyenne équipe: 3.05, écart -0.81, n=78)
+- **STL devant Ville Husso** : 3.79 buts/match (moyenne équipe: 3.05, écart +0.75, n=53)
+- **COL devant Darcy Kuemper** : 3.75 buts/match (moyenne équipe: 3.05, écart +0.70, n=53)
+- **LAK devant Anton Forsberg** : 2.30 buts/match (moyenne équipe: 2.94, écart -0.64, n=43)
 
 ### xG offensif généré selon le gardien en poste
-- **FLA devant Jacob Markstrom** : 2.507 xG/match (moyenne équipe: 3.441, écart -0.934, n=43)
-- **COL devant Mackenzie Blackwood** : 3.437 xG/match (moyenne équipe: 2.829, écart +0.608, n=78)
-- **COL devant Scott Wedgewood** : 3.414 xG/match (moyenne équipe: 2.829, écart +0.585, n=63)
-- **COL devant Darcy Kuemper** : 3.311 xG/match (moyenne équipe: 2.829, écart +0.482, n=53)
-- **OTT devant Matt Murray** : 2.672 xG/match (moyenne équipe: 3.145, écart -0.473, n=44)
+- **FLA devant Jacob Markstrom** : 2.600 xG/match (moyenne équipe: 3.453, écart -0.853, n=50)
+- **COL devant Mackenzie Blackwood** : 3.453 xG/match (moyenne équipe: 2.868, écart +0.586, n=89)
+- **COL devant Scott Wedgewood** : 3.365 xG/match (moyenne équipe: 2.868, écart +0.497, n=67)
+- **OTT devant Matt Murray** : 2.672 xG/match (moyenne équipe: 3.140, écart -0.468, n=44)
+- **COL devant Darcy Kuemper** : 3.311 xG/match (moyenne équipe: 2.868, écart +0.444, n=53)
 
 ## Constance des équipes
 
 ### Équipes les plus "boom or bust" (écart-type xG offensif sur 10 matchs)
-- TOR : écart-type 0.992
-- CAR : écart-type 0.984
-- VGK : écart-type 0.946
-- PHI : écart-type 0.94
-- PIT : écart-type 0.94
+- TOR : écart-type 0.989
+- CAR : écart-type 0.983
+- VGK : écart-type 0.944
+- PHI : écart-type 0.938
+- PIT : écart-type 0.938
 
 ### Équipes les plus "métronome" (xG offensif le plus stable)
-- DET : écart-type 0.814
-- STL : écart-type 0.82
-- CHI : écart-type 0.826
+- DET : écart-type 0.815
+- STL : écart-type 0.818
+- CHI : écart-type 0.825
 - BUF : écart-type 0.826
-- NSH : écart-type 0.833
+- NSH : écart-type 0.83
 
 ### Le stretch de 10 matchs le plus chaotique de l'histoire de chaque équipe (différentiel de buts, sans chevauchement de saison)
 - **COL** (saison 2023) : écart-type 4.668 entre 2023-10-24 et 2023-11-15
@@ -50,26 +50,26 @@
 ## Constance des gardiens (GSAx = buts évités vs attendu)
 
 ### Gardiens les plus imprévisibles
-- Devon Levi : écart-type GSAx 1.961 (moyenne 0.202, n=42)
-- Jakub Dobes : écart-type GSAx 1.871 (moyenne 0.402, n=60)
-- Arvid Soderblom : écart-type GSAx 1.813 (moyenne -0.254, n=108)
-- Karel Vejmelka : écart-type GSAx 1.768 (moyenne 0.096, n=256)
-- Samuel Ersson : écart-type GSAx 1.741 (moyenne -0.234, n=134)
+- Devon Levi : écart-type GSAx 1.925 (moyenne 0.182, n=50)
+- Jakub Dobes : écart-type GSAx 1.816 (moyenne 0.395, n=65)
+- Arvid Soderblom : écart-type GSAx 1.801 (moyenne -0.272, n=110)
+- Devin Cooley : écart-type GSAx 1.769 (moyenne 0.416, n=43)
+- Karel Vejmelka : écart-type GSAx 1.769 (moyenne 0.075, n=264)
 
 ### Gardiens les plus réguliers
-- Akira Schmid : écart-type GSAx 1.289 (moyenne 0.03, n=74)
-- Linus Ullmark : écart-type GSAx 1.425 (moyenne 0.164, n=333)
-- Yaroslav Askarov : écart-type GSAx 1.432 (moyenne -0.147, n=61)
-- Scott Wedgewood : écart-type GSAx 1.434 (moyenne 0.133, n=186)
-- Tristan Jarry : écart-type GSAx 1.441 (moyenne 0.047, n=304)
+- Akira Schmid : écart-type GSAx 1.295 (moyenne 0.025, n=81)
+- Joonas Korpisalo : écart-type GSAx 1.361 (moyenne -0.105, n=310)
+- Linus Ullmark : écart-type GSAx 1.417 (moyenne 0.17, n=338)
+- Leevi Merilinen : écart-type GSAx 1.437 (moyenne -0.197, n=47)
+- Scott Wedgewood : écart-type GSAx 1.455 (moyenne 0.122, n=190)
 
 ## Extrêmes historiques
 
 ### Plus gros blowouts de l'historique
 - 2016-11-04 : CBJ 10-0 MTL (écart 10 buts)
+- 2017-12-02 : MTL 10-1 DET (écart 9 buts)
 - 2021-03-17 : NYR 9-0 PHI (écart 9 buts)
-- 2017-10-05 : CHI 10-1 PIT (écart 9 buts)
-- 2016-12-10 : MTL 10-1 COL (écart 9 buts)
+- 2023-11-02 : SJS 1-10 VAN (écart 9 buts)
 - 2022-03-27 : PIT 11-2 DET (écart 9 buts)
 
 ### Plus grosses surprises vs le modèle Elo

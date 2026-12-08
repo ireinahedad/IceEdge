@@ -82,12 +82,12 @@ Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.ts
 
 ## 3. Compteurs de migration (mesurés sur `client/src/app`, .tsx seulement)
 
-| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Après page joueur (2026-12-07) | Après Plus de combinés (2026-12-08) | Objectif |
-|---|---|---|---|---|---|---|---|---|---|
-| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | 809 | 794 | seulement les données (couleurs d'équipe, paliers de risque) |
-| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 450 | 445 | 0 |
-| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | 234 | 231 | seulement dans `ui/` et les composants très spécifiques |
-| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | 93 (+2 : retour avec repli de la page joueur) | 95 (+2 : retour avec repli ; 2 autres sont des commentaires) | redirections seulement |
+| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Après page joueur (2026-12-07) | Après Plus de combinés (2026-12-08) | Après Communauté lot A (2026-12-08) | Objectif |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | 809 | 794 | 772 | seulement les données (couleurs d'équipe, paliers de risque) |
+| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 450 | 445 | 420 | 0 |
+| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | 234 | 231 | 224 | seulement dans `ui/` et les composants très spécifiques |
+| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | 93 (+2 : retour avec repli de la page joueur) | 95 (+2 : retour avec repli ; 2 autres sont des commentaires) | 93 (−2 : fenêtre de profil et recherche → liens) | redirections seulement |
 
 Commandes (depuis `client/src/app`) :
 ```
@@ -110,7 +110,7 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - [ ] Prédictions NHL (page SEO) — `NHLPredictionsPage.tsx`
 - [x] Page d'un parieur `/player/:userId` — `PlayerBetsPage.tsx` (2026-12-07) : `PageHeader` sur la racine (titre = nom, « @pseudo · niveau »), retour avec repli sur `/league`, « Bloquer / Débloquer » dans l'en-tête, avatar + forme dans une `Card` (nom plus répété), coupon le plus récent déplié, `LegResultMark` partagé avec le Coupon, sélections en liens, % violets arrondis, `ErrorState` + Réessayer, `EmptyState` + lien Communauté, 2 colonnes · reste `ProLock` (partagé)
 - [x] Coupon — `BetBuilderPage.tsx`, `pages/bet/*` (2026-12-07) : `PageHeader` « Coupon », rondelle en liens, 2 colonnes ≥ 768 px (bloc Verrouiller `sticky` dans la colonne), % du modèle violet, un seul arrondi (`formatChance`), `ui/Dialog` (succès, salle), `ui/Notice`, icônes nommées, sélections en liens, dates traduites, toasts · restent les 2 boutons de DONNÉES (couleurs du livre, salons) et les feuilles partagées qu'elle ouvre (`MarketSelectorSheet`, `ConfirmDialog`, lanceurs IA / scan)
-- [ ] Communauté — `pages/league/*`
+- [~] Communauté — `pages/league/*` · lot A FAIT (2026-12-08) : `LeagueHeader` en `PageHeader`, onglets en liens (`?tab=chat`), pastille de non-lus contre « Chat », recherche en `SearchField` + résultats en liens, classement : `UserProfileModal` retirée (ligne et podium = liens vers `/player/:id`), liste dès le 4e quand le podium est là, médailles au podium seulement, « HR » traduit, 2 colonnes · lot B À FAIRE : le chat (`chat/*` : ChatTab, RoomList, RoomChat, MessageBubble, CreateRoomModal, MembersModal, ReportModal, Pick'em)
 - [ ] Profil et réglages — `pages/profile/*`
 - [ ] Pro — `ProPage.tsx`, `ProSuccessPage.tsx`, `pages/pro/*`
 - [ ] Connexion — `LoginPage.tsx`, `AuthCallback.tsx`
@@ -151,4 +151,5 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - Onglet Stats : Matchs · Équipes · Joueurs, ouvert sur Matchs — le même ordre que l'onglet Prédiction (demande du user, 2026-12-07).
 - `formatChance` (un seul arrondi des %) vit dans `data/pctScale.ts` — l'importer de là, pas de `pages/bet/betParts` (qui le réexporte), pour ne pas tirer le code du Coupon dans une autre page.
 - Le contexte d'un pari du serveur arrive en « MTL@TOR » (`ApiBestBet.context`, recopié dans `BetLeg.gameInfo`) : l'afficher en « MTL @ TOR » (fait dans `ParlayCard`). Encore collé ailleurs : `LegCard` du Coupon, `BestBetsSection` de l'accueil — idéalement corrigé côté serveur.
+- Communauté, lot B (chat) — déjà mesuré le 2026-12-08 : deux champs de recherche empilés sur l'onglet Chat (joueur + salon) ; « + Nouveau salon » ET « Créer un nouveau salon » ; 3 boutons d'épingle sans nom ; le salon ouvert n'est pas dans l'URL (le retour du téléphone quitte la page) ; « now » en anglais ; un échec de chargement des salons s'affiche « 0 salon » ; salons chargés deux fois (LeaguePage pour les non-lus + ChatTab) ; textes en 7, 9 et 10 px.
 - Toute nouvelle page reprend le gabarit `max-w-[430px] md:max-w-5xl mx-auto w-full` et la marge basse `pb-[calc(6rem+env(safe-area-inset-bottom,0px))]` (barre du bas).
