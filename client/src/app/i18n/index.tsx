@@ -438,6 +438,8 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── Page joueur (coupons d'un autre membre — réservé aux abonnés Pro) ──────
   "player.title":         { en: "Player",  fr: "Joueur" },
+  "player.block":         { en: "Block",  fr: "Bloquer" },
+  "player.slipsTitle":    { en: "Bets",   fr: "Paris" },
   "player.viewAll":       { en: "See all their bets →", fr: "Voir tous ses paris →" },
   "player.single":        { en: "Single",  fr: "Simple" },
   "player.parlayLegs":    { en: "Parlay · {n} legs", fr: "Combiné · {n} paris" },
@@ -1507,6 +1509,12 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "parlays.subtitle":      { en: "2 to 8 picks · {day}", fr: "2 à 8 sélections · {day}" },
   "parlays.explain":       { en: "First the home-page parlays (all with bookmaker odds), then more varied ones: same game, same team, same bet type or mixed. Some picks have no bookmaker odds yet: those show the fair odds from our model. The longer the parlay, the lower the chance.", fr: "D'abord les combinés de l'accueil (tous cotés), puis d'autres plus variés : même match, même équipe, même type de pari ou mélangés. Certains paris n'ont pas encore de cote du livre : on affiche alors la cote juste selon notre modèle. Plus le combiné est long, plus la chance baisse." },
   "parlays.all":           { en: "All", fr: "Tous" },
+  "parlays.explainShort":  { en: "Home-page parlays first, then more varied ones.", fr: "D'abord les combinés de l'accueil, puis d'autres plus variés." },
+  "parlays.explainMore":   { en: "Learn more", fr: "En savoir plus" },
+  "parlays.explainLess":   { en: "Show less", fr: "Masquer" },
+  "parlays.typeLabel":     { en: "Parlay type", fr: "Type de combiné" },
+  "parlays.sizeLabel":     { en: "Number of picks", fr: "Nombre de sélections" },
+  "parlays.clearFilters":  { en: "Clear filters", fr: "Retirer les filtres" },
   "parlays.anySize":       { en: "Any size", fr: "Toutes tailles" },
   "parlays.legs":          { en: "{n} picks", fr: "{n} sél." },
   "parlays.featured":      { en: "Home page · with odds", fr: "Accueil · avec cotes" },

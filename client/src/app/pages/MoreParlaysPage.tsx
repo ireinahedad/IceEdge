@@ -18,14 +18,23 @@
  * à un non-abonné (`requirePro`) ; ici, un non-abonné voit un écran verrouillé
  * et AUCUNE requête ne part. Le temps que l'abonnement se lise, on attend
  * plutôt que d'afficher le cadenas une fraction de seconde à un Pro.
+ *
+ * Refonte UX du 2026-12-07 (décisions du user) :
+ *   - `PageHeader` ; retour = historique, sinon l'accueil ;
+ *   - le TYPE reste visible (`ChipTabs`, sous le titre), la TAILLE passe
+ *     derrière un bouton « Filtres » (compteur si actif) — l'en-tête collant
+ *     faisait 156 px avec deux rangées de pastilles ;
+ *   - l'explication tient en une ligne, le détail derrière « En savoir plus »,
+ *     et n'est pas montrée à un non-abonné (le mur Pro dit l'essentiel) ;
+ *   - 2 colonnes sur téléphone (inchangé), `SectionHeader`, `EmptyState` avec
+ *     « Retirer les filtres » ; plus de `theme.accent`.
  */
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
-import { Lock } from "lucide-react";
+import { Lock, SlidersHorizontal } from "lucide-react";
 import { BottomNav } from "../components/BottomNav";
 import { ErrorState } from "../components/ErrorState";
-import { useSport } from "../context/SportContext";
 import { useAuth } from "../context/AuthContext";
 import { useSubscription } from "../context/SubscriptionContext";
 import { features } from "../platform";
@@ -38,6 +47,7 @@ import {
   type ParlayKind,
 } from "../services/predictionApiService";
 import { ParlayCard, LockedCard } from "./landing/BestParlaySection";
+import { Button, Card, ChipTabs, EmptyState, PageHeader, SectionHeader } from "../ui";
 
 type Item = ApiBestParlay | ApiLockedParlay;
 type Section = "featured" | Exclude<ParlayKind, "moneyline">;
@@ -65,28 +75,8 @@ function formatDay(day: string | null, lang: string): string {
   });
 }
 
-function Chip({ active, onClick, accent, children }: {
-  active: boolean; onClick: () => void; accent: string; children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className="flex-shrink-0 px-3 min-h-[36px] rounded-full text-xs font-medium border transition-all"
-      style={active
-        ? { backgroundColor: accent + "22", borderColor: accent, color: "#fff" }
-        : { backgroundColor: "#131A12", borderColor: "rgba(255,255,255,0.1)", color: "#8a9ea6" }}
-    >
-      {children}
-    </button>
-  );
-}
-
 export function MoreParlaysPage() {
   const navigate = useNavigate();
-  const { theme } = useSport();
-  const accent = theme.accent;
   const { t, lang } = useI18n();
   const location = useLocation();
   const { user } = useAuth();
@@ -102,6 +92,8 @@ export function MoreParlaysPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [section, setSection] = useState<Section | "all">("all");
   const [size, setSize] = useState<number | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [explainOpen, setExplainOpen] = useState(false);
 
   useEffect(() => {
     if (!isPro) return;            // jamais de requête pour un non-abonné
@@ -146,100 +138,119 @@ export function MoreParlaysPage() {
   const day = data?.meta.day ?? date ?? null;
   const total = data ? data.featured.length + data.more.length : 0;
 
+  const sectionLabel = (s: Section) => (s === "featured" ? t("parlays.featured") : t(`parlays.kind.${s}`));
+  const activeFilters = (section !== "all" ? 1 : 0) + (size != null ? 1 : 0);
+  const clearFilters = () => { setSection("all"); setSize(null); };
+
+  // Retour : la page d'avant, ou l'accueil (d'où l'on vient) si la page a été
+  // ouverte directement — `navigate(-1)` faisait sortir de l'app.
+  const goBack = () => {
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate("/");
+  };
+
+  const hasData = !!data && total > 0;
+
   return (
-    <div className="flex flex-col min-h-screen bg-transparent text-white max-w-[430px] md:max-w-5xl mx-auto w-full">
-      <header className="bg-[#0A0E0C]/80 backdrop-blur-md sticky top-0 z-40" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
-        <div className="px-4 pt-3 pb-2 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label={t("common.back")}
-            className="min-w-[44px] min-h-[44px] w-9 h-9 rounded-xl bg-[#131A12] border border-white/20 flex items-center justify-center flex-shrink-0"
-            style={{ color: accent }}
+    <div className="flex flex-col min-h-screen bg-page max-w-[430px] md:max-w-5xl mx-auto w-full">
+      <PageHeader
+        title={t("parlays.title")}
+        subtitle={<span className="first-letter:uppercase inline-block">{t("parlays.subtitle", { day: formatDay(day, lang) })}</span>}
+        back={{ label: t("common.back"), onClick: goBack }}
+        actions={hasData && sizes.length > 1 ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<SlidersHorizontal size={14} aria-hidden />}
+            aria-expanded={filtersOpen}
+            aria-controls="parlays-size"
+            onClick={() => setFiltersOpen((o) => !o)}
           >
-            ←
-          </button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-white font-bold text-base leading-tight uppercase" style={{ fontFamily: "'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif" }}>
-              {t("parlays.title")}
-            </h1>
-            <p className="text-[#8a9ea6] text-[11px] first-letter:uppercase">
-              {t("parlays.subtitle", { day: formatDay(day, lang) })}
-            </p>
-          </div>
-        </div>
-
-        {data && total > 0 && (
-          <div className="px-4 pb-3 flex flex-col gap-2">
-            <div className="flex gap-2 overflow-x-auto scrollbar-hide">
-              <Chip active={section === "all"} onClick={() => setSection("all")} accent={accent}>{t("parlays.all")}</Chip>
-              {available.map((s) => (
-                <Chip key={s} active={section === s} onClick={() => setSection(s)} accent={accent}>
-                  {s === "featured" ? t("parlays.featured") : t(`parlays.kind.${s}`)}
-                </Chip>
-              ))}
-            </div>
-            <div className="flex gap-2 overflow-x-auto scrollbar-hide">
-              <Chip active={size == null} onClick={() => setSize(null)} accent={accent}>{t("parlays.anySize")}</Chip>
-              {sizes.map((n) => (
-                <Chip key={n} active={size === n} onClick={() => setSize(n)} accent={accent}>{t("parlays.legs", { n })}</Chip>
-              ))}
-            </div>
-          </div>
-        )}
-      </header>
-
-      <div className="flex-1 px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3">
-        <p className="text-[#8a9ea6] text-[11px] mb-3">{t("parlays.explain")}</p>
-
-        {blocked ? (
-          <div className="py-12 px-6 flex flex-col items-center text-center icy-card rounded-2xl">
-            <div className="text-white text-sm font-bold mb-1 flex items-center gap-1.5">
-              <Lock size={13} className="text-[#f2c744]" />{t("parlays.proTitle")}
-            </div>
-            <p className="text-[#B7C4AD] text-xs max-w-[300px]">{t("parlays.proDesc")}</p>
-            {features.proUpgrade ? (
-              <button
-                type="button"
-                onClick={() => navigate("/pro", { state: { from: location.pathname + location.search } })}
-                className="mt-3 px-4 py-2 rounded-xl text-xs font-bold active:scale-[0.98] transition-transform"
-                style={{ background: "#86d1ea", color: "#0A0E0C" }}
-              >
-                {t("pro.unlock")}
-              </button>
-            ) : (
-              <p className="mt-3 text-[11px] text-[#8a9ea6]">{t("home.proOnly")}</p>
+            {t("chart.filters")}
+            {size != null && (
+              <span className="ml-0.5 text-caption font-bold tabular-nums rounded-full bg-action text-on-action px-1.5">1</span>
+            )}
+          </Button>
+        ) : undefined}
+      >
+        {hasData && (
+          <div className="flex flex-col gap-2">
+            <ChipTabs
+              label={t("parlays.typeLabel")}
+              value={section}
+              onChange={(v) => setSection(v as Section | "all")}
+              options={[{ value: "all", label: t("parlays.all") }, ...available.map((s) => ({ value: s, label: sectionLabel(s) }))]}
+            />
+            {filtersOpen && (
+              <div id="parlays-size">
+                <ChipTabs
+                  label={t("parlays.sizeLabel")}
+                  value={size == null ? "any" : String(size)}
+                  onChange={(v) => setSize(v === "any" ? null : Number(v))}
+                  options={[{ value: "any", label: t("parlays.anySize") }, ...sizes.map((n) => ({ value: String(n), label: t("parlays.legs", { n }) }))]}
+                />
+              </div>
             )}
           </div>
+        )}
+      </PageHeader>
+
+      <main className="flex-1 px-4 pt-2 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+        {!blocked && (
+          <div className="mb-4 text-caption text-fg-3">
+            <p>
+              {t("parlays.explainShort")}{" "}
+              <Button variant="link" size="sm" aria-expanded={explainOpen} onClick={() => setExplainOpen((o) => !o)}>
+                {explainOpen ? t("parlays.explainLess") : t("parlays.explainMore")}
+              </Button>
+            </p>
+            {explainOpen && <p className="mt-1 text-fg-2 leading-relaxed">{t("parlays.explain")}</p>}
+          </div>
+        )}
+
+        {blocked ? (
+          <Card className="py-10 px-6 flex flex-col items-center text-center gap-2">
+            <p className="text-title font-bold text-fg flex items-center gap-1.5">
+              <Lock size={14} className="text-pro" aria-hidden />{t("parlays.proTitle")}
+            </p>
+            <p className="text-body text-fg-2 max-w-[300px]">{t("parlays.proDesc")}</p>
+            {features.proUpgrade ? (
+              // Un lien (2026-12-07) : était `onClick={navigate("/pro", …)}`.
+              <Button variant="primary" size="sm" className="mt-2" to="/pro" state={{ from: location.pathname + location.search }}>
+                {t("pro.unlock")}
+              </Button>
+            ) : (
+              <p className="mt-2 text-caption text-fg-3">{t("home.proOnly")}</p>
+            )}
+          </Card>
         ) : error ? (
           <ErrorState error={error} onRetry={() => setReloadKey((k) => k + 1)} />
         ) : data == null ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3" aria-busy="true">
             {[1, 2, 3, 4].map((i) => <div key={i} className="h-40 icy-tile rounded-xl animate-pulse" />)}
           </div>
         ) : total === 0 ? (
-          <div className="py-10 text-center text-[#bfc8cc] text-xs">
-            {data.meta.mlAvailable === false ? t("home.aiUnavailable") : t("parlays.noDay")}
-          </div>
+          <EmptyState message={data.meta.mlAvailable === false ? t("home.aiUnavailable") : t("parlays.noDay")} />
         ) : shown.length === 0 ? (
-          <div className="py-10 text-center text-[#bfc8cc] text-xs">{t("parlays.empty")}</div>
+          <EmptyState
+            message={t("parlays.empty")}
+            action={activeFilters > 0 ? <Button variant="secondary" size="sm" onClick={clearFilters}>{t("parlays.clearFilters")}</Button> : undefined}
+          />
         ) : (
           <div className="flex flex-col gap-5">
             {shown.map((s) => (
               <section key={s}>
-                <h2 className="text-white text-sm font-medium mb-2">
-                  {s === "featured" ? t("parlays.featured") : t(`parlays.kind.${s}`)}
-                  <span className="ml-2 text-[11px] text-[#bfc8cc] icy-tile px-1.5 py-0.5 rounded-full">{bySection.get(s)!.length}</span>
-                </h2>
+                <SectionHeader title={sectionLabel(s)} count={bySection.get(s)!.length} />
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-start">
                   {bySection.get(s)!.map((p) => {
                     const label = groupLabel(p);
                     return (
                       <div key={p.id} className="min-w-0">
-                        {label && <div className="text-[10px] text-[#8a9ea6] font-semibold uppercase tracking-wide mb-1 truncate">{label}</div>}
+                        {label && <div className="text-caption text-fg-3 font-semibold uppercase tracking-wide mb-1 truncate">{label}</div>}
                         {isLocked(p)
                           ? <LockedCard item={p} width="w-full" />
-                          : <ParlayCard parlay={p} accent={accent} width="w-full" />}
+                          : <ParlayCard parlay={p} width="w-full" />}
                       </div>
                     );
                   })}
@@ -248,7 +259,7 @@ export function MoreParlaysPage() {
             ))}
           </div>
         )}
-      </div>
+      </main>
 
       <BottomNav />
     </div>

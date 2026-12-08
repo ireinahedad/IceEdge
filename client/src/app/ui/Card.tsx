@@ -16,10 +16,12 @@ import { Link, type LinkProps } from "react-router";
  *
  *   padding  none | sm (12 px) | md (16 px, défaut)
  *   tone     glass (défaut, icy-card) | tile (icy-tile, plus clair : chips,
- *            squelettes, panneau dans une carte)
+ *            squelettes, panneau dans une carte) | plain (2026-12-07 : fond
+ *            uni `surface` + bordure fine, SANS verre givré — pour une page
+ *            qui empile beaucoup de cartes, où le givre devient bruyant)
  */
 const PAD = { none: "", sm: "p-3", md: "p-4" } as const;
-const TONE = { glass: "icy-card", tile: "icy-tile" } as const;
+const TONE = { glass: "icy-card", tile: "icy-tile", plain: "bg-surface border border-line" } as const;
 
 export function Card({
   children, to, state, label, padding = "md", tone = "glass", className = "", as: Tag = "div",

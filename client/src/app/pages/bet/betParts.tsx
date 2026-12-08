@@ -32,16 +32,10 @@ import { ScanSlipLauncher } from "../../components/ScanSlipSheet";
  * `PROB_COLOR` / `ODDS_COLOR` sont retirées.
  */
 
-/**
- * Un % de chance, arrondi de la même façon partout sur la page (2026-12-07 :
- * la jauge disait « 12 % » et le bloc « Verrouiller » « 12.4 % » pour le même
- * coupon). Sous 1 % : « <1 », jamais un « 0 » trompeur. `null` : « — ».
- */
-export function formatChance(p: number | null | undefined): string {
-  if (p == null || !Number.isFinite(p)) return "—";
-  if (p > 0 && p < 1) return "<1";
-  return String(Math.round(p));
-}
+// `formatChance` vit dans `data/pctScale.ts` depuis le 2026-12-07 (l'accueil
+// s'en sert aussi, sans tirer tout le code du coupon) ; réexporté ici.
+import { formatChance } from "../../data/pctScale";
+export { formatChance };
 
 /**
  * Prix décimal du livre → prix américain FIGÉ (« -150 », « +120 »), pour le

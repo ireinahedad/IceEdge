@@ -35,7 +35,8 @@ function readView(): View {
     const v = sessionStorage.getItem(VIEW_KEY);
     if (v === "teams" || v === "games" || v === "players") return v;
   } catch { /* stockage indisponible */ }
-  return "teams";
+  // Par défaut, le premier onglet : Matchs depuis le 2026-12-07 (était Équipes).
+  return "games";
 }
 
 export function ChartsHome() {
@@ -55,8 +56,10 @@ export function ChartsHome() {
         value={view}
         onChange={setView}
         options={[
-          { value: "teams", label: t("stats.segTeams") },
+          // Ordre Matchs · Équipes · Joueurs (demande du user, 2026-12-07) :
+          // le même que l'onglet Prédiction (Par match / équipe / joueur).
           { value: "games", label: t("stats.segGames") },
+          { value: "teams", label: t("stats.segTeams") },
           { value: "players", label: t("stats.segPlayers") },
         ]}
       />

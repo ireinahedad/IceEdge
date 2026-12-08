@@ -82,12 +82,12 @@ Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.ts
 
 ## 3. Compteurs de migration (mesurés sur `client/src/app`, .tsx seulement)
 
-| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Objectif |
-|---|---|---|---|---|---|---|---|
-| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | seulement les données (couleurs d'équipe, paliers de risque) |
-| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 0 |
-| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | seulement dans `ui/` et les composants très spécifiques |
-| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | redirections seulement |
+| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Après page joueur (2026-12-07) | Après Plus de combinés (2026-12-08) | Objectif |
+|---|---|---|---|---|---|---|---|---|---|
+| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | 809 | 794 | seulement les données (couleurs d'équipe, paliers de risque) |
+| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 450 | 445 | 0 |
+| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | 234 | 231 | seulement dans `ui/` et les composants très spécifiques |
+| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | 93 (+2 : retour avec repli de la page joueur) | 95 (+2 : retour avec repli ; 2 autres sont des commentaires) | redirections seulement |
 
 Commandes (depuis `client/src/app`) :
 ```
@@ -108,13 +108,14 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - [x] Pages de graphiques (match, espace d'un club, joueur, comparaisons, listes) — `ChartPage.tsx`, `pages/charts/*` (2026-12-06) · restent : les 18 couleurs de DONNÉES (séries, camemberts, côté B des comparaisons) et les `style={{ background: BG_… }}` (alias de tokens, section 2)
 - [x] Calendrier — `SchedulePage.tsx` (2026-12-07) : `PageHeader` + retour avec repli sur Prédiction (onglet allumé), semaines en `ChipTabs` (« 7–13 déc. »), « Aujourd'hui », carte de l'accueil `UpcomingGameRow` (une seule carte de match), 2 colonnes ≥ 1024 px, `EmptyState` juste (« cette semaine »)
 - [ ] Prédictions NHL (page SEO) — `NHLPredictionsPage.tsx`
-- [ ] Paris joueur — `PlayerBetsPage.tsx`
+- [x] Page d'un parieur `/player/:userId` — `PlayerBetsPage.tsx` (2026-12-07) : `PageHeader` sur la racine (titre = nom, « @pseudo · niveau »), retour avec repli sur `/league`, « Bloquer / Débloquer » dans l'en-tête, avatar + forme dans une `Card` (nom plus répété), coupon le plus récent déplié, `LegResultMark` partagé avec le Coupon, sélections en liens, % violets arrondis, `ErrorState` + Réessayer, `EmptyState` + lien Communauté, 2 colonnes · reste `ProLock` (partagé)
 - [x] Coupon — `BetBuilderPage.tsx`, `pages/bet/*` (2026-12-07) : `PageHeader` « Coupon », rondelle en liens, 2 colonnes ≥ 768 px (bloc Verrouiller `sticky` dans la colonne), % du modèle violet, un seul arrondi (`formatChance`), `ui/Dialog` (succès, salle), `ui/Notice`, icônes nommées, sélections en liens, dates traduites, toasts · restent les 2 boutons de DONNÉES (couleurs du livre, salons) et les feuilles partagées qu'elle ouvre (`MarketSelectorSheet`, `ConfirmDialog`, lanceurs IA / scan)
 - [ ] Communauté — `pages/league/*`
 - [ ] Profil et réglages — `pages/profile/*`
 - [ ] Pro — `ProPage.tsx`, `ProSuccessPage.tsx`, `pages/pro/*`
 - [ ] Connexion — `LoginPage.tsx`, `AuthCallback.tsx`
-- [ ] Plus de combinés — `MoreParlaysPage.tsx` · Historique des meilleurs paris — `BestBetsProfitPage.tsx`
+- [x] Plus de combinés — `MoreParlaysPage.tsx` (2026-12-08) : `PageHeader` (retour avec repli sur l'accueil), Type en `ChipTabs` visible, Taille derrière « Filtres » (en-tête collant 156 → 113 px), explication en 1 ligne + « En savoir plus », `SectionHeader`, `EmptyState` + « Retirer les filtres », lien Pro ; `ParlayCard` (partagée avec l'accueil) : % violet arrondi, « MTL @ TOR », plus de prop `accent`
+- (hors périmètre, décision du user du 2026-12-08) Historique des meilleurs paris `/dev/profit` — `BestBetsProfitPage.tsx`, outil admin comme les autres pages `/dev`
 - [ ] Pages légales — `PrivacyPage.tsx`, `TermsPage.tsx`, `SupportPage.tsx`, `components/LegalPage.tsx`
 - [ ] Intro et 404 — `IntroLanding.tsx`, `NotFoundPage.tsx`
 - [ ] Feuilles et dialogues partagés — `components/*Sheet.tsx`, `ConfirmDialog.tsx`, `BottomNav.tsx`
@@ -144,4 +145,10 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - Onglets de page avec la rondelle (`.puck-tabs`) : des `<Link>` (`replace`, `aria-current`, `flex items-center justify-center min-h-9`), pas des boutons — fait sur le Coupon, à reprendre sur la Communauté.
 - Deux `IconButton` côte à côte : `gap-3` au moins (leur `tap-44` déborde de 6 px de chaque côté).
 - La page défile dans un conteneur INTERNE (`AppShell`), pas dans la fenêtre : un test qui fait `window.scrollTo` ne bouge rien — défiler à la molette (`page.mouse.wheel`).
+- Les entrées vers `/player/:id` sont encore des `navigate()` : `components/UserSheet.tsx`, `pages/league/FullLeaderBoard.tsx`, `pages/league/PlayerSearchBar.tsx` → des liens, avec la Communauté.
+- Une action rare et sensible sur un SUJET (bloquer un joueur) va dans l'en-tête de sa page, en `Button destructive size="sm"`, pas en bouton pleine largeur (décision du user, 2026-12-07).
+- Moins de verre givré quand une page empile beaucoup de cartes : `Card tone="plain"` (fond `surface` + bordure fine, sans dégradé, lueur ni flou). Fait sur la page d'un parieur à la demande du user (2026-12-07) — candidat pour la Communauté et le Profil, à lui proposer.
+- Onglet Stats : Matchs · Équipes · Joueurs, ouvert sur Matchs — le même ordre que l'onglet Prédiction (demande du user, 2026-12-07).
+- `formatChance` (un seul arrondi des %) vit dans `data/pctScale.ts` — l'importer de là, pas de `pages/bet/betParts` (qui le réexporte), pour ne pas tirer le code du Coupon dans une autre page.
+- Le contexte d'un pari du serveur arrive en « MTL@TOR » (`ApiBestBet.context`, recopié dans `BetLeg.gameInfo`) : l'afficher en « MTL @ TOR » (fait dans `ParlayCard`). Encore collé ailleurs : `LegCard` du Coupon, `BestBetsSection` de l'accueil — idéalement corrigé côté serveur.
 - Toute nouvelle page reprend le gabarit `max-w-[430px] md:max-w-5xl mx-auto w-full` et la marge basse `pb-[calc(6rem+env(safe-area-inset-bottom,0px))]` (barre du bas).

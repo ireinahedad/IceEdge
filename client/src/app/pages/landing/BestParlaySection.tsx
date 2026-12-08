@@ -42,6 +42,7 @@ import {
   type BestParlaysResponse,
 } from "../../services/predictionApiService";
 import { bestBetToLeg } from "./BestBetsSection";
+import { formatChance } from "../../data/pctScale";
 
 
 function isLocked(p: ApiBestParlay | ApiLockedParlay): p is ApiLockedParlay {
@@ -60,9 +61,10 @@ function LegRow({ leg, pct }: { leg: ReturnType<typeof bestBetToLeg>; pct: numbe
         : <span className="w-4 h-4 rounded-full bg-surface flex-shrink-0 mt-px" />}
       <div className="flex-1 min-w-0">
         <div className="text-fg text-caption font-semibold leading-tight line-clamp-2">{leg.selection}</div>
-        <div className="text-fg-3 text-caption truncate">{leg.gameInfo}</div>
+        {/* « MTL @ TOR » : le contexte du serveur arrive collé (« MTL@TOR »), 2026-12-07. */}
+        <div className="text-fg-3 text-caption truncate">{leg.gameInfo?.replace(/\s*@\s*/, " @ ")}</div>
       </div>
-      <span className="text-ml text-caption font-semibold tabular-nums flex-shrink-0">{pct} %</span>
+      <span className="text-ml text-caption font-semibold tabular-nums flex-shrink-0">{formatChance(pct)} %</span>
     </div>
   );
 }
@@ -75,9 +77,8 @@ const CARD_W = "w-44";
  * toujours visibles (2026-10-04, demande du user : plus de titre « Combiné
  * n° x », plus de ligne « type · n sélections », plus de menu déroulant).
  */
-export function ParlayCard({ parlay, accent, width = CARD_W }: {
+export function ParlayCard({ parlay, width = CARD_W }: {
   parlay: ApiBestParlay;
-  accent: string;
   /** Classe de largeur : étroite dans la rangée, `w-full` dans la grille de « Plus de parlays ». */
   width?: string;
 }) {
@@ -96,8 +97,10 @@ export function ParlayCard({ parlay, accent, width = CARD_W }: {
   return (
     <div data-parlay-card className={`${width} flex-shrink-0 icy-card rounded-xl px-2.5 py-2`}>
       <div className="flex items-end justify-between gap-1">
-        <div className="tabular-nums leading-none" style={{ color: accent }}>
-          <span className="text-emphasis font-bold">{parlay.probability} %</span>
+        {/* % du modèle : violet et arrondi comme partout (2026-12-07) — il
+            était à la couleur d'accent, au dixième (« 16.9 % »). */}
+        <div className="tabular-nums leading-none text-ml">
+          <span className="text-emphasis font-bold">{formatChance(parlay.probability)} %</span>
           <span className="block text-caption font-medium mt-0.5">{t("home.chance")}</span>
         </div>
         {parlay.bookPrice != null
@@ -264,7 +267,7 @@ export function BestParlaySection({ accent, date }: {
             <EmptyState compact message={data.meta.mlAvailable === false ? t("home.aiUnavailable") : t("parlay.empty")} />
           ) : (
             <ParlayRow count={data.parlays.length}>
-              {free.map((p) => <ParlayCard key={p.id} parlay={p} accent={accent} />)}
+              {free.map((p) => <ParlayCard key={p.id} parlay={p} />)}
               {locked.map((p) => <LockedCard key={p.id} item={p} />)}
             </ParlayRow>
           )}

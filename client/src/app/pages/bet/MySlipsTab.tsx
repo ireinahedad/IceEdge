@@ -178,9 +178,12 @@ function ShareToRoomSheet({ slip, onClose }: { slip: BetSlip; onClose: () => voi
  *
  * La pastille garde sa place même sans résultat — un cercle vide plutôt que
  * rien — sinon les lignes se décalent latéralement dès qu'un match se termine.
+ *
+ * Exporté le 2026-12-07 : la page d'un autre parieur (`PlayerBetsPage`) dessine
+ * ses sélections avec la même pastille (elle avait sa copie, avec une horloge).
  */
 const MARK = "w-4 h-4 rounded-full flex items-center justify-center shrink-0";
-function LegResultMark({ result, slipPending }: { result?: string; slipPending: boolean }) {
+export function LegResultMark({ result, slipPending }: { result?: string; slipPending: boolean }) {
   const { t } = useI18n();
   const mark = (label: string, cls: string, icon?: ReactNode) => (
     <span title={label} aria-label={label} role="img" className={`${MARK} ${cls}`}>{icon}</span>

@@ -47,7 +47,7 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 
 | Besoin | Composant |
 |---|---|
-| Un bloc de contenu | `<Card>` (padding `sm` / `md`, `tone="tile"` pour un bloc plus clair) |
+| Un bloc de contenu | `<Card>` (padding `sm` / `md`, `tone="tile"` pour un bloc plus clair, `tone="plain"` pour un bloc uni sans verre givré) |
 | Une carte qui mène à une page | `<Card to="…" label="Ouvrir …">` — jamais `onClick={navigate}` sur un `div` |
 | Un bouton dans une carte cliquable | l'envelopper dans `<CardAction>` |
 | Changer la vue affichée (2 à 4 choix) | `<SegmentedControl>` |

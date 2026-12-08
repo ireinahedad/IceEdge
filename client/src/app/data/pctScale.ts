@@ -18,3 +18,13 @@ export function pctColor(pct: number): string {
   return "#f87171";                // rouge
 }
 
+/**
+ * Un % de chance, arrondi de la même façon dans toute l'app (2026-12-07 :
+ * la jauge disait « 12 % » et le bloc « Verrouiller » « 12.4 % » pour le même
+ * coupon). Sous 1 % : « <1 », jamais un « 0 » trompeur. `null` : « — ».
+ */
+export function formatChance(p: number | null | undefined): string {
+  if (p == null || !Number.isFinite(p)) return "—";
+  if (p > 0 && p < 1) return "<1";
+  return String(Math.round(p));
+}
