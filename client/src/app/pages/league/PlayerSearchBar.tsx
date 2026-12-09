@@ -17,16 +17,14 @@
 //
 // 2026-12-08 (lot A) : le champ est `ui/SearchField` ; un résultat est un LIEN
 // vers la page du joueur (était `onClick={navigate}`).
+// 2026-12-08 (lot B) : la barre ne vit plus que sur Classement — voir plus bas.
 
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
 import { profileApiService } from "../../services/userService";
 import { useAuthGate } from "../../context/AuthGateContext";
 import { useI18n } from "../../i18n";
-import { FrozenName } from "../../components/brand/FrozenName";
 import type { LeaderboardEntry } from "../../types/user";
 
-import { User as UserIcon } from "lucide-react";
 import { SearchField } from "../../ui";
 /** Longueur minimale — le serveur rend [] en dessous, autant ne pas l'appeler. */
 const MIN_QUERY = 2;
@@ -65,31 +63,10 @@ export function usePlayerSearch(): PlayerSearch {
   return { query, setQuery, results, loading };
 }
 
-export function PlayerSearchBar({
-  search,
-  showResults,
-}: {
-  search: PlayerSearch;
-  /** Sur l'onglet Classement, le tableau affiche DÉJÀ les résultats fusionnés
-   *  à son propre contenu : une liste déroulante par-dessus ferait doublon. */
-  showResults: boolean;
-}) {
+export function PlayerSearchBar({ search }: { search: PlayerSearch }) {
   const { t } = useI18n();
   const { requireAuth } = useAuthGate();
-  const { query, setQuery, results, loading } = search;
-  const [focused, setFocused] = useState(false);
-  const boxRef = useRef<HTMLDivElement | null>(null);
-
-  // Refermer la liste au clic ailleurs. `mousedown` et pas `click` : sinon le
-  // clic sur un résultat démonte la liste avant que son lien ne parte.
-  useEffect(() => {
-    if (!focused) return;
-    function onDown(e: MouseEvent) {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setFocused(false);
-    }
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, [focused]);
+  const { query, setQuery } = search;
 
   function handleChange(value: string) {
     // Le portillon s'ouvre à la première frappe, pas au focus : toucher un
@@ -98,58 +75,16 @@ export function PlayerSearchBar({
     setQuery(value);
   }
 
-  const trimmed = query.trim();
-  const open = showResults && focused && trimmed.length >= MIN_QUERY;
-
+  // 2026-12-08 (lot B, décision du user) : la barre n'est plus posée que sur
+  // Classement, où le tableau affiche DÉJÀ les résultats fusionnés à son
+  // contenu. La liste déroulante de résultats (qui ne servait que sur Chat)
+  // est retirée avec la prop `showResults`.
   return (
-    <div ref={boxRef} className="relative" onFocus={() => setFocused(true)}>
-      <SearchField
-        value={query}
-        onChange={handleChange}
-        placeholder={t("league.searchPlayer")}
-        clearLabel={t("common.clear")}
-      />
-
-      {open && (
-        /* Liste flottante : la page ne doit pas se réorganiser sous les doigts
-           à chaque lettre. z-30 la met sous l'en-tête collant (z-40). */
-        <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl overflow-hidden border border-line-strong bg-page/95 backdrop-blur-md shadow-xl shadow-black/50 max-h-[45vh] overflow-y-auto">
-          {results.length === 0 ? (
-            <p role="status" className="text-fg-3 text-caption px-4 py-3 text-center">
-              {loading ? t("common.loading") : t("league.noPlayerFound")}
-            </p>
-          ) : (
-            <ul>
-              {results.map((entry) => (
-                <li key={entry.userId} className="border-b border-line last:border-b-0">
-                  {/* La page joueur exige un compte, et le mur Pro pour les
-                      coupons d'autrui est appliqué par le serveur (402). */}
-                  <Link
-                    to={`/player/${entry.userId}`}
-                    onClick={() => setFocused(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 hover:bg-surface active:bg-surface"
-                  >
-                    {entry.avatarUrl ? (
-                      <img src={entry.avatarUrl} alt="" className="w-8 h-8 rounded-full object-cover border border-line-strong shrink-0" />
-                    ) : (
-                      <span className="w-8 h-8 rounded-full bg-surface-2 border border-line-strong flex items-center justify-center text-title shrink-0">
-                        {entry.avatar && entry.avatar !== "👤" ? entry.avatar : <UserIcon size={14} className="text-fg-2" />}
-                      </span>
-                    )}
-                    <span className="flex-1 min-w-0">
-                      <span className="block truncate">
-                        <FrozenName name={entry.displayName} score={entry.performanceScore} size={13} />
-                      </span>
-                      <span className="block text-fg-3 text-caption truncate">@{entry.username}</span>
-                    </span>
-                    <span className="scoreboard-digit text-title leading-none shrink-0">{entry.performanceScore}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-    </div>
+    <SearchField
+      value={query}
+      onChange={handleChange}
+      placeholder={t("league.searchPlayer")}
+      clearLabel={t("common.clear")}
+    />
   );
 }

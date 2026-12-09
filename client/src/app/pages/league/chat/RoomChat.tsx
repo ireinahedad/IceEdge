@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { toast } from "../../../toast";
 import { MessageBubble } from "./MessageBubble";
 import { MembersModal } from "./MembersModal";
@@ -13,23 +13,23 @@ import { useBlocks } from "../../../context/BlockContext";
 import { useI18n } from "../../../i18n";
 import type { ChatRoom, ChatMessage, UserProfile, ReportReason } from "../../../types/user";
 
-import { Lock, Copy, Pin, Users, ClipboardList, LogOut, Trash2, X } from "lucide-react";
+import { Lock, Copy, Pin, Users, ClipboardList, LogOut, Trash2, X, ArrowLeft, ArrowUp, MoreHorizontal } from "lucide-react";
 import { userErrorMessage } from "../../../services/errors";
-// ─── Tag styles ───────────────────────────────────────────────────────────────
+import { Button, Dialog, EmptyState, IconButton, Notice } from "../../../ui";
+import { TAG_CLASS, tagLabel } from "./chatFormat";
 
-const TAG_STYLE = {
-  pick:     "bg-green-500/15 text-green-400 border-green-500/30",
-  analysis: "bg-[#90C9F0]/15 text-[#90C9F0] border-[#90C9F0]/30",
-  hot:      "bg-red-500/15 text-red-400 border-red-500/30",
-} as const;
-
-const TAG_LABEL = {
-  pick: "Pick",
-  analysis: "Analysis",
-  hot: "Live",
-} as const;
-
-// ─── Active room chat ─────────────────────────────────────────────────────────
+// ─── Salon ouvert ─────────────────────────────────────────────────────────────
+//
+// 2026-12-08 (lot B de la refonte) :
+//   • La page fait la hauteur de l'écran sur l'onglet Chat (LeaguePage) : la
+//     liste des messages défile EN ELLE-MÊME, s'ouvre en bas, et la saisie
+//     reste au-dessus de la barre du bas.
+//   • En-tête : retour, nom, statut, options — boutons nommés (←, ⋯ et ↑
+//     n'avaient pas de nom). Le retour est caché ≥ 1024 px (liste à côté).
+//   • Options du salon dans une feuille `ui/Dialog` (Échap, focus) ; « Règles »
+//     est un lien (était `navigate("/terms")`).
+//   • Plus de « 0 en ligne » quand le socket n'est pas connecté : « Connexion… ».
+//   • Étiquettes traduites, bascules `pressed` ; tokens seulement.
 
 /**
  * Plafond de longueur d'un message.
@@ -56,7 +56,6 @@ export function RoomChat({ room, currentUserId, me, onBack, onUpdate, onLeft, on
   onPinToggle: (room: ChatRoom) => void;
 }) {
   const { t } = useI18n();
-  const navigate = useNavigate();
   const { requireAuth } = useAuthGate();
   const { isBlocked, ensureLoaded, block } = useBlocks();
   const {
@@ -400,145 +399,127 @@ export function RoomChat({ room, currentUserId, me, onBack, onUpdate, onLeft, on
     });
   }
 
-  // Real-time count from the socket only — no fabricated fallback
-  const displayOnline = connected ? onlineCount : 0;
+  const menuItem = "w-full flex items-center justify-between gap-3 px-3 min-h-11 rounded-xl text-left text-body text-fg hover:bg-surface active:bg-surface";
 
   return (
-    <div className="relative flex flex-col h-full w-full">
-      {/* Ouvrir un salon privé, c'est pousser la porte du vestiaire : deux
-          battants de casier s'écartent une fois sur la conversation, puis le
-          calque se retire. `key={room.id}` rejoue l'animation à chaque salon
-          ouvert plutôt qu'une seule fois au montage du composant. */}
-      {room.isPrivate && (
-        <div className="arena-doors" key={room.id} aria-hidden>
-          <span />
-          <span />
-        </div>
-      )}
-
-      {/* En-tête du salon — il reprend la surface de la rangée d'où l'on
-          vient (casier de vestiaire si privé, panneau de bande si public) :
-          c'est le seul repère qui dit dans quel type de salon on est une
-          fois la liste quittée. */}
-      <div className={`flex items-center gap-3 mb-3 flex-shrink-0 rounded-2xl px-3 py-2 ${room.isPrivate ? "arena-locker" : "arena-adboard"}`}>
-        <button
+    <div className="relative flex flex-col h-full w-full min-h-0">
+      {/* En-tête du salon */}
+      <div className="flex items-center gap-3 mb-3 flex-shrink-0 rounded-2xl bg-surface border border-line px-2 py-1.5">
+        <IconButton
+          label={t("chat.backToRooms")}
+          icon={<ArrowLeft size={16} />}
           onClick={onBack}
-          className="min-w-[44px] min-h-[44px] w-8 h-8 rounded-xl chat-tile flex items-center justify-center text-[#90C9F0] flex-shrink-0"
-        >
-          ←
-        </button>
+          className="lg:hidden"
+        />
         <div
-          className="w-8 h-8 rounded-xl chat-tile flex items-center justify-center text-base flex-shrink-0"
+          aria-hidden
+          className="w-9 h-9 rounded-xl flex items-center justify-center text-title font-bold text-white bg-surface-2 flex-shrink-0"
           style={room.color ? { background: room.color } : undefined}
         >
           {room.icon}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <p className="text-white text-sm font-bold truncate">{room.name}</p>
-            {room.isPrivate && <Lock size={11} className="text-white/60 flex-shrink-0" />}
+          <div className="flex items-center gap-1.5 min-w-0">
+            <h2 className="text-title font-bold text-fg truncate m-0">{room.name}</h2>
+            {room.isPrivate && <Lock size={12} className="text-fg-3 flex-shrink-0" role="img" aria-label={t("chat.privateLabel")} />}
             {isAdmin && (
-              <span className="text-[11px] text-[#90C9F0] border border-[#90C9F0]/40 rounded-full px-1.5 py-0.5 flex-shrink-0">admin</span>
+              <span className="text-caption text-action border border-action/40 rounded-full px-1.5 flex-shrink-0">{t("chat.adminBadge")}</span>
             )}
-            {room.isLive && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
+            {room.isLive && <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse flex-shrink-0" aria-hidden />}
           </div>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <span className={`w-1.5 h-1.5 rounded-full ${connected ? "bg-green-400 animate-pulse" : "bg-white/20"}`} />
-              <span className="text-[11px] text-white/40">{displayOnline} {t("common.online")}</span>
-            </div>
-          </div>
+          {/* Le nombre en ligne ne vient QUE du socket : déconnecté, on le dit
+              au lieu d'afficher « 0 en ligne ». */}
+          <p className="flex items-center gap-1 text-caption text-fg-3" aria-live="polite">
+            <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${connected ? "bg-ok" : "bg-fg-3"}`} />
+            {connected ? `${onlineCount} ${t("common.online")}` : t("chat.connecting")}
+          </p>
         </div>
-        <button
-          onClick={() => setMenuOpen((v) => !v)}
-          className="min-w-[44px] min-h-[44px] w-8 h-8 rounded-xl chat-tile flex items-center justify-center text-white/60 flex-shrink-0"
-        >
-          ⋯
-        </button>
+        <IconButton
+          label={t("chat.roomOptions")}
+          icon={<MoreHorizontal size={16} />}
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        />
       </div>
 
-      {/* Room menu */}
-      {menuOpen && (
-        <div className="chat-tile rounded-2xl mb-3 overflow-hidden flex-shrink-0">
+      {/* Options du salon */}
+      <Dialog
+        open={menuOpen}
+        placement="bottom"
+        title={room.name}
+        closeLabel={t("common.close")}
+        onClose={() => setMenuOpen(false)}
+      >
+        <div className="flex flex-col">
           {room.joinCode && (
-            <button
-              onClick={() => { void copyJoinCode(); }}
-              className="w-full flex items-center justify-between px-4 py-3 text-left border-b border-white/5 active:bg-white/5"
-            >
-              <span className="text-white/80 text-xs">{t("chat.joinCode")}</span>
-              <span className="text-[#90C9F0] text-xs font-bold tracking-[0.2em]">{room.joinCode} <Copy size={11} className="inline -mt-0.5 ml-0.5" /></span>
+            <button type="button" onClick={() => { void copyJoinCode(); }} className={menuItem}>
+              <span>{t("chat.joinCode")}</span>
+              <span className="flex items-center gap-1.5 text-action font-bold tracking-[0.2em]">{room.joinCode} <Copy size={13} aria-hidden /></span>
             </button>
           )}
           <button
+            type="button"
+            aria-pressed={!!room.isPinned}
             onClick={() => { onPinToggle(room); setMenuOpen(false); }}
-            className="w-full flex items-center justify-between px-4 py-3 text-left border-b border-white/5 active:bg-white/5"
+            className={menuItem}
           >
-            <span className="text-white/80 text-xs">{room.isPinned ? t("chat.unpinRoom") : t("chat.pinRoom")}</span>
-            <Pin size={13} className="text-white/70" />
+            <span>{room.isPinned ? t("chat.unpinRoom") : t("chat.pinRoom")}</span>
+            <Pin size={14} className={room.isPinned ? "text-action" : "text-fg-3"} aria-hidden />
           </button>
-          <button
-            onClick={() => { setShowMembers(true); setMenuOpen(false); }}
-            className="w-full flex items-center justify-between px-4 py-3 text-left border-b border-white/5 active:bg-white/5"
-          >
-            <span className="text-white/80 text-xs">{t("chat.membersMenu")}</span>
-            <span className="text-white/40 text-xs">{room.memberCount} <Users size={12} className="inline -mt-0.5" /></span>
+          <button type="button" onClick={() => { setShowMembers(true); setMenuOpen(false); }} className={menuItem}>
+            <span>{t("chat.membersMenu")}</span>
+            <span className="flex items-center gap-1 text-fg-3">{room.memberCount} <Users size={14} aria-hidden /></span>
           </button>
-          {/* R4.3f — les règles de la communauté doivent être atteignables
-              DEPUIS le chat, pas seulement enfouies dans les Conditions. */}
-          <button
-            onClick={() => { setMenuOpen(false); navigate("/terms"); }}
-            className="w-full flex items-center justify-between px-4 py-3 text-left border-b border-white/5 active:bg-white/5"
-          >
-            <span className="text-white/80 text-xs">{t("chat.guidelines")}</span>
-            <ClipboardList size={13} className="text-white/70" />
-          </button>
-          <button
-            onClick={handleLeave}
-            className="w-full flex items-center justify-between px-4 py-3 text-left border-b border-white/5 active:bg-white/5"
-          >
-            <span className="text-orange-400 text-xs">{t("chat.leaveRoom")}</span>
-            <LogOut size={13} className="text-orange-400" />
-          </button>
-          {isAdmin && (
-            <button
-              onClick={handleDelete}
-              className="w-full flex items-center justify-between px-4 py-3 text-left active:bg-white/5"
-            >
-              <span className="text-red-400 text-xs">{t("chat.deleteRoom")}</span>
-              <Trash2 size={13} className="text-red-400" />
-            </button>
-          )}
+          {/* R4.3f — les règles de la communauté atteignables DEPUIS le chat. */}
+          <Link to="/terms" onClick={() => setMenuOpen(false)} className={menuItem}>
+            <span>{t("chat.guidelines")}</span>
+            <ClipboardList size={14} className="text-fg-3" aria-hidden />
+          </Link>
+          <div className="flex flex-col gap-2 mt-3">
+            <Button variant="destructive" fullWidth icon={<LogOut size={14} />} onClick={() => { setMenuOpen(false); handleLeave(); }}>
+              {t("chat.leaveRoom")}
+            </Button>
+            {isAdmin && (
+              <Button variant="destructive" fullWidth icon={<Trash2 size={14} />} onClick={() => { setMenuOpen(false); handleDelete(); }}>
+                {t("chat.deleteRoom")}
+              </Button>
+            )}
+          </div>
         </div>
-      )}
+      </Dialog>
 
       {errorMsg && (
-        <div className="flex items-center justify-between bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2 mb-2 flex-shrink-0">
-          <p className="text-red-400 text-[11px]">{errorMsg}</p>
-          <button onClick={() => setErrorMsg(null)} className="tap-44 text-red-400 text-xs"><X size={14} /></button>
-        </div>
+        <Notice tone="danger" className="mb-2 flex-shrink-0">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-label text-danger">{errorMsg}</p>
+            <IconButton variant="ghost" size="sm" label={t("common.close")} icon={<X size={14} />} onClick={() => setErrorMsg(null)} />
+          </div>
+        </Notice>
       )}
 
-      {/* Messages */}
+      {/* Messages — la liste défile en elle-même (la page a la hauteur de l'écran). */}
       <div
         ref={listRef}
         onScroll={markAtBottom}
-        className="flex-1 overflow-y-auto flex flex-col gap-3 py-1 min-h-0"
+        className="flex-1 overflow-y-auto overscroll-contain flex flex-col gap-3 py-1 min-h-0"
       >
         {loadingMessages ? (
-          [1, 2, 3].map((i) => (
-            <div key={i} className={`flex gap-2 ${i % 2 === 0 ? "flex-row-reverse" : ""}`}>
-              <div className="w-7 h-7 rounded-full bg-white/10 animate-pulse flex-shrink-0" />
-              <div className={`h-10 bg-white/5 rounded-2xl animate-pulse ${i % 2 === 0 ? "w-48" : "w-56"}`} />
-            </div>
-          ))
+          <div aria-busy="true" className="flex flex-col gap-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className={`flex gap-2 ${i % 2 === 0 ? "flex-row-reverse" : ""}`}>
+                <div className="w-7 h-7 rounded-full bg-surface-2 animate-pulse flex-shrink-0" />
+                <div className={`h-10 bg-surface rounded-2xl animate-pulse ${i % 2 === 0 ? "w-48" : "w-56"}`} />
+              </div>
+            ))}
+          </div>
         ) : (
           <>
             {visibleMessages.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-10 gap-2">
-                <span className="text-3xl">{room.icon}</span>
-                <p className="text-white text-xs font-medium">{room.name}</p>
-                <p className="text-white/50 text-[11px] text-center">{room.description}<br />{t("chat.beFirst")}</p>
-              </div>
+              <EmptyState
+                icon={<span aria-hidden className="text-display">{room.icon}</span>}
+                message={<>{room.description && <>{room.description}<br /></>}{t("chat.beFirst")}</>}
+              />
             )}
             {visibleMessages.map((msg) => (
               <MessageBubble
@@ -557,34 +538,35 @@ export function RoomChat({ room, currentUserId, me, onBack, onUpdate, onLeft, on
         )}
       </div>
 
-      {/* Reply preview */}
+      {/* Réponse en cours */}
       {replyTo && (
-        <div className="flex items-center gap-2 chat-tile rounded-xl px-3 py-2 mb-2 flex-shrink-0">
+        <div className="flex items-center gap-2 bg-surface border border-line rounded-xl pl-3 pr-1 py-1.5 mt-2 flex-shrink-0">
           <div className="flex-1 min-w-0">
-            <p className="text-[#90C9F0] text-[11px] font-medium">{t("chat.replyingTo")} @{replyTo.username}</p>
-            <p className="text-white/50 text-[11px] truncate">{replyTo.text}</p>
+            <p className="text-caption font-semibold text-action">{t("chat.replyingTo")} @{replyTo.username}</p>
+            <p className="text-caption text-fg-2 truncate">{replyTo.text}</p>
           </div>
-          <button onClick={() => setReplyTo(null)} className="tap-44 text-white/50 text-xs"><X size={14} /></button>
+          <IconButton variant="ghost" size="sm" label={t("chat.cancelReply")} icon={<X size={14} />} onClick={() => setReplyTo(null)} />
         </div>
       )}
 
-      {/* Tag + input */}
+      {/* Étiquette + saisie */}
       <div className="flex-shrink-0 mt-2">
-        <div className="flex gap-1.5 mb-2">
-          {(["pick", "analysis"] as const).map((t) => (
+        <div role="group" aria-label={t("chat.tagsLabel")} className="flex gap-2 mb-2">
+          {(["pick", "analysis"] as const).map((tg) => (
             <button
-              key={t}
-              onClick={() => setTag(tag === t ? undefined : t)}
-              className={`px-2 py-1 rounded-full text-[11px] border transition-all ${
-                tag === t ? TAG_STYLE[t] : "text-white/50 border-white/10"
+              type="button"
+              key={tg}
+              aria-pressed={tag === tg}
+              onClick={() => setTag(tag === tg ? undefined : tg)}
+              className={`px-2.5 min-h-7 rounded-full text-caption font-semibold border transition-colors ${
+                tag === tg ? TAG_CLASS[tg] : "text-fg-2 border-line-strong"
               }`}
             >
-              {TAG_LABEL[t]}
+              {tagLabel(t, tg)}
             </button>
           ))}
-          {tag && <span className="text-white/40 text-[11px] self-center">{t("chat.tagged")}</span>}
         </div>
-        <div className="flex items-center gap-2 chat-tile rounded-2xl px-3 py-2">
+        <div className="flex items-center gap-2 bg-surface border border-line-strong rounded-2xl pl-3 pr-1.5 py-1.5 focus-within:border-action/60">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -596,7 +578,7 @@ export function RoomChat({ room, currentUserId, me, onBack, onUpdate, onLeft, on
             // vient d'écrire une majuscule est exactement ce cas-là.
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
             placeholder={`${t("chat.message")} ${room.name}…`}
-            className="flex-1 bg-transparent text-white text-xs outline-none placeholder-white/30"
+            className="flex-1 min-w-0 bg-transparent text-body text-fg outline-none placeholder:text-fg-3"
           />
           {/* Le compteur n'apparaît que dans les 100 derniers caractères, et
               passe au rouge sur la limite atteinte — `maxLength` bloque déjà la
@@ -605,21 +587,22 @@ export function RoomChat({ room, currentUserId, me, onBack, onUpdate, onLeft, on
           {input.length >= COUNTER_FROM && (
             <span
               aria-live="polite"
-              className={`text-[11px] tabular-nums flex-shrink-0 ${
-                input.length >= MAX_MESSAGE_CHARS ? "text-red-400" : "text-white/40"
-              }`}
+              className={`text-caption tabular-nums flex-shrink-0 ${input.length >= MAX_MESSAGE_CHARS ? "text-danger" : "text-fg-3"}`}
             >
               {t("chat.charsLeft", { n: String(MAX_MESSAGE_CHARS - input.length) })}
             </span>
           )}
+          {/* L'action principale du salon : pleine (bg-action) dès qu'il y a
+              quelque chose à envoyer, inactive sinon. */}
           <button
+            type="button"
             onClick={sendMessage}
             disabled={!input.trim()}
-            className={`min-w-[44px] min-h-[44px] w-7 h-7 rounded-xl flex items-center justify-center text-sm transition-all flex-shrink-0 ${
-              input.trim() ? "bg-[#86d1ea] text-[#072E49] arena-glow" : "bg-white/10 text-white/30"
-            }`}
+            aria-label={t("chat.send")}
+            title={t("chat.send")}
+            className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-action text-on-action transition-opacity disabled:bg-surface-2 disabled:text-fg-3"
           >
-            ↑
+            <ArrowUp size={16} />
           </button>
         </div>
       </div>

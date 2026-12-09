@@ -67,11 +67,21 @@ Ajouts du 2026-12-07 (Coupon) :
 
 Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.tsx`), la carte « Comment fonctionne la probabilité », le libellé « ARAKICE » des coupons, le bandeau `TIER_UP:` de `MySlipsTab`, les clés `slip.legsCombined`, `slip.oneLegCombined`, `slip.howProbTitle`, `slip.howProbBody`, `slip.submitting`.
 
+Ajouts du 2026-12-08 (Communauté, lot B — le chat) :
+
+| Quoi | Où | Vérifier avant de supprimer |
+|---|---|---|
+| Mobilier d'aréna du chat (décision du user : `Card tone="plain"`) | `pages/league/league-theme.css` : `.arena-adboard*`, `.arena-locker*`, `.arena-nameplate`, `.arena-doorway*`, `.arena-doors*`, `.arena-glow`, `.arena-glow--live`, `.arena-section-title*`, `.arena-section-count` | `grep -rn "arena-adboard\|arena-locker\|arena-nameplate\|arena-doorway\|arena-doors\|arena-glow\|arena-section" src --include=*.tsx` → rien. ⚠️ GARDER `.arena-stage` (LeaguePage), `.arena-scoreboard*` (classement), `.chat-tile` (encore lu par `ModerationQueuePage.tsx`) |
+| Déjà morts AVANT le lot B (0 lecteur dans l'arbre d'avant) | `league-theme.css` : `.arena-bank*`, `.arena-stands`, `.league-ink-black`, `.scoreboard-digit--live` | même `grep` → rien |
+| Clés i18n sans lecteur (déjà mortes avant le lot B) | `i18n/index.tsx` : `chat.noRoomsYet`, `chat.noRoomsHint`, `chat.nothingDiscover`, `chat.myRooms`, `chat.discover`, `chat.icon`, `chat.creating`, `chat.joining`, `chat.pinned`, `chat.rooms`, `chat.otherRooms` | `grep -rn '"chat.noRoomsYet"' src` (etc.) → seulement `i18n/index.tsx`. ⚠️ `chat.tag.*` et `report.reason.*` sont lues par gabarit (`` t(`chat.tag.${tag}`) ``) : NE PAS les retirer |
+
+Déjà retirés dans le même lot : la liste déroulante de résultats de `PlayerSearchBar` et sa prop `showResults` (la barre ne vit plus que sur Classement), `TAG_STYLE` / `TAG_LABEL` en double (RoomChat + MessageBubble → `chat/chatFormat.ts`), `timeAgo` de RoomList, `probabilityColor` de MessageBubble, le libellé « ARAKICE » du coupon partagé, l'animation des portes de vestiaire, les clés `chat.roomsAvailable`, `chat.createRoom`, `chat.tagged`, `league.noPlayerFound`.
+
 ## 2. À supprimer quand toutes les pages auront migré
 
 | Quoi | Pourquoi | Condition |
 |---|---|---|
-| `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (7 fichiers au 2026-12-07 : LoginPage, ProPage, AppleProSection, ErrorState, AuthGateContext, chat/CreateRoomModal, chat/RoomList) |
+| `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (5 fichiers au 2026-12-08 : LoginPage, ProPage, AppleProSection, ErrorState, AuthGateContext — le chat n'en a plus) |
 | Thème clair par page : `.profile-light`, `.home-light`, `.league-light` et `readMode()` dans les pages (`.bet-light` quitte le Coupon le 2026-12-07, voir section 1) | remplacé par `data-theme` + tokens (`ui/tokens.css`) | les pages n'utilisent plus que des tokens ; couleurs claires décidées |
 | `useSport().theme.accent` et `style={{ color: accent }}` | le bleu d'action est le token `action` (`text-action`, `var(--ui-action)`) | 0 fichier avec `theme.accent` (17 → 15 au 2026-12-06) |
 | Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_PAGE`, `BG_CARD`, `BG_CELL`, `selectCls`) | depuis le 2026-12-06 ce ne sont plus que des ALIAS des tokens (fond commun, décision du user) ; `BG_HEADER` est supprimé | remplacer les ~110 `style={{ background: BG_… }}` par des classes (`bg-page`, et un token opaque pour les colonnes collantes), puis supprimer (`grep -rn "BG_CARD\|BG_CELL\|BG_PAGE" src`) |
@@ -82,12 +92,12 @@ Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.ts
 
 ## 3. Compteurs de migration (mesurés sur `client/src/app`, .tsx seulement)
 
-| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Après page joueur (2026-12-07) | Après Plus de combinés (2026-12-08) | Après Communauté lot A (2026-12-08) | Objectif |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | 809 | 794 | 772 | seulement les données (couleurs d'équipe, paliers de risque) |
-| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 450 | 445 | 420 | 0 |
-| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | 234 | 231 | 224 | seulement dans `ui/` et les composants très spécifiques |
-| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | 93 (+2 : retour avec repli de la page joueur) | 95 (+2 : retour avec repli ; 2 autres sont des commentaires) | 93 (−2 : fenêtre de profil et recherche → liens) | redirections seulement |
+| Indicateur | Après l'accueil | Après Prédiction + Stats (2026-12-06) | Après détail prédiction (2026-12-06) | Après détail stats (2026-12-06) | Après Calendrier (2026-12-07) | Après Coupon (2026-12-07) | Après page joueur (2026-12-07) | Après Plus de combinés (2026-12-08) | Après Communauté lot A (2026-12-08) | Après Communauté lot B (2026-12-08) | Objectif |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Couleurs hex en dur `#xxxxxx` | 1 260 | 1 209 | 1 084 | 938 (hub Stats 2026-12-07 : 938) | 921 | 826 | 809 | 794 | 772 | 718 (les 8 restants du chat = couleurs de salon proposées, des DONNÉES) | seulement les données (couleurs d'équipe, paliers de risque) |
+| Tailles de texte arbitraires `text-[Npx]` | 641 | 621 | 566 | 530 (hub : 530) | 518 | 469 | 450 | 445 | 420 | 349 (chat : 0) | 0 |
+| `<button` bruts | 305 | 294 | 275 | 263 (hub : 256) | 251 | 237 | 234 | 231 | 224 | 197 | seulement dans `ui/` et les composants très spécifiques |
+| `navigate(` | 123 | 115 | 112 | 93 (hub : 93) | 93 (les 2 de la page = retour avec repli) | 91 (Coupon : connexion requise, bouton d'un toast) | 93 (+2 : retour avec repli de la page joueur) | 95 (+2 : retour avec repli ; 2 autres sont des commentaires) | 93 (−2 : fenêtre de profil et recherche → liens) | 97 (+4 : ouvrir le salon créé / rejoint, revenir à la liste après « quitter », retour avec repli) | redirections seulement |
 
 Commandes (depuis `client/src/app`) :
 ```
@@ -110,7 +120,7 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - [ ] Prédictions NHL (page SEO) — `NHLPredictionsPage.tsx`
 - [x] Page d'un parieur `/player/:userId` — `PlayerBetsPage.tsx` (2026-12-07) : `PageHeader` sur la racine (titre = nom, « @pseudo · niveau »), retour avec repli sur `/league`, « Bloquer / Débloquer » dans l'en-tête, avatar + forme dans une `Card` (nom plus répété), coupon le plus récent déplié, `LegResultMark` partagé avec le Coupon, sélections en liens, % violets arrondis, `ErrorState` + Réessayer, `EmptyState` + lien Communauté, 2 colonnes · reste `ProLock` (partagé)
 - [x] Coupon — `BetBuilderPage.tsx`, `pages/bet/*` (2026-12-07) : `PageHeader` « Coupon », rondelle en liens, 2 colonnes ≥ 768 px (bloc Verrouiller `sticky` dans la colonne), % du modèle violet, un seul arrondi (`formatChance`), `ui/Dialog` (succès, salle), `ui/Notice`, icônes nommées, sélections en liens, dates traduites, toasts · restent les 2 boutons de DONNÉES (couleurs du livre, salons) et les feuilles partagées qu'elle ouvre (`MarketSelectorSheet`, `ConfirmDialog`, lanceurs IA / scan)
-- [~] Communauté — `pages/league/*` · lot A FAIT (2026-12-08) : `LeagueHeader` en `PageHeader`, onglets en liens (`?tab=chat`), pastille de non-lus contre « Chat », recherche en `SearchField` + résultats en liens, classement : `UserProfileModal` retirée (ligne et podium = liens vers `/player/:id`), liste dès le 4e quand le podium est là, médailles au podium seulement, « HR » traduit, 2 colonnes · lot B À FAIRE : le chat (`chat/*` : ChatTab, RoomList, RoomChat, MessageBubble, CreateRoomModal, MembersModal, ReportModal, Pick'em)
+- [x] Communauté — `pages/league/*` · lot A (2026-12-08) : `LeagueHeader` en `PageHeader`, onglets en liens (`?tab=chat`), pastille contre « Chat », classement sans fenêtre de profil (liens), podium puis liste dès le 4e, 2 colonnes · lot B (2026-12-08) : le chat — page à la hauteur de l'écran sur l'onglet Chat (`h-dvh`) : la liste des messages défile en elle-même, s'ouvre en bas, saisie au-dessus de la barre du bas ; salon dans l'URL (`?tab=chat&room=ID`, retour du téléphone = liste) ; menu « ⋯ » d'un message, options du salon, création, membres, signalement sur `ui/Dialog` ; une recherche par onglet (joueur sur Classement, salon / code sur Chat) ; un seul « Nouveau salon » ; salons = `Card tone="plain"` (plus de casiers / panneaux) ; une seule liste de salons (LeaguePage) → la pastille baisse à la lecture ; chat monté seulement sur son onglet ; `ErrorState` si les salons échouent ; tout traduit, tout nommé, rien sous 11 px ; coupon partagé violet ; pick'em en liens + `SegmentedControl` ; ≥ 1024 px liste à gauche, salon à droite · restent `UserSheet` et `ConfirmDialog` (feuilles partagées, page 11)
 - [ ] Profil et réglages — `pages/profile/*`
 - [ ] Pro — `ProPage.tsx`, `ProSuccessPage.tsx`, `pages/pro/*`
 - [ ] Connexion — `LoginPage.tsx`, `AuthCallback.tsx`
@@ -151,5 +161,9 @@ grep -rho 'navigate(' --include=*.tsx . | wc -l
 - Onglet Stats : Matchs · Équipes · Joueurs, ouvert sur Matchs — le même ordre que l'onglet Prédiction (demande du user, 2026-12-07).
 - `formatChance` (un seul arrondi des %) vit dans `data/pctScale.ts` — l'importer de là, pas de `pages/bet/betParts` (qui le réexporte), pour ne pas tirer le code du Coupon dans une autre page.
 - Le contexte d'un pari du serveur arrive en « MTL@TOR » (`ApiBestBet.context`, recopié dans `BetLeg.gameInfo`) : l'afficher en « MTL @ TOR » (fait dans `ParlayCard`). Encore collé ailleurs : `LegCard` du Coupon, `BestBetsSection` de l'accueil — idéalement corrigé côté serveur.
-- Communauté, lot B (chat) — déjà mesuré le 2026-12-08 : deux champs de recherche empilés sur l'onglet Chat (joueur + salon) ; « + Nouveau salon » ET « Créer un nouveau salon » ; 3 boutons d'épingle sans nom ; le salon ouvert n'est pas dans l'URL (le retour du téléphone quitte la page) ; « now » en anglais ; un échec de chargement des salons s'affiche « 0 salon » ; salons chargés deux fois (LeaguePage pour les non-lus + ChatTab) ; textes en 7, 9 et 10 px.
+- ✅ Communauté lot B fait le 2026-12-08 (voir section 4).
+- Une page qui contient une zone de messages (ou tout ce qui défile en lui-même au-dessus d'une saisie) prend `h-dvh` et `min-h-0` sur toute la chaîne flex : avec `min-h-screen`, la zone s'allonge au lieu de défiler (vu sur le chat : saisie à ~3 700 px).
+- Un sous-écran d'une page (salon ouvert) vit dans l'URL de la page (`?tab=chat&room=ID`) : l'ouvrir est un lien (push), son retour suit l'historique, sinon `replace` vers la liste.
+- `Card` accepte `current` (2026-12-08) : la carte-lien mène à ce qui est déjà affiché à côté → `aria-current="page"`. Pour la marquer visuellement, un `ring-*` (une classe `border-*` perd contre celle du ton).
+- `components/ConfirmDialog.tsx` et `components/UserSheet.tsx` sont rendus dans `<body>` (`createPortal`) depuis le 2026-12-08 : ouverts depuis le chat, ils étaient piégés dans le panneau `relative z-10` de la page (barre du bas PAR-DESSUS la confirmation de blocage). Il leur manque encore `role="dialog"`, Échap et le focus gardé : les reposer sur `ui/Dialog` avec les feuilles partagées (page 11), SANS ajouter d'appel réseau à `UserSheet` (R4). Tant que `UserSheet` est en `z-[70]` comme `ui/Dialog`, la dernière rendue gagne : `MembersModal` se referme le temps de la fiche.
 - Toute nouvelle page reprend le gabarit `max-w-[430px] md:max-w-5xl mx-auto w-full` et la marge basse `pb-[calc(6rem+env(safe-area-inset-bottom,0px))]` (barre du bas).

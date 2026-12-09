@@ -1,139 +1,173 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 import { profileApiService } from "../../../services/userService";
-import { useAuth } from "../../../context/AuthContext";
 import { useAuthGate } from "../../../context/AuthGateContext";
+import { useAuth } from "../../../context/AuthContext";
 import { useI18n } from "../../../i18n";
 import type { ChatRoom, UserProfile } from "../../../types/user";
+import { ErrorState } from "../../../components/ErrorState";
+import { Button, EmptyState } from "../../../ui";
+import { MessageSquare } from "lucide-react";
 import { CreateRoomModal } from "./CreateRoomModal";
 import { RoomList } from "./RoomList";
 import { RoomChat } from "./RoomChat";
+import { roomSearch } from "./chatFormat";
 
-// ─── ChatTab — orchestrates room list / active room / create modal ────────────
+// ─── ChatTab — liste des salons, salon ouvert, création ──────────────────────
+//
+// 2026-12-08 (lot B de la refonte) :
+//   • Le salon ouvert vit dans l'URL (`?tab=chat&room=ID`, décision du user) :
+//     ouvrir = un lien (push), le retour du téléphone ramène à la liste au lieu
+//     de quitter la Communauté.
+//   • La liste des salons appartient à LeaguePage (une seule source : la
+//     pastille de non-lus de l'onglet baisse quand on lit un salon).
+//   • Échec du chargement → ErrorState + Réessayer (affichait « 0 salon »).
+//   • ≥ 1024 px : liste à gauche, salon à droite (décision du user).
 
-export function ChatTab() {
+const LIST_SEARCH = "?tab=chat";
+
+export function ChatTab({ rooms, setRooms, error, onRetry }: {
+  /** `null` = en cours de chargement. */
+  rooms: ChatRoom[] | null;
+  setRooms: Dispatch<SetStateAction<ChatRoom[] | null>>;
+  error: unknown;
+  onRetry: () => void;
+}) {
   const { t } = useI18n();
   const { user } = useAuth();
   const { requireAuth } = useAuthGate();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const roomId = params.get("room");
   const currentUserId = user?.id ?? "";
-  const [rooms, setRooms] = useState<ChatRoom[]>([]);
-  const [activeRoom, setActiveRoom] = useState<ChatRoom | null>(null);
   const [showCreate, setShowCreate] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [me, setMe] = useState<UserProfile | null>(null);
 
+  const activeRoom = roomId && rooms ? rooms.find((r) => r.id === roomId) ?? null : null;
+  const loaded = rooms !== null;
+
   useEffect(() => {
-    profileApiService.getChatRooms().then((r) => {
-      setRooms(r);
-    }).catch(() => {}).finally(() => {
-      setLoading(false);
-    });
-    // Load the real profile once — used for optimistic message rendering
+    // Le vrai profil, une fois — pour dessiner tout de suite ses propres messages.
     profileApiService.getProfile().then(setMe).catch(() => {});
   }, []);
 
-  // Guests may browse and read rooms; creating one requires an account.
+  // Ouvrir un salon, c'est l'avoir lu : la pastille de l'onglet baisse aussi.
+  useEffect(() => {
+    if (!roomId) return;
+    setRooms((prev) => prev && prev.some((r) => r.id === roomId && r.unread)
+      ? prev.map((r) => (r.id === roomId ? { ...r, unread: 0 } : r))
+      : prev);
+  }, [roomId, loaded, setRooms]);
+
+  const patch = (fn: (prev: ChatRoom[]) => ChatRoom[]) => setRooms((prev) => fn(prev ?? []));
+
+  // Redirections APRÈS une action (créer, rejoindre, quitter) : là, navigate()
+  // est le bon outil — ouvrir un salon depuis la liste, lui, est un lien.
+  const openRoom = (id: string) => navigate({ search: roomSearch(id) });
+  const toList = () => navigate({ search: LIST_SEARCH }, { replace: true });
+
+  // Retour = l'historique s'il existe, sinon la liste (salon ouvert par un lien).
+  function back() {
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else toList();
+  }
+
+  // Les visiteurs lisent ; créer un salon demande un compte.
   function openCreate() {
     if (!requireAuth("gate.createRoom")) return;
     setShowCreate(true);
   }
 
-  function handleSelectRoom(room: ChatRoom) {
-    setActiveRoom(room);
-    setRooms((prev) => prev.map((r) => r.id === room.id ? { ...r, unread: 0 } : r));
-  }
-
   function handleUpdateRoom(updated: ChatRoom) {
-    setRooms((prev) => prev.map((r) => r.id === updated.id ? updated : r));
-    setActiveRoom((cur) => (cur && cur.id === updated.id ? updated : cur));
+    patch((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
   }
 
   function handleCreateRoom(room: ChatRoom) {
-    setRooms((prev) => [...prev, room]);
-    setActiveRoom(room);
+    patch((prev) => [...prev, room]);
+    openRoom(room.id);
   }
 
   function handleJoined(room: ChatRoom) {
-    setRooms((prev) => {
-      const exists = prev.some((r) => r.id === room.id);
-      return exists ? prev.map((r) => (r.id === room.id ? room : r)) : [...prev, room];
-    });
-    setActiveRoom(room);
+    patch((prev) => prev.some((r) => r.id === room.id) ? prev.map((r) => (r.id === room.id ? room : r)) : [...prev, room]);
+    openRoom(room.id);
   }
 
-  function handleLeft(roomId: string) {
-    setActiveRoom(null);
-    // Refresh from server: the room may still be visible (public) or gone (private)
+  function handleLeft(id: string) {
+    toList();
+    // Le serveur fait foi : un salon public reste visible, un privé disparaît.
     profileApiService.getChatRooms().then(setRooms).catch(() => {
-      setRooms((prev) => prev.filter((r) => r.id !== roomId));
+      patch((prev) => prev.filter((r) => r.id !== id));
     });
   }
 
-  function handleDeleted(roomId: string) {
-    setActiveRoom(null);
-    setRooms((prev) => prev.filter((r) => r.id !== roomId));
+  function handleDeleted(id: string) {
+    toList();
+    patch((prev) => prev.filter((r) => r.id !== id));
   }
 
   async function handlePinToggle(room: ChatRoom) {
     if (!requireAuth("gate.pinRoom")) return;
     try {
       const updated = await profileApiService.pinRoom(room.id, !room.isPinned);
-      setRooms((prev) => {
-        const next = prev.map((r) => (r.id === updated.id ? updated : r));
-        // Keep pinned rooms first
-        return [...next.filter((r) => r.isPinned), ...next.filter((r) => !r.isPinned)];
-      });
-      setActiveRoom((cur) => (cur && cur.id === updated.id ? updated : cur));
-    } catch { /* non-blocking */ }
+      patch((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+    } catch { /* non bloquant : l'épingle garde son état visible */ }
   }
 
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-2 pt-2">
-        {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-16 bg-white/5 rounded-2xl animate-pulse" />
-        ))}
-      </div>
+  const listPane = !loaded ? (
+    <div className="flex flex-col gap-2" aria-busy="true">
+      {[1, 2, 3, 4].map((i) => <div key={i} className="h-16 bg-surface rounded-2xl animate-pulse" />)}
+    </div>
+  ) : error ? (
+    <ErrorState error={error} title={t("chat.loadRoomsFailed")} onRetry={onRetry} />
+  ) : (
+    <RoomList
+      rooms={rooms}
+      activeRoomId={activeRoom?.id ?? null}
+      onCreateNew={openCreate}
+      onPinToggle={handlePinToggle}
+      onJoined={handleJoined}
+    />
+  );
+
+  let roomPane: ReactNode;
+  if (activeRoom) {
+    roomPane = (
+      <RoomChat
+        key={activeRoom.id}
+        room={activeRoom}
+        currentUserId={currentUserId}
+        me={me}
+        onBack={back}
+        onUpdate={handleUpdateRoom}
+        onLeft={handleLeft}
+        onDeleted={handleDeleted}
+        onPinToggle={handlePinToggle}
+      />
     );
+  } else if (roomId && loaded && !error) {
+    // Lien vers un salon disparu, quitté, ou privé dont on n'est pas membre.
+    roomPane = (
+      <EmptyState
+        icon={<MessageSquare size={22} />}
+        message={t("chat.roomNotFound")}
+        action={<Button variant="secondary" size="sm" to={{ search: LIST_SEARCH }} replace>{t("chat.backToRooms")}</Button>}
+      />
+    );
+  } else {
+    // Ordinateur seulement : sur téléphone, cette colonne est cachée sans salon.
+    roomPane = <EmptyState icon={<MessageSquare size={22} />} message={t("chat.pickRoom")} />;
   }
 
+  const roomOpen = !!roomId;
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-3 flex-shrink-0">
-        {activeRoom ? (
-          <div />
-        ) : (
-          <>
-            <p className="text-white/60 text-xs">{rooms.length} {t("chat.roomsAvailable")}</p>
-            <button
-              onClick={openCreate}
-              className="flex items-center gap-1 bg-[#86d1ea] text-[#072E49] text-xs font-bold px-3 py-1.5 rounded-xl arena-glow"
-            >
-              {t("chat.newRoom")}
-            </button>
-          </>
-        )}
+    <div className="flex flex-1 min-h-0 gap-5">
+      <div className={`${roomOpen ? "hidden lg:flex" : "flex"} flex-col min-h-0 w-full lg:w-[340px] lg:flex-shrink-0`}>
+        {listPane}
       </div>
-
-      {activeRoom ? (
-        <RoomChat
-          room={activeRoom}
-          currentUserId={currentUserId}
-          me={me}
-          onBack={() => setActiveRoom(null)}
-          onUpdate={handleUpdateRoom}
-          onLeft={handleLeft}
-          onDeleted={handleDeleted}
-          onPinToggle={handlePinToggle}
-        />
-      ) : (
-        <RoomList
-          rooms={rooms}
-          onSelect={handleSelectRoom}
-          onCreateNew={openCreate}
-          onPinToggle={handlePinToggle}
-          onJoined={handleJoined}
-        />
-      )}
+      <div className={`${roomOpen ? "flex" : "hidden lg:flex"} flex-col flex-1 min-w-0 min-h-0`}>
+        {roomPane}
+      </div>
 
       {showCreate && (
         <CreateRoomModal

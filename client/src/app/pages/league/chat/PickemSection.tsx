@@ -12,10 +12,16 @@
  * match : la section n'apparaît pas. Sous 10 votes, pas de pourcentage : l'anneau
  * devient une jauge « 6/10 ». Graphiques en SVG : pas de recharts ici, le chat ne
  * doit pas télécharger le paquet des graphiques.
+ *
+ * 2026-12-08 (lot B de la refonte de la Communauté) : `SectionHeader`
+ * repliable ; une carte = `Card tone="plain"` ; le match est un LIEN vers sa
+ * prédiction (était `navigate()`) ; plus aucun texte sous 11 px — l'anneau
+ * passe de 40 à 48 px et ne porte plus que le % (le sigle de 4,6 px qu'il
+ * contenait est déjà dans la légende) ; couleurs par tokens.
  */
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { useI18n } from "../../../i18n";
 import { useAuth } from "../../../context/AuthContext";
 import { useAuthGate } from "../../../context/AuthGateContext";
@@ -26,6 +32,7 @@ import {
   type PickemDay, type PickemDayGame,
 } from "../../../services/pickemService";
 import { PickemLeaderboard } from "./PickemLeaderboard";
+import { Card, SectionHeader } from "../../../ui";
 
 // 2026-11-22 : section FERMÉE par défaut (demande du user). Nouvelle clé pour
 // que ceux qui l'avaient ouverte repartent aussi fermés, une fois.
@@ -62,30 +69,24 @@ export function PickemSection() {
   const mine = day.games.filter((g) => g.myVote).length;
 
   return (
-    <div className="flex flex-col gap-2">
-      <button type="button" onClick={toggle} aria-expanded={open}
-        className="w-full flex items-center justify-between px-1 py-1 text-left">
-        <span className="arena-section-title">
-          {t("pickem.day.title")} <span className="arena-section-count">({day.games.length})</span>
-        </span>
-        <span className="flex items-center gap-2">
-          {/* Le résumé reste visible replié : de quoi savoir s'il vaut la peine d'ouvrir. */}
-          <span className="text-[10px] text-white/50">
-            {t("pickem.day.summary", { n: total, mine, games: day.games.length })}
-          </span>
-          <span className={`text-white/40 text-xs transition-transform ${open ? "rotate-0" : "-rotate-90"}`}>▾</span>
-        </span>
-      </button>
+    <section>
+      <SectionHeader
+        title={t("pickem.day.title")}
+        count={day.games.length}
+        collapsible={{ collapsed: !open, onToggle: toggle, showLabel: t("home.show"), hideLabel: t("home.hide") }}
+        // Le résumé reste visible replié : de quoi savoir s'il vaut la peine d'ouvrir.
+        actions={<span className="text-caption text-fg-3 text-right">{t("pickem.day.summary", { n: total, mine, games: day.games.length })}</span>}
+      />
       {open && (
-        <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5">
+        <div className="flex flex-col gap-2">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
             {day.games.map((g) => <GameDonut key={g.gameId} game={g} onChange={update} />)}
-          </div>
+          </ul>
           <PickemLeaderboard />
-          <p className="text-white/40 text-[10px] px-1">{t("pickem.note")}</p>
-        </>
+          <p className="text-caption text-fg-3 px-1">{t("pickem.note")}</p>
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -103,14 +104,15 @@ function Ring({ g, colors, shown }: { g: PickemDayGame; colors: { away: string; 
     // Jauge : combien de votes avant d'afficher une répartition.
     const filled = shown ? Math.min(100, (g.total / g.minVotes) * 100) : 0;
     return (
-      <svg viewBox="0 0 36 36" className="w-[40px] h-[40px] flex-shrink-0 -rotate-90" role="img"
+      <svg viewBox="0 0 36 36" className="w-12 h-12 flex-shrink-0 -rotate-90" role="img"
            aria-label={t("pickem.day.votes", { n: g.total, min: g.minVotes })}>
-        <circle {...common} stroke="rgba(255,255,255,0.08)" strokeDasharray="2 1.2" />
-        <circle {...common} stroke="rgba(134,209,234,0.55)" strokeLinecap="round"
+        <circle {...common} stroke="var(--ui-line)" strokeDasharray="2 1.2" />
+        <circle {...common} stroke="var(--ui-action)" strokeOpacity={0.6} strokeLinecap="round"
                 strokeDasharray={`${filled} ${100 - filled}`}
                 className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-700" />
         <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central"
-              className="fill-white/70 text-[7px] font-bold">{g.total}/{g.minVotes}</text>
+              // 8,5 unités × 48/36 = 11,3 px à l'écran : le plancher de 11 px tient.
+              style={{ fill: "var(--ui-fg-2)", fontSize: 8.5 }} className="font-bold">{g.total}/{g.minVotes}</text>
       </svg>
     );
   }
@@ -121,7 +123,7 @@ function Ring({ g, colors, shown }: { g: PickemDayGame; colors: { away: string; 
   const fav = g.home.pct >= g.away.pct ? g.home : g.away;
   const favColor = fav === g.home ? colors.home : colors.away;
   return (
-    <svg viewBox="0 0 36 36" className="w-[40px] h-[40px] flex-shrink-0 -rotate-90" role="img"
+    <svg viewBox="0 0 36 36" className="w-12 h-12 flex-shrink-0 -rotate-90" role="img"
          aria-label={`${g.away.team} ${g.away.pct} % · ${g.home.team} ${g.home.pct} %`}>
       <circle {...common} stroke={colors.away}
               strokeDasharray={`${Math.max(0, away - GAP)} ${100 - Math.max(0, away - GAP)}`}
@@ -130,12 +132,9 @@ function Ring({ g, colors, shown }: { g: PickemDayGame; colors: { away: string; 
               strokeDasharray={`${Math.max(0, home - GAP)} ${100 - Math.max(0, home - GAP)}`}
               strokeDashoffset={-away}
               className="motion-safe:transition-[stroke-dasharray,stroke-dashoffset] motion-safe:duration-700" />
-      <g transform="rotate(90 18 18)">
-        <text x="18" y="16.6" textAnchor="middle" dominantBaseline="central"
-              style={{ fill: favColor }} className="text-[8.5px] font-bold">{fav.pct}%</text>
-        <text x="18" y="23" textAnchor="middle" dominantBaseline="central"
-              className="fill-white/55 text-[4.6px] font-bold">{fav.team}</text>
-      </g>
+      {/* Le % du favori, à sa couleur d'équipe (DONNÉE). 9 unités → 12 px. */}
+      <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central"
+            style={{ fill: favColor, fontSize: 9 }} className="font-bold">{fav.pct}%</text>
     </svg>
   );
 }
@@ -145,7 +144,6 @@ function Ring({ g, colors, shown }: { g: PickemDayGame; colors: { away: string; 
 function GameDonut({ game: g, onChange }: { game: PickemDayGame; onChange: (g: PickemDayGame) => void }) {
   const { t, lang } = useI18n();
   const { requireAuth } = useAuthGate();
-  const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // L'anneau part du 50/50 puis tourne à sa place.
@@ -188,13 +186,14 @@ function GameDonut({ game: g, onChange }: { game: PickemDayGame; onChange: (g: P
     return (
       <button type="button" onClick={() => vote(s.team)} disabled={busy} aria-pressed={mine}
         aria-label={`${s.team}${mine ? ` — ${t("pickem.yourPick")}` : ""}`}
-        className={`w-full flex items-center gap-1 rounded-md px-1.5 py-0.5 border transition active:scale-95 disabled:active:scale-100 ${
-          mine ? "bg-white/10" : "border-white/10"}`}
-        style={mine ? { borderColor: colors[side], boxShadow: `0 0 6px ${colors[side]}55` } : undefined}>
-        <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: colors[side] }} />
+        className={`w-full min-h-7 flex items-center gap-1 rounded-md px-1.5 border transition active:scale-95 disabled:active:scale-100 ${
+          mine ? "bg-surface-2" : "border-line"}`}
+        // Couleur d'équipe : une DONNÉE.
+        style={mine ? { borderColor: colors[side] } : undefined}>
+        <span aria-hidden className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: colors[side] }} />
         <img src={nhlLogoUrl(s.team)} alt="" className="w-3.5 h-3.5 object-contain" loading="lazy" />
-        <span className="text-[10px] font-bold text-white">{s.team}</span>
-        {g.enough && s.pct != null && <span className="ml-auto text-[9px] text-white/50">{s.pct}%</span>}
+        <span className="text-label font-bold text-fg">{s.team}</span>
+        {g.enough && s.pct != null && <span className="ml-auto text-caption text-fg-3 tabular-nums">{s.pct}%</span>}
       </button>
     );
   };
@@ -204,11 +203,11 @@ function GameDonut({ game: g, onChange }: { game: PickemDayGame; onChange: (g: P
     const mine = g.myVote === s.team;
     const won = final && g.winner === s.team;
     return (
-      <div className="w-full flex items-center gap-1 px-1.5 py-0.5">
-        <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: colors[side] }} />
-        <span className={`text-[10px] font-bold ${won ? "text-[#ffd257]" : "text-white/80"}`}>{s.team}</span>
-        {mine && <span className="text-[9px]" style={{ color: colors[side] }} aria-label={t("pickem.yourPick")}>✓</span>}
-        <span className="ml-auto text-[9px] text-white/50">{g.enough && s.pct != null ? `${s.pct}%` : ""}</span>
+      <div className="w-full min-h-7 flex items-center gap-1 px-1.5">
+        <span aria-hidden className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: colors[side] }} />
+        <span className={`text-label font-bold ${won ? "text-warn" : "text-fg-2"}`}>{s.team}</span>
+        {mine && <span className="text-caption" style={{ color: colors[side] }} role="img" aria-label={t("pickem.yourPick")}>✓</span>}
+        <span className="ml-auto text-caption text-fg-3 tabular-nums">{g.enough && s.pct != null ? `${s.pct}%` : ""}</span>
       </div>
     );
   };
@@ -219,30 +218,30 @@ function GameDonut({ game: g, onChange }: { game: PickemDayGame; onChange: (g: P
       : t("pickem.voters", { n: g.total }));
 
   return (
-    <div className="chat-tile rounded-lg px-1.5 py-1 flex flex-col gap-0.5 min-w-0">
-      <div className="w-full flex items-center justify-between gap-1 text-[9px]">
-        <button type="button" onClick={() => navigate(`/stats/prediction/game/${g.gameId}`)}
-          className="text-[10px] leading-tight text-white/60 font-medium tracking-wide truncate active:opacity-70">
-          {g.away.team} <span className="text-white/30">–</span> {g.home.team}
-        </button>
-        <span className={`flex-shrink-0 ${live ? "text-red-400 font-bold" : "text-white/45"}`}>{when}</span>
+    <Card as="li" tone="plain" padding="none" className="px-2 py-1.5 flex flex-col gap-1 min-w-0">
+      <div className="w-full flex items-center justify-between gap-1">
+        <Link to={`/stats/prediction/game/${g.gameId}`}
+          className="text-caption font-semibold text-fg-2 tracking-wide truncate hover:text-action">
+          {g.away.team} <span className="text-fg-3">–</span> {g.home.team}
+        </Link>
+        <span className={`flex-shrink-0 text-caption ${live ? "text-live font-bold" : "text-fg-3"}`}>{when}</span>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         <Ring g={g} colors={colors} shown={shown} />
-        <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+        <div className="flex-1 min-w-0 flex flex-col gap-1">
           {g.locked
             ? <><TeamLegend side="away" /><TeamLegend side="home" /></>
             : <><TeamButton side="away" /><TeamButton side="home" /></>}
         </div>
       </div>
 
-      <p className={`text-[9px] leading-tight truncate ${
-        error ? "text-amber-300"
-        : final && g.winner && crowdPick ? (crowdPick === g.winner ? "text-emerald-300 font-semibold" : "text-amber-300 font-semibold")
-        : "text-white/40"}`}>
+      <p className={`text-caption truncate ${
+        error ? "text-warn"
+        : final && g.winner && crowdPick ? (crowdPick === g.winner ? "text-ok font-semibold" : "text-warn font-semibold")
+        : "text-fg-3"}`}>
         {footer}
       </p>
-    </div>
+    </Card>
   );
 }

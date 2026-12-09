@@ -6,12 +6,19 @@
  * l'ouverture. Semaine lundi → dimanche (heure de l'Est), 10 picks réglés
  * minimum pour être classé. Trois repères côte à côte : le modèle et
  * le choix majoritaire du public sur les MÊMES matchs, et votre propre taux.
+ *
+ * 2026-12-08 (lot B de la refonte de la Communauté) : `SectionHeader`
+ * repliable, semaines en `SegmentedControl`, une ligne = un LIEN vers la page
+ * du joueur, % du modèle en violet (`text-ml`), tokens, rien sous 11 px.
  */
 
 import { useEffect, useState } from "react";
 import { useI18n } from "../../../i18n";
 import { useAuth } from "../../../context/AuthContext";
 import { fetchPickemLeaderboard, type PickemLeaderboard as Board } from "../../../services/pickemService";
+import { Link } from "react-router";
+import { Card, SectionHeader, SegmentedControl } from "../../../ui";
+import { Trophy } from "lucide-react";
 
 type Week = "current" | "previous";
 
@@ -36,56 +43,64 @@ export function PickemLeaderboard() {
   };
 
   return (
-    <div className="chat-tile rounded-2xl px-3 py-2">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
-        className="w-full flex items-center justify-between text-left">
-        <span className="text-white text-xs font-bold">🏆 {t("pickem.board.title")}</span>
-        <span className={`text-white/40 text-xs transition-transform ${open ? "rotate-0" : "-rotate-90"}`}>▾</span>
-      </button>
+    <Card tone="plain" padding="sm">
+      <SectionHeader
+        as="h3"
+        title={t("pickem.board.title")}
+        icon={<Trophy size={14} className="text-warn" aria-hidden />}
+        collapsible={{ collapsed: !open, onToggle: () => setOpen((v) => !v), showLabel: t("home.show"), hideLabel: t("home.hide") }}
+      />
 
       {open && (
-        <div className="flex flex-col gap-2 mt-2">
-          <div className="flex gap-1">
-            {(["current", "previous"] as Week[]).map((w) => (
-              <button key={w} type="button" onClick={() => setWeek(w)}
-                className={`flex-1 rounded-lg py-1 text-[10px] font-bold border ${
-                  week === w ? "bg-[#86d1ea] text-[#072E49] border-[#86d1ea]" : "text-white/60 border-white/10"}`}>
-                {t(w === "current" ? "pickem.board.thisWeek" : "pickem.board.lastWeek")}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col gap-2">
+          <SegmentedControl
+            label={t("pickem.board.week")}
+            value={week}
+            onChange={setWeek}
+            options={[
+              { value: "current", label: t("pickem.board.thisWeek") },
+              { value: "previous", label: t("pickem.board.lastWeek") },
+            ]}
+            size="sm"
+            fullWidth
+          />
 
           {board === undefined ? (
-            <div className="h-24 rounded-xl bg-white/5 animate-pulse" />
+            <div className="h-24 rounded-xl bg-surface animate-pulse" aria-busy="true" />
           ) : board === null ? (
-            <p className="text-white/50 text-[11px]">{t("pickem.error.load")}</p>
+            <p className="text-label text-fg-2">{t("pickem.error.load")}</p>
           ) : (
             <>
-              <p className="text-white/40 text-[10px]">{range(board)}</p>
+              <p className="text-caption text-fg-3">{range(board)}</p>
 
               <div className="grid grid-cols-3 gap-1.5">
-                <Chip label={t("pickem.board.model")} pct={board.model.pct} sub={`${board.model.wins}/${board.model.games}`} color="#86d1ea" />
-                <Chip label={t("pickem.board.crowd")} pct={board.crowd.pct} sub={`${board.crowd.wins}/${board.crowd.games}`} color="#ffd257" />
+                <Chip label={t("pickem.board.model")} pct={board.model.pct} sub={`${board.model.wins}/${board.model.games}`} tone="text-ml" />
+                <Chip label={t("pickem.board.crowd")} pct={board.crowd.pct} sub={`${board.crowd.wins}/${board.crowd.games}`} tone="text-warn" />
                 <Chip label={t("pickem.board.you")} pct={board.me?.pct ?? null}
-                      sub={board.me ? `${board.me.wins}/${board.me.picks}` : "—"} color="#7ee0a8" />
+                      sub={board.me ? `${board.me.wins}/${board.me.picks}` : "—"} tone="text-ok" />
               </div>
-              <p className="text-white/35 text-[9px] leading-tight">{t("pickem.board.sameGames")}</p>
+              <p className="text-caption text-fg-3">{t("pickem.board.sameGames")}</p>
 
               {board.ranked.length === 0 ? (
-                <p className="text-white/50 text-[11px] py-1">{t("pickem.board.empty", { min: board.minPicks })}</p>
+                <p className="text-label text-fg-2 py-1">{t("pickem.board.empty", { min: board.minPicks })}</p>
               ) : (
                 <ol className="flex flex-col">
                   {board.ranked.slice(0, 10).map((r) => {
                     const me = r.userId === user?.id;
                     return (
-                      <li key={r.userId}
-                          className={`grid grid-cols-[1.5rem_1fr_3rem_2.5rem] items-center gap-2 py-1 border-b border-white/5 last:border-0 ${me ? "bg-white/5 rounded-md" : ""}`}>
-                        <span className={`text-[11px] font-bold text-center ${r.rank === 1 ? "text-[#ffd257]" : "text-white/50"}`}>{r.rank}</span>
-                        <span className="text-[11px] text-white truncate">{r.displayName || r.username}</span>
-                        <span className="relative h-1.5 rounded-full bg-white/10 overflow-hidden">
-                          <span className="absolute inset-y-0 left-0 rounded-full bg-[#86d1ea]" style={{ width: `${r.pct}%` }} />
-                        </span>
-                        <span className="text-[11px] font-bold text-white text-right">{r.pct}%</span>
+                      <li key={r.userId} className="border-b border-line last:border-0">
+                        <Link
+                          to={`/player/${r.userId}`}
+                          aria-current={me ? "true" : undefined}
+                          className={`grid grid-cols-[1.5rem_1fr_3rem_2.5rem] items-center gap-2 min-h-9 rounded-md hover:bg-surface ${me ? "bg-surface-2" : ""}`}
+                        >
+                          <span className={`text-label font-bold text-center tabular-nums ${r.rank === 1 ? "text-warn" : "text-fg-3"}`}>{r.rank}</span>
+                          <span className="text-label text-fg truncate">{r.displayName || r.username}</span>
+                          <span aria-hidden className="relative h-1.5 rounded-full bg-surface-2 overflow-hidden">
+                            <span className="absolute inset-y-0 left-0 rounded-full bg-action" style={{ width: `${r.pct}%` }} />
+                          </span>
+                          <span className="text-label font-bold text-fg text-right tabular-nums">{r.pct}%</span>
+                        </Link>
                       </li>
                     );
                   })}
@@ -93,7 +108,7 @@ export function PickemLeaderboard() {
               )}
 
               {board.me && (
-                <p className="text-white/55 text-[10px]">
+                <p className="text-caption text-fg-2">
                   {board.me.rank != null
                     ? t("pickem.board.myRank", { ord: lang === "fr" ? (board.me.rank === 1 ? "1er" : `${board.me.rank}e`) : `#${board.me.rank}`, n: board.rankedCount })
                     : t("pickem.board.notRanked", { n: board.me.picks, min: board.minPicks })}
@@ -103,16 +118,16 @@ export function PickemLeaderboard() {
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 
-function Chip({ label, pct, sub, color }: { label: string; pct: number | null; sub: string; color: string }) {
+function Chip({ label, pct, sub, tone }: { label: string; pct: number | null; sub: string; tone: string }) {
   return (
-    <div className="rounded-xl bg-black/25 border border-white/10 px-1.5 py-1.5 flex flex-col items-center gap-0.5">
-      <span className="text-[9px] uppercase tracking-wider text-white/50">{label}</span>
-      <span className="text-[15px] font-bold leading-none" style={{ color }}>{pct == null ? "—" : `${pct}%`}</span>
-      <span className="text-[9px] text-white/40">{sub}</span>
+    <div className="rounded-xl bg-surface border border-line px-1.5 py-1.5 flex flex-col items-center gap-0.5 min-w-0">
+      <span className="text-caption uppercase tracking-wider text-fg-3 truncate max-w-full">{label}</span>
+      <span className={`text-emphasis font-bold leading-none tabular-nums ${tone}`}>{pct == null ? "—" : `${pct}%`}</span>
+      <span className="text-caption text-fg-3 tabular-nums">{sub}</span>
     </div>
   );
 }

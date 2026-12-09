@@ -24,7 +24,7 @@ const PAD = { none: "", sm: "p-3", md: "p-4" } as const;
 const TONE = { glass: "icy-card", tile: "icy-tile", plain: "bg-surface border border-line" } as const;
 
 export function Card({
-  children, to, state, label, padding = "md", tone = "glass", className = "", as: Tag = "div",
+  children, to, state, label, current, padding = "md", tone = "glass", className = "", as: Tag = "div",
 }: {
   children: ReactNode;
   /** Destination : toute la carte devient un lien. */
@@ -32,6 +32,8 @@ export function Card({
   state?: LinkProps["state"];
   /** Obligatoire avec `to` : ce que lit un lecteur d'écran (« Ouvrir le match MTL @ TOR »). */
   label?: string;
+  /** Avec `to` : la carte mène à ce qui est DÉJÀ affiché (salon ouvert à côté) → `aria-current`. */
+  current?: boolean;
   padding?: keyof typeof PAD;
   tone?: keyof typeof TONE;
   className?: string;
@@ -44,6 +46,7 @@ export function Card({
           to={to}
           state={state}
           aria-label={label}
+          aria-current={current ? "page" : undefined}
           className="absolute inset-0 z-[1] rounded-[inherit] outline-offset-[-2px] active:bg-surface transition-colors"
         />
       )}

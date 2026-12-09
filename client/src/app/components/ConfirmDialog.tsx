@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useI18n } from "../i18n";
 
 /**
@@ -27,7 +28,11 @@ export function ConfirmDialog({
   const { t } = useI18n();
   if (!open) return null;
 
-  return (
+  // 2026-12-08 : rendu dans <body> (createPortal). Ouvert depuis le chat, il
+  // était piégé dans le contexte d'empilement du panneau de la page (z-10) :
+  // la barre du bas passait PAR-DESSUS et l'en-tête n'était pas assombri.
+  // Seul changement : où il est rendu (règle LEGACY section 5, ui/Dialog).
+  return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center" onClick={onCancel}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div
@@ -55,5 +60,5 @@ export function ConfirmDialog({
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }

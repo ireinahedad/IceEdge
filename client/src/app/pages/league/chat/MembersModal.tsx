@@ -6,8 +6,13 @@ import { ConfirmDialog } from "../../../components/ConfirmDialog";
 import { useI18n } from "../../../i18n";
 import { userErrorMessage } from "../../../services/errors";
 import type { ChatRoom, ChatRoomMember } from "../../../types/user";
+import { Button, Dialog } from "../../../ui";
 
-// ─── Members modal (admin can kick / promote) ─────────────────────────────────
+// ─── Membres d'un salon (l'admin peut retirer / nommer admin) ─────────────────
+//
+// 2026-12-08 (lot B de la refonte) : `ui/Dialog` (portail, role="dialog",
+// Échap, focus — c'était un `fixed` maison) ; « Demote / Make admin / Kick »
+// traduits et en `ui/Button` ; tokens seulement.
 
 export function MembersModal({ room, currentUserId, onClose }: {
   room: ChatRoom;
@@ -54,61 +59,57 @@ export function MembersModal({ room, currentUserId, onClose }: {
   }
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div
-        className="relative w-full max-w-[430px] max-h-[70vh] overflow-y-auto icy-card rounded-t-3xl p-6 pb-nav-safe"
-        onClick={(e) => e.stopPropagation()}
+    <>
+      {/* Fermée le temps de la fiche d'un membre : UserSheet (partagée, z-70)
+          passerait SOUS cette fenêtre, rendue plus tard dans <body>. */}
+      <Dialog
+        open={!openUser}
+        placement="bottom"
+        title={`${t("chat.membersMenu")} · ${loading ? room.memberCount : members.length}`}
+        closeLabel={t("common.close")}
+        onClose={onClose}
+        className="max-h-[75dvh] overflow-y-auto"
       >
-        <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5" />
-        <p className="text-white font-bold text-base mb-4">{t("chat.membersMenu")} · {members.length}</p>
-
-        {error && <p className="text-red-400 text-xs mb-3">{error}</p>}
+        {error && <p role="alert" className="text-label text-danger mb-3">{error}</p>}
         {loading ? (
-          <div className="flex flex-col gap-2">
-            {[1, 2, 3].map((i) => <div key={i} className="h-12 bg-white/5 rounded-xl animate-pulse" />)}
+          <div className="flex flex-col gap-2" aria-busy="true">
+            {[1, 2, 3].map((i) => <div key={i} className="h-12 bg-surface rounded-xl animate-pulse" />)}
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2">
             {members.map((m) => (
-              <div key={m.userId} className="icy-tile rounded-xl px-3 py-2.5">
+              <li key={m.userId} className="rounded-xl bg-surface border border-line px-3 py-2.5">
                 <UserRow
                   user={m}
                   onClick={() => setOpenUser(m)}
                   badges={
                     <>
-                      {m.role === "admin" && <UserTag tone="accent">admin</UserTag>}
+                      {m.role === "admin" && <UserTag tone="accent">{t("chat.adminBadge")}</UserTag>}
                       {m.userId === currentUserId && <UserTag>{t("league.you")}</UserTag>}
                     </>
                   }
                   actions={isAdmin && m.userId !== currentUserId ? (
                     <>
-                      <button
-                        onClick={() => handlePromote(m.userId, m.role === "admin" ? "member" : "admin")}
-                        className="text-[11px] text-white/60 border border-white/15 rounded-lg px-2 py-1"
-                      >
-                        {m.role === "admin" ? "Demote" : "Make admin"}
-                      </button>
-                      <button
-                        onClick={() => handleKick(m.userId)}
-                        className="text-[11px] text-red-400 border border-red-400/30 rounded-lg px-2 py-1"
-                      >
-                        Kick
-                      </button>
+                      <Button variant="tertiary" size="sm" onClick={() => handlePromote(m.userId, m.role === "admin" ? "member" : "admin")}>
+                        {m.role === "admin" ? t("chat.demote") : t("chat.makeAdmin")}
+                      </Button>
+                      <Button variant="destructive" size="sm" onClick={() => handleKick(m.userId)}>
+                        {t("chat.kick")}
+                      </Button>
                     </>
                   ) : undefined}
                 />
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-      </div>
+      </Dialog>
 
       {openUser && (
         <UserSheet
           user={openUser}
           isSelf={openUser.userId === currentUserId}
-          badges={openUser.role === "admin" ? <UserTag tone="accent">admin</UserTag> : undefined}
+          badges={openUser.role === "admin" ? <UserTag tone="accent">{t("chat.adminBadge")}</UserTag> : undefined}
           onClose={() => setOpenUser(null)}
         />
       )}
@@ -121,6 +122,6 @@ export function MembersModal({ room, currentUserId, onClose }: {
         onConfirm={confirmKick}
         onCancel={() => setKickTarget(null)}
       />
-    </div>
+    </>
   );
 }

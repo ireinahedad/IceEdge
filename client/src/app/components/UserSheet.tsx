@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "../toast";
@@ -71,7 +72,11 @@ export function UserSheet({
     } finally { setBusy(false); }
   }
 
-  return (
+  // 2026-12-08 : rendu dans <body> (createPortal). Ouvert depuis le chat, il
+  // était piégé dans le contexte d'empilement du panneau de la page (z-10) :
+  // la barre du bas passait PAR-DESSUS et l'en-tête n'était pas assombri.
+  // Seul changement : où il est rendu (règle LEGACY section 5, ui/Dialog).
+  return createPortal(
     <>
       {/* z-[70] : au-dessus de BottomNav (z-50) quoi qu'il arrive dans les
           contextes d'empilement des pages qui ouvrent cette feuille. */}
@@ -135,5 +140,5 @@ export function UserSheet({
         onCancel={() => setConfirmBlock(false)}
       />
     </>
-  );
+  , document.body);
 }
