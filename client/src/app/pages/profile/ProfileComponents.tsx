@@ -1,5 +1,11 @@
 import type { UserBettingStats } from "./../../types/user";
 import { useI18n } from "../../i18n";
+import { Card, SectionHeader } from "../../ui";
+
+// 2026-12-09 (refonte du Profil) : tokens seulement (`var(--ui-action)` dans
+// les SVG), titres par `SectionHeader`, « season avg » et « bets » traduits,
+// une seule couleur pour les barres par marché (l'échelle maison jaune / bleu
+// disait « mauvais » sous 60 %, ce qui n'est pas vrai pour tous les marchés).
 
 // ─── Performance score ring ───────────────────────────────────────────────────
 
@@ -12,8 +18,10 @@ export function ScoreRing({ score }: { score: number }) {
 
   return (
     <div
-      className="relative flex items-center justify-center"
+      className="relative flex items-center justify-center shrink-0"
       style={{ width: size, height: size }}
+      role="img"
+      aria-label={`${score} XP`}
     >
       <svg
         width={size}
@@ -25,8 +33,7 @@ export function ScoreRing({ score }: { score: number }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="white"
-          strokeOpacity={0.1}
+          stroke="var(--ui-line)"
           strokeWidth={8}
         />
         <circle
@@ -34,7 +41,7 @@ export function ScoreRing({ score }: { score: number }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#86d1ea"
+          stroke="var(--ui-action)"
           strokeWidth={8}
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -44,13 +51,10 @@ export function ScoreRing({ score }: { score: number }) {
       </svg>
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl font-bold" style={{ color: "#86d1ea" }}>
+        <span className="font-title text-display font-bold leading-none text-action tabular-nums">
           {score}
         </span>
-        <span
-          className="text-[11px] uppercase tracking-widest"
-          style={{ color: "#86d1ea" }}
-        >
+        <span className="text-caption uppercase tracking-widest text-action mt-1">
           XP
         </span>
       </div>
@@ -88,24 +92,20 @@ export function HitRateChart({
   const months = stats.monthlyStats;
 
   const header = (
-    <div className="flex items-center justify-between mb-3">
-      <p className="text-white text-xs font-medium">
-        {t("profile.hitRateTrend")}
-      </p>
-      <span className="text-[#90C9F0] text-xs font-bold">
-        {stats.hitRate}% season avg
-      </span>
-    </div>
+    <SectionHeader
+      title={t("profile.hitRateTrend")}
+      // La moyenne en description, pas en `actions` : à côté d'un titre en
+      // majuscules de 32 caractères, elle le coupait (« TENDANCE DU TAUX DE R… »).
+      description={<span className="text-label font-bold text-action tabular-nums">{t("profile.seasonAvg", { n: stats.hitRate })}</span>}
+    />
   );
 
   if (months.length === 0) {
     return (
-      <div className="icy-card rounded-2xl p-4">
+      <Card>
         {header}
-        <p className="text-white/40 text-[11px] leading-relaxed">
-          {t("profile.noTrendYet")}
-        </p>
-      </div>
+        <p className="text-body text-fg-3">{t("profile.noTrendYet")}</p>
+      </Card>
     );
   }
 
@@ -126,10 +126,12 @@ export function HitRateChart({
   const area = `${line} L${xAt(months.length - 1)},${CHART_H} L${xAt(0)},${CHART_H} Z`;
 
   return (
-    <div className="icy-card rounded-2xl p-4">
+    <Card>
       {header}
 
       <svg
+        role="img"
+        aria-label={months.map((m) => `${m.month} ${m.hitRate} %`).join(", ")}
         viewBox={`0 0 ${CHART_W} ${CHART_H}`}
         className="w-full"
         style={{ height: CHART_H }}
@@ -144,12 +146,12 @@ export function HitRateChart({
           >
             <stop
               offset="0%"
-              stopColor="#90C9F0"
+              stopColor="var(--ui-action)"
               stopOpacity="0.3"
             />
             <stop
               offset="100%"
-              stopColor="#90C9F0"
+              stopColor="var(--ui-action)"
               stopOpacity="0"
             />
           </linearGradient>
@@ -161,7 +163,7 @@ export function HitRateChart({
             <path
               d={line}
               fill="none"
-              stroke="#90C9F0"
+              stroke="var(--ui-action)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -175,19 +177,19 @@ export function HitRateChart({
             cx={xAt(i)}
             cy={yAt(m.hitRate)}
             r="3"
-            fill="#90C9F0"
+            fill="var(--ui-action)"
           />
         ))}
       </svg>
 
       <div className={`flex mt-2 ${months.length > 1 ? "justify-between" : "justify-center"}`}>
         {months.map((m, i) => (
-          <span key={i} className="text-white/70 text-[11px]">
+          <span key={i} className="text-caption text-fg-2">
             {m.month}
           </span>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -200,52 +202,32 @@ export function MarketBreakdown({
 }) {
   const { t } = useI18n();
   return (
-    <div className="icy-card rounded-2xl p-4">
-      <p className="text-white text-xs font-medium mb-3">
-        {t("profile.perfByMarket")}
-      </p>
+    <Card>
+      <SectionHeader title={t("profile.perfByMarket")} />
 
       {stats.marketBreakdown.length === 0 && (
-        <p className="text-white/40 text-[11px] leading-relaxed">
-          {t("profile.noMarketYet")}
-        </p>
+        <p className="text-body text-fg-3">{t("profile.noMarketYet")}</p>
       )}
 
-      <div className="flex flex-col gap-2.5">
+      <ul className="flex flex-col gap-3">
         {stats.marketBreakdown.map((m) => (
-          <div key={m.marketType}>
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-white/70 text-[11px]">
-                {m.label}
+          <li key={m.marketType}>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-body text-fg-2 truncate">{m.label}</span>
+              <span className="flex items-center gap-2 shrink-0">
+                <span className="text-caption text-fg-3 tabular-nums">{t("profile.betsN", { n: m.bets })}</span>
+                <span className="text-body font-bold text-fg tabular-nums">{m.hitRate}%</span>
               </span>
-
-              <div className="flex items-center gap-2">
-                <span className="text-white/70 text-[11px]">
-                  {m.bets} bets
-                </span>
-                <span className="text-white text-[11px] font-bold">
-                  {m.hitRate}%
-                </span>
-              </div>
             </div>
-
-            <div className="w-full bg-white/5 rounded-full h-1.5">
+            <div className="w-full bg-surface-2 rounded-full h-1.5" aria-hidden>
               <div
-                className="h-1.5 rounded-full transition-all duration-700"
-                style={{
-                  width: `${m.hitRate}%`,
-                  backgroundColor:
-                    m.hitRate >= 70
-                      ? "#86d1ea"
-                      : m.hitRate >= 60
-                      ? "#90C9F0"
-                      : "#facc15",
-                }}
+                className="h-1.5 rounded-full bg-action transition-all duration-700 motion-reduce:transition-none"
+                style={{ width: `${m.hitRate}%` }}
               />
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Card>
   );
 }

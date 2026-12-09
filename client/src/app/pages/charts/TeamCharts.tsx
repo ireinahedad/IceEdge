@@ -12,14 +12,155 @@ import { useSport } from "../../context/SportContext";
 import { useI18n } from "../../i18n";
 import { nhlLogoUrl } from "../../data/teamEmoji";
 import { nhlApiService } from "../../services/nhlApiService";
+import type { NHLGame } from "../../types/bet";
 import type { TeamPlayerSeasons, PlayerSeasons, PlayerSeasonStat, TeamOpponentSplits, TeamSeasonOfficial } from "../../services/nhlApiService";
 import type { NHLTeamInfo } from "../../types/bet";
-import { CardsSkeleton, ChartMessage, DivisionTag, SortHead, StatsColumns, TeamSelect } from "./ChartControls";
-import { SegmentedControl } from "../../ui";
+import { CardsSkeleton, ChartMessage, DivisionTag, RowsSkeleton, SortHead, StatsColumns, TeamSelect } from "./ChartControls";
+import { SectionHeader, SegmentedControl } from "../../ui";
 import { COMPARE_B_COLOR, PieBreakdowns, PlayerLineChart, TeamStatsTable, TeamTrendsTable } from "./ChartVisuals";
 import { buildGoalieMetrics, buildSkaterMetrics } from "./chartsMetrics";
 import { BG_CARD, BG_CELL, PosFilter, SortCol, SortDir, View, currentSeasonId, seasonLabel, selectCls } from "./chartsTheme";
 import { formatRecord, useTeamRecords } from "./teamSpace";
+
+/* ── 10 derniers matchs (2026-12-09, demande du user) ─────────────────────
+ * Section repliable et compacte, sous la carte du club (téléphone et ordinateur).
+ * Repliée par défaut : l'en-tête garde la fiche des 10 matchs et une pastille
+ * par match (V vert, DP jaune, D rouge), du plus ancien au plus récent.
+ *
+ * Aucune nouvelle route : `/games/past` en portée « mois » (un seul calendrier
+ * de club côté serveur, en cache). Le mois en cours et le précédent partent
+ * ensemble ; s'il manque des matchs (début de mois après une pause), un
+ * troisième mois, sans remonter avant septembre (début de la saison).
+ * Les matchs préparatoires sont écartés.
+ */
+const LAST_N = 10;
+
+function monthsBack(n: number): string[] {
+  const d = new Date();
+  const out: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    out.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`);
+  }
+  return out;
+}
+
+function TeamLastGames({ teamId }: { teamId: string }) {
+  const { t, lang } = useI18n();
+  const locale = lang === "fr" ? "fr-FR" : "en-US";
+  const abbr = teamId.toUpperCase();
+  const [open, setOpen] = useState(false);
+  const [games, setGames] = useState<NHLGame[] | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const season = String(currentSeasonId);
+    const seasonStart = `${season.slice(0, 4)}-09`;
+    const months = monthsBack(3).filter((m) => m >= seasonStart);
+    const fetchMonth = (month: string) =>
+      nhlApiService
+        .getPastGames({ season, scope: "month", team: abbr, month }, ctrl.signal)
+        .then((p) => p.games.filter((g) => g.gameType !== "preseason"));
+    const newest = (list: NHLGame[]) =>
+      [...new Map(list.map((g) => [g.id, g] as const)).values()]
+        .sort((a, b) => (b.startTimeUTC ?? b.gameDate).localeCompare(a.startTimeUTC ?? a.gameDate))
+        .slice(0, LAST_N);
+    setGames(null);
+    setError(false);
+    (async () => {
+      let list = (await Promise.all(months.slice(0, 2).map(fetchMonth))).flat();
+      if (list.length < LAST_N && months[2]) list = list.concat(await fetchMonth(months[2]));
+      return newest(list);
+    })()
+      .then((g) => { if (!ctrl.signal.aborted) setGames(g); })
+      .catch((e) => {
+        if (ctrl.signal.aborted) return;
+        console.error("TeamLastGames load error", e);
+        setError(true);
+      });
+    return () => ctrl.abort();
+  }, [abbr]);
+
+  type Res = "W" | "OTL" | "L";
+  const rows = (games ?? []).map((g) => {
+    const home = g.homeTeam.abbreviation.toUpperCase() === abbr;
+    const us = (home ? g.homeTeam.score : g.awayTeam.score) ?? 0;
+    const them = (home ? g.awayTeam.score : g.homeTeam.score) ?? 0;
+    const extra = g.lastPeriodType === "OT" || g.lastPeriodType === "SO" ? g.lastPeriodType : null;
+    const res: Res = us > them ? "W" : extra ? "OTL" : "L";
+    return { g, home, us, them, extra, res, opp: home ? g.awayTeam : g.homeTeam };
+  });
+  const resCls: Record<Res, string> = { W: "bg-ok", OTL: "bg-warn", L: "bg-danger" };
+  const resText: Record<Res, string> = { W: "text-ok", OTL: "text-warn", L: "text-danger" };
+  const resLetter: Record<Res, string> = {
+    W: t("chart.l10.w"), OTL: t("chart.l10.otl"), L: t("chart.l10.l"),
+  };
+  const w = rows.filter((r) => r.res === "W").length;
+  const otl = rows.filter((r) => r.res === "OTL").length;
+  const record = `${w}-${rows.length - w - otl}-${otl}`;
+  const dayLabel = (iso: string) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" });
+
+  return (
+    <section className="rounded-xl border border-line-strong px-3" style={{ background: BG_CARD }}>
+      <SectionHeader
+        as="h2"
+        className="mb-0! [&_h2]:text-label"
+        title={t("chart.l10.title")}
+        collapsible={{ collapsed: !open, onToggle: () => setOpen((o) => !o), showLabel: t("home.show"), hideLabel: t("home.hide") }}
+        actions={rows.length > 0 ? (
+          <>
+            {/* Plus ancien → plus récent, de gauche à droite (lecture d'une série). */}
+            <span className="flex items-center gap-[3px]" aria-hidden>
+              {[...rows].reverse().map((r) => (
+                <span key={r.g.id} className={`w-2 h-2 rounded-full ${resCls[r.res]}`} />
+              ))}
+            </span>
+            <span className="text-label font-bold text-fg tabular-nums" title={t("chart.recordLegend")}>
+              {record}
+            </span>
+          </>
+        ) : null}
+      />
+      {open && (
+        games == null && !error ? (
+          <RowsSkeleton count={3} />
+        ) : error ? (
+          <p className="pb-2 text-caption text-fg-3">{t("chart.noData")}</p>
+        ) : rows.length === 0 ? (
+          <p className="pb-2 text-caption text-fg-3">{t("chart.l10.none")}</p>
+        ) : (
+          <ul className="pb-1 -mx-1.5 text-label">
+            {rows.map(({ g, home, us, them, extra, res, opp }) => (
+              <li key={g.id} className="border-t border-line first:border-t-0">
+                <Link
+                  to={`/stats/chart/game/${g.id}`}
+                  state={{ fromTeam: teamId.toLowerCase() }}
+                  className="flex items-center gap-2.5 px-1.5 py-1 rounded-md hover:bg-surface transition-colors"
+                >
+                  <span className="w-14 shrink-0 text-caption text-fg-3 tabular-nums">{dayLabel(g.gameDate)}</span>
+                  <span className="flex-1 min-w-0 flex items-center gap-1.5">
+                    <span className="text-fg-3 text-caption w-4 shrink-0 text-center">{home ? t("chart.l10.vs") : "@"}</span>
+                    <img src={nhlLogoUrl(opp.abbreviation)} alt="" className="w-4 h-4 object-contain shrink-0" />
+                    <span className="text-fg font-medium">{opp.abbreviation}</span>
+                    <span className="text-fg-3 text-caption truncate hidden sm:inline">{opp.name}</span>
+                  </span>
+                  <span className={`w-8 shrink-0 text-right font-bold ${resText[res]}`}>{resLetter[res]}</span>
+                  <span className="w-[4.5rem] shrink-0 text-right text-fg font-semibold tabular-nums whitespace-nowrap">
+                    {us}-{them}
+                    {extra && <span className="ml-1 text-caption text-fg-3 font-medium">{extra === "OT" ? t("chart.gm.ot") : t("chart.gm.so")}</span>}
+                  </span>
+                  <span className="text-fg-3" aria-hidden>›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )
+      )}
+    </section>
+  );
+}
 
 export function TeamCharts({ teamId }: { teamId?: string }) {
   const { t } = useI18n();
@@ -194,6 +335,9 @@ export function TeamCharts({ teamId }: { teamId?: string }) {
           />
         </div>
       </div>
+
+      {/* 10 derniers matchs — sous la carte du club (2026-12-09). */}
+      {teamId && <TeamLastGames teamId={teamId} />}
 
       {/* Vers la comparaison équipe-équipe, ce club déjà posé à gauche (2026-09-29).
           Pleine largeur sous la carte : dans la colonne des sélecteurs, son

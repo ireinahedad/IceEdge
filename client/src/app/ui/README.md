@@ -18,6 +18,7 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | `EmptyState.tsx` | « Rien à afficher » (une erreur, c'est `components/ErrorState.tsx`) |
 | `Dialog.tsx` | Fenêtre modale : rendue dans `body` (portail), `role="dialog"`, Échap, focus gardé — centrée ou feuille du bas (`placement="bottom"`) |
 | `Notice.tsx` | Encadré dans la page : `info`, `warn` (à remarquer), `danger` (une action a échoué, `role="alert"`) |
+| `Switch.tsx` | Interrupteur marche / arrêt d'un réglage qui prend effet au toucher (`role="switch"`, nommé par son libellé) |
 | `Spinner.tsx` | Indicateur de chargement |
 | `LEGACY.md` | Ce qui reste à supprimer, et l'état de la migration page par page |
 
@@ -32,6 +33,7 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | « Voir tout », lien dans du texte | `<Button variant="link">` |
 | Icône seule (flèche, +, ✕) | `<IconButton label="…">` |
 | Ajouter / retirer (bascule) | `pressed={true/false}` sur Button ou IconButton |
+| Activer / désactiver un réglage | `<Switch label="…" checked onChange>` — enregistré au toucher, avec un toast |
 
 **Règles**
 1. **Aller sur une page = un lien.** `<Button to="/schedule">`, jamais `onClick={() => navigate(...)}`.
@@ -65,7 +67,8 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 |---|---|---|
 | Texte principal / secondaire / légende | `text-fg` / `text-fg-2` / `text-fg-3` | titre / description / « 19:00 ET » |
 | Cliquable | `text-action`, `bg-action` | boutons, liens |
-| Modèle ML | `text-ml` | % du modèle |
+| Modèle ML — et le mode Prédiction | `text-ml` | % du modèle, pages Prédiction |
+| Mode Statistiques | `text-stats` | pages Statistiques (2026-12-09) |
 | Sélectionné, réussi, dans le coupon | `text-ok` | case choisie |
 | Avertissement / erreur | `text-warn` / `text-danger` | |
 | En direct | `text-live` | pastille LIVE |
@@ -73,6 +76,15 @@ Une page **assemble** ces composants ; elle ne redessine pas un bouton.
 | Fond / bloc / bordure | `bg-page` / `bg-surface` / `border-line` | |
 
 Jamais de couleur hexadécimale dans un composant : si un rôle manque, on l'ajoute à `tokens.css`.
+
+## Pages jumelles : le mode de page
+
+Un match, un club ou un joueur a deux pages : Prédiction et Statistiques. La racine de chacune pose
+`data-mode="prediction"` (violet `ml`) ou `data-mode="stats"` (vert sarcelle `stats`), ce qui définit
+`--ui-mode`. `PageHeader accent="var(--ui-mode)"` trace le liseré ; `SectionHeader` affiche alors une
+barre de cette couleur devant chaque titre ; `components/TwinMode.tsx` fournit la pastille du
+sous-titre ; le passage à la jumelle reste un bouton en haut à droite (`Button to … replace`).
+Les accueils des onglets Prédiction et Stats portent aussi leur mode (icône colorée devant le titre : `TwinModeTitle`). Hors d'une page à mode, rien de tout ça n'apparaît.
 
 ## Texte : 6 tailles
 

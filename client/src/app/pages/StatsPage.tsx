@@ -33,6 +33,7 @@ import { CONFERENCES, DIVISIONS, conferenceLabelKey, divisionLabelKey, divisionO
 import { nhlApiService } from "../services/nhlApiService";
 import type { NHLPlayerInfo } from "../types/bet";
 import { Card, CardAction, EmptyState, IconButton, PageHeader, SearchField, SectionHeader, SegmentedControl } from "../ui";
+import { TwinModeTitle } from "../components/TwinMode";
 import { GamesBoard } from "./landing/GamesBoard";
 import { useGameSlate } from "./landing/useGameSlate";
 
@@ -142,9 +143,13 @@ export function StatsPage() {
   ) : null;
 
   return (
-    <div className="flex flex-col min-h-screen max-w-[430px] md:max-w-5xl mx-auto w-full bg-page">
+    // 2026-12-09 (demande du user) : l'accueil de l'onglet porte AUSSI le mode
+    // Prédiction (violet) — liseré, icône du titre, barre des titres de section —
+    // comme les pages de détail de prédiction. Voir components/TwinMode.tsx.
+    <div data-mode="prediction" className="flex flex-col min-h-screen max-w-[430px] md:max-w-5xl mx-auto w-full bg-page">
       <PageHeader
-        title={t("stats.tabPrediction")}
+        title={<TwinModeTitle mode="prediction">{t("stats.tabPrediction")}</TwinModeTitle>}
+        accent="var(--ui-mode)"
         actions={
           <>
             <IconButton label={t("stats.howItWorks")} icon={<HelpCircle size={16} />} variant="ghost" onClick={() => setHowItWorks(true)} />

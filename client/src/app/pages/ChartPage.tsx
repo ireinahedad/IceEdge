@@ -34,7 +34,6 @@ import { useCallback, useState } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams } from "react-router";
 import { BottomNav } from "../components/BottomNav";
 import { useI18n } from "../i18n";
-import { readableTeamColor } from "../data/teamContrast";
 import { AllGamesCharts } from "./charts/AllGamesCharts";
 import { AllPlayersCharts } from "./charts/AllPlayersCharts";
 import { AllTeamsCharts } from "./charts/AllTeamsCharts";
@@ -46,6 +45,7 @@ import { TeamCharts } from "./charts/TeamCharts";
 import { teamSectionPath, toTeamSection, useTeamName } from "./charts/teamSpace";
 import { ChartHeaderCtx, type ChartHeaderInfo } from "./charts/chartHeader";
 import { Button, LinkTabs, PageHeader } from "../ui";
+import { TwinModeBadge, TwinModeTitle } from "../components/TwinMode";
 import { AccountButton } from "../components/AccountButton";
 import { ChartMessage } from "./charts/ChartControls";
 import "../components/rink-theme.css";
@@ -142,14 +142,25 @@ export function ChartPage() {
 
   return (
     <ChartHeaderCtx.Provider value={setHeader}>
-    <div className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
+    {/* 2026-12-09 (demande du user) : une page de DÉTAIL des statistiques
+        porte le mode « stats » (vert sarcelle) — liseré, pastille, barre des
+        titres de section. L'accueil de l'onglet (sans `type`) aussi, depuis
+        le même jour (demande du user) : liseré, icône du titre, barres. */}
+    <div data-mode="stats" className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
       {/* 2026-12-06 : l'accueil de la section est l'onglet « Stats » de la barre
           du bas — un vrai titre et l'avatar du compte. */}
-      {!type ? <PageHeader title={t("chart.title")} actions={<AccountButton />} /> : (
+      {!type ? (
+        <PageHeader
+          title={<TwinModeTitle mode="stats">{t("chart.title")}</TwinModeTitle>}
+          accent="var(--ui-mode)"
+          actions={<AccountButton />}
+        />
+      ) : (
         <PageHeader
           title={title}
-          subtitle={t("chart.title")}
+          subtitle={<TwinModeBadge mode="stats" />}
           back={{ label: t("common.back"), onClick: goBack }}
+          accent="var(--ui-mode)"
           actions={predictionTo ? (
             // `replace` (décision du user, 2026-12-06) : les allers-retours
             // Statistiques ↔ Prédiction ne s'empilent pas dans l'historique.
@@ -161,7 +172,9 @@ export function ChartPage() {
               label={t("chart.teamTab.label")}
               fullWidth
               replace
-              color={readableTeamColor(id)}
+              // 2026-12-09 : l'onglet actif prend la couleur du MODE (était
+              // celle du club) — décision du user « onglets dans la couleur du mode ».
+              color="var(--ui-stats)"
               items={[
                 { to: teamSectionPath(id, "overview"), label: t("chart.teamTab.overview"), active: section === "overview" },
                 { to: teamSectionPath(id, "games"),    label: t("chart.teamTab.games"),    active: section === "games" },

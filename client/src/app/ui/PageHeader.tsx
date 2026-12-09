@@ -16,18 +16,20 @@ import { IconButton } from "./IconButton";
  * - Le retrait du haut est `env(safe-area-inset-top)` : 0 dans un navigateur,
  *   la hauteur de l'encoche sur un iPhone.
  */
-export function PageHeader({ title, subtitle, back, actions, children, className = "" }: {
+export function PageHeader({ title, subtitle, back, actions, children, accent, className = "" }: {
   title: ReactNode;
   subtitle?: ReactNode;
   back?: { label: string; onClick: () => void };
   actions?: ReactNode;
   children?: ReactNode;
+  /** Couleur du liseré sous l'en-tête (2026-12-09) : le mode de la page, ex. `var(--ui-mode)`. */
+  accent?: string;
   className?: string;
 }) {
   return (
     <header
       className={`sticky top-0 z-40 bg-page/85 backdrop-blur-md ${className}`}
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+      style={{ paddingTop: "env(safe-area-inset-top, 0px)", ...(accent ? { borderBottom: `2px solid ${accent}` } : {}) }}
     >
       <div className="px-4 pt-3 pb-3 flex items-center gap-3 min-h-14">
         {back && (

@@ -29,6 +29,9 @@ export function SectionHeader({
 }) {
   const label = (
     <>
+      {/* Repère du mode de page (Prédiction / Statistiques) : invisible hors
+          d'une page qui pose `data-mode` (ui/tokens.css, 2026-12-09). */}
+      <span aria-hidden className="ui-mode-bar" />
       {icon && <span className="shrink-0 flex items-center">{icon}</span>}
       <span className="truncate">{title}</span>
       {count != null && (

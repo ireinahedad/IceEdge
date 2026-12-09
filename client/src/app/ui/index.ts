@@ -19,3 +19,4 @@ export { EmptyState } from "./EmptyState";
 export { Spinner } from "./Spinner";
 export { Dialog } from "./Dialog";
 export { Notice } from "./Notice";
+export { Switch } from "./Switch";

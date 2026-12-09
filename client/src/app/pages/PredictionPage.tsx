@@ -35,6 +35,7 @@ import { BottomNav } from "../components/BottomNav";
 import "../components/rink-theme.css";
 import { useI18n } from "../i18n";
 import { Button, PageHeader } from "../ui";
+import { TwinModeBadge } from "../components/TwinMode";
 import { GamePrediction } from "./prediction/GamePrediction";
 import { PlayerPrediction } from "./prediction/PlayerPrediction";
 import { TeamPrediction } from "./prediction/TeamPrediction";
@@ -78,11 +79,17 @@ export function PredictionPage() {
   return (
     <RevealModeCtx.Provider value="ml">
       <PredictionTitleCtx.Provider value={setSubjectTitle}>
-        <div className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
+        {/* 2026-12-09 (demande du user) : la page porte son MODE — violet pour
+            Prédiction, vert sarcelle pour sa jumelle Statistiques — dans le
+            liseré de l'en-tête, la pastille du sous-titre et la barre des
+            titres de section. Le bouton vers la jumelle reste un simple bouton
+            en haut à droite (le user a refusé un sélecteur à 2 segments). */}
+        <div data-mode="prediction" className="flex flex-col min-h-screen bg-page pb-[calc(6rem+env(safe-area-inset-bottom,0px))] max-w-[430px] md:max-w-5xl mx-auto w-full">
           <PageHeader
             title={subjectTitle ?? t("pred.title")}
-            subtitle={subjectTitle ? t("pred.title") : undefined}
+            subtitle={<TwinModeBadge mode="prediction" />}
             back={{ label: t("common.back"), onClick: goBack }}
+            accent="var(--ui-mode)"
             actions={statsTo ? (
               <Button variant="secondary" size="sm" to={statsTo} replace>{t("stats.statistics")}</Button>
             ) : undefined}

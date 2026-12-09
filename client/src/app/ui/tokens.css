@@ -32,7 +32,8 @@
   --ui-on-action: #0A0E0C;                  /* texte posé sur --ui-action */
 
   /* Rôles */
-  --ui-ml: #c4b5fd;                         /* tout ce qui vient du modèle ML */
+  --ui-ml: #c4b5fd;                         /* tout ce qui vient du modèle ML — et les pages Prédiction */
+  --ui-stats: #6ecf9c;                      /* les pages Statistiques (choix du user, 2026-12-09) */
   --ui-ok: #4ade80;                         /* sélectionné, réussi, dans le coupon */
   --ui-warn: #f2c744;                       /* avertissement, palier moyen */
   --ui-danger: #f87171;                     /* erreur, action destructive */
@@ -68,6 +69,7 @@
   --ui-on-action: #ffffff;
 
   --ui-ml: #6d4fd8;
+  --ui-stats: #1d7a4f;
   --ui-ok: #15803d;
   --ui-warn: #a16207;
   --ui-danger: #c62828;
@@ -93,6 +95,7 @@
   --color-action: var(--ui-action);
   --color-on-action: var(--ui-on-action);
   --color-ml: var(--ui-ml);
+  --color-stats: var(--ui-stats);
   --color-ok: var(--ui-ok);
   --color-warn: var(--ui-warn);
   --color-danger: var(--ui-danger);
@@ -141,5 +144,27 @@
   :where(a, button, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 2px solid var(--ui-focus);
     outline-offset: 2px;
+  }
+}
+
+/* ─── Mode de page : Prédiction ou Statistiques (2026-12-09) ──────────────
+ * Chaque match, club et joueur a DEUX pages jumelles. Pour qu'on sache sur
+ * laquelle on est, la racine de la page pose `data-mode="prediction"` (violet,
+ * la couleur du modèle) ou `data-mode="stats"` (vert sarcelle) ; `--ui-mode`
+ * en découle. Le liseré de l'en-tête (`PageHeader accent`), la pastille du
+ * sous-titre, le sélecteur Prédiction | Statistiques et la barre devant
+ * chaque titre de section (`SectionHeader`) le lisent. Hors d'une page à
+ * mode, la barre des titres de section n'existe pas. */
+[data-mode="prediction"] { --ui-mode: var(--ui-ml); }
+[data-mode="stats"]      { --ui-mode: var(--ui-stats); }
+@layer components {
+  .ui-mode-bar { display: none; }
+  [data-mode] .ui-mode-bar {
+    display: block;
+    width: 3px;
+    height: 0.95em;
+    border-radius: 2px;
+    background: var(--ui-mode);
+    flex-shrink: 0;
   }
 }
