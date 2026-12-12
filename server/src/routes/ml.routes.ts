@@ -38,6 +38,7 @@ import {
   buildGameFeatures,
   buildPlayerPropFeatures,
   buildTeamFuturesFeatures,
+  type GameFeatureOpts,
 } from "../services/featureEngineering";
 import { getBestBets } from "../services/bestBets.service";
 import { getCurrentValueBets } from "../services/valueBets.service";
@@ -828,9 +829,21 @@ router.post('/ml', predictLimiter, validateBody(predictMlSchema), async (req: Re
       const homeId = subjectIsHome ? subjectId : (opponentId ?? subjectId);
       const awayId = subjectIsHome ? (opponentId ?? subjectId) : subjectId;
 
+      // Type du match (séries → couche de séries côté Python), lu sur l'objet
+      // match quand le client envoie `gameId`. Seulement s'il oppose bien ces
+      // deux équipes dans ce sens : un `gameId` d'un autre match ne doit pas
+      // prêter son type. Échec ou absence → saison régulière, comme avant.
+      let gameType: GameFeatureOpts['gameType'];
+      if (gameId) {
+        const g = await fetchGameById(gameId).catch(() => null);
+        const gh = String(g?.homeTeam?.abbreviation ?? '').toLowerCase();
+        const ga = String(g?.awayTeam?.abbreviation ?? '').toLowerCase();
+        if (gh && gh === homeId.toLowerCase() && ga === awayId.toLowerCase()) gameType = g?.gameType;
+      }
+
       const features = await buildGameFeatures(
         homeId, awayId, marketType, line,
-        { selection, subjectIsHome },
+        { selection, subjectIsHome, gameType },
       );
       result = await mlApiClient.predictGame(features);
     } else if (type === 'player') {

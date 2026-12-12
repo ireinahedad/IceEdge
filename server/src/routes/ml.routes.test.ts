@@ -177,6 +177,34 @@ describe('/api/predict/* — les corps que le client envoie vraiment passent tou
     expect(mlApiClient.predictGame).toHaveBeenCalledTimes(1);
   });
 
+  it('POST /ml pari de match avec gameId : le type du match est transmis (couche de séries)', async () => {
+    fetchGameById.mockResolvedValueOnce({ homeTeam: { abbreviation: 'TOR' }, awayTeam: { abbreviation: 'MTL' }, gameType: 'playoff' } as any);
+    const res = await request(await predictApp())
+      .post('/api/predict/ml')
+      .send({ type: 'game', subjectId: 'MTL', opponentId: 'TOR', isHome: false, gameId: '2026030111' });
+    expect(res.status).toBe(200);
+    expect(fetchGameById).toHaveBeenCalledWith('2026030111');
+    expect((features.buildGameFeatures.mock as any).lastCall[4]).toMatchObject({ gameType: 'playoff' });
+  });
+
+  it('POST /ml pari de match : gameId d\'un AUTRE match, ou introuvable → pas de type (saison régulière)', async () => {
+    fetchGameById.mockResolvedValueOnce({ homeTeam: { abbreviation: 'BOS' }, awayTeam: { abbreviation: 'NYR' }, gameType: 'playoff' } as any);
+    await request(await predictApp()).post('/api/predict/ml')
+      .send({ type: 'game', subjectId: 'TOR', opponentId: 'MTL', gameId: '2026030222' });
+    expect((features.buildGameFeatures.mock as any).lastCall[4].gameType).toBeUndefined();
+
+    fetchGameById.mockRejectedValueOnce(new Error('Game not found'));
+    const res = await request(await predictApp()).post('/api/predict/ml')
+      .send({ type: 'game', subjectId: 'TOR', opponentId: 'MTL', gameId: '2026030333' });
+    expect(res.status).toBe(200);
+    expect((features.buildGameFeatures.mock as any).lastCall[4].gameType).toBeUndefined();
+  });
+
+  it('POST /ml pari de match sans gameId : aucun appel NHL de plus', async () => {
+    await request(await predictApp()).post('/api/predict/ml').send({ type: 'game', subjectId: 'TOR', opponentId: 'MTL' });
+    expect(fetchGameById).not.toHaveBeenCalled();
+  });
+
   it('POST /single : `teamId: ""` de GamePrediction.tsx reste accepté', async () => {
     const res = await request(await predictApp())
       .post('/api/predict/single')

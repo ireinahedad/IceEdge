@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
  * saison) au lieu du modèle joueur de la page du match.
  */
 
-const GAME = {
+const GAME: Record<string, any> = {
   id: 'g1', status: 'scheduled', gameDate: '2099-10-08', startTime: '7:00 PM',
   homeTeam: { abbreviation: 'TOR' }, awayTeam: { abbreviation: 'MTL' },
 };
@@ -116,6 +116,19 @@ describe('getBestBets — score ML depuis le paquet du match', () => {
     predictGame.mockResolvedValue({ probability: 27 });
     const r = await getBestBets({ source: 'ml', days: 1 });
     expect(r.bets.find((b) => b.id === 'bb-g1-pl-home')!.mlPct).toBe(27);
+  });
+
+  it('appel dédié : le type du match est transmis (couche de séries en séries)', async () => {
+    const { buildGameFeatures } = await import('./featureEngineering');
+    delete bundle.value.byKey[k('puck_line', -1.5, null, true)];
+    predictGame.mockResolvedValue({ probability: 27 });
+    GAME.gameType = 'playoff';
+    try {
+      await getBestBets({ source: 'ml', days: 1 });
+    } finally {
+      delete GAME.gameType;
+    }
+    expect((buildGameFeatures as any).mock.lastCall[4]).toMatchObject({ gameType: 'playoff' });
   });
 
   it('service ML en panne : la règle seule, sans erreur', async () => {

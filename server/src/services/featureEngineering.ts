@@ -20,6 +20,19 @@ import { getLineupDay, type LineupDay } from './scratches';
 import { getTeam } from './prediction/scoreModel';
 
 /** Options d'enrichissement pour buildGameFeatures (cotes live, lineup). */
+/** Type d'un match tel que le service ML le reçoit (`game_type`). */
+export type MlGameType = 'regular' | 'playoff' | 'preseason';
+
+/**
+ * `gameType` d'un objet match → valeur acceptée par le service ML, sinon
+ * `undefined`. Les objets match sont non typés (`any`) : on ne transmet que les
+ * trois valeurs que `GameFeatures.game_type` (pydantic) accepte, pour qu'une
+ * valeur imprévue ne fasse jamais échouer la requête en 422.
+ */
+export function mlGameType(v: unknown): MlGameType | undefined {
+  return v === 'regular' || v === 'playoff' || v === 'preseason' ? v : undefined;
+}
+
 export interface GameFeatureOpts {
   /**
    * Date du match, `AAAA-MM-JJ` en heure de l'Est (le `gameDate` NHL).
@@ -81,6 +94,15 @@ export interface GameFeatureOpts {
    * où la sélection est une abréviation.
    */
   selection?: string;
+  /**
+   * Type du match : le `gameType` que les objets match portent déjà
+   * (`services/nhl/teamsAndGames.ts` : 'playoff' | 'regular', 'preseason' pour
+   * les matchs passés). Envoyé au service Python en `game_type` ; seul
+   * 'playoff' y change quelque chose : la couche de séries (`series_layer.json`,
+   * total des buts × m, victoire inchangée). Absent ou inconnu : le champ n'est
+   * pas envoyé et le match est traité en saison régulière.
+   */
+  gameType?: MlGameType;
 }
 
 // ── Feature types (mirror Python Pydantic models) ─────────────────────────────
@@ -143,6 +165,8 @@ export interface GameFeatures {
   selection?:          string;   // côté d'un marché binaire : "yes" | "no"
   /** Le sujet de la question reçoit-il ? Cf. `GameFeatureOpts.subjectIsHome`. */
   subject_is_home?:    boolean;
+  /** Type du match ; absent = saison régulière. Cf. `GameFeatureOpts.gameType`. */
+  game_type?:          MlGameType;
   line?:               number;   // for total goals markets
   // ── v4 — cotes live du marché (décimal) → active le blend modèle⊕marché Python
   home_odds_decimal?:    number;
@@ -210,6 +234,7 @@ export async function buildGameFeatures(
 ): Promise<GameFeatures> {
   const includeOdds   = opts.includeOdds !== false;    // défaut : true
   const includeTravel = opts.includeTravel === true;   // défaut : false
+  const gameType      = mlGameType(opts.gameType);     // défaut : saison régulière
   const [home, away] = await Promise.all([getTeam(homeId), getTeam(awayId)]);
 
   // Stats spéciales + tirs (PP/PK réels — absents des standings) et repos.
@@ -335,6 +360,9 @@ export async function buildGameFeatures(
     market_type:           marketType,
     selection:             opts.selection,
     subject_is_home:       opts.subjectIsHome !== false,
+    // Absent plutôt que `undefined` quand le type est inconnu : le service
+    // Python le lit alors comme un match de saison régulière.
+    ...(gameType ? { game_type: gameType } : {}),
     line,
     // ── v4 — cotes live (si dispo) → le service Python active le blend
     home_odds_decimal:     odds?.homeOdds,

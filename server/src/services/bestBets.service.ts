@@ -25,6 +25,7 @@ import {
 } from './predictionEngine';
 import {
   buildGameFeatures,
+  type GameFeatureOpts,
 } from './featureEngineering';
 import { mlApiClient } from './mlApiClient';
 import { priceForSelection } from './oddsClient';
@@ -98,7 +99,9 @@ interface Candidate extends Omit<BestBet, 'mlPct' | 'score' | 'source' | 'confid
     // quel côté porte la question (défaut : domicile). Voir `GameFeatureOpts`.
     | { kind: 'game'; homeId: string; awayId: string; marketType: string; line?: number; subjectIsHome?: boolean;
         /** Date du match (`gameDate` NHL) : repos, gardiens et absents se lisent à cette date. */
-        gameDate?: string }
+        gameDate?: string;
+        /** Type du match : en séries, le service ML applique la couche de séries. */
+        gameType?: GameFeatureOpts['gameType'] }
     | { kind: 'player'; playerId: string; propType: string; line: number; selection: string }
     | null;
 }
@@ -172,6 +175,8 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
   const matchup = `${home} vs ${away}`;
   const line   = g.overUnder ?? 5.5;
   const gameDate: string | undefined = g.gameDate || undefined;
+  // `buildGameFeatures` ne transmet que 'regular' | 'playoff' | 'preseason'.
+  const gameType: GameFeatureOpts['gameType'] = g.gameType;
   const game: BestBetGame = {
     date: gameDate ?? null, startTimeUTC: g.startTimeUTC ?? null,
     home: String(home).toUpperCase(), away: String(away).toUpperCase(),
@@ -195,7 +200,7 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
       label: `${home} to win`, selection: `${home} to win`, selectionValue: homeLc, selectionShort: `${home} ML`,
       context: ctxHome, line: null, gameId: g.id, teamId: homeLc, playerId: null, rulePct: homeMl,
       teams: { home, away }, game,
-      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, marketType: 'moneyline' },
+      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, gameType, marketType: 'moneyline' },
     },
     {
       id: `bb-${g.id}-ml-away`, subjectType: 'game', marketType: 'moneyline', marketLabel: 'Moneyline',
@@ -206,7 +211,7 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
       // Le visiteur reste le visiteur : jusqu'au 2026-10-02 on inversait les deux
       // équipes, donc le modèle répondait « P(le visiteur gagne CHEZ LUI) » — il
       // recevait l'avantage de la glace (le bug corrigé le 2026-09-09 sur les tuiles).
-      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, marketType: 'moneyline', subjectIsHome: false },
+      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, gameType, marketType: 'moneyline', subjectIsHome: false },
     },
     {
       id: `bb-${g.id}-over`, subjectType: 'game', marketType: 'total_goals', marketLabel: 'Total Goals O/U',
@@ -214,7 +219,7 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
       label: `Over ${line}`, selection: `Over ${line}`, selectionValue: 'over', selectionShort: `O${line}`,
       context: matchup, line, gameId: g.id, teamId: null, playerId: null, rulePct: overPct,
       teams: { home, away }, game,
-      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, marketType: 'total_goals_over', line },
+      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, gameType, marketType: 'total_goals_over', line },
     },
     {
       id: `bb-${g.id}-under`, subjectType: 'game', marketType: 'total_goals', marketLabel: 'Total Goals O/U',
@@ -222,7 +227,7 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
       label: `Under ${line}`, selection: `Under ${line}`, selectionValue: 'under', selectionShort: `U${line}`,
       context: matchup, line, gameId: g.id, teamId: null, playerId: null, rulePct: underPct,
       teams: { home, away }, game,
-      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, marketType: 'total_goals_under', line },
+      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, gameType, marketType: 'total_goals_under', line },
     },
     {
       id: `bb-${g.id}-pl-home`, subjectType: 'game', marketType: 'puck_line', marketLabel: 'Handicap',
@@ -230,7 +235,7 @@ async function buildGameCandidates(g: any): Promise<Candidate[]> {
       label: `${home} -1.5`, selection: `${home} -1.5`, selectionValue: homeLc, selectionShort: `${home} -1.5`,
       context: ctxHome, line: -1.5, gameId: g.id, teamId: homeLc, playerId: null, rulePct: pl,
       teams: { home, away }, game,
-      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, marketType: 'puck_line', line: -1.5 },
+      ml: { kind: 'game', homeId: homeLc, awayId: awayLc, gameDate, gameType, marketType: 'puck_line', line: -1.5 },
     },
   ];
 }
@@ -326,7 +331,7 @@ async function mlScore(c: Candidate, bundleFor: BundleFor): Promise<number | nul
   try {
     const feats = await buildGameFeatures(c.ml.homeId, c.ml.awayId, c.ml.marketType, c.ml.line,
                                           { subjectIsHome: c.ml.subjectIsHome !== false,
-                                            gameDate: c.ml.gameDate });
+                                            gameDate: c.ml.gameDate, gameType: c.ml.gameType });
     const res = await mlApiClient.predictGame(feats);
     return typeof res?.probability === 'number' ? Math.round(res.probability) : null;
   } catch {

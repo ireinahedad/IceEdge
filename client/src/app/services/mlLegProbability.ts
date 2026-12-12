@@ -151,6 +151,8 @@ async function gamePct(q: MlLegQuery, subjectIsHome: boolean): Promise<number | 
         line: a.line ?? undefined,
         selection: a.selection ?? undefined,
         isHome: a.subjectIsHome,
+        // Le serveur y lit le type du match (séries → couche de séries).
+        gameId: q.gameId ?? undefined,
       });
     }
     if (p == null) return null;

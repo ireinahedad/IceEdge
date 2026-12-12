@@ -207,8 +207,10 @@ async function computeBundle(gameId: string): Promise<GameMlBundle> {
   // question voyage dans `subject_is_home` de chaque marché.
   const [features, homeRoster, awayRoster, refAssignment] = await Promise.all([
     // Date du match : repos, gardien partant et absents se lisent à CETTE date.
+    // Type du match : en séries, le service applique la couche de séries.
     buildGameFeatures(home, away, 'moneyline', undefined,
-                      { subjectIsHome: true, gameDate: game?.gameDate || undefined }),
+                      { subjectIsHome: true, gameDate: game?.gameDate || undefined,
+                        gameType: game?.gameType }),
     // Effectifs (cache 30 min) : leurs identifiants NHL suffisent au modèle
     // joueur, qui a son propre état. Un échec ne coûte que les cadences joueur.
     fetchTeamRoster(home).catch(() => [] as any[]),
@@ -393,7 +395,8 @@ export async function getGameFeatures(gameId: string): Promise<GameFeatures> {
   const away = String(game?.awayTeam?.abbreviation ?? '');
   if (!home || !away) throw Object.assign(new Error('Game not found'), { expose: true, status: 404 });
   const features = await buildGameFeatures(home, away, 'moneyline', undefined,
-                                           { subjectIsHome: true, gameDate: game?.gameDate || undefined });
+                                           { subjectIsHome: true, gameDate: game?.gameDate || undefined,
+                                             gameType: game?.gameType });
   featuresCache.set(gameId, features);
   return features;
 }

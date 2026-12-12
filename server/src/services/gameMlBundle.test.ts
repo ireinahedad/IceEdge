@@ -16,6 +16,8 @@ vi.mock('./mlApiClient', () => ({ mlApiClient: { predictGameBundle: (b: unknown)
 vi.mock('./featureEngineering', () => ({ buildGameFeatures: (...a: unknown[]) => (buildGameFeatures as any)(...a) }));
 /** Statut par match : sans entrée, le match est à venir (pas de recalcul en direct). */
 const STATUS: Record<string, string> = {};
+/** Type par match : sans entrée, l'objet match ne porte pas de `gameType`. */
+const GAMETYPE: Record<string, string> = {};
 vi.mock('./refereeStore', () => ({
   getGameRefFactor: vi.fn(async () => ({ multiplier: 1, refs: ['Wes McCauley', 'Chris Rooney'], source: 'scrape', note: '' })),
 }));
@@ -23,6 +25,7 @@ vi.mock('./nhlApiClient', () => ({
   fetchGameById: vi.fn(async (id: string) => ({
     homeTeam: { abbreviation: 'TOR' }, awayTeam: { abbreviation: 'MTL' },
     ...(STATUS[id] ? { status: STATUS[id] } : {}),
+    ...(GAMETYPE[id] ? { gameType: GAMETYPE[id] } : {}),
   })),
   fetchTeamRoster: vi.fn(async (a: string) => a === 'TOR'
     ? [{ id: 11, position: 'C' }, { id: 12, position: 'G' }]
@@ -89,6 +92,18 @@ describe('getGameMlBundle', () => {
     expect(mlBundleKey('total_goals_over', 5.5, null, false)).toBe(mlBundleKey('total_goals_over', 5.5, null, true));
     expect(mlBundleKey('period1_winner', null, 'draw', false)).toBe(mlBundleKey('period1_winner', null, 'draw', true));
     expect(mlBundleKey('moneyline', null, null, false)).not.toBe(mlBundleKey('moneyline', null, null, true));
+  });
+
+  /** Options passées au dernier `buildGameFeatures` (5e argument). */
+  const lastOpts = () => ((buildGameFeatures.mock as any).lastCall as any[])[4];
+
+  it('le type du match voyage jusqu\'aux features : séries → couche de séries côté Python', async () => {
+    GAMETYPE['2026030111'] = 'playoff';
+    await getGameMlBundle('2026030111');
+    expect(lastOpts()).toMatchObject({ gameType: 'playoff' });
+    // Objet match sans type : rien d'inventé, `buildGameFeatures` n'enverra pas game_type.
+    await getGameMlBundle('2026020333');
+    expect(lastOpts().gameType).toBeUndefined();
   });
 
   it('envoie les deux effectifs (sans gardiens) pour le modèle joueur, dans la même requête', async () => {

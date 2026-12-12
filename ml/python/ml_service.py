@@ -30,7 +30,7 @@ import json
 import math
 import os
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 import numpy as np
 import xgboost as xgb
@@ -1026,6 +1026,101 @@ def _apply_level(dist: "ScoreDistribution | None") -> "ScoreDistribution | None"
 _load_level_layer()
 
 
+# ── Couche de SÉRIES (explore_series/s2_couche.py, adoptée le 2026-12-08) ────
+#
+# ArakiceML est entraîné sur la saison régulière seule ; en séries il prévoit
+# trop de buts (observés / λ = 0,952 sur 1 350 matchs, s1_ecarts.py). La couche
+# adoptée, variante A, multiplie le TOTAL λ_dom + λ_ext par un seul m ajusté sur
+# les matchs de séries, APRÈS le recalage de niveau k, et garde P(victoire
+# domicile) exactement, comme `_apply_level` : le moneyline ne bouge pas ;
+# totaux, puck line, score exact et périodes se lisent sur la matrice recalée,
+# et le paquet renvoie les λ recalés à Node (le direct en hérite). Modèles
+# joueur et de tirs non touchés. Mesure : déviance −0,00635, z −2,08 par match
+# et −2,09 par saison, 9 saisons sur 12.
+#
+# Seul `game_type == "playoff"` l'active. Absent, "regular" ou "preseason" :
+# aucun changement. Fichier absent ou refusé : m = 1.
+#
+# ⚠️ `read_series_layer` et `_load_series_layer` doivent rester AU-DESSUS de
+# l'appel `_load_series_layer()` : même piège que `_try_load_models`.
+SERIES_M_MIN, SERIES_M_MAX = 0.80, 1.20
+_series_m: float = 1.0
+_series_layer: dict | None = None
+
+
+def read_series_layer(layer) -> "tuple[float, str | None]":
+    """(m, None) si le fichier est accepté, sinon (1.0, raison du refus).
+
+    Accepté seulement si verdict = "ADOPTER", variant = "A" et m est un nombre
+    fini dans [SERIES_M_MIN, SERIES_M_MAX] : au-delà, c'est un fichier abîmé ou
+    une mesure ratée, pas le niveau de buts des séries."""
+    if not isinstance(layer, dict):
+        return 1.0, "pas un objet JSON"
+    if layer.get("verdict") != "ADOPTER":
+        return 1.0, f"verdict {layer.get('verdict')!r} (ADOPTER attendu)"
+    if layer.get("variant") != "A":
+        return 1.0, f"variante {layer.get('variant')!r} (A attendue)"
+    m = layer.get("m")
+    if isinstance(m, bool) or not isinstance(m, (int, float)):
+        return 1.0, f"m = {m!r} n'est pas un nombre"
+    m = float(m)
+    if not math.isfinite(m) or not (SERIES_M_MIN <= m <= SERIES_M_MAX):
+        return 1.0, f"m = {m} hors de [{SERIES_M_MIN}, {SERIES_M_MAX}]"
+    return m, None
+
+
+def _load_series_layer() -> None:
+    global _series_m, _series_layer
+    _series_m, _series_layer = 1.0, None
+    path = os.path.join(MODELS_DIR, "series_layer.json")
+    if not os.path.exists(path):
+        print("[ML] ℹ️  Pas de couche de séries (series_layer.json absent) — m = 1")
+        return
+    try:
+        with open(path, encoding="utf-8") as fh:
+            layer = json.load(fh)
+        m, why = read_series_layer(layer)
+        if why is not None:
+            print(f"[ML] ⚠️  series_layer.json REFUSÉ : {why} — pas de couche de séries (m = 1)")
+            return
+        measured = layer.get("measured")
+        z = measured.get("z") if isinstance(measured, dict) else None
+        _series_m, _series_layer = m, layer
+        print(f"[ML] ✅ Couche de séries — m = {m:.4f} sur le total des matchs de séries "
+              f"({layer.get('n_games')} matchs de mesure, z {z})")
+    except Exception as e:
+        _series_m, _series_layer = 1.0, None
+        print(f"[ML] ⚠️  series_layer.json illisible : {e} — pas de couche de séries (m = 1)")
+
+
+_load_series_layer()
+
+
+def _apply_series(dist: "ScoreDistribution | None",
+                  game_type: "str | None") -> "ScoreDistribution | None":
+    """La distribution recalée d'un match de séries, ou None si rien à faire
+    (pas un match de séries, m = 1, pas de distribution, recalage impossible)."""
+    m = _series_m
+    if dist is None or game_type != "playoff" or m == 1.0:
+        return None
+    try:
+        p_home = dist.p_home_win()
+        lh, la = lambdas_for_home_win(m * (dist.lam_home + dist.lam_away), p_home,
+                                      _p_ot_for, _score_shape)
+        out = ScoreDistribution(lh, la, _p_ot_for(lh, la), _score_shape)
+    except Exception as e:
+        print(f"[ML] ⚠️  couche de séries impossible : {e}")
+        return None
+    out._dmatrix = getattr(dist, "_dmatrix", None)
+    if hasattr(dist, "raw_lambdas"):
+        out.raw_lambdas = dist.raw_lambdas
+    if hasattr(dist, "level_k"):
+        out.level_k = dist.level_k
+    # Lu par `_build_score_ensemble` : les membres bootstrap suivent le même total.
+    out.series_m = m
+    return out
+
+
 # ── Modèle de TIRS d'équipe (train_shots.py — piste 3, 2026-10-15) ──────────
 #
 # λ_tirs par équipe, sur les mêmes features d'avant-match que le reste (lignes
@@ -1356,6 +1451,10 @@ class GameFeatures(BaseModel):
     away_dressed_ids: List[int] = Field(default_factory=list, max_length=40)
     home_dressed: List[str] = Field(default_factory=list, max_length=40)
     away_dressed: List[str] = Field(default_factory=list, max_length=40)
+    # Type du match (gameType NHL, transmis par Node). Seul "playoff" change
+    # quelque chose : la couche de séries (`series_layer.json`). Absent,
+    # "regular" ou "preseason" : saison régulière, prix identiques au chiffre près.
+    game_type: Optional[Literal["regular", "playoff", "preseason"]] = None
 
 # ── Player prop features ──────────────────────────────────────────────────────
 
@@ -2500,7 +2599,8 @@ def _build_score_ensemble(dist: "ScoreDistribution | None") -> "ScoreEnsemble | 
         return None
     try:
         lambdas = []
-        k = float(getattr(dist, "level_k", 1.0))   # même niveau que le prix servi
+        # Même niveau que le prix servi : k, puis m de la couche de séries.
+        k = float(getattr(dist, "level_k", 1.0)) * float(getattr(dist, "series_m", 1.0))
         for mdl in _score_members:
             lam = mdl.predict(dmat)
             lh, la = float(lam[0]), float(lam[1])
@@ -3010,6 +3110,11 @@ def _game_context(f: GameFeatures) -> dict:
         leveled = _apply_level(score_dist)
         if leveled is not None:
             score_dist = leveled
+        # Couche de séries : total × m pour les seuls matchs de séries, après
+        # le niveau k, victoire inchangée (`series_layer.json`).
+        in_series = _apply_series(score_dist, f.game_type)
+        if in_series is not None:
+            score_dist = in_series
         base_prob = score_dist.p_home_win()
         model_type = "Modèle de score (Poisson empilé)"
         # `model_version` identifiait l'entraînement du CLASSIFIEUR
@@ -3534,6 +3639,8 @@ def health():
             "sigma_max":        _score_sigma_max,
         },
         "goal_level_k": _level_k_now(),
+        # Couche de séries : m appliqué aux seuls matchs game_type = "playoff".
+        "series_m": _series_m,
         # Modèle de tirs (piste 3) : sert les arrêts du gardien.
         "shots_model": _shots_model is not None,
         "player_level_k": dict(_player_level),

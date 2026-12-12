@@ -88,8 +88,10 @@ export type MLProbabilityRequest = {
   // match recevaient chacune l'avantage de la glace et totalisaient 109–112 %.
   type: "game" | "player" | "team"; subjectId: string; opponentId?: string; propType?: string; line?: number; selection?: string; isHome?: boolean;
   /**
-   * Pari JOUEUR : le match visé. Le serveur y lit la cadence du modèle joueur
+   * Le match visé. Pari JOUEUR : le serveur y lit la cadence du modèle joueur
    * (paquet ML du match) ; sans lui, il prend le prochain match du joueur.
+   * Pari de MATCH : il y lit le type du match (séries → couche de séries) ;
+   * sans lui, saison régulière.
    */
   gameId?: string;
 };

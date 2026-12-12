@@ -442,7 +442,10 @@ interface MLSectionProps {
   selection?:   string;
   /** Le sujet reçoit-il ? Décide de quel côté le service applique la glace. */
   isHome?:      boolean;
-  /** Pari joueur : le match visé (modèle joueur du paquet ML de ce match). */
+  /**
+   * Le match visé. Pari joueur : modèle joueur du paquet ML de ce match. Pari
+   * de match : le serveur y lit le type du match (séries → couche de séries).
+   */
   gameId?:      string;
   ruleBasedPct?: number;
   label?:       string;
@@ -530,7 +533,7 @@ export function MLSection({ type, subjectId, opponentId, propType, line, selecti
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type, subjectId, opponentId, propType, line, selection, isHome,
-                             ...(type === "player" && gameId ? { gameId } : {}) }),
+                             ...((type === "player" || type === "game") && gameId ? { gameId } : {}) }),
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {

@@ -125,3 +125,37 @@ describe('buildGameFeatures — date du match (INCOHERENCES_ML §2)', () => {
     expect(f.home_goalie).toBe('Joseph Woll');
   });
 });
+
+describe('buildGameFeatures — type du match (couche de séries)', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+
+  it('game_type est transmis tel quel pour les trois types connus', async () => {
+    const { buildGameFeatures } = await load();
+    for (const gameType of ['playoff', 'regular', 'preseason'] as const) {
+      const f = await buildGameFeatures('TOR', 'MTL', 'moneyline', undefined, { gameType });
+      expect(f.game_type).toBe(gameType);
+    }
+  });
+
+  it('type absent ou inconnu : le champ n\'est PAS envoyé (= saison régulière côté Python)', async () => {
+    const { buildGameFeatures } = await load();
+    const sans = await buildGameFeatures('TOR', 'MTL', 'moneyline');
+    expect('game_type' in sans).toBe(false);
+    // Les objets match sont `any` : une valeur imprévue ne doit pas partir au
+    // service, qui la refuserait en 422.
+    for (const v of ['allstar', '', 3, null] as unknown[]) {
+      const f = await buildGameFeatures('TOR', 'MTL', 'moneyline', undefined, { gameType: v as any });
+      expect('game_type' in f).toBe(false);
+    }
+  });
+
+  it('mlGameType ne laisse passer que regular | playoff | preseason', async () => {
+    const { mlGameType } = await load();
+    expect(mlGameType('playoff')).toBe('playoff');
+    expect(mlGameType('regular')).toBe('regular');
+    expect(mlGameType('preseason')).toBe('preseason');
+    expect(mlGameType('Playoff')).toBeUndefined();
+    expect(mlGameType(3)).toBeUndefined();
+    expect(mlGameType(undefined)).toBeUndefined();
+  });
+});
