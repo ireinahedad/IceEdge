@@ -1,0 +1,1209 @@
+[
+  {
+    "id": "2026020515:ml-home",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets in Reg",
+      "gameId": "2026020515",
+      "optId": "ml-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 39,
+      "probability_exact": 0.388002,
+      "confidence": 41,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 38% (P(nul réglementaire) = 22%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:ml-away",
+    "bet": {
+      "type": "game",
+      "label": "Canadiens in Reg",
+      "gameId": "2026020515",
+      "optId": "ml-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 39,
+      "probability_exact": 0.392735,
+      "confidence": 41,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 39% (P(nul réglementaire) = 22%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:mw-home",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets wins",
+      "gameId": "2026020515",
+      "optId": "mw-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 49,
+      "probability_exact": 0.49365,
+      "confidence": 46,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.20/3.22 → domicile 49% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 50% → 49% ; tous les marchés du match suivent (λ bruts 3.26/3.27).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:mw-away",
+    "bet": {
+      "type": "game",
+      "label": "Canadiens wins",
+      "gameId": "2026020515",
+      "optId": "mw-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 51,
+      "probability_exact": 0.50635,
+      "confidence": 46,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.22/3.20 → domicile 50% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 49% → 50% ; tous les marchés du match suivent (λ bruts 3.26/3.27).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets in OT/SO",
+      "gameId": "2026020515",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 11,
+      "probability_exact": 0.105648,
+      "confidence": 38,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 48% = 10%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:ml-away-ot",
+    "bet": {
+      "type": "game",
+      "label": "Canadiens in OT/SO",
+      "gameId": "2026020515",
+      "optId": "ml-away-ot",
+      "propType": "ot_so_winner",
+      "isHome": false
+    },
+    "result": {
+      "probability": 11,
+      "probability_exact": 0.113615,
+      "confidence": 38,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 52% = 11%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:dc-home",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets or Draw",
+      "gameId": "2026020515",
+      "optId": "dc-home",
+      "propType": "double_chance",
+      "selection": "CBJ",
+      "isHome": true
+    },
+    "result": {
+      "probability": 61,
+      "probability_exact": 0.607265,
+      "confidence": 40,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (39%) ou nul après 60 minutes (22%) = 60%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:dc-nodraw",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets or Canadiens",
+      "gameId": "2026020515",
+      "optId": "dc-nodraw",
+      "propType": "double_chance",
+      "selection": "no_draw",
+      "isHome": true
+    },
+    "result": {
+      "probability": 78,
+      "probability_exact": 0.780736,
+      "confidence": 40,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 22% = 78%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:pl-home-m15",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets −1.5",
+      "gameId": "2026020515",
+      "optId": "pl-home-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 30,
+      "probability_exact": 0.300657,
+      "confidence": 42,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 30% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:pl-home-p15",
+    "bet": {
+      "type": "game",
+      "label": "Blue Jackets +1.5",
+      "gameId": "2026020515",
+      "optId": "pl-home-p15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "selection": "no",
+      "isHome": false
+    },
+    "result": {
+      "probability": 69,
+      "probability_exact": 0.694899,
+      "confidence": 42,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 30% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:o25",
+    "bet": {
+      "type": "game",
+      "label": "Over 2.5",
+      "gameId": "2026020515",
+      "optId": "o25",
+      "propType": "total_goals_over",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 98,
+      "probability_exact": 0.977878,
+      "confidence": 40,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.20/3.22, total espéré 6.63 → OVER 2.5 : 97%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020515:u25",
+    "bet": {
+      "type": "game",
+      "label": "Under 2.5",
+      "gameId": "2026020515",
+      "optId": "u25",
+      "propType": "total_goals_under",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 2,
+      "probability_exact": 0.022122,
+      "confidence": 40,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.4154,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.4115,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0848,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0788,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0056,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.20/3.22, total espéré 6.63 → UNDER 2.5 : 2%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 50,
+      "probability_classifier": 51
+    },
+    "features": {
+      "home_win_pct": 0.48,
+      "away_win_pct": 0.45,
+      "home_goals_for_pg": 2.69,
+      "away_goals_for_pg": 2.79,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.06,
+      "home_pp_pct": 18.8,
+      "away_pp_pct": 16,
+      "home_pk_pct": 75.9,
+      "away_pk_pct": 78.8,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4667,
+      "away_road_win_pct": 0.6,
+      "home_streak": 5,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.72,
+      "away_shots_for_pg": 27.79,
+      "home_shots_against_pg": 28.66,
+      "away_shots_against_pg": 26.67,
+      "home_faceoff_pct": 52.3,
+      "away_faceoff_pct": 53.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 230,
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.05,
+      "away_odds_decimal": 1.8,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Josh Anderson",
+        "Chris Kreider"
+      ]
+    },
+    "lambdaHome": 3.2012,
+    "lambdaAway": 3.2171,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:38.172Z",
+    "minutesBeforeStart": 552
+  }
+]

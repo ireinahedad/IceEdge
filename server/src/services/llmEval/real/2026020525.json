@@ -1,0 +1,1233 @@
+[
+  {
+    "id": "2026020525:ml-home",
+    "bet": {
+      "type": "game",
+      "label": "Kings in Reg",
+      "gameId": "2026020525",
+      "optId": "ml-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 61,
+      "probability_exact": 0.607543,
+      "confidence": 80,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 60% (P(nul réglementaire) = 19%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:ml-away",
+    "bet": {
+      "type": "game",
+      "label": "Canucks in Reg",
+      "gameId": "2026020525",
+      "optId": "ml-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 20,
+      "probability_exact": 0.200666,
+      "confidence": 80,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 20% (P(nul réglementaire) = 19%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:mw-home",
+    "bet": {
+      "type": "game",
+      "label": "Kings wins",
+      "gameId": "2026020525",
+      "optId": "mw-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 72,
+      "probability_exact": 0.72053,
+      "confidence": 89,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.85/2.44 → domicile 72% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 74% → 72% ; tous les marchés du match suivent (λ bruts 3.95/2.45).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:mw-away",
+    "bet": {
+      "type": "game",
+      "label": "Canucks wins",
+      "gameId": "2026020525",
+      "optId": "mw-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 28,
+      "probability_exact": 0.27947,
+      "confidence": 89,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=2.44/3.85 → domicile 27% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 25% → 27% ; tous les marchés du match suivent (λ bruts 3.95/2.45).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Kings in OT/SO",
+      "gameId": "2026020525",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 11,
+      "probability_exact": 0.112987,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 19% × P(le sujet gagne la prolongation) 59% = 11%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:ml-away-ot",
+    "bet": {
+      "type": "game",
+      "label": "Canucks in OT/SO",
+      "gameId": "2026020525",
+      "optId": "ml-away-ot",
+      "propType": "ot_so_winner",
+      "isHome": false
+    },
+    "result": {
+      "probability": 8,
+      "probability_exact": 0.078803,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 19% × P(le sujet gagne la prolongation) 41% = 7%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:dc-home",
+    "bet": {
+      "type": "game",
+      "label": "Kings or Draw",
+      "gameId": "2026020525",
+      "optId": "dc-home",
+      "propType": "double_chance",
+      "selection": "LAK",
+      "isHome": true
+    },
+    "result": {
+      "probability": 80,
+      "probability_exact": 0.799334,
+      "confidence": 78,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (61%) ou nul après 60 minutes (19%) = 79%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:dc-nodraw",
+    "bet": {
+      "type": "game",
+      "label": "Kings or Canucks",
+      "gameId": "2026020525",
+      "optId": "dc-nodraw",
+      "propType": "double_chance",
+      "selection": "no_draw",
+      "isHome": true
+    },
+    "result": {
+      "probability": 81,
+      "probability_exact": 0.808209,
+      "confidence": 78,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 19% = 80%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:pl-home-m15",
+    "bet": {
+      "type": "game",
+      "label": "Kings −1.5",
+      "gameId": "2026020525",
+      "optId": "pl-home-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 52,
+      "probability_exact": 0.517492,
+      "confidence": 82,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 51% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:pl-home-p15",
+    "bet": {
+      "type": "game",
+      "label": "Kings +1.5",
+      "gameId": "2026020525",
+      "optId": "pl-home-p15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "selection": "no",
+      "isHome": false
+    },
+    "result": {
+      "probability": 87,
+      "probability_exact": 0.865377,
+      "confidence": 82,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 13% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:o25",
+    "bet": {
+      "type": "game",
+      "label": "Over 2.5",
+      "gameId": "2026020525",
+      "optId": "o25",
+      "propType": "total_goals_over",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 98,
+      "probability_exact": 0.975341,
+      "confidence": 78,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.85/2.44, total espéré 6.46 → OVER 2.5 : 97%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  },
+  {
+    "id": "2026020525:u25",
+    "bet": {
+      "type": "game",
+      "label": "Under 2.5",
+      "gameId": "2026020525",
+      "optId": "u25",
+      "propType": "total_goals_under",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 2,
+      "probability_exact": 0.024659,
+      "confidence": 78,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2173,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1875,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1603,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1577,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.1514,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.85/2.44, total espéré 6.46 → UNDER 2.5 : 2%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 74,
+      "probability_classifier": 73
+    },
+    "features": {
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.18,
+      "home_goals_for_pg": 3.07,
+      "away_goals_for_pg": 2.62,
+      "home_goals_against_pg": 3.28,
+      "away_goals_against_pg": 4.44,
+      "home_pp_pct": 23.3,
+      "away_pp_pct": 20,
+      "home_pk_pct": 72,
+      "away_pk_pct": 58.1,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.1,
+      "home_home_win_pct": 0.4,
+      "away_road_win_pct": 0.2222,
+      "home_streak": -1,
+      "away_streak": -5,
+      "home_shots_for_pg": 27.52,
+      "away_shots_for_pg": 22.53,
+      "home_shots_against_pg": 28.17,
+      "away_shots_against_pg": 30.15,
+      "home_faceoff_pct": 49.9,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 89,
+      "home_team": "LAK",
+      "away_team": "VAN",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.38,
+      "away_odds_decimal": 3.15,
+      "total_line_market": 6.5,
+      "home_scratches": [],
+      "away_scratches": [
+        "Zeev Buium",
+        "Thatcher Demko",
+        "Filip Chytil",
+        "Brendan Gallagher"
+      ]
+    },
+    "lambdaHome": 3.8494,
+    "lambdaAway": 2.4399,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:48:01.379Z",
+    "minutesBeforeStart": 1092
+  }
+]

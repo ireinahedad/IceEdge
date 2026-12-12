@@ -1,0 +1,1233 @@
+[
+  {
+    "id": "2026020517:ml-home",
+    "bet": {
+      "type": "game",
+      "label": "Wild in Reg",
+      "gameId": "2026020517",
+      "optId": "ml-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 55,
+      "probability_exact": 0.546294,
+      "confidence": 79,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 54% (P(nul réglementaire) = 21%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:ml-away",
+    "bet": {
+      "type": "game",
+      "label": "Jets in Reg",
+      "gameId": "2026020517",
+      "optId": "ml-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 25,
+      "probability_exact": 0.248408,
+      "confidence": 79,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 24% (P(nul réglementaire) = 21%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:mw-home",
+    "bet": {
+      "type": "game",
+      "label": "Wild wins",
+      "gameId": "2026020517",
+      "optId": "mw-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 66,
+      "probability_exact": 0.661192,
+      "confidence": 87,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.66/2.64 → domicile 66% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 66% → 66% ; tous les marchés du match suivent (λ bruts 3.70/2.71).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:mw-away",
+    "bet": {
+      "type": "game",
+      "label": "Jets wins",
+      "gameId": "2026020517",
+      "optId": "mw-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 34,
+      "probability_exact": 0.338808,
+      "confidence": 87,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=2.64/3.66 → domicile 33% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 33% → 33% ; tous les marchés du match suivent (λ bruts 3.70/2.71).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Wild in OT/SO",
+      "gameId": "2026020517",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 11,
+      "probability_exact": 0.114898,
+      "confidence": 70,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 56% = 11%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:ml-away-ot",
+    "bet": {
+      "type": "game",
+      "label": "Jets in OT/SO",
+      "gameId": "2026020517",
+      "optId": "ml-away-ot",
+      "propType": "ot_so_winner",
+      "isHome": false
+    },
+    "result": {
+      "probability": 9,
+      "probability_exact": 0.090401,
+      "confidence": 70,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 44% = 9%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:dc-home",
+    "bet": {
+      "type": "game",
+      "label": "Wild or Draw",
+      "gameId": "2026020517",
+      "optId": "dc-home",
+      "propType": "double_chance",
+      "selection": "MIN",
+      "isHome": true
+    },
+    "result": {
+      "probability": 75,
+      "probability_exact": 0.751592,
+      "confidence": 77,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (55%) ou nul après 60 minutes (21%) = 75%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:dc-nodraw",
+    "bet": {
+      "type": "game",
+      "label": "Wild or Jets",
+      "gameId": "2026020517",
+      "optId": "dc-nodraw",
+      "propType": "double_chance",
+      "selection": "no_draw",
+      "isHome": true
+    },
+    "result": {
+      "probability": 79,
+      "probability_exact": 0.794702,
+      "confidence": 77,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 21% = 79%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:pl-home-m15",
+    "bet": {
+      "type": "game",
+      "label": "Wild −1.5",
+      "gameId": "2026020517",
+      "optId": "pl-home-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 45,
+      "probability_exact": 0.454126,
+      "confidence": 80,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 45% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:pl-home-p15",
+    "bet": {
+      "type": "game",
+      "label": "Wild +1.5",
+      "gameId": "2026020517",
+      "optId": "pl-home-p15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "selection": "no",
+      "isHome": false
+    },
+    "result": {
+      "probability": 83,
+      "probability_exact": 0.825613,
+      "confidence": 80,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 17% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:o25",
+    "bet": {
+      "type": "game",
+      "label": "Over 2.5",
+      "gameId": "2026020517",
+      "optId": "o25",
+      "propType": "total_goals_over",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 98,
+      "probability_exact": 0.975635,
+      "confidence": 77,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.66/2.64, total espéré 6.49 → OVER 2.5 : 97%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  },
+  {
+    "id": "2026020517:u25",
+    "bet": {
+      "type": "game",
+      "label": "Under 2.5",
+      "gameId": "2026020517",
+      "optId": "u25",
+      "propType": "total_goals_under",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 2,
+      "probability_exact": 0.024365,
+      "confidence": 77,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2979,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.265,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.228,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1377,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0485,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.66/2.64, total espéré 6.49 → UNDER 2.5 : 2%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 67,
+      "probability_classifier": 65
+    },
+    "features": {
+      "home_win_pct": 0.62,
+      "away_win_pct": 0.47,
+      "home_goals_for_pg": 3.53,
+      "away_goals_for_pg": 3.18,
+      "home_goals_against_pg": 2.62,
+      "away_goals_against_pg": 3.24,
+      "home_pp_pct": 22.9,
+      "away_pp_pct": 22.1,
+      "home_pk_pct": 75.8,
+      "away_pk_pct": 75.8,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5833,
+      "away_road_win_pct": 0.4118,
+      "home_streak": -2,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.21,
+      "away_shots_for_pg": 26.88,
+      "home_shots_against_pg": 25.68,
+      "away_shots_against_pg": 28.68,
+      "home_faceoff_pct": 48,
+      "away_faceoff_pct": 47.7,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 213,
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.51,
+      "away_odds_decimal": 2.64,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Danila Yurov"
+      ],
+      "away_scratches": [
+        "Dylan DeMelo",
+        "Nick Bjugstad"
+      ]
+    },
+    "lambdaHome": 3.6575,
+    "lambdaAway": 2.6447,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:42.540Z",
+    "minutesBeforeStart": 702
+  }
+]

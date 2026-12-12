@@ -1,0 +1,1257 @@
+[
+  {
+    "id": "2026020523:ml-home",
+    "bet": {
+      "type": "game",
+      "label": "Stars in Reg",
+      "gameId": "2026020523",
+      "optId": "ml-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 49,
+      "probability_exact": 0.489081,
+      "confidence": 73,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 48% (P(nul réglementaire) = 22%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:ml-away",
+    "bet": {
+      "type": "game",
+      "label": "Blues in Reg",
+      "gameId": "2026020523",
+      "optId": "ml-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 30,
+      "probability_exact": 0.295354,
+      "confidence": 73,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 29% (P(nul réglementaire) = 22%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:mw-home",
+    "bet": {
+      "type": "game",
+      "label": "Stars wins",
+      "gameId": "2026020523",
+      "optId": "mw-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 60,
+      "probability_exact": 0.603758,
+      "confidence": 81,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.42/2.77 → domicile 60% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 61% → 60% ; tous les marchés du match suivent (λ bruts 3.47/2.82).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:mw-away",
+    "bet": {
+      "type": "game",
+      "label": "Blues wins",
+      "gameId": "2026020523",
+      "optId": "mw-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 40,
+      "probability_exact": 0.396242,
+      "confidence": 81,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=2.77/3.42 → domicile 39% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 38% → 39% ; tous les marchés du match suivent (λ bruts 3.47/2.82).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Stars in OT/SO",
+      "gameId": "2026020523",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 11,
+      "probability_exact": 0.114677,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 53% = 11%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:ml-away-ot",
+    "bet": {
+      "type": "game",
+      "label": "Blues in OT/SO",
+      "gameId": "2026020523",
+      "optId": "ml-away-ot",
+      "propType": "ot_so_winner",
+      "isHome": false
+    },
+    "result": {
+      "probability": 10,
+      "probability_exact": 0.100888,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 47% = 10%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:dc-home",
+    "bet": {
+      "type": "game",
+      "label": "Stars or Draw",
+      "gameId": "2026020523",
+      "optId": "dc-home",
+      "propType": "double_chance",
+      "selection": "DAL",
+      "isHome": true
+    },
+    "result": {
+      "probability": 70,
+      "probability_exact": 0.704646,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (49%) ou nul après 60 minutes (22%) = 70%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:dc-nodraw",
+    "bet": {
+      "type": "game",
+      "label": "Stars or Blues",
+      "gameId": "2026020523",
+      "optId": "dc-nodraw",
+      "propType": "double_chance",
+      "selection": "no_draw",
+      "isHome": true
+    },
+    "result": {
+      "probability": 78,
+      "probability_exact": 0.784435,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 22% = 78%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:pl-home-m15",
+    "bet": {
+      "type": "game",
+      "label": "Stars −1.5",
+      "gameId": "2026020523",
+      "optId": "pl-home-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 39,
+      "probability_exact": 0.394972,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 39% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:pl-home-p15",
+    "bet": {
+      "type": "game",
+      "label": "Stars +1.5",
+      "gameId": "2026020523",
+      "optId": "pl-home-p15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "selection": "no",
+      "isHome": false
+    },
+    "result": {
+      "probability": 79,
+      "probability_exact": 0.786273,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 21% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:o25",
+    "bet": {
+      "type": "game",
+      "label": "Over 2.5",
+      "gameId": "2026020523",
+      "optId": "o25",
+      "propType": "total_goals_over",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 97,
+      "probability_exact": 0.973363,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.42/2.77, total espéré 6.40 → OVER 2.5 : 97%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  },
+  {
+    "id": "2026020523:u25",
+    "bet": {
+      "type": "game",
+      "label": "Under 2.5",
+      "gameId": "2026020523",
+      "optId": "u25",
+      "propType": "total_goals_under",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 3,
+      "probability_exact": 0.026637,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.291,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2673,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2321,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1052,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0555,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=3.42/2.77, total espéré 6.40 → UNDER 2.5 : 2%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 61,
+      "probability_classifier": 53
+    },
+    "features": {
+      "home_win_pct": 0.63,
+      "away_win_pct": 0.53,
+      "home_goals_for_pg": 3.03,
+      "away_goals_for_pg": 3.31,
+      "home_goals_against_pg": 2.53,
+      "away_goals_against_pg": 3.09,
+      "home_pp_pct": 23.7,
+      "away_pp_pct": 21.4,
+      "home_pk_pct": 87.8,
+      "away_pk_pct": 77.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.6471,
+      "away_road_win_pct": 0.3571,
+      "home_streak": 2,
+      "away_streak": -1,
+      "home_shots_for_pg": 26.27,
+      "away_shots_for_pg": 26.13,
+      "home_shots_against_pg": 23.9,
+      "away_shots_against_pg": 29.88,
+      "home_faceoff_pct": 55.5,
+      "away_faceoff_pct": 48.7,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 131,
+      "home_team": "DAL",
+      "away_team": "STL",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.54,
+      "away_odds_decimal": 2.54,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Joel Kiviranta",
+        "Radek Faksa",
+        "Lian Bichsel"
+      ],
+      "away_scratches": [
+        "Dillon Dube",
+        "Tyler Tucker"
+      ]
+    },
+    "lambdaHome": 3.4186,
+    "lambdaAway": 2.7735,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:56.591Z",
+    "minutesBeforeStart": 972
+  }
+]

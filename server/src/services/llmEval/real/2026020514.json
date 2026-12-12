@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "2026020514:ml-home",
+    "bet": {
+      "type": "game",
+      "label": "Bruins in Reg",
+      "gameId": "2026020514",
+      "optId": "ml-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 34,
+      "probability_exact": 0.342597,
+      "confidence": 58,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 34% (P(nul réglementaire) = 23%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:ml-away",
+    "bet": {
+      "type": "game",
+      "label": "Devils in Reg",
+      "gameId": "2026020514",
+      "optId": "ml-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 43,
+      "probability_exact": 0.432127,
+      "confidence": 58,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Victoire du domicile en 60 minutes : 43% (P(nul réglementaire) = 23%).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:mw-home",
+    "bet": {
+      "type": "game",
+      "label": "Bruins wins",
+      "gameId": "2026020514",
+      "optId": "mw-home",
+      "propType": "moneyline",
+      "isHome": true
+    },
+    "result": {
+      "probability": 45,
+      "probability_exact": 0.446501,
+      "confidence": 64,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=2.78/3.07 → domicile 44% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 44% → 44% ; tous les marchés du match suivent (λ bruts 2.80/3.14).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:mw-away",
+    "bet": {
+      "type": "game",
+      "label": "Devils wins",
+      "gameId": "2026020514",
+      "optId": "mw-away",
+      "propType": "moneyline",
+      "isHome": false
+    },
+    "result": {
+      "probability": 55,
+      "probability_exact": 0.553499,
+      "confidence": 64,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Modèle de score λ=3.07/2.78 → domicile 55% (prolongation incluse). Corrigé (forme, fatigue, alignement, ELO) : 55% → 55% ; tous les marchés du match suivent (λ bruts 2.80/3.14).",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Bruins in OT/SO",
+      "gameId": "2026020514",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 10,
+      "probability_exact": 0.103904,
+      "confidence": 51,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 23% × P(le sujet gagne la prolongation) 46% = 10%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:ml-away-ot",
+    "bet": {
+      "type": "game",
+      "label": "Devils in OT/SO",
+      "gameId": "2026020514",
+      "optId": "ml-away-ot",
+      "propType": "ot_so_winner",
+      "isHome": false
+    },
+    "result": {
+      "probability": 12,
+      "probability_exact": 0.121373,
+      "confidence": 51,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 23% × P(le sujet gagne la prolongation) 54% = 12%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:dc-home",
+    "bet": {
+      "type": "game",
+      "label": "Bruins or Draw",
+      "gameId": "2026020514",
+      "optId": "dc-home",
+      "propType": "double_chance",
+      "selection": "BOS",
+      "isHome": true
+    },
+    "result": {
+      "probability": 57,
+      "probability_exact": 0.567873,
+      "confidence": 56,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (34%) ou nul après 60 minutes (23%) = 56%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:dc-nodraw",
+    "bet": {
+      "type": "game",
+      "label": "Bruins or Devils",
+      "gameId": "2026020514",
+      "optId": "dc-nodraw",
+      "propType": "double_chance",
+      "selection": "no_draw",
+      "isHome": true
+    },
+    "result": {
+      "probability": 77,
+      "probability_exact": 0.774723,
+      "confidence": 56,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 23% = 77%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:pl-home-m15",
+    "bet": {
+      "type": "game",
+      "label": "Bruins −1.5",
+      "gameId": "2026020514",
+      "optId": "pl-home-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 25,
+      "probability_exact": 0.251335,
+      "confidence": 59,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 25% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:pl-home-p15",
+    "bet": {
+      "type": "game",
+      "label": "Bruins +1.5",
+      "gameId": "2026020514",
+      "optId": "pl-home-p15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "selection": "no",
+      "isHome": false
+    },
+    "result": {
+      "probability": 67,
+      "probability_exact": 0.665647,
+      "confidence": 59,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 33% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:o25",
+    "bet": {
+      "type": "game",
+      "label": "Over 2.5",
+      "gameId": "2026020514",
+      "optId": "o25",
+      "propType": "total_goals_over",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 96,
+      "probability_exact": 0.964656,
+      "confidence": 56,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=2.78/3.07, total espéré 6.07 → OVER 2.5 : 96%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  },
+  {
+    "id": "2026020514:u25",
+    "bet": {
+      "type": "game",
+      "label": "Under 2.5",
+      "gameId": "2026020514",
+      "optId": "u25",
+      "propType": "total_goals_under",
+      "line": 2.5,
+      "isHome": true
+    },
+    "result": {
+      "probability": 4,
+      "probability_exact": 0.035344,
+      "confidence": 56,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3417,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2563,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.213,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.0951,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0451,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Distribution de score λ=2.78/3.07, total espéré 6.07 → UNDER 2.5 : 3%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 45,
+      "probability_classifier": 44
+    },
+    "features": {
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.75,
+      "home_goals_for_pg": 3.57,
+      "away_goals_for_pg": 4.19,
+      "home_goals_against_pg": 2.93,
+      "away_goals_against_pg": 2.84,
+      "home_pp_pct": 23.2,
+      "away_pp_pct": 22.4,
+      "home_pk_pct": 79.8,
+      "away_pk_pct": 71.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.9,
+      "home_home_win_pct": 0.6111,
+      "away_road_win_pct": 0.6667,
+      "home_streak": 1,
+      "away_streak": 9,
+      "home_shots_for_pg": 27.37,
+      "away_shots_for_pg": 32.41,
+      "home_shots_against_pg": 28.3,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 54.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 3,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 6,
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elias Lindholm"
+      ],
+      "away_scratches": [
+        "Brett Pesce",
+        "Anthony Mantha",
+        "Johnathan Kovacevic"
+      ]
+    },
+    "lambdaHome": 2.777,
+    "lambdaAway": 3.0651,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T08:47:35.855Z",
+    "minutesBeforeStart": 552
+  }
+]
