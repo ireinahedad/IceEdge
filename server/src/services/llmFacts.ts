@@ -283,9 +283,12 @@ function sidedEvidence(key: string, f: GameFeatures, fr: boolean, share?: number
       const part = (abbr: string, list: string[]) =>
         list.length ? `${abbr} ${list.slice(0, 3).join(', ')}` : L(fr, `${abbr} aucun`, `${abbr} none`);
       const w = share != null ? Math.round(share * 100) : null;
+      // Le poids vient AVANT les noms : la puce de repli est coupée à 140 caractères, et
+      // trois noms par équipe suffisent à faire tomber un poids placé en fin de phrase
+      // (puce sans chiffre, vu sur les matchs figés 2026020514, 523 et 524).
       return L(fr,
-        `Absents officiels : ${part(h, hs)} ; ${part(a, as)} (sans indication sur leur rôle)${w != null ? ` ; ce facteur pèse ${w} % de l'écart du modèle` : ''}`,
-        `Official scratches: ${part(h, hs)}; ${part(a, as)} (role not indicated)${w != null ? `; this factor carries ${w}% of the model's gap` : ''}`);
+        `Absents officiels${w != null ? `, ${w} % de l'écart du modèle` : ''} : ${part(h, hs)} ; ${part(a, as)} (sans indication sur leur rôle)`,
+        `Official scratches${w != null ? `, ${w}% of the model's gap` : ''}: ${part(h, hs)}; ${part(a, as)} (role not indicated)`);
     }
     case 'factor.schedule': {
       const b2b = (x: 0 | 1) => (x ? (fr ? ', back-to-back' : ', back-to-back') : '');

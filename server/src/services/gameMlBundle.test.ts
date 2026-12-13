@@ -102,7 +102,9 @@ describe('getGameMlBundle', () => {
     await getGameMlBundle('2026030111');
     expect(lastOpts()).toMatchObject({ gameType: 'playoff' });
     // Objet match sans type : rien d'inventé, `buildGameFeatures` n'enverra pas game_type.
-    await getGameMlBundle('2026020333');
+    // Identifiant propre à ce test : 2026020333 resterait en cache et le test suivant,
+    // qui compte les appels au service ML pour ce match, n'en verrait aucun.
+    await getGameMlBundle('2026020334');
     expect(lastOpts().gameType).toBeUndefined();
   });
 
