@@ -1,0 +1,176 @@
+name: ML — rafraîchissement des données
+
+# Remplace la tâche planifiée Windows du lundi (ml/refresh-data.cmd), qui ne
+# tournait que si le PC était allumé à 9 h et ne poussait jamais rien : le
+# service en ligne est resté du 21 novembre au 13 décembre 2026 sur le même état.
+#
+# Chaque jour : `refresh_data.py` (mêmes modèles, données du jour), puis commit
+# des 8 fichiers que le service ML lit. Railway reconstruit l'image du service
+# (elle embarque ml/models/) au push.
+#
+# 10:30 UTC = 5 h 30 à New York (6 h 30 en été) = 18 h 30 à Bali. MoneyPuck a
+# publié les matchs de la veille, et le run passe avant predictions-morning.yml
+# (13:41 UTC), qui fige les probabilités du matin.
+#
+# DONNÉES. Le dépôt est PUBLIC : l'historique MoneyPuck (mp_*_games.csv, zips de
+# patineurs) et officials.csv n'y entrent jamais. Ils vivent dans le cache de ce
+# workflow, lisible seulement par les workflows du dépôt. Cache vide (premier
+# run, ou purge après 7 jours sans run) → ml/python/ci_bootstrap.py reconstruit
+# tout depuis MoneyPuck (~30 à 45 min au lieu de ~15).
+# odds.csv n'existe pas ici, et c'est voulu : aucun des 8 fichiers servis n'en
+# dépend. live_goals.csv non plus : le moteur de fin de match (game_dynamics.json)
+# garde alors sa version commitée, ce que le journal signale.
+#
+# PREMIER USAGE. Lancer à la main (Actions → ce workflow → Run workflow) avec
+# « publier » à false : les 8 fichiers sortent en artefact, à comparer au run du
+# poste. Ensuite seulement, laisser l'horaire publier.
+#
+# ⚠️ NE PAS mettre « [skip ci] » dans le message de commit (voir seo-gameday.yml).
+
+on:
+  schedule:
+    - cron: "30 10 * * *"
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: "Commiter et pousser les fichiers du modèle"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: refresh-ml
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Rafraîchir l'état du modèle
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ml/python
+    env:
+      # Sans lui, les accents et emojis du journal plantent hors UTF-8.
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      # Même version que l'image du service (ml/Dockerfile).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ml/python/requirements.txt
+
+      - name: Dépendances
+        run: pip install -r requirements.txt
+
+      # La clé change à chaque run : le cache ne s'écrase jamais, le plus récent
+      # est restauré par préfixe, et GitHub évince les plus anciens au-delà de
+      # 10 Go.
+      - name: Restaurer l'historique (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ml/data/mp_team_games.csv
+            ml/data/mp_goalie_games.csv
+            ml/data/mp_skater_games.csv
+            ml/data/officials.csv
+            ml/data/raw/*.zip
+            ml/data/raw/careers
+            ml/data/raw/lines
+          key: ml-data-${{ github.run_id }}
+          restore-keys: ml-data-
+
+      - name: Amorçage si le cache est vide
+        run: python ci_bootstrap.py
+
+      - name: État avant
+        id: avant
+        run: |
+          echo "as_of=$(python -c "import json;print(json.load(open('../models/inference_state.json'))['as_of'])")" >> "$GITHUB_OUTPUT"
+
+      - name: Rafraîchir
+        run: |
+          set -o pipefail
+          python refresh_data.py 2>&1 | tee refresh.log
+
+      # Un run qui recule la date, ou qui écrit un JSON illisible, ne publie rien.
+      - name: Contrôler
+        run: |
+          python - <<'PY'
+          import json, sys
+          files = ["inference_state.json", "elo_ratings.json", "level_layer.json",
+                   "game_dynamics.json", "shots_level_layer.json", "player_state.json",
+                   "player_level_layer.json", "ref_effects.json"]
+          for f in files:
+              json.load(open(f"../models/{f}", encoding="utf-8"))
+          after = json.load(open("../models/inference_state.json"))["as_of"]
+          before = "${{ steps.avant.outputs.as_of }}"
+          print(f"état d'inférence : {before} → {after}")
+          if after < before:
+              sys.exit(f"❌ l'état recule ({before} → {after}) : rien n'est publié")
+          PY
+          {
+            echo "### Rafraîchissement ML"
+            echo
+            echo "État d'inférence : ${{ steps.avant.outputs.as_of }} → $(python -c "import json;print(json.load(open('../models/inference_state.json'))['as_of'])")"
+            echo
+            echo "Étapes non rafraîchies (leur fichier garde sa version commitée) :"
+            echo
+            grep -E "⚠️" refresh.log | sed 's/^/- /' || echo "- aucune"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sauvegarder l'historique (cache)
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ml/data/mp_team_games.csv
+            ml/data/mp_goalie_games.csv
+            ml/data/mp_skater_games.csv
+            ml/data/officials.csv
+            ml/data/raw/*.zip
+            ml/data/raw/careers
+            ml/data/raw/lines
+          key: ml-data-${{ github.run_id }}
+
+      - name: Fichiers produits (artefact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-models-${{ github.run_id }}
+          retention-days: 14
+          path: |
+            ml/models/inference_state.json
+            ml/models/elo_ratings.json
+            ml/models/level_layer.json
+            ml/models/game_dynamics.json
+            ml/models/shots_level_layer.json
+            ml/models/player_state.json
+            ml/models/player_level_layer.json
+            ml/models/ref_effects.json
+            ml/python/refresh.log
+
+      - name: Commiter s'il y a du changement
+        if: github.event_name == 'schedule' || inputs.publier
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Chemins explicites : jamais de `git add -A` (les données du cache sont
+          # dans l'arbre de travail et le dépôt est public).
+          git add ml/models/inference_state.json ml/models/elo_ratings.json \
+                  ml/models/level_layer.json ml/models/game_dynamics.json \
+                  ml/models/shots_level_layer.json ml/models/player_state.json \
+                  ml/models/player_level_layer.json ml/models/ref_effects.json
+          if git diff --cached --quiet; then
+            echo "Rien de neuf (aucun match depuis le dernier run)."
+            exit 0
+          fi
+          AS_OF=$(python -c "import json;print(json.load(open('ml/models/inference_state.json'))['as_of'])")
+          git commit -m "ML: données du modèle au ${AS_OF}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
