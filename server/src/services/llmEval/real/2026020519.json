@@ -96,8 +96,8 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:ml-away",
@@ -196,8 +196,8 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:mw-home",
@@ -296,8 +296,8 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:mw-away",
@@ -396,108 +396,8 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020519:ml-home-ot",
-    "bet": {
-      "type": "game",
-      "label": "Maple Leafs in OT/SO",
-      "gameId": "2026020519",
-      "optId": "ml-home-ot",
-      "propType": "ot_so_winner",
-      "isHome": true
-    },
-    "result": {
-      "probability": 10,
-      "probability_exact": 0.098588,
-      "confidence": 58,
-      "feature_importances": [
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2766,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2655,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.1423,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.goalie",
-          "importance": 0.111,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.0968,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 45% = 9%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 47,
-      "probability_classifier": 41
-    },
-    "features": {
-      "home_win_pct": 0.34,
-      "away_win_pct": 0.58,
-      "home_goals_for_pg": 2.94,
-      "away_goals_for_pg": 3.52,
-      "home_goals_against_pg": 3.34,
-      "away_goals_against_pg": 3,
-      "home_pp_pct": 27.1,
-      "away_pp_pct": 27.5,
-      "home_pk_pct": 81.1,
-      "away_pk_pct": 81,
-      "home_last10_win_pct": 0.3,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.2778,
-      "away_road_win_pct": 0.5625,
-      "home_streak": -1,
-      "away_streak": -1,
-      "home_shots_for_pg": 27.38,
-      "away_shots_for_pg": 28.79,
-      "home_shots_against_pg": 28.84,
-      "away_shots_against_pg": 25.82,
-      "home_faceoff_pct": 53.4,
-      "away_faceoff_pct": 51.3,
-      "home_rest_days": 3,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 76,
-      "home_team": "TOR",
-      "away_team": "VGK",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.3,
-      "away_odds_decimal": 1.65,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Elvis Merzlikins",
-        "Chris Tanev"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.8541,
-    "lambdaAway": 3.2999,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:ml-away-ot",
@@ -596,8 +496,108 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Maple Leafs in OT/SO",
+      "gameId": "2026020519",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 10,
+      "probability_exact": 0.098588,
+      "confidence": 58,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 45% = 9%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:dc-home",
@@ -697,23 +697,23 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020519:dc-nodraw",
+    "id": "2026020519:dc-away",
     "bet": {
       "type": "game",
-      "label": "Maple Leafs or Golden Knights",
+      "label": "Golden Knights or Draw",
       "gameId": "2026020519",
-      "optId": "dc-nodraw",
+      "optId": "dc-away",
       "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
+      "selection": "VGK",
+      "isHome": false
     },
     "result": {
-      "probability": 78,
-      "probability_exact": 0.780599,
+      "probability": 68,
+      "probability_exact": 0.677138,
       "confidence": 64,
       "feature_importances": [
         {
@@ -744,7 +744,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 22% = 78%.",
+      "explanation": "Le sujet gagne en 60 minutes (46%) ou nul après 60 minutes (22%) = 67%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 47,
@@ -798,109 +798,8 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020519:pl-home-m15",
-    "bet": {
-      "type": "game",
-      "label": "Maple Leafs −1.5",
-      "gameId": "2026020519",
-      "optId": "pl-home-m15",
-      "propType": "puck_line",
-      "line": -1.5,
-      "isHome": true
-    },
-    "result": {
-      "probability": 24,
-      "probability_exact": 0.237649,
-      "confidence": 67,
-      "feature_importances": [
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2766,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2655,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.1423,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.goalie",
-          "importance": 0.111,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.0968,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(domicile gagne par ≥2) = 23% — un match en prolongation se finit toujours à 1 but d'écart.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 47,
-      "probability_classifier": 41
-    },
-    "features": {
-      "home_win_pct": 0.34,
-      "away_win_pct": 0.58,
-      "home_goals_for_pg": 2.94,
-      "away_goals_for_pg": 3.52,
-      "home_goals_against_pg": 3.34,
-      "away_goals_against_pg": 3,
-      "home_pp_pct": 27.1,
-      "away_pp_pct": 27.5,
-      "home_pk_pct": 81.1,
-      "away_pk_pct": 81,
-      "home_last10_win_pct": 0.3,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.2778,
-      "away_road_win_pct": 0.5625,
-      "home_streak": -1,
-      "away_streak": -1,
-      "home_shots_for_pg": 27.38,
-      "away_shots_for_pg": 28.79,
-      "home_shots_against_pg": 28.84,
-      "away_shots_against_pg": 25.82,
-      "home_faceoff_pct": 53.4,
-      "away_faceoff_pct": 51.3,
-      "home_rest_days": 3,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 76,
-      "home_team": "TOR",
-      "away_team": "VGK",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.3,
-      "away_odds_decimal": 1.65,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Elvis Merzlikins",
-        "Chris Tanev"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.8541,
-    "lambdaAway": 3.2999,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020519:pl-home-p15",
@@ -1001,23 +900,124 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020519:o25",
+    "id": "2026020519:pl-away-m15",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Golden Knights −1.5",
       "gameId": "2026020519",
-      "optId": "o25",
+      "optId": "pl-away-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": false
+    },
+    "result": {
+      "probability": 36,
+      "probability_exact": 0.363662,
+      "confidence": 67,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 36% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:o65",
+    "bet": {
+      "type": "game",
+      "label": "Over 6.5",
+      "gameId": "2026020519",
+      "optId": "o65",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 97,
-      "probability_exact": 0.972531,
+      "probability": 48,
+      "probability_exact": 0.48203,
       "confidence": 64,
       "feature_importances": [
         {
@@ -1048,7 +1048,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.85/3.30, total espéré 6.37 → OVER 2.5 : 97%.",
+      "explanation": "Distribution de score λ=2.85/3.30, total espéré 6.37 → OVER 6.5 : 48%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 47,
@@ -1102,23 +1102,23 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020519:u25",
+    "id": "2026020519:u65",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 6.5",
       "gameId": "2026020519",
-      "optId": "u25",
+      "optId": "u65",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 3,
-      "probability_exact": 0.027469,
+      "probability": 52,
+      "probability_exact": 0.51797,
       "confidence": 64,
       "feature_importances": [
         {
@@ -1149,7 +1149,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.85/3.30, total espéré 6.37 → UNDER 2.5 : 2%.",
+      "explanation": "Distribution de score λ=2.85/3.30, total espéré 6.37 → UNDER 6.5 : 51%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 47,
@@ -1203,7 +1203,415 @@
     "lambdaAway": 3.2999,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:47.664Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:tt-away-o35",
+    "bet": {
+      "type": "game",
+      "label": "Golden Knights Over 3.5",
+      "gameId": "2026020519",
+      "optId": "tt-away-o35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "over",
+      "isHome": false
+    },
+    "result": {
+      "probability": 47,
+      "probability_exact": 0.465571,
+      "confidence": 62,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=3.30, but de prolongation inclus) → OVER 3.5 : 46%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:tt-away-u35",
+    "bet": {
+      "type": "game",
+      "label": "Golden Knights Under 3.5",
+      "gameId": "2026020519",
+      "optId": "tt-away-u35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "under",
+      "isHome": false
+    },
+    "result": {
+      "probability": 53,
+      "probability_exact": 0.534429,
+      "confidence": 62,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=3.30, but de prolongation inclus) → OVER 3.5 : 46%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:btts2-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+",
+      "gameId": "2026020519",
+      "optId": "btts2-yes",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 64,
+      "probability_exact": 0.643637,
+      "confidence": 62,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=2.85/3.30 → les deux marquent 2+ : 64%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020519:btts2-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+ — No",
+      "gameId": "2026020519",
+      "optId": "btts2-no",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 36,
+      "probability_exact": 0.356363,
+      "confidence": 62,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2766,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2655,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.1423,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.111,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0968,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=2.85/3.30 → les deux marquent 2+ : 64%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 47,
+      "probability_classifier": 41
+    },
+    "features": {
+      "home_win_pct": 0.34,
+      "away_win_pct": 0.58,
+      "home_goals_for_pg": 2.94,
+      "away_goals_for_pg": 3.52,
+      "home_goals_against_pg": 3.34,
+      "away_goals_against_pg": 3,
+      "home_pp_pct": 27.1,
+      "away_pp_pct": 27.5,
+      "home_pk_pct": 81.1,
+      "away_pk_pct": 81,
+      "home_last10_win_pct": 0.3,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.2778,
+      "away_road_win_pct": 0.5625,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 27.38,
+      "away_shots_for_pg": 28.79,
+      "home_shots_against_pg": 28.84,
+      "away_shots_against_pg": 25.82,
+      "home_faceoff_pct": 53.4,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 76,
+      "home_team": "TOR",
+      "away_team": "VGK",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Elvis Merzlikins",
+        "Chris Tanev"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.8541,
+    "lambdaAway": 3.2999,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:32.170Z",
+    "minutesBeforeStart": 898
   }
 ]

@@ -52,6 +52,11 @@ export const CLIENT_EVENTS = [
   'pro_yearly_select',
   'pro_faq_open',
   'pro_sticky_cta_click',
+  // Introduction des nouveaux comptes (2026-12-14)
+  'onboarding_start',
+  'onboarding_complete',
+  'onboarding_skip',
+  'onboarding_pro_click',
 ] as const;
 
 type EventName = (typeof SERVER_EVENTS)[number] | (typeof CLIENT_EVENTS)[number];

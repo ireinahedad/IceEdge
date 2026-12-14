@@ -285,6 +285,10 @@ export const profileApiService = {
    * profil effacerait la clé stockée à chaque changement de bio, puisque le
    * champ du formulaire est vide au chargement.
    */
+  /** L'introduction a été vue (terminée ou passée). Idempotent, 204. */
+  completeOnboarding: (): Promise<void> =>
+    post<void>('/users/me/onboarding', {}),
+
   updateProfile: (
     updates: Partial<Pick<UserProfile, 'username' | 'displayName' | 'bio' | 'favoriteTeam' | 'isPublic' | 'showSlips' | 'notifyValueBets' | 'valueBetMinEvPct' | 'ruleWeights' | 'avatar' | 'avatarUrl'>>
       & { openaiApiKey?: string | null }

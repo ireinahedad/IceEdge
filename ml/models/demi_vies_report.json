@@ -1,0 +1,1177 @@
+{
+  "protocol": {
+    "metric": "log-loss puck line (2 jambes), par match",
+    "adopt_if": "z <= -Z ET gain sur >= 70% des saisons ET moneyline z < +2",
+    "Z": {
+      "test1_demi_vies": 2.73,
+      "test2_retour": 2.24
+    },
+    "early_subset": "les deux equipes a < 20 matchs de la saison",
+    "seasons": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "params": "hyperparametres par fold du modele actuel (cache), communs"
+  },
+  "baseline": {
+    "ll_puckline": 0.577727,
+    "ll_moneyline": 0.667593,
+    "deviance": 1.071798,
+    "n_games": 17054,
+    "demi_vies": [
+      6,
+      20
+    ]
+  },
+  "retention": {
+    "median_first_game": 0.653
+  },
+  "variants": {
+    "HL_3_10": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.000388,
+        "se": 0.000229,
+        "z": 1.69
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000417,
+        "se": 0.00027,
+        "z": 1.54
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": 0.000514,
+        "se": 0.000527,
+        "z": 0.97
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.00062,
+        "se": 0.000445,
+        "z": 1.39
+      },
+      "seasons_better": [
+        2012,
+        2013,
+        2017,
+        2023
+      ],
+      "share_seasons_better": 0.267,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -2.8e-05,
+          "d_moneyline": 0.001536
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.000305,
+          "d_moneyline": -0.000854
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.001121,
+          "d_moneyline": 0.000909
+        },
+        {
+          "season": 2015,
+          "d_puckline": 0.000515,
+          "d_moneyline": 0.000923
+        },
+        {
+          "season": 2016,
+          "d_puckline": 0.000247,
+          "d_moneyline": -0.000438
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.00063,
+          "d_moneyline": -3.2e-05
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.001299,
+          "d_moneyline": 0.001588
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000423,
+          "d_moneyline": 0.001211
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.000658,
+          "d_moneyline": 0.001346
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.000747,
+          "d_moneyline": 0.000933
+        },
+        {
+          "season": 2022,
+          "d_puckline": 0.000758,
+          "d_moneyline": 0.000432
+        },
+        {
+          "season": 2023,
+          "d_puckline": -0.000598,
+          "d_moneyline": -0.000415
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.000503,
+          "d_moneyline": -0.00107
+        },
+        {
+          "season": 2025,
+          "d_puckline": 0.000447,
+          "d_moneyline": 0.000787
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.001009,
+          "d_moneyline": 1.9e-05
+        }
+      ]
+    },
+    "HL_3_20": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 7.9e-05,
+        "se": 0.000201,
+        "z": 0.4
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 5.9e-05,
+        "se": 0.000239,
+        "z": 0.25
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": 0.000118,
+        "se": 0.000438,
+        "z": 0.27
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.00029,
+        "se": 0.000389,
+        "z": 0.75
+      },
+      "seasons_better": [
+        2012,
+        2013,
+        2023,
+        2025,
+        2026
+      ],
+      "share_seasons_better": 0.333,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -0.000623,
+          "d_moneyline": 0.001257
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.000769,
+          "d_moneyline": -0.001408
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000333,
+          "d_moneyline": 2.2e-05
+        },
+        {
+          "season": 2015,
+          "d_puckline": 0.000242,
+          "d_moneyline": -0.00035
+        },
+        {
+          "season": 2016,
+          "d_puckline": 0.000421,
+          "d_moneyline": 0.000688
+        },
+        {
+          "season": 2017,
+          "d_puckline": 0.000453,
+          "d_moneyline": 0.001131
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000305,
+          "d_moneyline": 0.000947
+        },
+        {
+          "season": 2019,
+          "d_puckline": 4.1e-05,
+          "d_moneyline": 0.000596
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.00043,
+          "d_moneyline": -0.000687
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.001137,
+          "d_moneyline": 0.000807
+        },
+        {
+          "season": 2022,
+          "d_puckline": 0.000685,
+          "d_moneyline": 0.000445
+        },
+        {
+          "season": 2023,
+          "d_puckline": -0.001286,
+          "d_moneyline": -0.001696
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.000212,
+          "d_moneyline": -0.000164
+        },
+        {
+          "season": 2025,
+          "d_puckline": -0.000607,
+          "d_moneyline": -4.8e-05
+        },
+        {
+          "season": 2026,
+          "d_puckline": -9.3e-05,
+          "d_moneyline": -0.001148
+        }
+      ]
+    },
+    "HL_3_40": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.00027,
+        "se": 0.000244,
+        "z": 1.11
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000301,
+        "se": 0.00029,
+        "z": 1.04
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": 0.00075,
+        "se": 0.000539,
+        "z": 1.39
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000447,
+        "se": 0.000476,
+        "z": 0.94
+      },
+      "seasons_better": [
+        2013,
+        2016,
+        2020,
+        2023,
+        2025
+      ],
+      "share_seasons_better": 0.333,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": 0.000349,
+          "d_moneyline": 0.00407
+        },
+        {
+          "season": 2013,
+          "d_puckline": -9e-06,
+          "d_moneyline": -0.000408
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000231,
+          "d_moneyline": -0.000636
+        },
+        {
+          "season": 2015,
+          "d_puckline": 0.000389,
+          "d_moneyline": -5.3e-05
+        },
+        {
+          "season": 2016,
+          "d_puckline": -0.000416,
+          "d_moneyline": 0.000145
+        },
+        {
+          "season": 2017,
+          "d_puckline": 0.00058,
+          "d_moneyline": 0.00079
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000286,
+          "d_moneyline": 0.000581
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000554,
+          "d_moneyline": 0.00026
+        },
+        {
+          "season": 2020,
+          "d_puckline": -6.1e-05,
+          "d_moneyline": 0.00031
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.000915,
+          "d_moneyline": 0.000366
+        },
+        {
+          "season": 2022,
+          "d_puckline": 0.00159,
+          "d_moneyline": 0.001595
+        },
+        {
+          "season": 2023,
+          "d_puckline": -0.000336,
+          "d_moneyline": 0.000318
+        },
+        {
+          "season": 2024,
+          "d_puckline": 6.1e-05,
+          "d_moneyline": -0.000929
+        },
+        {
+          "season": 2025,
+          "d_puckline": -0.000633,
+          "d_moneyline": -0.00068
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.001038,
+          "d_moneyline": 0.000576
+        }
+      ]
+    },
+    "HL_6_10": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.000146,
+        "se": 0.000158,
+        "z": 0.93
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000188,
+        "se": 0.00019,
+        "z": 0.99
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": -0.000126,
+        "se": 0.000377,
+        "z": -0.33
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000322,
+        "se": 0.000321,
+        "z": 1.0
+      },
+      "seasons_better": [
+        2013,
+        2015,
+        2017,
+        2021,
+        2022
+      ],
+      "share_seasons_better": 0.333,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": 0.000888,
+          "d_moneyline": 0.001499
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.000632,
+          "d_moneyline": -0.00056
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000648,
+          "d_moneyline": 0.000278
+        },
+        {
+          "season": 2015,
+          "d_puckline": -8.4e-05,
+          "d_moneyline": 0.000674
+        },
+        {
+          "season": 2016,
+          "d_puckline": 0.00044,
+          "d_moneyline": -0.000118
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.001096,
+          "d_moneyline": -0.000461
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000834,
+          "d_moneyline": 0.000572
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000702,
+          "d_moneyline": 0.000508
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.000348,
+          "d_moneyline": 0.001304
+        },
+        {
+          "season": 2021,
+          "d_puckline": -0.000355,
+          "d_moneyline": -0.000407
+        },
+        {
+          "season": 2022,
+          "d_puckline": -0.000328,
+          "d_moneyline": -5.7e-05
+        },
+        {
+          "season": 2023,
+          "d_puckline": 0.000369,
+          "d_moneyline": 0.000262
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.000389,
+          "d_moneyline": -6.5e-05
+        },
+        {
+          "season": 2025,
+          "d_puckline": 0.000348,
+          "d_moneyline": 0.000338
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.000281,
+          "d_moneyline": -0.000328
+        }
+      ]
+    },
+    "HL_6_40": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": -3.4e-05,
+        "se": 0.000157,
+        "z": -0.22
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": -0.000138,
+        "se": 0.000187,
+        "z": -0.74
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": -1.8e-05,
+        "se": 0.000347,
+        "z": -0.05
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000133,
+        "se": 0.000308,
+        "z": 0.43
+      },
+      "seasons_better": [
+        2012,
+        2015,
+        2016,
+        2017,
+        2018,
+        2021,
+        2024,
+        2025
+      ],
+      "share_seasons_better": 0.533,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -0.001267,
+          "d_moneyline": -0.000378
+        },
+        {
+          "season": 2013,
+          "d_puckline": 0.000155,
+          "d_moneyline": -0.000273
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000385,
+          "d_moneyline": -0.000247
+        },
+        {
+          "season": 2015,
+          "d_puckline": -3.1e-05,
+          "d_moneyline": 0.000331
+        },
+        {
+          "season": 2016,
+          "d_puckline": -0.00053,
+          "d_moneyline": -0.000271
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.001192,
+          "d_moneyline": -0.00125
+        },
+        {
+          "season": 2018,
+          "d_puckline": -0.000174,
+          "d_moneyline": -0.00069
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000444,
+          "d_moneyline": -0.000482
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.001052,
+          "d_moneyline": 0.001473
+        },
+        {
+          "season": 2021,
+          "d_puckline": -1.9e-05,
+          "d_moneyline": -0.000527
+        },
+        {
+          "season": 2022,
+          "d_puckline": 1.9e-05,
+          "d_moneyline": -4.6e-05
+        },
+        {
+          "season": 2023,
+          "d_puckline": 0.000684,
+          "d_moneyline": 0.000655
+        },
+        {
+          "season": 2024,
+          "d_puckline": -0.000234,
+          "d_moneyline": 0.000165
+        },
+        {
+          "season": 2025,
+          "d_puckline": -0.000261,
+          "d_moneyline": -0.000656
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.001188,
+          "d_moneyline": 0.001956
+        }
+      ]
+    },
+    "HL_12_10": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.000112,
+        "se": 0.000221,
+        "z": 0.51
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 3.1e-05,
+        "se": 0.000264,
+        "z": 0.12
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": -0.000494,
+        "se": 0.000487,
+        "z": -1.01
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000271,
+        "se": 0.000432,
+        "z": 0.63
+      },
+      "seasons_better": [
+        2012,
+        2013,
+        2016,
+        2017,
+        2022,
+        2025
+      ],
+      "share_seasons_better": 0.4,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -0.000682,
+          "d_moneyline": -0.002354
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.000505,
+          "d_moneyline": -0.001308
+        },
+        {
+          "season": 2014,
+          "d_puckline": 6.7e-05,
+          "d_moneyline": -0.000206
+        },
+        {
+          "season": 2015,
+          "d_puckline": 5.7e-05,
+          "d_moneyline": 0.001464
+        },
+        {
+          "season": 2016,
+          "d_puckline": -9e-05,
+          "d_moneyline": -0.00013
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.001828,
+          "d_moneyline": -0.001403
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000588,
+          "d_moneyline": 9.5e-05
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.001479,
+          "d_moneyline": 0.000124
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.001603,
+          "d_moneyline": 0.002195
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.00088,
+          "d_moneyline": 0.000905
+        },
+        {
+          "season": 2022,
+          "d_puckline": -0.00164,
+          "d_moneyline": -0.001954
+        },
+        {
+          "season": 2023,
+          "d_puckline": 0.000151,
+          "d_moneyline": 0.000315
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.001792,
+          "d_moneyline": 0.001844
+        },
+        {
+          "season": 2025,
+          "d_puckline": -0.000244,
+          "d_moneyline": 0.000235
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.000874,
+          "d_moneyline": 0.000807
+        }
+      ]
+    },
+    "HL_12_20": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.000281,
+        "se": 0.000204,
+        "z": 1.38
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000299,
+        "se": 0.000242,
+        "z": 1.23
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": -4.8e-05,
+        "se": 0.000447,
+        "z": -0.11
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000296,
+        "se": 0.000404,
+        "z": 0.73
+      },
+      "seasons_better": [
+        2013,
+        2017,
+        2022,
+        2026
+      ],
+      "share_seasons_better": 0.267,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": 0.000229,
+          "d_moneyline": -0.00098
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.000344,
+          "d_moneyline": -0.000565
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.001021,
+          "d_moneyline": 0.001438
+        },
+        {
+          "season": 2015,
+          "d_puckline": 6.1e-05,
+          "d_moneyline": 0.001219
+        },
+        {
+          "season": 2016,
+          "d_puckline": 9.2e-05,
+          "d_moneyline": 9.6e-05
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.000866,
+          "d_moneyline": -0.000266
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000276,
+          "d_moneyline": -0.000198
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000822,
+          "d_moneyline": -0.000186
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.001622,
+          "d_moneyline": 0.002214
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.000806,
+          "d_moneyline": 0.000553
+        },
+        {
+          "season": 2022,
+          "d_puckline": -0.001275,
+          "d_moneyline": -0.001538
+        },
+        {
+          "season": 2023,
+          "d_puckline": 0.000364,
+          "d_moneyline": 0.000116
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.001684,
+          "d_moneyline": 0.002274
+        },
+        {
+          "season": 2025,
+          "d_puckline": 0.000121,
+          "d_moneyline": 0.000371
+        },
+        {
+          "season": 2026,
+          "d_puckline": -0.000442,
+          "d_moneyline": -0.000949
+        }
+      ]
+    },
+    "HL_12_40": {
+      "test": 1,
+      "puckline": {
+        "n": 17054,
+        "delta": 0.000265,
+        "se": 0.000223,
+        "z": 1.19
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000228,
+        "se": 0.000265,
+        "z": 0.86
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": 9.9e-05,
+        "se": 0.000497,
+        "z": 0.2
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000471,
+        "se": 0.000439,
+        "z": 1.07
+      },
+      "seasons_better": [
+        2016,
+        2017,
+        2022,
+        2026
+      ],
+      "share_seasons_better": 0.267,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": 0.000431,
+          "d_moneyline": -0.000772
+        },
+        {
+          "season": 2013,
+          "d_puckline": 0.000294,
+          "d_moneyline": 0.000119
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000788,
+          "d_moneyline": 0.000291
+        },
+        {
+          "season": 2015,
+          "d_puckline": 5.9e-05,
+          "d_moneyline": 0.001139
+        },
+        {
+          "season": 2016,
+          "d_puckline": -0.000568,
+          "d_moneyline": -0.000223
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.001563,
+          "d_moneyline": -0.00043
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.00037,
+          "d_moneyline": -0.000529
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.001134,
+          "d_moneyline": -0.000318
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.00083,
+          "d_moneyline": 0.002171
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.000902,
+          "d_moneyline": 0.000362
+        },
+        {
+          "season": 2022,
+          "d_puckline": -0.001215,
+          "d_moneyline": -0.00116
+        },
+        {
+          "season": 2023,
+          "d_puckline": 0.001288,
+          "d_moneyline": 0.000936
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.001349,
+          "d_moneyline": 0.00206
+        },
+        {
+          "season": 2025,
+          "d_puckline": 6.7e-05,
+          "d_moneyline": -2e-06
+        },
+        {
+          "season": 2026,
+          "d_puckline": -0.000183,
+          "d_moneyline": -0.001042
+        }
+      ]
+    },
+    "R30": {
+      "test": 2,
+      "puckline": {
+        "n": 17054,
+        "delta": 2.5e-05,
+        "se": 0.000155,
+        "z": 0.16
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000387,
+        "se": 0.000184,
+        "z": 2.11
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": -0.000305,
+        "se": 0.000344,
+        "z": -0.89
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000603,
+        "se": 0.000345,
+        "z": 1.75
+      },
+      "seasons_better": [
+        2012,
+        2013,
+        2017,
+        2018,
+        2020,
+        2022,
+        2023
+      ],
+      "share_seasons_better": 0.467,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -0.00087,
+          "d_moneyline": 0.000684
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.001234,
+          "d_moneyline": -0.001999
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.00019,
+          "d_moneyline": 0.000444
+        },
+        {
+          "season": 2015,
+          "d_puckline": 0.000589,
+          "d_moneyline": 0.00114
+        },
+        {
+          "season": 2016,
+          "d_puckline": 0.001027,
+          "d_moneyline": 0.001482
+        },
+        {
+          "season": 2017,
+          "d_puckline": -0.000473,
+          "d_moneyline": 0.000204
+        },
+        {
+          "season": 2018,
+          "d_puckline": -3.4e-05,
+          "d_moneyline": 0.000152
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000502,
+          "d_moneyline": 0.000939
+        },
+        {
+          "season": 2020,
+          "d_puckline": -0.0001,
+          "d_moneyline": 0.0004
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.00012,
+          "d_moneyline": 0.000428
+        },
+        {
+          "season": 2022,
+          "d_puckline": -0.000444,
+          "d_moneyline": -4e-05
+        },
+        {
+          "season": 2023,
+          "d_puckline": -0.000207,
+          "d_moneyline": 0.000187
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.000167,
+          "d_moneyline": 0.000429
+        },
+        {
+          "season": 2025,
+          "d_puckline": 0.0002,
+          "d_moneyline": 0.000531
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.002033,
+          "d_moneyline": 0.002612
+        }
+      ]
+    },
+    "RE": {
+      "test": 2,
+      "puckline": {
+        "n": 17054,
+        "delta": 9e-05,
+        "se": 0.000157,
+        "z": 0.58
+      },
+      "moneyline": {
+        "n": 17054,
+        "delta": 0.000606,
+        "se": 0.000188,
+        "z": 3.22
+      },
+      "deviance": {
+        "n": 17054,
+        "delta": 0.000176,
+        "se": 0.000347,
+        "z": 0.51
+      },
+      "early_puckline": {
+        "n": 4510,
+        "delta": 0.000271,
+        "se": 0.000345,
+        "z": 0.79
+      },
+      "seasons_better": [
+        2012,
+        2013,
+        2015,
+        2022,
+        2023
+      ],
+      "share_seasons_better": 0.333,
+      "verdict": "NON TRANCHABLE",
+      "by_season": [
+        {
+          "season": 2012,
+          "d_puckline": -0.000877,
+          "d_moneyline": -0.000855
+        },
+        {
+          "season": 2013,
+          "d_puckline": -0.00147,
+          "d_moneyline": -0.00178
+        },
+        {
+          "season": 2014,
+          "d_puckline": 0.000506,
+          "d_moneyline": 0.000773
+        },
+        {
+          "season": 2015,
+          "d_puckline": -7.4e-05,
+          "d_moneyline": 0.000783
+        },
+        {
+          "season": 2016,
+          "d_puckline": 0.000737,
+          "d_moneyline": 0.001364
+        },
+        {
+          "season": 2017,
+          "d_puckline": 9.3e-05,
+          "d_moneyline": 0.001483
+        },
+        {
+          "season": 2018,
+          "d_puckline": 0.000349,
+          "d_moneyline": 0.000506
+        },
+        {
+          "season": 2019,
+          "d_puckline": 0.000118,
+          "d_moneyline": 0.000839
+        },
+        {
+          "season": 2020,
+          "d_puckline": 0.00049,
+          "d_moneyline": 0.000442
+        },
+        {
+          "season": 2021,
+          "d_puckline": 0.000554,
+          "d_moneyline": 0.001083
+        },
+        {
+          "season": 2022,
+          "d_puckline": -8.8e-05,
+          "d_moneyline": 0.000888
+        },
+        {
+          "season": 2023,
+          "d_puckline": -0.000265,
+          "d_moneyline": 0.000586
+        },
+        {
+          "season": 2024,
+          "d_puckline": 0.000294,
+          "d_moneyline": 0.000732
+        },
+        {
+          "season": 2025,
+          "d_puckline": 0.000199,
+          "d_moneyline": 0.000562
+        },
+        {
+          "season": 2026,
+          "d_puckline": 0.001393,
+          "d_moneyline": 0.001835
+        }
+      ]
+    }
+  }
+}

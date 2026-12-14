@@ -95,8 +95,8 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:ml-away",
@@ -194,8 +194,8 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:mw-home",
@@ -293,8 +293,8 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:mw-away",
@@ -392,107 +392,8 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020521:ml-home-ot",
-    "bet": {
-      "type": "game",
-      "label": "Red Wings in OT/SO",
-      "gameId": "2026020521",
-      "optId": "ml-home-ot",
-      "propType": "ot_so_winner",
-      "isHome": true
-    },
-    "result": {
-      "probability": 9,
-      "probability_exact": 0.091179,
-      "confidence": 67,
-      "feature_importances": [
-        {
-          "name": "factor.home_ice",
-          "importance": 0.283,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.2581,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2475,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.schedule",
-          "importance": 0.099,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.0824,
-          "direction": "positive"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 43% = 9%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 46,
-      "probability_classifier": 38
-    },
-    "features": {
-      "home_win_pct": 0.32,
-      "away_win_pct": 0.59,
-      "home_goals_for_pg": 2.52,
-      "away_goals_for_pg": 3.25,
-      "home_goals_against_pg": 3.23,
-      "away_goals_against_pg": 2.78,
-      "home_pp_pct": 21.5,
-      "away_pp_pct": 22,
-      "home_pk_pct": 70,
-      "away_pk_pct": 83.8,
-      "home_last10_win_pct": 0.2,
-      "away_last10_win_pct": 0.7,
-      "home_home_win_pct": 0.2941,
-      "away_road_win_pct": 0.5263,
-      "home_streak": -1,
-      "away_streak": 2,
-      "home_shots_for_pg": 28.1,
-      "away_shots_for_pg": 28.78,
-      "home_shots_against_pg": 25.19,
-      "away_shots_against_pg": 25.47,
-      "home_faceoff_pct": 49,
-      "away_faceoff_pct": 49,
-      "home_rest_days": 1,
-      "away_rest_days": 2,
-      "home_b2b": 1,
-      "away_b2b": 0,
-      "home_3in4": 2,
-      "away_3in4": 1,
-      "venue_altitude_m": 183,
-      "home_team": "DET",
-      "away_team": "FLA",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.6,
-      "away_odds_decimal": 1.52,
-      "total_line_market": 5.5,
-      "home_scratches": [
-        "Michael Rasmussen"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.7657,
-    "lambdaAway": 3.4961,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:ml-away-ot",
@@ -590,8 +491,107 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Red Wings in OT/SO",
+      "gameId": "2026020521",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 9,
+      "probability_exact": 0.091179,
+      "confidence": 67,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 43% = 9%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:dc-home",
@@ -690,23 +690,23 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020521:dc-nodraw",
+    "id": "2026020521:dc-away",
     "bet": {
       "type": "game",
-      "label": "Red Wings or Panthers",
+      "label": "Panthers or Draw",
       "gameId": "2026020521",
-      "optId": "dc-nodraw",
+      "optId": "dc-away",
       "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
+      "selection": "FLA",
+      "isHome": false
     },
     "result": {
-      "probability": 79,
-      "probability_exact": 0.786997,
+      "probability": 72,
+      "probability_exact": 0.715334,
       "confidence": 73,
       "feature_importances": [
         {
@@ -737,7 +737,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 21% = 78%.",
+      "explanation": "Le sujet gagne en 60 minutes (50%) ou nul après 60 minutes (21%) = 71%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 46,
@@ -790,108 +790,8 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020521:pl-home-m15",
-    "bet": {
-      "type": "game",
-      "label": "Red Wings −1.5",
-      "gameId": "2026020521",
-      "optId": "pl-home-m15",
-      "propType": "puck_line",
-      "line": -1.5,
-      "isHome": true
-    },
-    "result": {
-      "probability": 21,
-      "probability_exact": 0.20516,
-      "confidence": 77,
-      "feature_importances": [
-        {
-          "name": "factor.home_ice",
-          "importance": 0.283,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.2581,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2475,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.schedule",
-          "importance": 0.099,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.0824,
-          "direction": "positive"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(domicile gagne par ≥2) = 20% — un match en prolongation se finit toujours à 1 but d'écart.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 46,
-      "probability_classifier": 38
-    },
-    "features": {
-      "home_win_pct": 0.32,
-      "away_win_pct": 0.59,
-      "home_goals_for_pg": 2.52,
-      "away_goals_for_pg": 3.25,
-      "home_goals_against_pg": 3.23,
-      "away_goals_against_pg": 2.78,
-      "home_pp_pct": 21.5,
-      "away_pp_pct": 22,
-      "home_pk_pct": 70,
-      "away_pk_pct": 83.8,
-      "home_last10_win_pct": 0.2,
-      "away_last10_win_pct": 0.7,
-      "home_home_win_pct": 0.2941,
-      "away_road_win_pct": 0.5263,
-      "home_streak": -1,
-      "away_streak": 2,
-      "home_shots_for_pg": 28.1,
-      "away_shots_for_pg": 28.78,
-      "home_shots_against_pg": 25.19,
-      "away_shots_against_pg": 25.47,
-      "home_faceoff_pct": 49,
-      "away_faceoff_pct": 49,
-      "home_rest_days": 1,
-      "away_rest_days": 2,
-      "home_b2b": 1,
-      "away_b2b": 0,
-      "home_3in4": 2,
-      "away_3in4": 1,
-      "venue_altitude_m": 183,
-      "home_team": "DET",
-      "away_team": "FLA",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.6,
-      "away_odds_decimal": 1.52,
-      "total_line_market": 5.5,
-      "home_scratches": [
-        "Michael Rasmussen"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.7657,
-    "lambdaAway": 3.4961,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020521:pl-home-p15",
@@ -991,23 +891,123 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020521:o25",
+    "id": "2026020521:pl-away-m15",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Panthers −1.5",
       "gameId": "2026020521",
-      "optId": "o25",
+      "optId": "pl-away-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": false
+    },
+    "result": {
+      "probability": 41,
+      "probability_exact": 0.409157,
+      "confidence": 77,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 40% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:o65",
+    "bet": {
+      "type": "game",
+      "label": "Over 6.5",
+      "gameId": "2026020521",
+      "optId": "o65",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 97,
-      "probability_exact": 0.974831,
+      "probability": 50,
+      "probability_exact": 0.497556,
       "confidence": 73,
       "feature_importances": [
         {
@@ -1038,7 +1038,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.77/3.50, total espéré 6.47 → OVER 2.5 : 97%.",
+      "explanation": "Distribution de score λ=2.77/3.50, total espéré 6.47 → OVER 6.5 : 49%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 46,
@@ -1091,23 +1091,23 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020521:u25",
+    "id": "2026020521:u65",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 6.5",
       "gameId": "2026020521",
-      "optId": "u25",
+      "optId": "u65",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 3,
-      "probability_exact": 0.025169,
+      "probability": 50,
+      "probability_exact": 0.502444,
       "confidence": 73,
       "feature_importances": [
         {
@@ -1138,7 +1138,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.77/3.50, total espéré 6.47 → UNDER 2.5 : 2%.",
+      "explanation": "Distribution de score λ=2.77/3.50, total espéré 6.47 → UNDER 6.5 : 50%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 46,
@@ -1191,7 +1191,411 @@
     "lambdaAway": 3.4961,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:52.355Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:tt-away-o35",
+    "bet": {
+      "type": "game",
+      "label": "Panthers Over 3.5",
+      "gameId": "2026020521",
+      "optId": "tt-away-o35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "over",
+      "isHome": false
+    },
+    "result": {
+      "probability": 51,
+      "probability_exact": 0.510211,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=3.50, but de prolongation inclus) → OVER 3.5 : 51%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:tt-away-u35",
+    "bet": {
+      "type": "game",
+      "label": "Panthers Under 3.5",
+      "gameId": "2026020521",
+      "optId": "tt-away-u35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "under",
+      "isHome": false
+    },
+    "result": {
+      "probability": 49,
+      "probability_exact": 0.489789,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=3.50, but de prolongation inclus) → OVER 3.5 : 51%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:btts2-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+",
+      "gameId": "2026020521",
+      "optId": "btts2-yes",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 65,
+      "probability_exact": 0.647785,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=2.77/3.50 → les deux marquent 2+ : 64%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020521:btts2-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+ — No",
+      "gameId": "2026020521",
+      "optId": "btts2-no",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 35,
+      "probability_exact": 0.352215,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.283,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2581,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2475,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.schedule",
+          "importance": 0.099,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.0824,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=2.77/3.50 → les deux marquent 2+ : 64%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 46,
+      "probability_classifier": 38
+    },
+    "features": {
+      "home_win_pct": 0.32,
+      "away_win_pct": 0.59,
+      "home_goals_for_pg": 2.52,
+      "away_goals_for_pg": 3.25,
+      "home_goals_against_pg": 3.23,
+      "away_goals_against_pg": 2.78,
+      "home_pp_pct": 21.5,
+      "away_pp_pct": 22,
+      "home_pk_pct": 70,
+      "away_pk_pct": 83.8,
+      "home_last10_win_pct": 0.2,
+      "away_last10_win_pct": 0.7,
+      "home_home_win_pct": 0.2941,
+      "away_road_win_pct": 0.5263,
+      "home_streak": -1,
+      "away_streak": 2,
+      "home_shots_for_pg": 28.1,
+      "away_shots_for_pg": 28.78,
+      "home_shots_against_pg": 25.19,
+      "away_shots_against_pg": 25.47,
+      "home_faceoff_pct": 49,
+      "away_faceoff_pct": 49,
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": 1,
+      "away_b2b": 0,
+      "home_3in4": 2,
+      "away_3in4": 1,
+      "venue_altitude_m": 183,
+      "home_team": "DET",
+      "away_team": "FLA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.6,
+      "away_odds_decimal": 1.52,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "Michael Rasmussen"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.7657,
+    "lambdaAway": 3.4961,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:36.676Z",
+    "minutesBeforeStart": 898
   }
 ]

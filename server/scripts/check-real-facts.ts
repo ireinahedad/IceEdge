@@ -11,6 +11,7 @@
  *   npx ts-node scripts/check-real-facts.ts --game=… --max=20 --locale=en --sens
  *   npx ts-node scripts/check-real-facts.ts --date=today --freeze        # fige tous les matchs PAS ENCORE COMMENCÉS du jour (date de New York)
  *   npx ts-node scripts/check-real-facts.ts --date=2026-12-14 --freeze
+ *   npx ts-node scripts/check-real-facts.ts --date=today --freeze --refreeze   # réécrit les matchs déjà figés (s'ils n'ont pas commencé)
  *
  * `--freeze` écrit des fixtures JSON (résultat ML, features, λ) rejouées par
  * `llmEval.real.test.ts` : un vrai match devient un test de non-régression.
@@ -72,7 +73,20 @@ async function checkGame(gameId: string, opts: CheckOptions): Promise<boolean> {
   // Tuiles à contrôler : les deux vainqueurs d'abord, puis les premières de chaque groupe.
   const all = groups.flatMap(g => g.options.filter(o => o.ml?.type === 'game'));
   const priority = all.filter(o => o.id === 'ml-home' || o.id === 'ml-away');
-  const rest = groups.flatMap(g => g.options.filter(o => o.ml?.type === 'game' && !priority.includes(o)).slice(0, 2));
+  // Par groupe, les 2 tuiles les plus proches de 50 % : la ligne qu'on joue vraiment
+  // (total 5.5 / 6.5), pas la première de la liste (« Over 2.5 » à 96 %, que personne
+  // ne mise et qui tombe dans une tranche sans historique). Corrigé le 2026-12-12.
+  const probOf = (o: typeof all[number]): number | null => {
+    const ml = o.ml!;
+    const r = bundle.results[o.id] ?? bundle.byKey[mlBundleKey(ml.propType ?? 'moneyline', ml.line, ml.selection, ml.isHome !== false)];
+    return r ? r.probability : null;
+  };
+  const rest = groups.flatMap(g => g.options
+    .filter(o => o.ml?.type === 'game' && !priority.includes(o))
+    .map(o => ({ o, d: Math.abs((probOf(o) ?? 0) - 50) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 2)
+    .map(x => x.o));
   const picked = [...priority, ...rest].slice(0, max);
 
   const frozenAt = new Date().toISOString();
@@ -127,7 +141,7 @@ async function checkDate(date: string, opts: CheckOptions): Promise<void> {
   for (const g of games) {
     const id = String(g.id);
     if (hasStarted(g.status, g.startTimeUTC)) { console.log(`· ${id} : déjà commencé ou terminé — ignoré.`); skipped++; continue; }
-    if (opts.freeze && fsSync.existsSync(path.join(FREEZE_DIR, `${id}.json`))) { console.log(`· ${id} : déjà figé — ignoré.`); skipped++; continue; }
+    if (opts.freeze && !flag('refreeze') && fsSync.existsSync(path.join(FREEZE_DIR, `${id}.json`))) { console.log(`· ${id} : déjà figé — ignoré.`); skipped++; continue; }
     try {
       if (await checkGame(id, { ...opts, startTimeUTC: g.startTimeUTC })) done++; else skipped++;
     } catch (e: any) {
@@ -149,7 +163,8 @@ async function main(): Promise<void> {
   }
   const opts: CheckOptions = {
     locale: arg('locale') === 'en' ? 'en' : 'fr',
-    max: Number(arg('max')) || 12,
+    // 16 au gel : 2 vainqueurs + 2 tuiles par groupe, sans couper les derniers groupes (totaux d'équipe).
+    max: Number(arg('max')) || (flag('freeze') ? 16 : 12),
     freeze: flag('freeze'),
     sens: flag('sens'),
   };

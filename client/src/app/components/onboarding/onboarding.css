@@ -1,0 +1,37 @@
+/*
+ * Introduction des nouveaux comptes — animations seulement (2026-12-14).
+ * Couleurs, tailles et espacements viennent des tokens de `ui/` (classes
+ * Tailwind) ; ce fichier ne contient AUCUNE couleur.
+ *
+ * Chargé avec `OnboardingFlow`, qui est en lazy : rien de ceci n'entre dans
+ * le CSS des comptes qui ont déjà vu l'introduction.
+ */
+@keyframes onb-fade    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes onb-in-next { from { opacity: 0; transform: translateX(28px); }  to { opacity: 1; transform: none; } }
+@keyframes onb-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes onb-rise    { from { opacity: 0; transform: translateY(10px); }  to { opacity: 1; transform: none; } }
+@keyframes onb-pulse   { 0%, 100% { opacity: 0.18; transform: scale(0.94); } 50% { opacity: 0.32; transform: scale(1.06); } }
+@keyframes onb-spin    { to { transform: rotate(360deg); } }
+@keyframes onb-bar     { from { width: 0; } to { width: var(--w); } }
+@keyframes onb-puck    {
+  0%   { opacity: 0; transform: translate(-110px, 46px) rotate(-12deg); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+.onb-backdrop   { animation: onb-fade 0.25s ease-out both; }
+.onb-step--next { animation: onb-in-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.onb-step--prev { animation: onb-in-prev 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.onb-rise       { animation: onb-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+.onb-pulse      { animation: onb-pulse 4s ease-in-out infinite; }
+.onb-spin-slow  { animation: onb-spin 40s linear infinite; }
+.onb-bar        { width: var(--w); animation: onb-bar 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.onb-puck       { animation: onb-puck 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.onb-dot        { transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s; }
+
+/* Mouvement réduit (réglage du système) : tout apparaît sans bouger. */
+@media (prefers-reduced-motion: reduce) {
+  .onb-backdrop, .onb-step--next, .onb-step--prev, .onb-rise,
+  .onb-pulse, .onb-spin-slow, .onb-bar, .onb-puck { animation: none; }
+  .onb-dot { transition: none; }
+}

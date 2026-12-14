@@ -96,8 +96,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:ml-away",
@@ -196,8 +196,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:mw-home",
@@ -296,8 +296,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:mw-away",
@@ -396,8 +396,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:ml-home-ot",
@@ -496,8 +496,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:ml-away-ot",
@@ -596,8 +596,109 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020520:dc-away",
+    "bet": {
+      "type": "game",
+      "label": "Oilers or Draw",
+      "gameId": "2026020520",
+      "optId": "dc-away",
+      "propType": "double_chance",
+      "selection": "EDM",
+      "isHome": false
+    },
+    "result": {
+      "probability": 54,
+      "probability_exact": 0.535875,
+      "confidence": 66,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2784,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.2777,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2294,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1218,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.0673,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (31%) ou nul après 60 minutes (22%) = 53%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 56,
+      "probability_classifier": 55
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.68,
+      "home_goals_for_pg": 3.32,
+      "away_goals_for_pg": 3.76,
+      "home_goals_against_pg": 2.71,
+      "away_goals_against_pg": 2.82,
+      "home_pp_pct": 12.2,
+      "away_pp_pct": 30.4,
+      "home_pk_pct": 79.6,
+      "away_pk_pct": 79.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7059,
+      "away_road_win_pct": 0.7778,
+      "home_streak": 4,
+      "away_streak": 6,
+      "home_shots_for_pg": 25.68,
+      "away_shots_for_pg": 25.53,
+      "home_shots_against_pg": 26.29,
+      "away_shots_against_pg": 26.88,
+      "home_faceoff_pct": 54,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 91,
+      "home_team": "OTT",
+      "away_team": "EDM",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.74,
+      "away_odds_decimal": 2.14,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "William Eklund",
+        "Warren Foegele"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.2002,
+    "lambdaAway": 2.7131,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:dc-home",
@@ -697,109 +798,8 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020520:dc-nodraw",
-    "bet": {
-      "type": "game",
-      "label": "Senators or Oilers",
-      "gameId": "2026020520",
-      "optId": "dc-nodraw",
-      "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
-    },
-    "result": {
-      "probability": 78,
-      "probability_exact": 0.778236,
-      "confidence": 66,
-      "feature_importances": [
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2784,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.2777,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.2294,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.1218,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.0673,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 22% = 77%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 56,
-      "probability_classifier": 55
-    },
-    "features": {
-      "home_win_pct": 0.65,
-      "away_win_pct": 0.68,
-      "home_goals_for_pg": 3.32,
-      "away_goals_for_pg": 3.76,
-      "home_goals_against_pg": 2.71,
-      "away_goals_against_pg": 2.82,
-      "home_pp_pct": 12.2,
-      "away_pp_pct": 30.4,
-      "home_pk_pct": 79.6,
-      "away_pk_pct": 79.4,
-      "home_last10_win_pct": 0.7,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.7059,
-      "away_road_win_pct": 0.7778,
-      "home_streak": 4,
-      "away_streak": 6,
-      "home_shots_for_pg": 25.68,
-      "away_shots_for_pg": 25.53,
-      "home_shots_against_pg": 26.29,
-      "away_shots_against_pg": 26.88,
-      "home_faceoff_pct": 54,
-      "away_faceoff_pct": 49.3,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 91,
-      "home_team": "OTT",
-      "away_team": "EDM",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 1.74,
-      "away_odds_decimal": 2.14,
-      "total_line_market": 5.5,
-      "home_scratches": [
-        "William Eklund",
-        "Warren Foegele"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 3.2002,
-    "lambdaAway": 2.7131,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020520:pl-home-m15",
@@ -899,24 +899,24 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020520:pl-home-p15",
+    "id": "2026020520:pl-away-p15",
     "bet": {
       "type": "game",
-      "label": "Senators +1.5",
+      "label": "Oilers +1.5",
       "gameId": "2026020520",
-      "optId": "pl-home-p15",
+      "optId": "pl-away-p15",
       "propType": "puck_line",
       "line": -1.5,
       "selection": "no",
-      "isHome": false
+      "isHome": true
     },
     "result": {
-      "probability": 77,
-      "probability_exact": 0.77313,
+      "probability": 63,
+      "probability_exact": 0.633723,
       "confidence": 69,
       "feature_importances": [
         {
@@ -947,7 +947,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 22% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 36% — un match en prolongation se finit toujours à 1 but d'écart.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 56,
@@ -1001,23 +1001,23 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020520:o25",
+    "id": "2026020520:o55",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Over 5.5",
       "gameId": "2026020520",
-      "optId": "o25",
+      "optId": "o55",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 97,
-      "probability_exact": 0.966615,
+      "probability": 54,
+      "probability_exact": 0.544552,
       "confidence": 66,
       "feature_importances": [
         {
@@ -1048,7 +1048,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.20/2.71, total espéré 6.13 → OVER 2.5 : 96%.",
+      "explanation": "Distribution de score λ=3.20/2.71, total espéré 6.13 → OVER 5.5 : 54%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 56,
@@ -1102,23 +1102,23 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020520:u25",
+    "id": "2026020520:u55",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 5.5",
       "gameId": "2026020520",
-      "optId": "u25",
+      "optId": "u55",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 3,
-      "probability_exact": 0.033385,
+      "probability": 46,
+      "probability_exact": 0.455448,
       "confidence": 66,
       "feature_importances": [
         {
@@ -1149,7 +1149,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.20/2.71, total espéré 6.13 → UNDER 2.5 : 3%.",
+      "explanation": "Distribution de score λ=3.20/2.71, total espéré 6.13 → UNDER 5.5 : 45%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 56,
@@ -1203,7 +1203,415 @@
     "lambdaAway": 2.7131,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:49.999Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020520:tt-away-o25",
+    "bet": {
+      "type": "game",
+      "label": "Oilers Over 2.5",
+      "gameId": "2026020520",
+      "optId": "tt-away-o25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "over",
+      "isHome": false
+    },
+    "result": {
+      "probability": 54,
+      "probability_exact": 0.537166,
+      "confidence": 63,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2784,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.2777,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2294,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1218,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.0673,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=2.71, but de prolongation inclus) → OVER 2.5 : 53%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 56,
+      "probability_classifier": 55
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.68,
+      "home_goals_for_pg": 3.32,
+      "away_goals_for_pg": 3.76,
+      "home_goals_against_pg": 2.71,
+      "away_goals_against_pg": 2.82,
+      "home_pp_pct": 12.2,
+      "away_pp_pct": 30.4,
+      "home_pk_pct": 79.6,
+      "away_pk_pct": 79.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7059,
+      "away_road_win_pct": 0.7778,
+      "home_streak": 4,
+      "away_streak": 6,
+      "home_shots_for_pg": 25.68,
+      "away_shots_for_pg": 25.53,
+      "home_shots_against_pg": 26.29,
+      "away_shots_against_pg": 26.88,
+      "home_faceoff_pct": 54,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 91,
+      "home_team": "OTT",
+      "away_team": "EDM",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.74,
+      "away_odds_decimal": 2.14,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "William Eklund",
+        "Warren Foegele"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.2002,
+    "lambdaAway": 2.7131,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020520:tt-away-u25",
+    "bet": {
+      "type": "game",
+      "label": "Oilers Under 2.5",
+      "gameId": "2026020520",
+      "optId": "tt-away-u25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "under",
+      "isHome": false
+    },
+    "result": {
+      "probability": 46,
+      "probability_exact": 0.462834,
+      "confidence": 63,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2784,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.2777,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2294,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1218,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.0673,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=2.71, but de prolongation inclus) → OVER 2.5 : 53%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 56,
+      "probability_classifier": 55
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.68,
+      "home_goals_for_pg": 3.32,
+      "away_goals_for_pg": 3.76,
+      "home_goals_against_pg": 2.71,
+      "away_goals_against_pg": 2.82,
+      "home_pp_pct": 12.2,
+      "away_pp_pct": 30.4,
+      "home_pk_pct": 79.6,
+      "away_pk_pct": 79.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7059,
+      "away_road_win_pct": 0.7778,
+      "home_streak": 4,
+      "away_streak": 6,
+      "home_shots_for_pg": 25.68,
+      "away_shots_for_pg": 25.53,
+      "home_shots_against_pg": 26.29,
+      "away_shots_against_pg": 26.88,
+      "home_faceoff_pct": 54,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 91,
+      "home_team": "OTT",
+      "away_team": "EDM",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.74,
+      "away_odds_decimal": 2.14,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "William Eklund",
+        "Warren Foegele"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.2002,
+    "lambdaAway": 2.7131,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020520:btts2-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+",
+      "gameId": "2026020520",
+      "optId": "btts2-yes",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 61,
+      "probability_exact": 0.6141,
+      "confidence": 63,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2784,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.2777,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2294,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1218,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.0673,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=3.20/2.71 → les deux marquent 2+ : 61%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 56,
+      "probability_classifier": 55
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.68,
+      "home_goals_for_pg": 3.32,
+      "away_goals_for_pg": 3.76,
+      "home_goals_against_pg": 2.71,
+      "away_goals_against_pg": 2.82,
+      "home_pp_pct": 12.2,
+      "away_pp_pct": 30.4,
+      "home_pk_pct": 79.6,
+      "away_pk_pct": 79.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7059,
+      "away_road_win_pct": 0.7778,
+      "home_streak": 4,
+      "away_streak": 6,
+      "home_shots_for_pg": 25.68,
+      "away_shots_for_pg": 25.53,
+      "home_shots_against_pg": 26.29,
+      "away_shots_against_pg": 26.88,
+      "home_faceoff_pct": 54,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 91,
+      "home_team": "OTT",
+      "away_team": "EDM",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.74,
+      "away_odds_decimal": 2.14,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "William Eklund",
+        "Warren Foegele"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.2002,
+    "lambdaAway": 2.7131,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020520:btts2-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+ — No",
+      "gameId": "2026020520",
+      "optId": "btts2-no",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 39,
+      "probability_exact": 0.3859,
+      "confidence": 63,
+      "feature_importances": [
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2784,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.2777,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.2294,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.1218,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.0673,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=3.20/2.71 → les deux marquent 2+ : 61%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 56,
+      "probability_classifier": 55
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.68,
+      "home_goals_for_pg": 3.32,
+      "away_goals_for_pg": 3.76,
+      "home_goals_against_pg": 2.71,
+      "away_goals_against_pg": 2.82,
+      "home_pp_pct": 12.2,
+      "away_pp_pct": 30.4,
+      "home_pk_pct": 79.6,
+      "away_pk_pct": 79.4,
+      "home_last10_win_pct": 0.7,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7059,
+      "away_road_win_pct": 0.7778,
+      "home_streak": 4,
+      "away_streak": 6,
+      "home_shots_for_pg": 25.68,
+      "away_shots_for_pg": 25.53,
+      "home_shots_against_pg": 26.29,
+      "away_shots_against_pg": 26.88,
+      "home_faceoff_pct": 54,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 91,
+      "home_team": "OTT",
+      "away_team": "EDM",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.74,
+      "away_odds_decimal": 2.14,
+      "total_line_market": 5.5,
+      "home_scratches": [
+        "William Eklund",
+        "Warren Foegele"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.2002,
+    "lambdaAway": 2.7131,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:34.614Z",
+    "minutesBeforeStart": 898
   }
 ]

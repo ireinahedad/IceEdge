@@ -99,8 +99,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:ml-away",
@@ -202,8 +202,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:mw-home",
@@ -305,8 +305,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:mw-away",
@@ -408,8 +408,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:ml-home-ot",
@@ -511,8 +511,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:ml-away-ot",
@@ -614,8 +614,112 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
+  },
+  {
+    "id": "2026020524:dc-away",
+    "bet": {
+      "type": "game",
+      "label": "Capitals or Draw",
+      "gameId": "2026020524",
+      "optId": "dc-away",
+      "propType": "double_chance",
+      "selection": "WSH",
+      "isHome": false
+    },
+    "result": {
+      "probability": 50,
+      "probability_exact": 0.498428,
+      "confidence": 73,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.3123,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.254,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2302,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.101,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.085,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (29%) ou nul après 60 minutes (21%) = 49%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 59,
+      "probability_classifier": 61
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.55,
+      "home_goals_for_pg": 4,
+      "away_goals_for_pg": 3.79,
+      "home_goals_against_pg": 2.77,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 24.5,
+      "away_pp_pct": 26.3,
+      "home_pk_pct": 83.1,
+      "away_pk_pct": 79.2,
+      "home_last10_win_pct": 0.8,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7692,
+      "away_road_win_pct": 0.5385,
+      "home_streak": -1,
+      "away_streak": 3,
+      "home_shots_for_pg": 31.42,
+      "away_shots_for_pg": 29.07,
+      "home_shots_against_pg": 26.68,
+      "away_shots_against_pg": 25.83,
+      "home_faceoff_pct": 47,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 4,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 0,
+      "away_3in4": 1,
+      "venue_altitude_m": 1609,
+      "home_team": "COL",
+      "away_team": "WSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Mackenzie Blackwood",
+        "Nathan MacKinnon",
+        "Fedor Svechkov",
+        "Zachary L'Heureux",
+        "Josh Manson"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.6171,
+    "lambdaAway": 2.8877,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:dc-home",
@@ -718,112 +822,8 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
-  },
-  {
-    "id": "2026020524:dc-nodraw",
-    "bet": {
-      "type": "game",
-      "label": "Avalanche or Capitals",
-      "gameId": "2026020524",
-      "optId": "dc-nodraw",
-      "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
-    },
-    "result": {
-      "probability": 79,
-      "probability_exact": 0.789546,
-      "confidence": 73,
-      "feature_importances": [
-        {
-          "name": "factor.team_strength",
-          "importance": 0.3123,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.goalie",
-          "importance": 0.254,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2302,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.101,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.085,
-          "direction": "positive"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 21% = 78%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 59,
-      "probability_classifier": 61
-    },
-    "features": {
-      "home_win_pct": 0.65,
-      "away_win_pct": 0.55,
-      "home_goals_for_pg": 4,
-      "away_goals_for_pg": 3.79,
-      "home_goals_against_pg": 2.77,
-      "away_goals_against_pg": 3.52,
-      "home_pp_pct": 24.5,
-      "away_pp_pct": 26.3,
-      "home_pk_pct": 83.1,
-      "away_pk_pct": 79.2,
-      "home_last10_win_pct": 0.8,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.7692,
-      "away_road_win_pct": 0.5385,
-      "home_streak": -1,
-      "away_streak": 3,
-      "home_shots_for_pg": 31.42,
-      "away_shots_for_pg": 29.07,
-      "home_shots_against_pg": 26.68,
-      "away_shots_against_pg": 25.83,
-      "home_faceoff_pct": 47,
-      "away_faceoff_pct": 49.3,
-      "home_rest_days": 4,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 0,
-      "away_3in4": 1,
-      "venue_altitude_m": 1609,
-      "home_team": "COL",
-      "away_team": "WSH",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 1.65,
-      "away_odds_decimal": 2.3,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Mackenzie Blackwood",
-        "Nathan MacKinnon",
-        "Fedor Svechkov",
-        "Zachary L'Heureux",
-        "Josh Manson"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 3.6171,
-    "lambdaAway": 2.8877,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
     "id": "2026020524:pl-home-m15",
@@ -926,24 +926,24 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
-    "id": "2026020524:pl-home-p15",
+    "id": "2026020524:pl-away-p15",
     "bet": {
       "type": "game",
-      "label": "Avalanche +1.5",
+      "label": "Capitals +1.5",
       "gameId": "2026020524",
-      "optId": "pl-home-p15",
+      "optId": "pl-away-p15",
       "propType": "puck_line",
       "line": -1.5,
       "selection": "no",
-      "isHome": false
+      "isHome": true
     },
     "result": {
-      "probability": 79,
-      "probability_exact": 0.789307,
+      "probability": 59,
+      "probability_exact": 0.588171,
       "confidence": 77,
       "feature_importances": [
         {
@@ -974,7 +974,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 21% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 41% — un match en prolongation se finit toujours à 1 but d'écart.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 59,
@@ -1031,23 +1031,23 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
-    "id": "2026020524:o25",
+    "id": "2026020524:o65",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Over 6.5",
       "gameId": "2026020524",
-      "optId": "o25",
+      "optId": "o65",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 98,
-      "probability_exact": 0.979386,
+      "probability": 54,
+      "probability_exact": 0.535714,
       "confidence": 73,
       "feature_importances": [
         {
@@ -1078,7 +1078,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.62/2.89, total espéré 6.70 → OVER 2.5 : 97%.",
+      "explanation": "Distribution de score λ=3.62/2.89, total espéré 6.70 → OVER 6.5 : 53%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 59,
@@ -1135,23 +1135,23 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   },
   {
-    "id": "2026020524:u25",
+    "id": "2026020524:u65",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 6.5",
       "gameId": "2026020524",
-      "optId": "u25",
+      "optId": "u65",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 2,
-      "probability_exact": 0.020614,
+      "probability": 46,
+      "probability_exact": 0.464286,
       "confidence": 73,
       "feature_importances": [
         {
@@ -1182,7 +1182,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.62/2.89, total espéré 6.70 → UNDER 2.5 : 2%.",
+      "explanation": "Distribution de score λ=3.62/2.89, total espéré 6.70 → UNDER 6.5 : 46%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 59,
@@ -1239,7 +1239,427 @@
     "lambdaAway": 2.8877,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:58.965Z",
-    "minutesBeforeStart": 1032
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
+  },
+  {
+    "id": "2026020524:tt-home-o35",
+    "bet": {
+      "type": "game",
+      "label": "Avalanche Over 3.5",
+      "gameId": "2026020524",
+      "optId": "tt-home-o35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "over",
+      "isHome": true
+    },
+    "result": {
+      "probability": 53,
+      "probability_exact": 0.532047,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.3123,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.254,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2302,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.101,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.085,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=3.62, but de prolongation inclus) → OVER 3.5 : 53%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 59,
+      "probability_classifier": 61
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.55,
+      "home_goals_for_pg": 4,
+      "away_goals_for_pg": 3.79,
+      "home_goals_against_pg": 2.77,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 24.5,
+      "away_pp_pct": 26.3,
+      "home_pk_pct": 83.1,
+      "away_pk_pct": 79.2,
+      "home_last10_win_pct": 0.8,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7692,
+      "away_road_win_pct": 0.5385,
+      "home_streak": -1,
+      "away_streak": 3,
+      "home_shots_for_pg": 31.42,
+      "away_shots_for_pg": 29.07,
+      "home_shots_against_pg": 26.68,
+      "away_shots_against_pg": 25.83,
+      "home_faceoff_pct": 47,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 4,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 0,
+      "away_3in4": 1,
+      "venue_altitude_m": 1609,
+      "home_team": "COL",
+      "away_team": "WSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Mackenzie Blackwood",
+        "Nathan MacKinnon",
+        "Fedor Svechkov",
+        "Zachary L'Heureux",
+        "Josh Manson"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.6171,
+    "lambdaAway": 2.8877,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
+  },
+  {
+    "id": "2026020524:tt-home-u35",
+    "bet": {
+      "type": "game",
+      "label": "Avalanche Under 3.5",
+      "gameId": "2026020524",
+      "optId": "tt-home-u35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "under",
+      "isHome": true
+    },
+    "result": {
+      "probability": 47,
+      "probability_exact": 0.467953,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.3123,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.254,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2302,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.101,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.085,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=3.62, but de prolongation inclus) → OVER 3.5 : 53%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 59,
+      "probability_classifier": 61
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.55,
+      "home_goals_for_pg": 4,
+      "away_goals_for_pg": 3.79,
+      "home_goals_against_pg": 2.77,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 24.5,
+      "away_pp_pct": 26.3,
+      "home_pk_pct": 83.1,
+      "away_pk_pct": 79.2,
+      "home_last10_win_pct": 0.8,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7692,
+      "away_road_win_pct": 0.5385,
+      "home_streak": -1,
+      "away_streak": 3,
+      "home_shots_for_pg": 31.42,
+      "away_shots_for_pg": 29.07,
+      "home_shots_against_pg": 26.68,
+      "away_shots_against_pg": 25.83,
+      "home_faceoff_pct": 47,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 4,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 0,
+      "away_3in4": 1,
+      "venue_altitude_m": 1609,
+      "home_team": "COL",
+      "away_team": "WSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Mackenzie Blackwood",
+        "Nathan MacKinnon",
+        "Fedor Svechkov",
+        "Zachary L'Heureux",
+        "Josh Manson"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.6171,
+    "lambdaAway": 2.8877,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
+  },
+  {
+    "id": "2026020524:btts3-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 3+",
+      "gameId": "2026020524",
+      "optId": "btts3-yes",
+      "propType": "both_teams_score",
+      "line": 2.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 37,
+      "probability_exact": 0.37326,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.3123,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.254,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2302,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.101,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.085,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=3.62/2.89 → les deux marquent 3+ : 37%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 59,
+      "probability_classifier": 61
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.55,
+      "home_goals_for_pg": 4,
+      "away_goals_for_pg": 3.79,
+      "home_goals_against_pg": 2.77,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 24.5,
+      "away_pp_pct": 26.3,
+      "home_pk_pct": 83.1,
+      "away_pk_pct": 79.2,
+      "home_last10_win_pct": 0.8,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7692,
+      "away_road_win_pct": 0.5385,
+      "home_streak": -1,
+      "away_streak": 3,
+      "home_shots_for_pg": 31.42,
+      "away_shots_for_pg": 29.07,
+      "home_shots_against_pg": 26.68,
+      "away_shots_against_pg": 25.83,
+      "home_faceoff_pct": 47,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 4,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 0,
+      "away_3in4": 1,
+      "venue_altitude_m": 1609,
+      "home_team": "COL",
+      "away_team": "WSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Mackenzie Blackwood",
+        "Nathan MacKinnon",
+        "Fedor Svechkov",
+        "Zachary L'Heureux",
+        "Josh Manson"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.6171,
+    "lambdaAway": 2.8877,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
+  },
+  {
+    "id": "2026020524:btts3-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 3+ — No",
+      "gameId": "2026020524",
+      "optId": "btts3-no",
+      "propType": "both_teams_score",
+      "line": 2.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 63,
+      "probability_exact": 0.62674,
+      "confidence": 71,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.3123,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.254,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2302,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.101,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.085,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=3.62/2.89 → les deux marquent 3+ : 37%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 59,
+      "probability_classifier": 61
+    },
+    "features": {
+      "home_win_pct": 0.65,
+      "away_win_pct": 0.55,
+      "home_goals_for_pg": 4,
+      "away_goals_for_pg": 3.79,
+      "home_goals_against_pg": 2.77,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 24.5,
+      "away_pp_pct": 26.3,
+      "home_pk_pct": 83.1,
+      "away_pk_pct": 79.2,
+      "home_last10_win_pct": 0.8,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.7692,
+      "away_road_win_pct": 0.5385,
+      "home_streak": -1,
+      "away_streak": 3,
+      "home_shots_for_pg": 31.42,
+      "away_shots_for_pg": 29.07,
+      "home_shots_against_pg": 26.68,
+      "away_shots_against_pg": 25.83,
+      "home_faceoff_pct": 47,
+      "away_faceoff_pct": 49.3,
+      "home_rest_days": 4,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 0,
+      "away_3in4": 1,
+      "venue_altitude_m": 1609,
+      "home_team": "COL",
+      "away_team": "WSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Mackenzie Blackwood",
+        "Nathan MacKinnon",
+        "Fedor Svechkov",
+        "Zachary L'Heureux",
+        "Josh Manson"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.6171,
+    "lambdaAway": 2.8877,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:44.004Z",
+    "minutesBeforeStart": 1018
   }
 ]

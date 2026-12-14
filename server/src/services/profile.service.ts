@@ -123,7 +123,9 @@ export async function getProfileById(userId: string) {
             -- Ne pas le remettre ici « pour simplifier » — le secret quitterait
             -- de nouveau la base à chaque chargement de profil.
             (up.openai_api_key IS NOT NULL) AS "hasOpenaiKey",
-            up.rule_weights AS "ruleWeights"
+            up.rule_weights AS "ruleWeights",
+            -- NULL = introduction pas encore vue (migration 057).
+            u.onboarding_completed_at AS "onboardingCompletedAt"
      FROM users u
      JOIN user_profiles up ON up.user_id = u.id
      WHERE u.id = $1`,
@@ -141,6 +143,7 @@ export async function getProfileById(userId: string) {
     avatar:           profile.avatar,
     avatarUrl:        profile.avatarUrl,
     joinedAt:         profile.joinedAt,
+    onboardingCompletedAt: profile.onboardingCompletedAt ?? null,
     favoriteTeam:     profile.favoriteTeam,
     bio:              profile.bio,
     isPublic:         profile.isPublic,
@@ -317,6 +320,21 @@ export async function updateProfile(userId: string, updates: {
     );
   }
   return getProfileById(userId);
+}
+
+/**
+ * Marque l'introduction (onboarding) comme vue — terminée OU passée, c'est la
+ * même chose pour nous : elle ne doit plus réapparaître.
+ *
+ * Idempotent : `IS NULL` garde la PREMIÈRE date (un deuxième appel, d'un autre
+ * appareil ou d'une relance réseau, ne la déplace pas).
+ */
+export async function completeOnboarding(userId: string): Promise<void> {
+  await pool.query(
+    `UPDATE users SET onboarding_completed_at = NOW()
+      WHERE id = $1 AND onboarding_completed_at IS NULL`,
+    [userId],
+  );
 }
 
 // ─── Bets ─────────────────────────────────────────────────────────────────────

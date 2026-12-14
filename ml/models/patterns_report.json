@@ -180,28 +180,35 @@
   "lecture": "Si l'arrêt précoce garde 1 arbre et que vs_base est nul, les combinaisons de ces facteurs n'apportent rien que la base ne sache déjà."
  },
  "candidates": {
-  "as_of": "2026-10-19T01:23Z",
+  "as_of": "2026-12-13T03:50Z",
   "lone_b2b_vs_market": {
    "avant_inscription": {
-    "n": 2787,
+    "n": 3247,
     "du": "2014-10-09",
     "au": "2026-10-11",
-    "victoires": 0.4166,
-    "marche": 0.4442,
-    "z_vs_marche": -3.0,
-    "roi_contre_pct": 1.84,
-    "roi_se_pct": 1.71
+    "victoires": 0.4164,
+    "marche": 0.4454,
+    "z_vs_marche": -3.41,
+    "roi_contre_pct": 2.0,
+    "roi_se_pct": 1.6
    },
    "depuis_inscription": {
-    "n": 0
+    "n": 56,
+    "du": "2026-10-13",
+    "au": "2026-12-04",
+    "victoires": 0.4286,
+    "marche": 0.4299,
+    "z_vs_marche": -0.02,
+    "roi_contre_pct": -2.21,
+    "roi_se_pct": 11.97
    },
    "couverture_depuis_inscription": {
-    "matchs_joues": 8,
-    "avec_cote_valide": 0,
-    "cote_absente": 8,
+    "matchs_joues": 67,
+    "avec_cote_valide": 56,
+    "cote_absente": 11,
     "cote_rejetee_marge": 0
    },
-   "verdict": "EN COURS (0/300 matchs avec cote valide)"
+   "verdict": "EN COURS (56/300 matchs avec cote valide)"
   },
   "shooter_goalie_pairs": {
    "note": "suivi manuel (voir pattern_registry.json → rule)"

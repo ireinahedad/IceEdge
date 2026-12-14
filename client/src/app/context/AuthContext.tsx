@@ -19,7 +19,7 @@ interface AuthContextValue {
   logoutAll:   () => Promise<void>;            // revoke every device's session
   setSession:  (result: AuthResult) => void;   // used by AuthCallback after Google OAuth
   /** Pousse une modif de profil (photo, pseudo) vers tout ce qui lit `user`. */
-  updateUser:  (patch: Partial<Pick<AuthUser, 'username' | 'avatar_url'>>) => void;
+  updateUser:  (patch: Partial<Pick<AuthUser, 'username' | 'avatar_url' | 'onboarding_completed_at'>>) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -124,6 +124,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ...u,
           username:   p.username || u.username,
           avatar_url: p.avatarUrl ?? u.avatar_url ?? null,
+          // Seulement si le serveur envoie le champ : absent (API pas encore
+          // migrée), il reste `undefined` et l'introduction ne s'affiche pas.
+          ...('onboardingCompletedAt' in p ? { onboarding_completed_at: p.onboardingCompletedAt ?? null } : {}),
         } : u));
       })
       .catch(() => { /* enrichissement seulement — voir plus haut */ });
@@ -152,7 +155,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(result.user);
   }, []);
 
-  const updateUser = useCallback((patch: Partial<Pick<AuthUser, 'username' | 'avatar_url'>>) => {
+  const updateUser = useCallback((patch: Partial<Pick<AuthUser, 'username' | 'avatar_url' | 'onboarding_completed_at'>>) => {
     setUser((u) => {
       if (!u) return u;
       const changed = (Object.keys(patch) as (keyof typeof patch)[]).some((k) => patch[k] !== u[k]);

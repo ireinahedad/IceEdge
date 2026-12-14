@@ -4,6 +4,7 @@ import { ErrorScreen, reportError } from "./components/ErrorScreen";
 import { useAuth } from "./context/AuthContext";
 import { AuthGateProvider } from "./context/AuthGateContext";
 import { TrialStatusNotice } from "./components/TrialStatusNotice";
+import { OnboardingGate } from "./components/onboarding/OnboardingGate";
 import { trackEvent } from "./analytics";
 import { introSeen, markIntroSeen } from "./introSeen";
 import { features } from "./platform";
@@ -194,6 +195,10 @@ function RootLayout() {
       <Outlet />
       {/* Fin d'essai Pro : bandeau J-2 et fiche « essai terminé » (2026-11-20). */}
       <TrialStatusNotice />
+      {/* Introduction des nouveaux comptes (2026-12-14) : ne rend rien, sauf
+          pour un compte créé après la migration 057 qui ne l'a pas encore vue.
+          Ici pour couvrir toutes les routes ET pouvoir lire la route courante. */}
+      <OnboardingGate />
     </AuthGateProvider>
   );
 }

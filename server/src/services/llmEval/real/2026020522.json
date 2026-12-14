@@ -100,8 +100,8 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:ml-away",
@@ -204,8 +204,8 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:mw-home",
@@ -308,8 +308,8 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:mw-away",
@@ -412,112 +412,8 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020522:ml-home-ot",
-    "bet": {
-      "type": "game",
-      "label": "Blackhawks in OT/SO",
-      "gameId": "2026020522",
-      "optId": "ml-home-ot",
-      "propType": "ot_so_winner",
-      "isHome": true
-    },
-    "result": {
-      "probability": 8,
-      "probability_exact": 0.084486,
-      "confidence": 70,
-      "feature_importances": [
-        {
-          "name": "factor.lineup",
-          "importance": 0.3289,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2216,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.1751,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.1695,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.0746,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 40% = 8%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 39,
-      "probability_classifier": 29
-    },
-    "features": {
-      "home_win_pct": 0.36,
-      "away_win_pct": 0.52,
-      "home_goals_for_pg": 2.48,
-      "away_goals_for_pg": 3.27,
-      "home_goals_against_pg": 3.79,
-      "away_goals_against_pg": 3.52,
-      "home_pp_pct": 23,
-      "away_pp_pct": 28.2,
-      "home_pk_pct": 81.4,
-      "away_pk_pct": 72.6,
-      "home_last10_win_pct": 0.5,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.5,
-      "away_road_win_pct": 0.4211,
-      "home_streak": -5,
-      "away_streak": 1,
-      "home_shots_for_pg": 22.58,
-      "away_shots_for_pg": 28.94,
-      "home_shots_against_pg": 30.27,
-      "away_shots_against_pg": 26,
-      "home_faceoff_pct": 43.3,
-      "away_faceoff_pct": 55.2,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 182,
-      "home_team": "CHI",
-      "away_team": "UTA",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.7,
-      "away_odds_decimal": 1.49,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Connor Bedard",
-        "Patrick Kane",
-        "Ryan Greene"
-      ],
-      "away_scratches": [
-        "Mikhail Sergachev",
-        "Michael Carcone"
-      ]
-    },
-    "lambdaHome": 2.3568,
-    "lambdaAway": 3.4123,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:ml-away-ot",
@@ -620,8 +516,112 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Blackhawks in OT/SO",
+      "gameId": "2026020522",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 8,
+      "probability_exact": 0.084486,
+      "confidence": 70,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 21% × P(le sujet gagne la prolongation) 40% = 8%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:dc-home",
@@ -725,23 +725,23 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020522:dc-nodraw",
+    "id": "2026020522:dc-away",
     "bet": {
       "type": "game",
-      "label": "Blackhawks or Mammoth",
+      "label": "Mammoth or Draw",
       "gameId": "2026020522",
-      "optId": "dc-nodraw",
+      "optId": "dc-away",
       "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
+      "selection": "UTA",
+      "isHome": false
     },
     "result": {
-      "probability": 79,
-      "probability_exact": 0.790915,
+      "probability": 77,
+      "probability_exact": 0.765777,
       "confidence": 77,
       "feature_importances": [
         {
@@ -772,7 +772,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 21% = 79%.",
+      "explanation": "Le sujet gagne en 60 minutes (56%) ou nul après 60 minutes (21%) = 76%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 39,
@@ -830,113 +830,8 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
-  },
-  {
-    "id": "2026020522:pl-home-m15",
-    "bet": {
-      "type": "game",
-      "label": "Blackhawks −1.5",
-      "gameId": "2026020522",
-      "optId": "pl-home-m15",
-      "propType": "puck_line",
-      "line": -1.5,
-      "isHome": true
-    },
-    "result": {
-      "probability": 16,
-      "probability_exact": 0.156956,
-      "confidence": 81,
-      "feature_importances": [
-        {
-          "name": "factor.lineup",
-          "importance": 0.3289,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2216,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.1751,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.1695,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.0746,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(domicile gagne par ≥2) = 15% — un match en prolongation se finit toujours à 1 but d'écart.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 39,
-      "probability_classifier": 29
-    },
-    "features": {
-      "home_win_pct": 0.36,
-      "away_win_pct": 0.52,
-      "home_goals_for_pg": 2.48,
-      "away_goals_for_pg": 3.27,
-      "home_goals_against_pg": 3.79,
-      "away_goals_against_pg": 3.52,
-      "home_pp_pct": 23,
-      "away_pp_pct": 28.2,
-      "home_pk_pct": 81.4,
-      "away_pk_pct": 72.6,
-      "home_last10_win_pct": 0.5,
-      "away_last10_win_pct": 0.6,
-      "home_home_win_pct": 0.5,
-      "away_road_win_pct": 0.4211,
-      "home_streak": -5,
-      "away_streak": 1,
-      "home_shots_for_pg": 22.58,
-      "away_shots_for_pg": 28.94,
-      "home_shots_against_pg": 30.27,
-      "away_shots_against_pg": 26,
-      "home_faceoff_pct": 43.3,
-      "away_faceoff_pct": 55.2,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 182,
-      "home_team": "CHI",
-      "away_team": "UTA",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.7,
-      "away_odds_decimal": 1.49,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Connor Bedard",
-        "Patrick Kane",
-        "Ryan Greene"
-      ],
-      "away_scratches": [
-        "Mikhail Sergachev",
-        "Michael Carcone"
-      ]
-    },
-    "lambdaHome": 2.3568,
-    "lambdaAway": 3.4123,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
     "id": "2026020522:pl-home-p15",
@@ -1041,23 +936,128 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020522:o25",
+    "id": "2026020522:pl-away-m15",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Mammoth −1.5",
       "gameId": "2026020522",
-      "optId": "o25",
+      "optId": "pl-away-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": false
+    },
+    "result": {
+      "probability": 46,
+      "probability_exact": 0.456368,
+      "confidence": 81,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 45% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:o55",
+    "bet": {
+      "type": "game",
+      "label": "Over 5.5",
+      "gameId": "2026020522",
+      "optId": "o55",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 96,
-      "probability_exact": 0.962435,
+      "probability": 52,
+      "probability_exact": 0.519015,
       "confidence": 77,
       "feature_importances": [
         {
@@ -1088,7 +1088,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.36/3.41, total espéré 5.98 → OVER 2.5 : 96%.",
+      "explanation": "Distribution de score λ=2.36/3.41, total espéré 5.98 → OVER 5.5 : 51%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 39,
@@ -1146,23 +1146,23 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   },
   {
-    "id": "2026020522:u25",
+    "id": "2026020522:u55",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 5.5",
       "gameId": "2026020522",
-      "optId": "u25",
+      "optId": "u55",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 4,
-      "probability_exact": 0.037565,
+      "probability": 48,
+      "probability_exact": 0.480985,
       "confidence": 77,
       "feature_importances": [
         {
@@ -1193,7 +1193,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.36/3.41, total espéré 5.98 → UNDER 2.5 : 3%.",
+      "explanation": "Distribution de score λ=2.36/3.41, total espéré 5.98 → UNDER 5.5 : 48%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 39,
@@ -1251,7 +1251,431 @@
     "lambdaAway": 3.4123,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:54.646Z",
-    "minutesBeforeStart": 912
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:tt-away-o35",
+    "bet": {
+      "type": "game",
+      "label": "Mammoth Over 3.5",
+      "gameId": "2026020522",
+      "optId": "tt-away-o35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "over",
+      "isHome": false
+    },
+    "result": {
+      "probability": 50,
+      "probability_exact": 0.496692,
+      "confidence": 74,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=3.41, but de prolongation inclus) → OVER 3.5 : 49%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:tt-away-u35",
+    "bet": {
+      "type": "game",
+      "label": "Mammoth Under 3.5",
+      "gameId": "2026020522",
+      "optId": "tt-away-u35",
+      "propType": "team_total_goals",
+      "line": 3.5,
+      "selection": "under",
+      "isHome": false
+    },
+    "result": {
+      "probability": 50,
+      "probability_exact": 0.503308,
+      "confidence": 74,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=3.41, but de prolongation inclus) → OVER 3.5 : 49%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:btts2-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+",
+      "gameId": "2026020522",
+      "optId": "btts2-yes",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 57,
+      "probability_exact": 0.572214,
+      "confidence": 74,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=2.36/3.41 → les deux marquent 2+ : 57%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
+  },
+  {
+    "id": "2026020522:btts2-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+ — No",
+      "gameId": "2026020522",
+      "optId": "btts2-no",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 43,
+      "probability_exact": 0.427786,
+      "confidence": 74,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.3289,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2216,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1751,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.1695,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.0746,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=2.36/3.41 → les deux marquent 2+ : 57%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 39,
+      "probability_classifier": 29
+    },
+    "features": {
+      "home_win_pct": 0.36,
+      "away_win_pct": 0.52,
+      "home_goals_for_pg": 2.48,
+      "away_goals_for_pg": 3.27,
+      "home_goals_against_pg": 3.79,
+      "away_goals_against_pg": 3.52,
+      "home_pp_pct": 23,
+      "away_pp_pct": 28.2,
+      "home_pk_pct": 81.4,
+      "away_pk_pct": 72.6,
+      "home_last10_win_pct": 0.5,
+      "away_last10_win_pct": 0.6,
+      "home_home_win_pct": 0.5,
+      "away_road_win_pct": 0.4211,
+      "home_streak": -5,
+      "away_streak": 1,
+      "home_shots_for_pg": 22.58,
+      "away_shots_for_pg": 28.94,
+      "home_shots_against_pg": 30.27,
+      "away_shots_against_pg": 26,
+      "home_faceoff_pct": 43.3,
+      "away_faceoff_pct": 55.2,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 182,
+      "home_team": "CHI",
+      "away_team": "UTA",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.7,
+      "away_odds_decimal": 1.49,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Connor Bedard",
+        "Patrick Kane",
+        "Ryan Greene"
+      ],
+      "away_scratches": [
+        "Mikhail Sergachev",
+        "Michael Carcone"
+      ]
+    },
+    "lambdaHome": 2.3568,
+    "lambdaAway": 3.4123,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:38.727Z",
+    "minutesBeforeStart": 898
   }
 ]

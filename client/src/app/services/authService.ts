@@ -298,6 +298,13 @@ export interface AuthUser {
   last_name:  string | null;
   role: string;
   avatar_url?: string | null;
+  /**
+   * Introduction des nouveaux comptes — copiée du profil (`GET /users/me`)
+   * par AuthContext. `null` = à montrer ; une date ou ABSENT = ne pas montrer.
+   * Le jeton et la réponse de connexion ne la portent pas : elle n'est connue
+   * qu'une fois le profil chargé (voir `components/onboarding/`).
+   */
+  onboarding_completed_at?: string | null;
 }
 
 export interface AuthResult {

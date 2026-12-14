@@ -1,0 +1,87 @@
+{
+  "question": "mode matin : mélange pondéré par P(départ) contre gardien habituel",
+  "critere": "melange − habituel, log-loss moneyline : z ≤ −2 par match et par saison, ≥ 70 % des saisons, plus de 5,5 non dégradé (z < +2) ; fixé le 2026-12-12",
+  "chaine": "modèle de score brut par fold walk-forward (8 essais d'hyperparamètres), sans couche de correction",
+  "logloss_moneyline": {
+    "habituel": 0.66965,
+    "melange": 0.66952,
+    "reel": 0.66826
+  },
+  "logloss_over_5_5": {
+    "habituel": 0.68489,
+    "melange": 0.68394,
+    "reel": 0.68308
+  },
+  "melange_moins_habituel_moneyline": {
+    "delta": -0.000128,
+    "z": -0.64,
+    "z_saisons": -0.59,
+    "part_saisons": 0.643,
+    "n": 16674,
+    "par_saison": {
+      "2012": -0.000524,
+      "2013": 0.001276,
+      "2014": -0.000841,
+      "2015": -0.000424,
+      "2016": -6.4e-05,
+      "2017": -0.000549,
+      "2018": 0.000937,
+      "2019": -0.000368,
+      "2020": 0.000732,
+      "2021": 0.000391,
+      "2022": -0.001295,
+      "2023": 0.000351,
+      "2024": -0.000285,
+      "2025": -0.001013
+    }
+  },
+  "melange_moins_habituel_over_5_5": {
+    "delta": -0.000951,
+    "z": -2.9,
+    "z_saisons": -1.44,
+    "part_saisons": 0.714,
+    "n": 16674,
+    "par_saison": {
+      "2012": -0.000389,
+      "2013": -0.001127,
+      "2014": -0.000289,
+      "2015": -7.9e-05,
+      "2016": -0.000394,
+      "2017": -0.00444,
+      "2018": -0.004023,
+      "2019": -0.005463,
+      "2020": -0.003145,
+      "2021": -0.003561,
+      "2022": 0.0019,
+      "2023": 0.001069,
+      "2024": 0.003883,
+      "2025": 0.001356
+    }
+  },
+  "reel_moins_habituel_moneyline": {
+    "delta": -0.001384,
+    "z": -3.53,
+    "z_saisons": -3.42,
+    "part_saisons": 0.857,
+    "n": 16674,
+    "par_saison": {
+      "2012": -0.001386,
+      "2013": 0.002126,
+      "2014": -0.003562,
+      "2015": -0.002621,
+      "2016": -0.001979,
+      "2017": -0.002861,
+      "2018": -0.001856,
+      "2019": -0.001364,
+      "2020": -0.000165,
+      "2021": -0.001746,
+      "2022": 0.000428,
+      "2023": -0.000106,
+      "2024": -0.002337,
+      "2025": -0.001635
+    }
+  },
+  "part_ecart_recuperee": 0.092,
+  "verdict": "GARDER L'HABITUEL",
+  "xgboost": "3.4.1"
+}

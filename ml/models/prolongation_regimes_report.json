@@ -1,0 +1,88 @@
+{
+  "protocol": {
+    "walk_forward": "2018-19 a 2026-27 (debut), ajuste sur les saisons < S",
+    "metric": "log-loss moneyline, tous les matchs",
+    "adopt_if": "z <= -2.24 ET >= 7/9 saisons ET log-loss prolongations z < +2",
+    "shootout": "prolongation dont le temps de jeu atteint 65 min (MoneyPuck)"
+  },
+  "shootout_share": {
+    "2008": 0.578,
+    "2009": 0.619,
+    "2010": 0.502,
+    "2011": 0.587,
+    "2012": 0.586,
+    "2013": 0.564,
+    "2014": 0.564,
+    "2015": 0.394,
+    "2016": 0.343,
+    "2017": 0.361,
+    "2018": 0.322,
+    "2019": 0.353,
+    "2020": 0.349,
+    "2021": 0.355,
+    "2022": 0.316,
+    "2023": 0.311,
+    "2024": 0.291,
+    "2025": 0.368,
+    "2026": 0.349
+  },
+  "n_games": 10148,
+  "n_ot": 2246,
+  "baseline_A": {
+    "ml": 0.662677,
+    "otll": 0.69008
+  },
+  "variants": {
+    "R": {
+      "ml": {
+        "delta": -4.2e-05,
+        "se": 4.6e-05,
+        "z": -0.93,
+        "seasons_better": 7,
+        "n_seasons": 9
+      },
+      "otll": {
+        "delta": 0.001077,
+        "se": 0.000423,
+        "z": 2.54,
+        "seasons_better": 4,
+        "n_seasons": 9
+      },
+      "verdict": "NON TRANCHABLE"
+    },
+    "P": {
+      "ml": {
+        "delta": -3.9e-05,
+        "se": 4.4e-05,
+        "z": -0.87,
+        "seasons_better": 6,
+        "n_seasons": 9
+      },
+      "otll": {
+        "delta": 0.00103,
+        "se": 0.000413,
+        "z": 2.5,
+        "seasons_better": 4,
+        "n_seasons": 9
+      },
+      "verdict": "NON TRANCHABLE"
+    },
+    "K": {
+      "ml": {
+        "delta": 0.001023,
+        "se": 0.000211,
+        "z": 4.84,
+        "seasons_better": 2,
+        "n_seasons": 9
+      },
+      "otll": {
+        "delta": 0.004002,
+        "se": 0.002004,
+        "z": 2.0,
+        "seasons_better": 2,
+        "n_seasons": 9
+      },
+      "verdict": null
+    }
+  }
+}

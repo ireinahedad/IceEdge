@@ -104,6 +104,21 @@ router.patch('/me', validateBody(profileUpdateSchema), async (req: Request, res:
   }
 });
 
+// POST /api/users/me/onboarding — l'introduction a été vue (terminée ou passée).
+//
+// Aucun corps : la seule information est « c'est fait », et l'identité vient du
+// jeton (`router.use('/me', authenticate)` plus haut). Idempotent, 204.
+router.post('/me/onboarding', async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user?.sub;
+    if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+    await ProfileService.completeOnboarding(userId);
+    res.status(204).end();
+  } catch (err: any) {
+    sendError(res, err);
+  }
+});
+
 // POST /api/users/me/avatar  { avatarDataUrl: string }
 //
 // Reçoit une data-URI base64 (le client l'a déjà redimensionnée en 256×256).

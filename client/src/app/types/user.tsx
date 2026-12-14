@@ -62,6 +62,13 @@ export interface UserProfile {
   tier: "rookie" | "analyst" | "sharp" | "legend";
   performanceScore: number;
   /**
+   * Introduction des nouveaux comptes (2026-12-14, migration 057).
+   * `null` = pas encore vue ; une date = vue (terminée ou passée).
+   * ABSENT (serveur pas encore à jour) = traité comme « vue » : on ne montre
+   * jamais l'introduction sur un doute.
+   */
+  onboardingCompletedAt?: string | null;
+  /**
    * Une clé OpenAI est-elle enregistrée sur ce compte ? Le serveur ne renvoie
    * PAS la clé — il ne dit que son existence (voir `getProfileById`). Elle reste
    * écrivable via `updateProfile`, d'où l'asymétrie assumée entre ce type et le

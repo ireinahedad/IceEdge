@@ -98,8 +98,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:ml-away",
@@ -200,8 +200,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:mw-home",
@@ -302,8 +302,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:mw-away",
@@ -404,8 +404,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:ml-home-ot",
@@ -506,8 +506,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:ml-away-ot",
@@ -608,8 +608,111 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
+  },
+  {
+    "id": "2026020516:dc-away",
+    "bet": {
+      "type": "game",
+      "label": "Penguins or Draw",
+      "gameId": "2026020516",
+      "optId": "dc-away",
+      "propType": "double_chance",
+      "selection": "PIT",
+      "isHome": false
+    },
+    "result": {
+      "probability": 42,
+      "probability_exact": 0.417452,
+      "confidence": 78,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2546,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2281,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1871,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.167,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0978,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Le sujet gagne en 60 minutes (22%) ou nul après 60 minutes (19%) = 41%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 68,
+      "probability_classifier": 72
+    },
+    "features": {
+      "home_win_pct": 0.57,
+      "away_win_pct": 0.38,
+      "home_goals_for_pg": 3.13,
+      "away_goals_for_pg": 3.03,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.53,
+      "home_pp_pct": 18.3,
+      "away_pp_pct": 17.9,
+      "home_pk_pct": 77.6,
+      "away_pk_pct": 77.5,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.625,
+      "away_road_win_pct": 0.3125,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 28.6,
+      "away_shots_for_pg": 28.06,
+      "home_shots_against_pg": 24.57,
+      "away_shots_against_pg": 27.56,
+      "home_faceoff_pct": 48.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 4,
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Anthony Cirelli",
+        "Sam O'Reilly",
+        "Conor Geekie",
+        "Emil Lilleberg"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.9298,
+    "lambdaAway": 2.6661,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:dc-home",
@@ -711,111 +814,8 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
-  },
-  {
-    "id": "2026020516:dc-nodraw",
-    "bet": {
-      "type": "game",
-      "label": "Lightning or Penguins",
-      "gameId": "2026020516",
-      "optId": "dc-nodraw",
-      "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
-    },
-    "result": {
-      "probability": 81,
-      "probability_exact": 0.805098,
-      "confidence": 78,
-      "feature_importances": [
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2546,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2281,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.goalie",
-          "importance": 0.1871,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.167,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.lineup",
-          "importance": 0.0978,
-          "direction": "positive"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 19% = 80%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 68,
-      "probability_classifier": 72
-    },
-    "features": {
-      "home_win_pct": 0.57,
-      "away_win_pct": 0.38,
-      "home_goals_for_pg": 3.13,
-      "away_goals_for_pg": 3.03,
-      "home_goals_against_pg": 3.03,
-      "away_goals_against_pg": 3.53,
-      "home_pp_pct": 18.3,
-      "away_pp_pct": 17.9,
-      "home_pk_pct": 77.6,
-      "away_pk_pct": 77.5,
-      "home_last10_win_pct": 0.4,
-      "away_last10_win_pct": 0.5,
-      "home_home_win_pct": 0.625,
-      "away_road_win_pct": 0.3125,
-      "home_streak": -1,
-      "away_streak": -1,
-      "home_shots_for_pg": 28.6,
-      "away_shots_for_pg": 28.06,
-      "home_shots_against_pg": 24.57,
-      "away_shots_against_pg": 27.56,
-      "home_faceoff_pct": 48.8,
-      "away_faceoff_pct": 48.8,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 4,
-      "home_team": "TBL",
-      "away_team": "PIT",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 1.65,
-      "away_odds_decimal": 2.3,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Anthony Cirelli",
-        "Sam O'Reilly",
-        "Conor Geekie",
-        "Emil Lilleberg"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 3.9298,
-    "lambdaAway": 2.6661,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
     "id": "2026020516:pl-home-m15",
@@ -917,24 +917,24 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
-    "id": "2026020516:pl-home-p15",
+    "id": "2026020516:pl-away-p15",
     "bet": {
       "type": "game",
-      "label": "Lightning +1.5",
+      "label": "Penguins +1.5",
       "gameId": "2026020516",
-      "optId": "pl-home-p15",
+      "optId": "pl-away-p15",
       "propType": "puck_line",
       "line": -1.5,
       "selection": "no",
-      "isHome": false
+      "isHome": true
     },
     "result": {
-      "probability": 84,
-      "probability_exact": 0.844636,
+      "probability": 50,
+      "probability_exact": 0.504312,
       "confidence": 81,
       "feature_importances": [
         {
@@ -965,7 +965,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 15% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "explanation": "Côté « non » = 100 − P(oui). P(domicile gagne par ≥2) = 49% — un match en prolongation se finit toujours à 1 but d'écart.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 68,
@@ -1021,23 +1021,23 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
-    "id": "2026020516:o25",
+    "id": "2026020516:o65",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Over 6.5",
       "gameId": "2026020516",
-      "optId": "o25",
+      "optId": "o65",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 98,
-      "probability_exact": 0.98,
+      "probability": 54,
+      "probability_exact": 0.544935,
       "confidence": 78,
       "feature_importances": [
         {
@@ -1068,7 +1068,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.93/2.67, total espéré 6.77 → OVER 2.5 : 98%.",
+      "explanation": "Distribution de score λ=3.93/2.67, total espéré 6.77 → OVER 6.5 : 54%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 68,
@@ -1124,23 +1124,23 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   },
   {
-    "id": "2026020516:u25",
+    "id": "2026020516:u65",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 6.5",
       "gameId": "2026020516",
-      "optId": "u25",
+      "optId": "u65",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 6.5,
       "isHome": true
     },
     "result": {
-      "probability": 2,
-      "probability_exact": 0.02,
+      "probability": 46,
+      "probability_exact": 0.455065,
       "confidence": 78,
       "feature_importances": [
         {
@@ -1171,7 +1171,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=3.93/2.67, total espéré 6.77 → UNDER 2.5 : 1%.",
+      "explanation": "Distribution de score λ=3.93/2.67, total espéré 6.77 → UNDER 6.5 : 45%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 68,
@@ -1227,7 +1227,423 @@
     "lambdaAway": 2.6661,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:47:40.272Z",
-    "minutesBeforeStart": 702
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
+  },
+  {
+    "id": "2026020516:tt-away-o25",
+    "bet": {
+      "type": "game",
+      "label": "Penguins Over 2.5",
+      "gameId": "2026020516",
+      "optId": "tt-away-o25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "over",
+      "isHome": false
+    },
+    "result": {
+      "probability": 51,
+      "probability_exact": 0.509889,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2546,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2281,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1871,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.167,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0978,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=2.67, but de prolongation inclus) → OVER 2.5 : 50%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 68,
+      "probability_classifier": 72
+    },
+    "features": {
+      "home_win_pct": 0.57,
+      "away_win_pct": 0.38,
+      "home_goals_for_pg": 3.13,
+      "away_goals_for_pg": 3.03,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.53,
+      "home_pp_pct": 18.3,
+      "away_pp_pct": 17.9,
+      "home_pk_pct": 77.6,
+      "away_pk_pct": 77.5,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.625,
+      "away_road_win_pct": 0.3125,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 28.6,
+      "away_shots_for_pg": 28.06,
+      "home_shots_against_pg": 24.57,
+      "away_shots_against_pg": 27.56,
+      "home_faceoff_pct": 48.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 4,
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Anthony Cirelli",
+        "Sam O'Reilly",
+        "Conor Geekie",
+        "Emil Lilleberg"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.9298,
+    "lambdaAway": 2.6661,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
+  },
+  {
+    "id": "2026020516:tt-away-u25",
+    "bet": {
+      "type": "game",
+      "label": "Penguins Under 2.5",
+      "gameId": "2026020516",
+      "optId": "tt-away-u25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "under",
+      "isHome": false
+    },
+    "result": {
+      "probability": 49,
+      "probability_exact": 0.490111,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2546,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2281,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1871,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.167,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0978,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=2.67, but de prolongation inclus) → OVER 2.5 : 50%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 68,
+      "probability_classifier": 72
+    },
+    "features": {
+      "home_win_pct": 0.57,
+      "away_win_pct": 0.38,
+      "home_goals_for_pg": 3.13,
+      "away_goals_for_pg": 3.03,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.53,
+      "home_pp_pct": 18.3,
+      "away_pp_pct": 17.9,
+      "home_pk_pct": 77.6,
+      "away_pk_pct": 77.5,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.625,
+      "away_road_win_pct": 0.3125,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 28.6,
+      "away_shots_for_pg": 28.06,
+      "home_shots_against_pg": 24.57,
+      "away_shots_against_pg": 27.56,
+      "home_faceoff_pct": 48.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 4,
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Anthony Cirelli",
+        "Sam O'Reilly",
+        "Conor Geekie",
+        "Emil Lilleberg"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.9298,
+    "lambdaAway": 2.6661,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
+  },
+  {
+    "id": "2026020516:btts3-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 3+",
+      "gameId": "2026020516",
+      "optId": "btts3-yes",
+      "propType": "both_teams_score",
+      "line": 2.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 36,
+      "probability_exact": 0.361377,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2546,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2281,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1871,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.167,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0978,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=3.93/2.67 → les deux marquent 3+ : 36%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 68,
+      "probability_classifier": 72
+    },
+    "features": {
+      "home_win_pct": 0.57,
+      "away_win_pct": 0.38,
+      "home_goals_for_pg": 3.13,
+      "away_goals_for_pg": 3.03,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.53,
+      "home_pp_pct": 18.3,
+      "away_pp_pct": 17.9,
+      "home_pk_pct": 77.6,
+      "away_pk_pct": 77.5,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.625,
+      "away_road_win_pct": 0.3125,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 28.6,
+      "away_shots_for_pg": 28.06,
+      "home_shots_against_pg": 24.57,
+      "away_shots_against_pg": 27.56,
+      "home_faceoff_pct": 48.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 4,
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Anthony Cirelli",
+        "Sam O'Reilly",
+        "Conor Geekie",
+        "Emil Lilleberg"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.9298,
+    "lambdaAway": 2.6661,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
+  },
+  {
+    "id": "2026020516:btts3-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 3+ — No",
+      "gameId": "2026020516",
+      "optId": "btts3-no",
+      "propType": "both_teams_score",
+      "line": 2.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 64,
+      "probability_exact": 0.638623,
+      "confidence": 75,
+      "feature_importances": [
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2546,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2281,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.goalie",
+          "importance": 0.1871,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.167,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.lineup",
+          "importance": 0.0978,
+          "direction": "positive"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=3.93/2.67 → les deux marquent 3+ : 36%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 68,
+      "probability_classifier": 72
+    },
+    "features": {
+      "home_win_pct": 0.57,
+      "away_win_pct": 0.38,
+      "home_goals_for_pg": 3.13,
+      "away_goals_for_pg": 3.03,
+      "home_goals_against_pg": 3.03,
+      "away_goals_against_pg": 3.53,
+      "home_pp_pct": 18.3,
+      "away_pp_pct": 17.9,
+      "home_pk_pct": 77.6,
+      "away_pk_pct": 77.5,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.625,
+      "away_road_win_pct": 0.3125,
+      "home_streak": -1,
+      "away_streak": -1,
+      "home_shots_for_pg": 28.6,
+      "away_shots_for_pg": 28.06,
+      "home_shots_against_pg": 24.57,
+      "away_shots_against_pg": 27.56,
+      "home_faceoff_pct": 48.8,
+      "away_faceoff_pct": 48.8,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 4,
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 1.65,
+      "away_odds_decimal": 2.3,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Anthony Cirelli",
+        "Sam O'Reilly",
+        "Conor Geekie",
+        "Emil Lilleberg"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 3.9298,
+    "lambdaAway": 2.6661,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:25.335Z",
+    "minutesBeforeStart": 689
   }
 ]

@@ -96,8 +96,8 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:ml-away",
@@ -196,8 +196,8 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:mw-home",
@@ -296,8 +296,8 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:mw-away",
@@ -396,108 +396,8 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
-  },
-  {
-    "id": "2026020526:ml-home-ot",
-    "bet": {
-      "type": "game",
-      "label": "Kraken in OT/SO",
-      "gameId": "2026020526",
-      "optId": "ml-home-ot",
-      "propType": "ot_so_winner",
-      "isHome": true
-    },
-    "result": {
-      "probability": 10,
-      "probability_exact": 0.099282,
-      "confidence": 61,
-      "feature_importances": [
-        {
-          "name": "factor.lineup",
-          "importance": 0.2576,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2187,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2029,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.1521,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.098,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 44% = 9%.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 41,
-      "probability_classifier": 31
-    },
-    "features": {
-      "home_win_pct": 0.47,
-      "away_win_pct": 0.5,
-      "home_goals_for_pg": 3.3,
-      "away_goals_for_pg": 3.28,
-      "home_goals_against_pg": 3.63,
-      "away_goals_against_pg": 2.97,
-      "home_pp_pct": 19.1,
-      "away_pp_pct": 24.5,
-      "home_pk_pct": 70,
-      "away_pk_pct": 90.2,
-      "home_last10_win_pct": 0.4,
-      "away_last10_win_pct": 0.5,
-      "home_home_win_pct": 0.5294,
-      "away_road_win_pct": 0.5,
-      "home_streak": -1,
-      "away_streak": 1,
-      "home_shots_for_pg": 23.87,
-      "away_shots_for_pg": 27.09,
-      "home_shots_against_pg": 30.17,
-      "away_shots_against_pg": 29.06,
-      "home_faceoff_pct": 51.1,
-      "away_faceoff_pct": 51.3,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 34,
-      "home_team": "SEA",
-      "away_team": "NSH",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.3,
-      "away_odds_decimal": 1.65,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Berkly Catton",
-        "Jared McCann"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.5889,
-    "lambdaAway": 3.1129,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:ml-away-ot",
@@ -596,8 +496,108 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:ml-home-ot",
+    "bet": {
+      "type": "game",
+      "label": "Kraken in OT/SO",
+      "gameId": "2026020526",
+      "optId": "ml-home-ot",
+      "propType": "ot_so_winner",
+      "isHome": true
+    },
+    "result": {
+      "probability": 10,
+      "probability_exact": 0.099282,
+      "confidence": 61,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(nul après 60 min) 22% × P(le sujet gagne la prolongation) 44% = 9%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:dc-home",
@@ -697,23 +697,23 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
-    "id": "2026020526:dc-nodraw",
+    "id": "2026020526:dc-away",
     "bet": {
       "type": "game",
-      "label": "Kraken or Predators",
+      "label": "Predators or Draw",
       "gameId": "2026020526",
-      "optId": "dc-nodraw",
+      "optId": "dc-away",
       "propType": "double_chance",
-      "selection": "no_draw",
-      "isHome": true
+      "selection": "NSH",
+      "isHome": false
     },
     "result": {
-      "probability": 78,
-      "probability_exact": 0.776128,
+      "probability": 69,
+      "probability_exact": 0.693926,
       "confidence": 67,
       "feature_importances": [
         {
@@ -744,7 +744,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "L'une des deux équipes gagne en 60 minutes : 100% − P(nul à 60') 22% = 77%.",
+      "explanation": "Le sujet gagne en 60 minutes (47%) ou nul après 60 minutes (22%) = 69%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 41,
@@ -798,109 +798,8 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
-  },
-  {
-    "id": "2026020526:pl-home-m15",
-    "bet": {
-      "type": "game",
-      "label": "Kraken −1.5",
-      "gameId": "2026020526",
-      "optId": "pl-home-m15",
-      "propType": "puck_line",
-      "line": -1.5,
-      "isHome": true
-    },
-    "result": {
-      "probability": 22,
-      "probability_exact": 0.217082,
-      "confidence": 70,
-      "feature_importances": [
-        {
-          "name": "factor.lineup",
-          "importance": 0.2576,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.home_ice",
-          "importance": 0.2187,
-          "direction": "positive"
-        },
-        {
-          "name": "factor.team_strength",
-          "importance": 0.2029,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.attack",
-          "importance": 0.1521,
-          "direction": "negative"
-        },
-        {
-          "name": "factor.opp_defense",
-          "importance": 0.098,
-          "direction": "negative"
-        }
-      ],
-      "model_version": "score-nhl-v1.0",
-      "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "P(domicile gagne par ≥2) = 21% — un match en prolongation se finit toujours à 1 but d'écart.",
-      "probability_std": null,
-      "uncertainty": null,
-      "probability_score_model": 41,
-      "probability_classifier": 31
-    },
-    "features": {
-      "home_win_pct": 0.47,
-      "away_win_pct": 0.5,
-      "home_goals_for_pg": 3.3,
-      "away_goals_for_pg": 3.28,
-      "home_goals_against_pg": 3.63,
-      "away_goals_against_pg": 2.97,
-      "home_pp_pct": 19.1,
-      "away_pp_pct": 24.5,
-      "home_pk_pct": 70,
-      "away_pk_pct": 90.2,
-      "home_last10_win_pct": 0.4,
-      "away_last10_win_pct": 0.5,
-      "home_home_win_pct": 0.5294,
-      "away_road_win_pct": 0.5,
-      "home_streak": -1,
-      "away_streak": 1,
-      "home_shots_for_pg": 23.87,
-      "away_shots_for_pg": 27.09,
-      "home_shots_against_pg": 30.17,
-      "away_shots_against_pg": 29.06,
-      "home_faceoff_pct": 51.1,
-      "away_faceoff_pct": 51.3,
-      "home_rest_days": 2,
-      "away_rest_days": 2,
-      "home_b2b": 0,
-      "away_b2b": 0,
-      "home_3in4": 1,
-      "away_3in4": 1,
-      "venue_altitude_m": 34,
-      "home_team": "SEA",
-      "away_team": "NSH",
-      "market_type": "moneyline",
-      "subject_is_home": true,
-      "game_type": "regular",
-      "home_odds_decimal": 2.3,
-      "away_odds_decimal": 1.65,
-      "total_line_market": 6.5,
-      "home_scratches": [
-        "Berkly Catton",
-        "Jared McCann"
-      ],
-      "away_scratches": []
-    },
-    "lambdaHome": 2.5889,
-    "lambdaAway": 3.1129,
-    "liveLabel": null,
-    "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
     "id": "2026020526:pl-home-p15",
@@ -1001,23 +900,124 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
-    "id": "2026020526:o25",
+    "id": "2026020526:pl-away-m15",
     "bet": {
       "type": "game",
-      "label": "Over 2.5",
+      "label": "Predators −1.5",
       "gameId": "2026020526",
-      "optId": "o25",
+      "optId": "pl-away-m15",
+      "propType": "puck_line",
+      "line": -1.5,
+      "isHome": false
+    },
+    "result": {
+      "probability": 37,
+      "probability_exact": 0.368686,
+      "confidence": 70,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "P(domicile gagne par ≥2) = 36% — un match en prolongation se finit toujours à 1 but d'écart.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:o55",
+    "bet": {
+      "type": "game",
+      "label": "Over 5.5",
+      "gameId": "2026020526",
+      "optId": "o55",
       "propType": "total_goals_over",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 96,
-      "probability_exact": 0.960433,
+      "probability": 51,
+      "probability_exact": 0.509644,
       "confidence": 67,
       "feature_importances": [
         {
@@ -1048,7 +1048,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.59/3.11, total espéré 5.93 → OVER 2.5 : 96%.",
+      "explanation": "Distribution de score λ=2.59/3.11, total espéré 5.93 → OVER 5.5 : 50%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 41,
@@ -1102,23 +1102,23 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   },
   {
-    "id": "2026020526:u25",
+    "id": "2026020526:u55",
     "bet": {
       "type": "game",
-      "label": "Under 2.5",
+      "label": "Under 5.5",
       "gameId": "2026020526",
-      "optId": "u25",
+      "optId": "u55",
       "propType": "total_goals_under",
-      "line": 2.5,
+      "line": 5.5,
       "isHome": true
     },
     "result": {
-      "probability": 4,
-      "probability_exact": 0.039567,
+      "probability": 49,
+      "probability_exact": 0.490356,
       "confidence": 67,
       "feature_importances": [
         {
@@ -1149,7 +1149,7 @@
       ],
       "model_version": "score-nhl-v1.0",
       "model_type": "Modèle de score (Poisson empilé)",
-      "explanation": "Distribution de score λ=2.59/3.11, total espéré 5.93 → UNDER 2.5 : 3%.",
+      "explanation": "Distribution de score λ=2.59/3.11, total espéré 5.93 → UNDER 5.5 : 49%.",
       "probability_std": null,
       "uncertainty": null,
       "probability_score_model": 41,
@@ -1203,7 +1203,415 @@
     "lambdaAway": 3.1129,
     "liveLabel": null,
     "goalieSensitivities": [],
-    "frozenAt": "2026-12-12T08:48:03.916Z",
-    "minutesBeforeStart": 1092
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:tt-home-o25",
+    "bet": {
+      "type": "game",
+      "label": "Kraken Over 2.5",
+      "gameId": "2026020526",
+      "optId": "tt-home-o25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "over",
+      "isHome": true
+    },
+    "result": {
+      "probability": 51,
+      "probability_exact": 0.506343,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Buts du domicile (λ=2.59, but de prolongation inclus) → OVER 2.5 : 50%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:tt-home-u25",
+    "bet": {
+      "type": "game",
+      "label": "Kraken Under 2.5",
+      "gameId": "2026020526",
+      "optId": "tt-home-u25",
+      "propType": "team_total_goals",
+      "line": 2.5,
+      "selection": "under",
+      "isHome": true
+    },
+    "result": {
+      "probability": 49,
+      "probability_exact": 0.493657,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « moins » = 100 − P(plus). Buts du domicile (λ=2.59, but de prolongation inclus) → OVER 2.5 : 50%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:btts2-yes",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+",
+      "gameId": "2026020526",
+      "optId": "btts2-yes",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "yes",
+      "isHome": true
+    },
+    "result": {
+      "probability": 59,
+      "probability_exact": 0.586625,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Matrice jointe λ=2.59/3.11 → les deux marquent 2+ : 58%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
+  },
+  {
+    "id": "2026020526:btts2-no",
+    "bet": {
+      "type": "game",
+      "label": "Both Teams Score 2+ — No",
+      "gameId": "2026020526",
+      "optId": "btts2-no",
+      "propType": "both_teams_score",
+      "line": 1.5,
+      "selection": "no",
+      "isHome": true
+    },
+    "result": {
+      "probability": 41,
+      "probability_exact": 0.413375,
+      "confidence": 65,
+      "feature_importances": [
+        {
+          "name": "factor.lineup",
+          "importance": 0.2576,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.home_ice",
+          "importance": 0.2187,
+          "direction": "positive"
+        },
+        {
+          "name": "factor.team_strength",
+          "importance": 0.2029,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.attack",
+          "importance": 0.1521,
+          "direction": "negative"
+        },
+        {
+          "name": "factor.opp_defense",
+          "importance": 0.098,
+          "direction": "negative"
+        }
+      ],
+      "model_version": "score-nhl-v1.0",
+      "model_type": "Modèle de score (Poisson empilé)",
+      "explanation": "Côté « non » = 100 − P(oui). Matrice jointe λ=2.59/3.11 → les deux marquent 2+ : 58%.",
+      "probability_std": null,
+      "uncertainty": null,
+      "probability_score_model": 41,
+      "probability_classifier": 31
+    },
+    "features": {
+      "home_win_pct": 0.47,
+      "away_win_pct": 0.5,
+      "home_goals_for_pg": 3.3,
+      "away_goals_for_pg": 3.28,
+      "home_goals_against_pg": 3.63,
+      "away_goals_against_pg": 2.97,
+      "home_pp_pct": 19.1,
+      "away_pp_pct": 24.5,
+      "home_pk_pct": 70,
+      "away_pk_pct": 90.2,
+      "home_last10_win_pct": 0.4,
+      "away_last10_win_pct": 0.5,
+      "home_home_win_pct": 0.5294,
+      "away_road_win_pct": 0.5,
+      "home_streak": -1,
+      "away_streak": 1,
+      "home_shots_for_pg": 23.87,
+      "away_shots_for_pg": 27.09,
+      "home_shots_against_pg": 30.17,
+      "away_shots_against_pg": 29.06,
+      "home_faceoff_pct": 51.1,
+      "away_faceoff_pct": 51.3,
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": 0,
+      "away_b2b": 0,
+      "home_3in4": 1,
+      "away_3in4": 1,
+      "venue_altitude_m": 34,
+      "home_team": "SEA",
+      "away_team": "NSH",
+      "market_type": "moneyline",
+      "subject_is_home": true,
+      "game_type": "regular",
+      "home_odds_decimal": 2.3,
+      "away_odds_decimal": 1.65,
+      "total_line_market": 6.5,
+      "home_scratches": [
+        "Berkly Catton",
+        "Jared McCann"
+      ],
+      "away_scratches": []
+    },
+    "lambdaHome": 2.5889,
+    "lambdaAway": 3.1129,
+    "liveLabel": null,
+    "goalieSensitivities": [],
+    "frozenAt": "2026-12-12T09:01:48.678Z",
+    "minutesBeforeStart": 1078
   }
 ]
