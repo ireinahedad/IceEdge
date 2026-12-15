@@ -104,32 +104,33 @@
   "shots": {
    "policy": "récent",
    "recency": true,
-   "n0": 200,
-   "dll_val": 2.36e-05,
-   "z_val": 0.45,
-   "dll_test": -1.45e-05,
-   "z_test": -0.47,
+   "n0": 50,
+   "dll_val": 0.0008694,
+   "z_val": 5.16,
+   "dll_test": 0.000256,
+   "z_test": 2.62,
    "by_season": {
     "2023": {
      "obs": 1.6831,
-     "model": 1.6954,
-     "leveled": 1.6805,
-     "dll": 2.36e-05
+     "model": 1.742,
+     "leveled": 1.692,
+     "dll": 0.0008694
     },
     "2024": {
      "obs": 1.5712,
-     "model": 1.5742,
-     "leveled": 1.5598,
-     "dll": -2.49e-05
+     "model": 1.6178,
+     "leveled": 1.5641,
+     "dll": 0.0005519
     },
     "2025": {
      "obs": 1.5469,
-     "model": 1.537,
-     "leveled": 1.5416,
-     "dll": -4e-06
+     "model": 1.5488,
+     "leveled": 1.5392,
+     "dll": -4e-05
     }
    },
-   "adopt": false
+   "adopt": true,
+   "source": "level_tirs.py, 2026-12-15 (modèle avec tentatives de tir) ; remplace le test du 2026-10-15"
   },
   "hits": {
    "policy": "récent",
