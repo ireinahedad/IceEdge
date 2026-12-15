@@ -5,11 +5,12 @@ name: Bilan — probabilités du matin
 # les commite dans le dépôt PUBLIC `arakice-nhl-predictions`. L'heure du push
 # prouve que le chiffre précède le match.
 #
-# Heures (UTC) : 15:00 = 10 h ET (11 h en heure d'été) = 23 h à Bali, avant les
-# matchs de l'après-midi du week-end (12 h 30 ET au plus tôt). GitHub peut
-# retarder un cron d'environ 1 h : 16:00 ne sert que de rattrapage — si le
-# fichier du jour existe déjà, le passage s'arrête sans appeler l'API (pas de
-# réveil de Neon). Un match commencé avant le push sort du bilan.
+# Heure : 13:41 UTC = 8 h 41 ET (9 h 41 en heure d'été) = 21 h 41 à Bali, avant
+# les matchs de l'après-midi du week-end (12 h 30 ET au plus tôt). C'est
+# horloge.yml qui lance ce workflow à l'heure. Le `schedule:` ci-dessous ne sert
+# que de rattrapage : GitHub le lance avec 6 h de retard ou plus. Si le fichier du
+# jour existe déjà, le passage s'arrête sans appeler l'API (pas de réveil de
+# Neon). Un match commencé avant le push sort du bilan.
 #
 # Prérequis (une fois) :
 #   • dépôt public vide `arakice-nhl-predictions` (même compte) ;
@@ -44,6 +45,23 @@ jobs:
       CONTENT_API_URL: https://api.arakice.com/api
       CONTENT_CRON_SECRET: ${{ secrets.CONTENT_CRON_SECRET }}
     steps:
+      # Un passage planifié la veille arrive parfois juste après minuit à New
+      # York : il gelait le jour qui commence avant les données du matin, et le
+      # passage de 8 h 41 trouvait le fichier déjà écrit. Avant 8 h 30 ET, un
+      # passage planifié ne gèle donc rien ; un lancement direct n'est pas limité.
+      - name: Vérifier l'heure
+        id: heure
+        env:
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          et=$(TZ=America/New_York date +%H%M)
+          if [ "$EVENEMENT" = "schedule" ] && [ "$((10#$et))" -lt 830 ]; then
+            echo "Il est $et à New York : trop tôt, rien n'est gelé."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
         with:
           sparse-checkout: server/scripts/predictions-publish.mjs
@@ -62,6 +80,7 @@ jobs:
       # Le champ saisi passe par l'environnement, jamais interpolé dans le script.
       - name: Geler
         id: freeze
+        if: steps.heure.outputs.ok == 'true'
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
         run: |

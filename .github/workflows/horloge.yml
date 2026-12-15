@@ -1,0 +1,126 @@
+name: Horloge — lancements à heure fixe
+
+# Pourquoi. GitHub lance les `schedule:` avec 6 h de retard ou plus sur ce dépôt
+# (souvent plus de 15 h en décembre 2026) et n'en garde qu'un par jour, même quand
+# plusieurs heures sont codées. Un `workflow_dispatch`, lui, part tout de suite.
+# Cette horloge attend donc l'heure exacte, lance le workflow voulu, puis se
+# relance elle-même pour le rendez-vous suivant.
+#
+# Changer une heure : la liste RENDEZ_VOUS ci-dessous, et rien d'autre. Garder
+# au moins 10 min entre deux rendez-vous : celui qui tombe pendant un relais
+# serait sauté jusqu'au lendemain.
+#
+# DÉMARRER (une fois) : Actions → ce workflow → Run workflow, sans rien cocher.
+# ARRÊTER : annuler le run en cours ET désactiver ce workflow (« Disable
+# workflow »), sinon l'horaire de secours le relance.
+#
+# LA NUIT. Après le dernier rendez-vous, le job « nuit » passe par
+# l'environnement GitHub `horloge-nuit`. Avec un « Wait timer » de 1140 min
+# (Settings → Environments), les 19 h d'attente n'occupent aucune machine. Sans
+# ce réglage tout marche aussi, mais une machine GitHub attend toute la nuit.
+#
+# Les `schedule:` des workflows lancés ici restent en place : ils arrivent en
+# retard, mais rattrapent une journée si l'horloge s'est arrêtée.
+
+on:
+  workflow_dispatch:
+    inputs:
+      nuit:
+        description: "Interne : attendre la nuit avant de repartir (laisser décoché)"
+        type: boolean
+        default: false
+  # Secours : redémarre l'horloge si la chaîne s'est cassée. Tant qu'elle tourne,
+  # ce passage reste en attente puis est remplacé par le relais suivant.
+  schedule:
+    - cron: "23 3,9,15,21 * * *"
+
+# Une seule horloge à la fois : sinon chaque workflow serait lancé en double.
+concurrency:
+  group: horloge
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+
+jobs:
+  nuit:
+    if: inputs.nuit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: horloge-nuit
+      deployment: false
+    steps:
+      - run: echo "Nuit terminée."
+
+  attendre:
+    needs: nuit
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCHE: ${{ github.ref_name }}
+      # Heure UTC, workflow, options. Dans l'ordre de la journée.
+      # New York = UTC-5 en hiver, UTC-4 en été ; Bali = UTC+8.
+      RENDEZ_VOUS: |
+        10:30 refresh-ml.yml -f publier=true
+        11:00 seo-gameday.yml
+        13:41 predictions-morning.yml
+    steps:
+      - name: Attendre l'heure et lancer
+        id: attente
+        run: |
+          maintenant=$(date -u +%s)
+          jour=$(date -u +%F)
+          cible=0; derniere=""
+          while read -r heure fichier options; do
+            [ -n "$heure" ] || continue
+            t=$(date -u -d "$jour $heure" +%s)
+            [ "$t" -gt "$maintenant" ] || t=$((t + 86400))
+            if [ "$cible" -eq 0 ] || [ "$t" -lt "$cible" ]; then
+              cible=$t; a_lancer=$fichier; avec=$options
+            fi
+            derniere=$fichier
+          done <<< "$RENDEZ_VOUS"
+          reste=$((cible - maintenant))
+          echo "Prochain : $a_lancer à $(date -u -d "@$cible" '+%F %H:%M') UTC, dans $((reste / 60)) min."
+
+          # Un job s'arrête à 6 h. Au-delà de 5 h 30, on attend 5 h et on passe
+          # le relais : il reste alors au moins 30 min, aucun rendez-vous ne
+          # peut tomber pendant le changement de machine.
+          if [ "$reste" -gt 19800 ]; then
+            sleep 18000
+            echo "nuit=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          sleep "$reste"
+          nuit=false
+          [ "$a_lancer" = "$derniere" ] && nuit=true
+          echo "nuit=$nuit" >> "$GITHUB_OUTPUT"
+          for _ in 1 2 3; do
+            # shellcheck disable=SC2086  # $avec : plusieurs options, séparées exprès
+            if gh workflow run "$a_lancer" --repo "$REPO" --ref "$BRANCHE" $avec; then
+              echo "$a_lancer lancé à $(date -u +%H:%M:%S) UTC."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::$a_lancer n'a pas pu être lancé."
+          exit 1
+
+      # Même si le lancement a échoué : la chaîne doit survivre. En revanche,
+      # annuler le run l'arrête.
+      - name: Passer le relais
+        if: ${{ !cancelled() }}
+        env:
+          NUIT: ${{ steps.attente.outputs.nuit || 'false' }}
+        run: |
+          for _ in 1 2 3 4 5; do
+            gh workflow run horloge.yml --repo "$REPO" --ref "$BRANCHE" -f nuit="$NUIT" && exit 0
+            sleep 30
+          done
+          echo "::error::Relais raté : l'horaire de secours relancera l'horloge."
+          exit 1
