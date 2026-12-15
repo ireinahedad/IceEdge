@@ -19,6 +19,9 @@ name: Contenu — combinés du jour
 #            si le premier a échoué ; au-delà, relancer à la main
 #            (workflow_dispatch).
 #
+# Depuis le 2026-12-15, c'est horloge.yml qui le lance à 11:20 UTC (19 h 20 à
+# Bali), après les données du matin ; le `schedule:` ne sert plus que de rattrapage.
+#
 # MODE ESSAI : tant que la variable de dépôt PARLAYS_YOUTUBE_PRIVACY n'est pas
 # « public », les Shorts partent en « unlisted » et le courriel porte [ESSAI].
 # Passer en public : Settings → Secrets and variables → Actions → Variables.

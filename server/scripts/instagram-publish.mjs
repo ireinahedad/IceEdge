@@ -89,7 +89,10 @@ async function main() {
   const userId = need('INSTAGRAM_USER_ID');
   if (CHECK) {
     // `user_id` = ID du compte professionnel (celui des publications), `id` = ID propre à l'app.
-    const me = await graph('GET', 'me', { fields: 'id,user_id,username' });
+    // Jeton EAA (Unified Login) : `me` n'est pas le compte Instagram et n'a pas de `user_id` → lire le compte lui-même.
+    const me = need('INSTAGRAM_ACCESS_TOKEN').startsWith('EAA')
+      ? await graph('GET', userId, { fields: 'id,username' })
+      : await graph('GET', 'me', { fields: 'id,user_id,username' });
     const ok = [me.user_id, me.id].map(String).includes(userId);
     summary(`- Jeton OK : @${me.username}${ok ? '' : ` ⚠️ INSTAGRAM_USER_ID (${userId}) ne correspond pas : mettre ${me.user_id ?? me.id}`}`);
     try {

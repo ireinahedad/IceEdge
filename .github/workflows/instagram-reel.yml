@@ -6,6 +6,9 @@ name: Instagram — Reel du jour
 # 1er match. Il passe toutes les heures à :40 de 14:40 à 03:40 UTC et publie dès
 # que l'heure visée est à moins de 30 min (GitHub peut retarder un passage).
 #
+# Depuis le 2026-12-15, c'est horloge.yml qui le lance à l'heure (toutes les 2 h,
+# 15:40 → 01:40 UTC) ; le `schedule:` ne sert plus que de rattrapage.
+#
 # Chaque passage : un script sans dépendance (pas de npm ci), une lecture R2 et
 # un appel Meta. Aucun appel à l'API ArakIce, donc Neon n'est jamais réveillé.
 #
