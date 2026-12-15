@@ -1,12 +1,18 @@
 # predictions-cron (Cloudflare Worker)
 
-Lance à l'heure le workflow GitHub `predictions-morning.yml` (« Bilan — probabilités du matin »),
-à **15:03 et 16:03 UTC** chaque jour. Le cron de GitHub Actions a été retardé d'environ 6 h les 3
-et 4 novembre 2026 ; un samedi, les matchs de l'après-midi seraient sortis du bilan public.
+Lance à l'heure les workflows GitHub du contenu quotidien. GitHub Actions retarde ses crons
+(~6 h début novembre 2026, 12 à 19 h du 7 au 14 décembre) ; ceux de Cloudflare partent à l'heure.
 
-- Un seul appel : `POST /repos/ireinahedad/IceEdge/actions/workflows/predictions-morning.yml/dispatches`.
-- Deux passages sans risque : le workflow ne fait rien si le fichier du jour existe déjà.
-- Le cron GitHub du workflow reste en place, en secours.
+| UTC | Bali | Workflow | Effet |
+|---|---|---|---|
+| 06:03 | 14:03 | `content-parlays.yml` | Short du jour, programmé pour midi heure de l'Est |
+| 11:03 | 19:03 | `seo-gameday.yml` | Résultats de la veille, pages des matchs du jour |
+| 15:03 (16:03 en rattrapage) | 23:03 | `predictions-morning.yml` | Probabilités figées, puis `/nhl-predictions-today` |
+| :40, de 14 h à 3 h | | `instagram-reel.yml` | Reel publié 2 h avant le 1er match |
+
+- Un seul appel par passage : `POST /repos/ireinahedad/IceEdge/actions/workflows/<workflow>/dispatches`.
+- Passages répétés sans risque : chaque workflow ne refait pas ce qui existe déjà.
+- Les crons GitHub restent en place, en secours.
 - Aucune URL publique (`workers_dev = false`).
 
 ## Mise en place (une fois)
@@ -26,7 +32,7 @@ et 4 novembre 2026 ; un samedi, les matchs de l'après-midi seraient sortis du b
    ```powershell
    npx wrangler dev --test-scheduled
    # dans un second terminal :
-   curl.exe "http://localhost:8787/__scheduled?cron=3+15+*+*+*"
+   curl.exe "http://localhost:8787/__scheduled?cron=3+6,11,15,16+*+*+*"
    ```
    `wrangler dev` lit le secret dans un fichier `.dev.vars` (`GITHUB_TOKEN=...`), à ne jamais commiter.
    Ensuite : GitHub → Actions → « Bilan — probabilités du matin » doit montrer un passage

@@ -7,9 +7,10 @@ workers_dev = false
 preview_urls = false
 
 [triggers]
-# UTC. 15:03 = 10:03 heure de l'Est en hiver (11:03 en été) ; 16:03 = rattrapage.
-# Premier match possible : 12:30 ET un samedi = 17:30 UTC en hiver, 16:30 UTC en été.
-crons = ["3 15 * * *", "3 16 * * *"]
+# UTC. Les mêmes chaînes que DAILY_CRON et REEL_CRON dans src/index.js (un test le vérifie).
+#   06:03 vidéo du jour · 11:03 pages de match · 15:03 probabilités (16:03 = rattrapage)
+#   :40 de 14 h à 3 h : publication du Reel Instagram quand c'est l'heure
+crons = ["3 6,11,15,16 * * *", "40 0-3,14-23 * * *"]
 
 [vars]
 GITHUB_OWNER = "ireinahedad"
