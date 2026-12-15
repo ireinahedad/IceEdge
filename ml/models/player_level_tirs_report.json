@@ -1,0 +1,93 @@
+{
+ "generated": "2026-12-15",
+ "stat": "shots",
+ "law_k": 20.0,
+ "n": 141657,
+ "rule": "celle de level_wf.py : n0 choisi sur 2023-24 ; adopté si Δ log-vraisemblance > 0 sur 2023-24 ET sur 2024-26, z ≥ 2 sur 2024-26",
+ "signe": "Δ POSITIF = le recalage fait mieux",
+ "n0": 50,
+ "dll_val": 0.0008694,
+ "z_val": 5.16,
+ "dll_test": 0.000256,
+ "z_test": 2.62,
+ "z_test_jour": 2.2,
+ "grid": {
+  "50": {
+   "dll_val": 0.0008694,
+   "dll_test": 0.000256,
+   "z_test": 2.62
+  },
+  "100": {
+   "dll_val": 0.0008405,
+   "dll_test": 0.0002509,
+   "z_test": 2.84
+  },
+  "200": {
+   "dll_val": 0.000786,
+   "dll_test": 0.000238,
+   "z_test": 3.13
+  },
+  "400": {
+   "dll_val": 0.0006943,
+   "dll_test": 0.000213,
+   "z_test": 3.5
+  },
+  "800": {
+   "dll_val": 0.0005622,
+   "dll_test": 0.0001743,
+   "z_test": 3.92
+  },
+  "1600": {
+   "dll_val": 0.0004069,
+   "dll_test": 0.0001272,
+   "z_test": 4.33
+  }
+ },
+ "by_season": {
+  "2023": {
+   "obs": 1.6831,
+   "model": 1.742,
+   "leveled": 1.692,
+   "dll": 0.0008694,
+   "z": 5.16,
+   "k_final": 0.9678,
+   "p2_obs": 0.461,
+   "p2_model": 0.4776,
+   "p2_leveled": 0.4649,
+   "ece2_model": 0.018,
+   "ece2_leveled": 0.0096
+  },
+  "2024": {
+   "obs": 1.5712,
+   "model": 1.6178,
+   "leveled": 1.5641,
+   "dll": 0.0005519,
+   "z": 2.89,
+   "k_final": 0.9721,
+   "p2_obs": 0.434,
+   "p2_model": 0.4459,
+   "p2_leveled": 0.4314,
+   "ece2_model": 0.012,
+   "ece2_leveled": 0.0048
+  },
+  "2025": {
+   "obs": 1.5469,
+   "model": 1.5488,
+   "leveled": 1.5392,
+   "dll": -4e-05,
+   "z": -0.91,
+   "k_final": 0.9987,
+   "p2_obs": 0.4253,
+   "p2_model": 0.4276,
+   "p2_leveled": 0.4249,
+   "ece2_model": 0.0071,
+   "ece2_leveled": 0.0072
+  }
+ },
+ "pooled": {
+  "obs": 1.6004,
+  "model": 1.6362,
+  "leveled": 1.5984
+ },
+ "adopt": true
+}

@@ -1,0 +1,137 @@
+{
+  "question": "Kelly sur le m\u00e9lange mod\u00e8le \u2295 ouverture, entier et fractionn\u00e9",
+  "edge_min": 0.02,
+  "rendement": "\u03a3 gains / \u03a3 mises, au prix d'ouverture",
+  "bankroll": "compos\u00e9, chronologique, mise plafonn\u00e9e \u00e0 25 % ; fixe = 1 % du bankroll courant",
+  "filtre": "matchs dont le prix bouge de plus de 15 points entre ouverture et cl\u00f4ture \u00e9cart\u00e9s",
+  "sources": {
+    "SBRO": {
+      "matchs": 7338,
+      "periode": "2016-10-12 \u2192 2022-11-27",
+      "edge_moyen_modele": 0.0364,
+      "edge_moyen_melange": 0.0291,
+      "strategies": {
+        "modele \u00b7 fixe": {
+          "n": 4805,
+          "roi_pct": 3.25,
+          "z": 2.21,
+          "bankroll_final": 3.774,
+          "pire_repli_pct": 40.1
+        },
+        "modele \u00b7 Kelly entier": {
+          "n": 4561,
+          "roi_pct": 6.97,
+          "z": 3.85,
+          "bankroll_final": 825.367,
+          "pire_repli_pct": 97.1
+        },
+        "modele \u00b7 Kelly demi": {
+          "n": 4561,
+          "roi_pct": 6.97,
+          "z": 3.85,
+          "bankroll_final": 1423.149,
+          "pire_repli_pct": 71.1
+        },
+        "modele \u00b7 Kelly quart": {
+          "n": 4561,
+          "roi_pct": 6.97,
+          "z": 3.85,
+          "bankroll_final": 100.163,
+          "pire_repli_pct": 41.6
+        },
+        "melange \u00b7 fixe": {
+          "n": 4198,
+          "roi_pct": 2.86,
+          "z": 1.88,
+          "bankroll_final": 2.745,
+          "pire_repli_pct": 37.4
+        },
+        "melange \u00b7 Kelly entier": {
+          "n": 3894,
+          "roi_pct": 6.45,
+          "z": 3.24,
+          "bankroll_final": 265.419,
+          "pire_repli_pct": 93.5
+        },
+        "melange \u00b7 Kelly demi": {
+          "n": 3894,
+          "roi_pct": 6.45,
+          "z": 3.24,
+          "bankroll_final": 135.156,
+          "pire_repli_pct": 72.3
+        },
+        "melange \u00b7 Kelly quart": {
+          "n": 3894,
+          "roi_pct": 6.45,
+          "z": 3.24,
+          "bankroll_final": 19.695,
+          "pire_repli_pct": 46.3
+        }
+      }
+    },
+    "DraftKings": {
+      "matchs": 4229,
+      "periode": "2023-10-10 \u2192 2026-11-21",
+      "edge_moyen_modele": 0.0339,
+      "edge_moyen_melange": 0.0213,
+      "strategies": {
+        "modele \u00b7 fixe": {
+          "n": 2744,
+          "roi_pct": 0.01,
+          "z": 0.01,
+          "bankroll_final": 0.896,
+          "pire_repli_pct": 43.9
+        },
+        "modele \u00b7 Kelly entier": {
+          "n": 2476,
+          "roi_pct": 3.55,
+          "z": 1.67,
+          "bankroll_final": 0.941,
+          "pire_repli_pct": 95.8
+        },
+        "modele \u00b7 Kelly demi": {
+          "n": 2476,
+          "roi_pct": 3.55,
+          "z": 1.67,
+          "bankroll_final": 4.092,
+          "pire_repli_pct": 67.8
+        },
+        "modele \u00b7 Kelly quart": {
+          "n": 2476,
+          "roi_pct": 3.55,
+          "z": 1.67,
+          "bankroll_final": 2.883,
+          "pire_repli_pct": 41.7
+        },
+        "melange \u00b7 fixe": {
+          "n": 1937,
+          "roi_pct": -0.8,
+          "z": -0.42,
+          "bankroll_final": 0.799,
+          "pire_repli_pct": 38.1
+        },
+        "melange \u00b7 Kelly entier": {
+          "n": 1529,
+          "roi_pct": 1.98,
+          "z": 0.78,
+          "bankroll_final": 1.051,
+          "pire_repli_pct": 63.5
+        },
+        "melange \u00b7 Kelly demi": {
+          "n": 1529,
+          "roi_pct": 1.98,
+          "z": 0.78,
+          "bankroll_final": 1.333,
+          "pire_repli_pct": 34.1
+        },
+        "melange \u00b7 Kelly quart": {
+          "n": 1529,
+          "roi_pct": 1.98,
+          "z": 0.78,
+          "bankroll_final": 1.232,
+          "pire_repli_pct": 18.4
+        }
+      }
+    }
+  }
+}

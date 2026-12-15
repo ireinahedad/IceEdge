@@ -24,6 +24,7 @@ import type { NHLGame } from "../../types/bet";
 import { BetOddsCtx, GameLiveCtx, HeadToHead, NotFound, PredictionLayout, RevealMode, RevealModeCtx, ServerGroupsPending, SkeletonBlocks, useGameOdds, usePredictionTitle, useServerGroups } from "./predictionShared";
 import { mainTotalLine } from "../../services/gameOdds";
 import { Card } from "../../ui";
+import { ProMoment } from "../../components/ProMoment";
 
 /**
  * Rythme des rappels pendant un match : celui de la feuille de match côté
@@ -341,6 +342,9 @@ export function GamePrediction({ gameId }: { gameId: string }) {
         <RevealModeCtx.Provider value={revealMode}>
           {/* Les paris de la page à 90 % ML ou plus (2026-10-13). */}
           <TopBetsSection accent={accent} />
+          {/* Offre Pro avant les marchés (2026-12-15) ; pas en direct : les
+              paris à valeur se jugent avant le match. */}
+          {!isLive && <ProMoment where="game" />}
           {/* Paris en deux onglets (2026-10-14) : joueurs d'abord, puis
               équipes / match. Le Top 90% + reste au-dessus : il couvre les deux.
               Grilles joueur : chaque case est le pari (elles ont remplacé le

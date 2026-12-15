@@ -1,0 +1,251 @@
+{
+  "question": "cout d'un etat (forme, ELO, gardiens, joueurs) fige au lundi, contre un etat a jour la veille",
+  "echantillon": "walk-forward, 14015 matchs, saisons 2015-2026",
+  "signe": "ecart = variante - quotidien ; POSITIF = la variante fait pire",
+  "regle": "PERTE VISIBLE si ecart > 0, z >= 2 par match et par journee, perte sur >= 70 % des saisons (moneyline, chaine servie, variante lundi) ; fixee avant le run",
+  "controle_variables": {
+    "ev_xga60_s": 1.0,
+    "ev_xgf60_s": 1.0,
+    "ev_xgf_pct_l": 1.0,
+    "ev_xgf_pct_s": 1.0,
+    "finishing_s": 1.0,
+    "ga_s": 1.0,
+    "gf_s": 1.0,
+    "pk_xga60_s": 1.0,
+    "pp_xgf60_s": 1.0,
+    "xga60_l": 1.0,
+    "xga60_s": 1.0,
+    "xgf60_l": 1.0,
+    "xgf60_s": 1.0,
+    "elo": 1.0,
+    "goalie_gsax60": 1.0,
+    "goalie_svpct": 1.0,
+    "goalie_backup": 1.0,
+    "lineup_xg": 1.0,
+    "lineup_pts": 1.0,
+    "star_power": 1.0,
+    "stars_out_weight": 1.0
+  },
+  "controle_m1_ecart_max": {
+    "2012": 0.0,
+    "2013": 0.0,
+    "2014": 0.0,
+    "2015": 0.0,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 0.0,
+    "2023": 0.0,
+    "2024": 0.0,
+    "2025": 0.0
+  },
+  "log_loss_quotidien": {
+    "servi": 0.66341,
+    "brut": 0.66601
+  },
+  "variantes": {
+    "lundi": {
+      "servi": {
+        "n": 14015,
+        "delta": 0.000181,
+        "ic95_jours": [
+          -0.000473,
+          0.000827
+        ],
+        "z_match": 0.55,
+        "z_jour": 0.54,
+        "z_saison": 0.7,
+        "n_saisons": 12,
+        "saisons_pires": 5
+      },
+      "brut": {
+        "n": 14015,
+        "delta": 6.6e-05,
+        "ic95_jours": [
+          -0.000665,
+          0.000806
+        ],
+        "z_match": 0.18,
+        "z_jour": 0.17,
+        "z_saison": 0.17,
+        "n_saisons": 12,
+        "saisons_pires": 5
+      },
+      "deviance_buts": {
+        "n": 14015,
+        "delta": 0.000582,
+        "ic95_jours": [
+          -0.000591,
+          0.001729
+        ],
+        "z_match": 0.98,
+        "z_jour": 0.98,
+        "z_saison": 1.08,
+        "n_saisons": 12,
+        "saisons_pires": 9
+      },
+      "deplacement_proba": {
+        "moyen": 0.01328,
+        "p95": 0.03924,
+        "part_plus_2_points": 0.2539
+      }
+    },
+    "retard_1j": {
+      "servi": {
+        "n": 14015,
+        "delta": 7.3e-05,
+        "ic95_jours": [
+          -0.000168,
+          0.000313
+        ],
+        "z_match": 0.62,
+        "z_jour": 0.6,
+        "z_saison": 0.51,
+        "n_saisons": 12,
+        "saisons_pires": 6
+      },
+      "brut": {
+        "n": 14015,
+        "delta": 0.000105,
+        "ic95_jours": [
+          -0.000164,
+          0.000379
+        ],
+        "z_match": 0.77,
+        "z_jour": 0.76,
+        "z_saison": 0.65,
+        "n_saisons": 12,
+        "saisons_pires": 7
+      },
+      "deviance_buts": {
+        "n": 14015,
+        "delta": 0.00049,
+        "ic95_jours": [
+          6.5e-05,
+          0.000923
+        ],
+        "z_match": 2.23,
+        "z_jour": 2.23,
+        "z_saison": 1.47,
+        "n_saisons": 12,
+        "saisons_pires": 9
+      },
+      "deplacement_proba": {
+        "moyen": 0.00268,
+        "p95": 0.01638,
+        "part_plus_2_points": 0.0322
+      }
+    },
+    "fige_21j": {
+      "servi": {
+        "n": 14015,
+        "delta": 0.000955,
+        "ic95_jours": [
+          -0.000376,
+          0.00228
+        ],
+        "z_match": 1.41,
+        "z_jour": 1.42,
+        "z_saison": 1.44,
+        "n_saisons": 12,
+        "saisons_pires": 10
+      },
+      "brut": {
+        "n": 14015,
+        "delta": 0.000806,
+        "ic95_jours": [
+          -0.000535,
+          0.00216
+        ],
+        "z_match": 1.19,
+        "z_jour": 1.19,
+        "z_saison": 1.05,
+        "n_saisons": 12,
+        "saisons_pires": 8
+      },
+      "deviance_buts": {
+        "n": 14015,
+        "delta": 0.00286,
+        "ic95_jours": [
+          0.000799,
+          0.004971
+        ],
+        "z_match": 2.69,
+        "z_jour": 2.67,
+        "z_saison": 4.96,
+        "n_saisons": 12,
+        "saisons_pires": 11
+      },
+      "deplacement_proba": {
+        "moyen": 0.03038,
+        "p95": 0.07683,
+        "part_plus_2_points": 0.5849
+      }
+    }
+  },
+  "lundi_par": {
+    "retard": {
+      "0 match": {
+        "n": 2149,
+        "delta": 3e-06,
+        "z_jour": 0.57
+      },
+      "1-2": {
+        "n": 4493,
+        "delta": 1.6e-05,
+        "z_jour": 0.04
+      },
+      "3-4": {
+        "n": 4227,
+        "delta": -0.000414,
+        "z_jour": -0.62
+      },
+      "5 et plus": {
+        "n": 3146,
+        "delta": 0.001337,
+        "z_jour": 1.39
+      }
+    },
+    "jour": {
+      "lundi": {
+        "n": 1347,
+        "delta": -0.00033,
+        "z_jour": -1.63
+      },
+      "mardi": {
+        "n": 2570,
+        "delta": -0.00055,
+        "z_jour": -1.18
+      },
+      "mercredi": {
+        "n": 1235,
+        "delta": 0.000408,
+        "z_jour": 0.43
+      },
+      "jeudi": {
+        "n": 2749,
+        "delta": 0.00077,
+        "z_jour": 1.07
+      },
+      "vendredi": {
+        "n": 1361,
+        "delta": -0.00102,
+        "z_jour": -0.85
+      },
+      "samedi": {
+        "n": 3305,
+        "delta": 0.00011,
+        "z_jour": 0.14
+      },
+      "dimanche": {
+        "n": 1448,
+        "delta": 0.001931,
+        "z_jour": 1.27
+      }
+    }
+  },
+  "verdict": "NON TRANCHABLE"
+}

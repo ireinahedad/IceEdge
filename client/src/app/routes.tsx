@@ -6,6 +6,7 @@ import { AuthGateProvider } from "./context/AuthGateContext";
 import { TrialStatusNotice } from "./components/TrialStatusNotice";
 import { OnboardingGate } from "./components/onboarding/OnboardingGate";
 import { trackEvent } from "./analytics";
+import { landingVariant, markLandingPath, markLandingSeen, markLandingSignup } from "./landingTest";
 import { introSeen, markIntroSeen } from "./introSeen";
 import { features } from "./platform";
 import { primeGet, gamePredictionsPath, primeMatchContext } from "./services/nhlApiService";
@@ -162,12 +163,18 @@ function Protected({ children }: { children: ReactNode }) {
  * montre ni l'une ni l'autre pour éviter un éclair.
  *
  * 2026-11-20 → 2026-11-25, « Voir ArakIce » menait à /login (mur levé depuis).
+ *
+ * 2026-12-15, test A/B (landingTest.ts) : un visiteur sur deux (variante B)
+ * arrive directement sur les matchs, sans la patinoire.
  */
 function HomeRoute() {
   const { user, loading } = useAuth();
   const [entered, setEntered] = useState(introSeen);
+  const [variant] = useState(landingVariant);
+  const visitor = !loading && !user && !entered;
+  useEffect(() => { if (visitor) markLandingSeen(); }, [visitor]);
   if (loading) return <PageFallback />;
-  if (!user && !entered) {
+  if (visitor && variant === "A") {
     return withSuspense(
       <IntroLanding
         onEnter={() => {
@@ -184,6 +191,17 @@ function HomeRoute() {
   return withSuspense(<HockeyLanding />);
 }
 
+/** Test A/B de l'accueil : exploration et inscription, sur toutes les routes. Ne rend rien. */
+function LandingTestSteps() {
+  const { pathname } = useLocation();
+  const { user } = useAuth();
+  // `null` explicite = compte neuf qui n'a pas encore vu l'introduction (migration 057).
+  const isNewAccount = user?.onboarding_completed_at === null;
+  useEffect(() => { markLandingPath(pathname); }, [pathname]);
+  useEffect(() => { if (isNewAccount) markLandingSignup(); }, [isNewAccount]);
+  return null;
+}
+
 /**
  * Root layout — mounts the AuthGate popup once for every route (it lives inside
  * the router so it can navigate to /login) and renders the matched page via
@@ -192,6 +210,7 @@ function HomeRoute() {
 function RootLayout() {
   return (
     <AuthGateProvider>
+      <LandingTestSteps />
       <Outlet />
       {/* Fin d'essai Pro : bandeau J-2 et fiche « essai terminé » (2026-11-20). */}
       <TrialStatusNotice />

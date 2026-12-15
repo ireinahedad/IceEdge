@@ -47,6 +47,15 @@ describe('growth.service', () => {
     expect(props).toEqual({ period: 'monthly', long: 'y'.repeat(120) });
   });
 
+  it('accepte le test A/B de l’accueil et les offres en contexte, variante comprise', async () => {
+    const g = await load(query);
+    for (const name of ['landing_test_view', 'landing_test_explore', 'landing_test_signup', 'pro_moment_view', 'pro_moment_click'] as const) {
+      expect(g.CLIENT_EVENTS).toContain(name);
+    }
+    await g.trackEvent(null, 'landing_test_view', { variant: 'B' });
+    expect(query.mock.calls[0][1]).toEqual([null, 'landing_test_view', '{"variant":"B"}']);
+  });
+
   it('saveSignupSource refuse une source vide et nettoie les valeurs', async () => {
     const g = await load(query);
     expect(await g.saveSignupSource('u1', { source: '' })).toBe(false);

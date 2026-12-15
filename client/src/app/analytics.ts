@@ -116,13 +116,34 @@ function rememberFirstTouch() {
   catch { /* navigation privée : tant pis */ }
 }
 
+/** Le script Clarity est-il demandé ? Il ne l'est qu'une fois le consentement décidé. */
+let clarityLoaded = false;
+
 function applyConsent(choice: ConsentChoice) {
-  clarity("consentv2", { ad_Storage: "denied", analytics_Storage: choice });
+  const signal = { ad_Storage: "denied", analytics_Storage: choice };
+  if (clarityLoaded) clarity("consentv2", signal);
+  else {
+    // Première décision : elle passe AVANT les balises déjà en file, puis Clarity
+    // se charge en sachant s'il a droit au cookie.
+    clarity("consentv2", signal);
+    const q = window.clarity?.q;
+    if (q && q.length > 1) q.unshift(q.pop()!);
+    loadClarity();
+  }
   if (choice === "granted") rememberFirstTouch();
   else {
     try { localStorage.removeItem(FIRST_TOUCH_KEY); } catch { /* rien */ }
     stopPosthog(); // sans effet s'il n'a jamais été chargé
   }
+}
+
+function loadClarity() {
+  if (clarityLoaded) return;
+  clarityLoaded = true;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.appendChild(s);
 }
 
 /** Réponse du visiteur au bandeau. Gardée, puis appliquée tout de suite. */
@@ -164,10 +185,14 @@ export function initAnalytics() {
   pendingTouch = now;
   const first = readFirstTouch() ?? now;
 
-  // Avant tout chargement : sans réponse gardée, mode sans cookie par défaut ;
-  // `resolveRegion` lève la restriction hors d'Europe quand le pays arrive.
+  // Réponse gardée : appliquée tout de suite. Sinon on n'envoie RIEN et Clarity
+  // n'est pas chargé : `resolveRegion` (appelé par ConsentBanner dès le réveil des
+  // abonnés, plus bas) décide. Jusqu'au 2026-12-15 on posait ici « denied » à
+  // CHAQUE chargement, levé un instant plus tard hors d'Europe : ce refus effaçait
+  // le premier contact (YouTube devenait « direct » au 2e chargement, retour de
+  // Google compris) et le cookie Clarity (un habitué comptait comme « nouveau »).
   const stored = readConsent();
-  applyConsent(stored ?? "denied");
+  if (stored) applyConsent(stored);
 
   clarity("set", "source", now.source);
   if (now.campaign) clarity("set", "campaign", now.campaign);
@@ -176,10 +201,6 @@ export function initAnalytics() {
   if (first.campaign) clarity("set", "first_campaign", first.campaign);
   clarity("set", "first_landing", first.landing);
 
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
-  document.head.appendChild(s);
   maybeStartPosthog(); // réponse « Accepter » déjà gardée : tout de suite
   consentListeners.forEach((l) => l());
 }
@@ -202,39 +223,50 @@ export function tagUser(userId: string | null, isPro: boolean) {
  * un nom inconnu reçoit un 400 sans conséquence. Même règle de consentement
  * que Clarity : en Europe, rien ne part sans « Accepter ».
  */
-export function trackEvent(name: string) {
+export function trackEvent(name: string, props?: EventProps) {
+  // Au tout premier rendu, la mesure n'est pas encore démarrée (`initAnalytics`
+  // arrive juste après) : on garde l'événement au lieu de le perdre.
+  if (!active) { queueEvent(name, props, true); return; }
   if (window.clarity) clarity("event", name);
-  if (!active) return;
   // Pays pas encore connu et pas de réponse gardée : on attend `resolveRegion`
   // (quelques centaines de ms) au lieu de perdre les événements du chargement.
   if (regionNeedsConsent === null && !readConsent()) {
-    if (pendingEvents.length < 20) pendingEvents.push(name);
+    queueEvent(name, props, false);
     return;
   }
   if (!productEventsAllowed()) return;
-  postEvent(name);
+  postEvent(name, props);
 }
 
-function postEvent(name: string) {
-  phCapture(name);
+/** Petites valeurs plates (variante, emplacement) : jamais rien de personnel. */
+type EventProps = Record<string, string>;
+
+function queueEvent(name: string, props: EventProps | undefined, clarityToo: boolean) {
+  if (pendingEvents.length < 20) pendingEvents.push({ name, props, clarityToo });
+}
+
+function postEvent(name: string, props?: EventProps) {
+  phCapture(name, props);
   void import("./services/authService")
-    .then((m) => m.authedFetch("/growth/event", { method: "POST", body: JSON.stringify({ name }), keepalive: true }))
+    .then((m) => m.authedFetch("/growth/event", { method: "POST", body: JSON.stringify({ name, props }), keepalive: true }))
     .catch(() => { /* mesure best-effort */ });
 }
 
 /** null = pays pas encore connu. Posé par `resolveRegion`. */
 let regionNeedsConsent: boolean | null = null;
 /** Événements émis avant que le pays soit connu ; vidés par `resolveRegion`. */
-const pendingEvents: string[] = [];
+const pendingEvents: { name: string; props?: EventProps; clarityToo: boolean }[] = [];
 let pendingAttribution: string | null = null;
 
 function flushPending() {
-  const names = pendingEvents.splice(0);
+  if (!active) return; // dev, iOS, ou pas encore démarré : on garde la file
+  const events = pendingEvents.splice(0);
+  events.forEach((e) => { if (e.clarityToo) clarity("event", e.name); });
   const attr = pendingAttribution;
   pendingAttribution = null;
   if (!productEventsAllowed()) return;
   maybeStartPosthog();
-  names.forEach(postEvent);
+  events.forEach((e) => postEvent(e.name, e.props));
   if (attr) sendSignupAttribution(attr);
 }
 

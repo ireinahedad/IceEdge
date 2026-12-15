@@ -1,0 +1,108 @@
+{
+  "question": "distribution de la CLV par pari, moneyline DraftKings, edge \u2265 2 %",
+  "unite": "points de probabilit\u00e9 d\u00e9vig\u00e9e",
+  "variantes": {
+    "complet": {
+      "paris": 3388,
+      "clv_moyenne": 0.00367,
+      "t": 11.89,
+      "part_positive": 0.425,
+      "part_nulle": 0.265,
+      "part_negative": 0.31,
+      "mediane": 0.0,
+      "mediane_si_bouge": 0.00733,
+      "test_signe_si_bouge": {
+        "n": 2490,
+        "positives": 1439,
+        "z": 7.78
+      },
+      "part_clv_totale_par_les_plus_gros": {
+        "5%": 0.656,
+        "10%": 1.059
+      },
+      "moyenne_tronquee_5pct": 0.00314,
+      "t_tronquee": 13.83,
+      "histogramme": [
+        {
+          "classe": "\u2264 \u22123",
+          "n": 72
+        },
+        {
+          "classe": "\u22123 \u00e0 \u22121",
+          "n": 595
+        },
+        {
+          "classe": "\u22121 \u00e0 0",
+          "n": 384
+        },
+        {
+          "classe": "0",
+          "n": 898
+        },
+        {
+          "classe": "0 \u00e0 1",
+          "n": 367
+        },
+        {
+          "classe": "1 \u00e0 3",
+          "n": 827
+        },
+        {
+          "classe": "\u2265 3",
+          "n": 245
+        }
+      ]
+    },
+    "matin": {
+      "paris": 3367,
+      "clv_moyenne": -0.0008,
+      "t": -2.55,
+      "part_positive": 0.345,
+      "part_nulle": 0.262,
+      "part_negative": 0.394,
+      "mediane": 0.0,
+      "mediane_si_bouge": -0.00508,
+      "test_signe_si_bouge": {
+        "n": 2485,
+        "positives": 1160,
+        "z": -3.31
+      },
+      "part_clv_totale_par_les_plus_gros": {
+        "5%": -2.424,
+        "10%": -3.897
+      },
+      "moyenne_tronquee_5pct": -0.00059,
+      "t_tronquee": -2.63,
+      "histogramme": [
+        {
+          "classe": "\u2264 \u22123",
+          "n": 166
+        },
+        {
+          "classe": "\u22123 \u00e0 \u22121",
+          "n": 719
+        },
+        {
+          "classe": "\u22121 \u00e0 0",
+          "n": 440
+        },
+        {
+          "classe": "0",
+          "n": 882
+        },
+        {
+          "classe": "0 \u00e0 1",
+          "n": 330
+        },
+        {
+          "classe": "1 \u00e0 3",
+          "n": 683
+        },
+        {
+          "classe": "\u2265 3",
+          "n": 147
+        }
+      ]
+    }
+  }
+}

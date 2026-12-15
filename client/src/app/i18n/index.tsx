@@ -1384,6 +1384,14 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // transforme pas en abonnement payant (subscription.service.ts, startTrial).
   "pro.trialNote":    { en: "7 days free, no credit card. Nothing is charged when it ends.", fr: "7 jours gratuits, sans carte bancaire. Aucun prélèvement à la fin." },
   "pro.trialNoteYearly": { en: "7 days free, no credit card. Nothing is charged when it ends.", fr: "7 jours gratuits, sans carte bancaire. Aucun prélèvement à la fin." },
+  // ProMoment (2026-12-15) : l'offre Pro dans le contexte. Rien de promis que
+  // l'app ne fait pas : on ne dit pas qu'il Y A un pari à valeur dans ce match.
+  "proMoment.game.t":  { en: "Is the price worth it?", fr: "La cote vaut-elle le coup ?" },
+  "proMoment.game.d":  { en: "Pro compares arakiceML with the bookmaker's odds and lists the value bets it finds.", fr: "Pro compare arakiceML aux cotes du livre et liste les paris à valeur qu'il trouve." },
+  "proMoment.slip.t":  { en: "Compare before you lock", fr: "Comparez avant de verrouiller" },
+  "proMoment.slip.d":  { en: "See the model's best bets and every parlay of the day with Pro.", fr: "Avec Pro, voyez les meilleurs paris du modèle et tous les combinés du jour." },
+  "proMoment.ai.t":    { en: "AI analysis comes with Pro", fr: "L'analyse IA est incluse dans Pro" },
+  "proMoment.ai.d":    { en: "No API key to set up: ask about any bet, within your monthly allowance.", fr: "Aucune clé API à fournir : posez vos questions sur n'importe quel pari, dans la limite du forfait mensuel." },
   "home.trialCta":    { en: "Try Pro free · 7 days", fr: "Essai Pro gratuit · 7 jours" },
   "home.trialTry":    { en: "Try", fr: "Essayer" },
   "home.trialNoCard": { en: "No credit card", fr: "Sans carte bancaire" },

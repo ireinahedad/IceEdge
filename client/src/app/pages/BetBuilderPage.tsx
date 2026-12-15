@@ -42,6 +42,7 @@ import { useI18n } from "../i18n";
 import { toast } from "../toast";
 import { MySlipsTab } from "./bet/MySlipsTab";
 import "../components/rink-theme.css";
+import { ProMoment } from "../components/ProMoment";
 import { EmptySlip, LegCard, LockSlipCTA, ProbabilityGauge, SlipNotices, bookParlayPrice, decimalToAmericanLabel } from "./bet/betParts";
 import { useNHLData } from "../hooks/useNHLData";
 import { useOddsFormat } from "../context/OddsFormatContext";
@@ -347,6 +348,8 @@ export function BetBuilderPage() {
                       bookPrice={legPrices[leg.id]?.price} started={startedLegIds.has(leg.id)} />
                   ))}
                 </div>
+                {/* Offre Pro sous les paris, jamais avant eux (2026-12-15). */}
+                <div className="mt-3"><ProMoment where="slip" /></div>
                 <LockSlipCTA
                   legs={legs}
                   combinedProbability={combinedProbability}

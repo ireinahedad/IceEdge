@@ -1,0 +1,248 @@
+{
+  "question": "le z par match surestime-t-il la significativit\u00e9 ? (matchs d'un m\u00eame soir corr\u00e9l\u00e9s)",
+  "protocole": "m\u00eames \u00e9carts que m1_melange.py ; bootstrap par blocs de journ\u00e9es et de semaines, 10 000 tirages, graine 7 ; facteur = se_bloc / se_match",
+  "signe": "\u00e9cart N\u00c9GATIF = le premier nomm\u00e9 fait mieux",
+  "tests": {
+    "melange_vs_marche": {
+      "n": 10121,
+      "delta": -0.000834,
+      "z_match": -1.51,
+      "z_saison": -1.44,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": -0.000834,
+        "se_match": 0.000552,
+        "se_bloc": 0.000562,
+        "facteur": 1.019,
+        "z_match": -1.51,
+        "z_bloc": -1.48,
+        "ic95": [
+          -0.001921,
+          0.000269
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": -0.000834,
+        "se_match": 0.000552,
+        "se_bloc": 0.000522,
+        "facteur": 0.947,
+        "z_match": -1.51,
+        "z_bloc": -1.6,
+        "ic95": [
+          -0.001848,
+          0.000181
+        ]
+      },
+      "controle_m1": {
+        "delta": -0.000834,
+        "z": -1.51
+      }
+    },
+    "servi_vs_marche": {
+      "n": 10121,
+      "delta": -0.000423,
+      "z_match": -0.51,
+      "z_saison": -0.55,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": -0.000423,
+        "se_match": 0.000824,
+        "se_bloc": 0.000841,
+        "facteur": 1.02,
+        "z_match": -0.51,
+        "z_bloc": -0.5,
+        "ic95": [
+          -0.00205,
+          0.001226
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": -0.000423,
+        "se_match": 0.000824,
+        "se_bloc": 0.000759,
+        "facteur": 0.921,
+        "z_match": -0.51,
+        "z_bloc": -0.56,
+        "ic95": [
+          -0.001907,
+          0.001065
+        ]
+      },
+      "controle_m1": {
+        "delta": -0.000423,
+        "z": -0.51
+      }
+    },
+    "melange_vs_servi": {
+      "n": 10121,
+      "delta": -0.000411,
+      "z_match": -1.14,
+      "z_saison": -1.61,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": -0.000411,
+        "se_match": 0.000359,
+        "se_bloc": 0.000364,
+        "facteur": 1.014,
+        "z_match": -1.14,
+        "z_bloc": -1.13,
+        "ic95": [
+          -0.001129,
+          0.000307
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": -0.000411,
+        "se_match": 0.000359,
+        "se_bloc": 0.000332,
+        "facteur": 0.923,
+        "z_match": -1.14,
+        "z_bloc": -1.24,
+        "ic95": [
+          -0.001068,
+          0.000244
+        ]
+      },
+      "controle_m1": {
+        "delta": -0.000411,
+        "z": -1.14
+      }
+    },
+    "moitie_vs_marche": {
+      "n": 10121,
+      "delta": -0.001084,
+      "z_match": -2.63,
+      "z_saison": -2.91,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": -0.001084,
+        "se_match": 0.000413,
+        "se_bloc": 0.000421,
+        "facteur": 1.02,
+        "z_match": -2.63,
+        "z_bloc": -2.57,
+        "ic95": [
+          -0.001899,
+          -0.000268
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": -0.001084,
+        "se_match": 0.000413,
+        "se_bloc": 0.00038,
+        "facteur": 0.92,
+        "z_match": -2.63,
+        "z_bloc": -2.85,
+        "ic95": [
+          -0.001827,
+          -0.000343
+        ]
+      },
+      "controle_m1": {
+        "delta": -0.001084,
+        "z": -2.63
+      }
+    },
+    "brut_vs_marche": {
+      "n": 10121,
+      "delta": 0.00244,
+      "z_match": 2.49,
+      "z_saison": 2.89,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": 0.00244,
+        "se_match": 0.000979,
+        "se_bloc": 0.001017,
+        "facteur": 1.038,
+        "z_match": 2.49,
+        "z_bloc": 2.4,
+        "ic95": [
+          0.000456,
+          0.004417
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": 0.00244,
+        "se_match": 0.000979,
+        "se_bloc": 0.000948,
+        "facteur": 0.968,
+        "z_match": 2.49,
+        "z_bloc": 2.57,
+        "ic95": [
+          0.000606,
+          0.004315
+        ]
+      },
+      "controle_m1": {
+        "delta": 0.00244,
+        "z": 2.49
+      }
+    },
+    "servi_vs_constante": {
+      "n": 10121,
+      "delta": -0.029574,
+      "z_match": -11.99,
+      "z_saison": -6.07,
+      "jour": {
+        "unit": "day",
+        "n": 10121,
+        "n_blocs": 1402,
+        "delta": -0.029574,
+        "se_match": 0.002466,
+        "se_bloc": 0.002493,
+        "facteur": 1.011,
+        "z_match": -11.99,
+        "z_bloc": -11.86,
+        "ic95": [
+          -0.034279,
+          -0.024603
+        ]
+      },
+      "semaine": {
+        "unit": "week",
+        "n": 10121,
+        "n_blocs": 217,
+        "delta": -0.029574,
+        "se_match": 0.002466,
+        "se_bloc": 0.00258,
+        "facteur": 1.046,
+        "z_match": -11.99,
+        "z_bloc": -11.46,
+        "ic95": [
+          -0.034723,
+          -0.024568
+        ]
+      },
+      "controle_m1": {
+        "delta": null,
+        "z": null
+      }
+    }
+  },
+  "facteur_jour_median": 1.0194999999999999
+}

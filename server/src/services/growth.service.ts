@@ -57,6 +57,12 @@ export const CLIENT_EVENTS = [
   'onboarding_complete',
   'onboarding_skip',
   'onboarding_pro_click',
+  // Test A/B de l'accueil + offres Pro en contexte (2026-12-15) ; props : variant / where
+  'landing_test_view',
+  'landing_test_explore',
+  'landing_test_signup',
+  'pro_moment_view',
+  'pro_moment_click',
 ] as const;
 
 type EventName = (typeof SERVER_EVENTS)[number] | (typeof CLIENT_EVENTS)[number];

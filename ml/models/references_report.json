@@ -1,0 +1,253 @@
+{
+  "question": "r\u00e9f\u00e9rences manquantes de la section 6 : ouverture, logistique, ELO r\u00e9estim\u00e9",
+  "echantillon": "walk-forward, cha\u00eene servie, matchs cot\u00e9s",
+  "signe": "\u00e9cart N\u00c9GATIF = le premier nomm\u00e9 fait mieux",
+  "elo_reglages_choisis": {
+    "2011": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2012": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2013": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2014": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2015": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2016": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2017": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2018": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.7
+    },
+    "2019": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.7
+    },
+    "2020": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2021": {
+      "K": 6,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2022": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2023": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2024": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2025": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.85
+    },
+    "2026": {
+      "K": 8,
+      "avantage": 30,
+      "report": 0.7
+    }
+  },
+  "logistique_variables": [
+    "home_xgf60_s",
+    "home_xgf60_l",
+    "home_ev_xgf60_s",
+    "home_ev_xgf_pct_s",
+    "home_ev_xgf_pct_l",
+    "home_gf_s",
+    "home_finishing_s",
+    "home_star_power",
+    "home_stars_out_weight",
+    "home_pp_xgf60_s",
+    "home_rest_days",
+    "home_b2b",
+    "home_lineup_xg",
+    "home_lineup_pts",
+    "home_xga60_s",
+    "home_xga60_l",
+    "home_ev_xga60_s",
+    "home_ga_s",
+    "home_pk_xga60_s",
+    "home_goalie_gsax60",
+    "home_goalie_svpct",
+    "home_goalie_backup",
+    "away_xgf60_s",
+    "away_xgf60_l",
+    "away_ev_xgf60_s",
+    "away_ev_xgf_pct_s",
+    "away_ev_xgf_pct_l",
+    "away_gf_s",
+    "away_finishing_s",
+    "away_star_power",
+    "away_stars_out_weight",
+    "away_pp_xgf60_s",
+    "away_rest_days",
+    "away_b2b",
+    "away_lineup_xg",
+    "away_lineup_pts",
+    "away_xga60_s",
+    "away_xga60_l",
+    "away_ev_xga60_s",
+    "away_ga_s",
+    "away_pk_xga60_s",
+    "away_goalie_gsax60",
+    "away_goalie_svpct",
+    "away_goalie_backup",
+    "elo_diff"
+  ],
+  "log_loss": {
+    "p_servi": {
+      "n": 13846,
+      "log_loss": 0.6636
+    },
+    "p_brut": {
+      "n": 13846,
+      "log_loss": 0.66618
+    },
+    "p_matin": {
+      "n": 13846,
+      "log_loss": 0.66962
+    },
+    "p_close": {
+      "n": 13846,
+      "log_loss": 0.66403
+    },
+    "p_open": {
+      "n": 8874,
+      "log_loss": 0.66862
+    },
+    "p_logistique": {
+      "n": 13846,
+      "log_loss": 0.66434
+    },
+    "p_elo_re": {
+      "n": 13846,
+      "log_loss": 0.67178
+    },
+    "p_elo_538": {
+      "n": 13846,
+      "log_loss": 0.67197
+    },
+    "p_const": {
+      "n": 13846,
+      "log_loss": 0.69004
+    }
+  },
+  "tests": {
+    "servi_vs_open": {
+      "n": 8874,
+      "delta": -0.003711,
+      "z_match": -3.36,
+      "z_jour": -3.35,
+      "z_saison": -2.26,
+      "saisons": "7/9",
+      "periode": "2015-2026"
+    },
+    "matin_vs_open": {
+      "n": 8874,
+      "delta": 0.002252,
+      "z_match": 2.02,
+      "z_jour": 2.01,
+      "z_saison": 2.73,
+      "saisons": "0/9",
+      "periode": "2015-2026"
+    },
+    "open_vs_close": {
+      "n": 8874,
+      "delta": 0.002901,
+      "z_match": 3.82,
+      "z_jour": 3.84,
+      "z_saison": 4.15,
+      "saisons": "1/9",
+      "periode": "2015-2026"
+    },
+    "servi_vs_logistique": {
+      "n": 13846,
+      "delta": -0.000749,
+      "z_match": -1.21,
+      "z_jour": -1.19,
+      "z_saison": -1.57,
+      "saisons": "6/12",
+      "periode": "2015-2026"
+    },
+    "logistique_vs_elo_re": {
+      "n": 13846,
+      "delta": -0.007432,
+      "z_match": -6.35,
+      "z_jour": -6.53,
+      "z_saison": -5.95,
+      "saisons": "12/12",
+      "periode": "2015-2026"
+    },
+    "elo_re_vs_elo_538": {
+      "n": 13846,
+      "delta": -0.000197,
+      "z_match": -0.35,
+      "z_jour": -0.35,
+      "z_saison": -0.32,
+      "saisons": "8/12",
+      "periode": "2015-2026"
+    },
+    "servi_vs_elo_re": {
+      "n": 13846,
+      "delta": -0.008181,
+      "z_match": -7.92,
+      "z_jour": -8.14,
+      "z_saison": -6.84,
+      "saisons": "12/12",
+      "periode": "2015-2026"
+    },
+    "servi_vs_close": {
+      "n": 13846,
+      "delta": -0.000431,
+      "z_match": -0.6,
+      "z_jour": -0.6,
+      "z_saison": -0.73,
+      "saisons": "7/12",
+      "periode": "2015-2026"
+    }
+  },
+  "part_ecart_comblee": {
+    "servi": 1.017,
+    "brut": 0.917,
+    "logistique": 0.988,
+    "elo_re": 0.702,
+    "elo_538": 0.695
+  }
+}

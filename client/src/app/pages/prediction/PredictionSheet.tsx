@@ -26,6 +26,7 @@ import { pctColor } from "../../data/pctScale";
 import { blendFactors, getFamilyWeights } from "../../services/ruleWeightsService";
 import { BetOddsCtx, GameLiveCtx, PredSection, RevealModeCtx } from "./predictionShared";
 import { Button, SectionHeader } from "../../ui";
+import { ProMoment } from "../../components/ProMoment";
 import { priceForBet } from "../../services/gameOdds";
 import { useOddsFormat } from "../../context/OddsFormatContext";
 import { useBookmaker, minOddsFromPct } from "../../context/BookmakerContext";
@@ -158,6 +159,8 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
   // Une erreur d'analyse s'affiche à la place du texte (préfixes posés plus
   // bas) : pas de question de suivi sur une analyse qui n'existe pas.
   const [llmFailed, setLlmFailed] = useState(false);
+  /** Refus faute de Pro (ni abonnement ni clé perso) : l'offre s'affiche dessous. */
+  const [llmNeedsPro, setLlmNeedsPro] = useState(false);
   const ruleColor = pctColor(rulePct);
   const gameLive = useContext(GameLiveCtx);
 
@@ -516,6 +519,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                 ? <AnalysisCard analysis={llmAnalysis} onPickQuestion={(q) => setQuestion(q.slice(0, FOLLOWUP_MAX_CHARS))} />
                 : <p className="text-fg-2 text-xs leading-relaxed whitespace-pre-line px-4 pb-4">{llmText}</p>
             )}
+            {llmOpen && llmNeedsPro && <div className="px-4 pb-4"><ProMoment where="ai" /></div>}
             {/* Questions de suivi — voir FOLLOWUP_* en tête de fichier. */}
             {llmOpen && !llmFailed && (
               <div className="flex flex-col gap-2.5 px-4 pb-4 pt-3 border-t border-purple-500/20">
@@ -630,6 +634,7 @@ function PredictionSheet({ label, rulePct, serverPct, ruleNote, accent, mlProps,
                 // est porté par `llmFailed`, plus déduit du texte.
                 setLlmText(userErrorMessage(err, t("error.ai")));
                 setLlmFailed(true);
+                setLlmNeedsPro(err?.type === "no_api_key");
                 setLlmOpen(true); // les erreurs ne sont pas mises en cache
               } finally {
                 setLlmLoading(false);
