@@ -43,15 +43,53 @@ export function pickSeasonRow(seasonTotals: any[]): { cur: any; statsSeason: str
   const nhl = (seasonTotals ?? []).filter(
     (s: any) => s.leagueAbbrev === 'NHL' && s.gameTypeId === 2,
   );
-  const inSeason = nhl.find((s: any) => String(s.seasonId) === season);
-  if (inSeason && (inSeason.gamesPlayed ?? 0) > 0) {
-    return { cur: inSeason, statsSeason: season };
+  const inSeason = nhl.filter((s: any) => seasonIdOf(s) === season);
+  if (inSeason.some((s: any) => (s.gamesPlayed ?? 0) > 0)) {
+    return { cur: foldClubRows(inSeason), statsSeason: season };
   }
-  const last = nhl[nhl.length - 1];
+  const last   = nhl[nhl.length - 1];
+  const lastId = seasonIdOf(last);
   return {
-    cur: last ?? {},
-    statsSeason: last?.seasonId != null ? String(last.seasonId) : previousSeason(),
+    cur: lastId ? foldClubRows(nhl.filter((s: any) => seasonIdOf(s) === lastId)) : last ?? {},
+    statsSeason: lastId ?? previousSeason(),
   };
+}
+
+/**
+ * Saison d'une ligne de `seasonTotals`. Le champ NHL s'appelle `season` ; le
+ * code lisait `seasonId`, toujours absent : jusqu'au 2026-12-15, chaque joueur
+ * était daté de la saison PASSÉE, et ses mises en échec de l'an dernier étaient
+ * divisées par ses matchs de cette saison.
+ */
+function seasonIdOf(row: any): string | null {
+  const id = row?.season ?? row?.seasonId;
+  return id != null ? String(id) : null;
+}
+
+/**
+ * Joueur échangé : une ligne par club pour la même saison, additionnées ici. Le
+ * rapport `realtime` couvre toute la saison ; ne garder qu'un club diviserait
+ * ses mises en échec par trop peu de matchs.
+ */
+function foldClubRows(rows: any[]): any {
+  if (rows.length <= 1) return rows[0] ?? {};
+  const out: any = { ...rows[rows.length - 1] };
+  const sum = (k: string) => rows.reduce((t, r) => t + (Number(r[k]) || 0), 0);
+  for (const k of ['gamesPlayed', 'goals', 'assists', 'points', 'plusMinus', 'shots', 'powerPlayPoints',
+                   'pim', 'wins', 'shutouts', 'shotsAgainst', 'goalsAgainst']) {
+    if (rows.some(r => r[k] != null)) out[k] = sum(k);
+  }
+  const gp = out.gamesPlayed || 1;
+  /** Moyenne d'un champ par match, pondérée par les matchs joués à chaque club. */
+  const perGame = (f: (r: any) => number) => rows.reduce((t, r) => t + f(r) * (Number(r.gamesPlayed) || 0), 0) / gp;
+  if (out.shootingPctg != null && out.shots > 0) out.shootingPctg = out.goals / out.shots;
+  if (out.savePctg != null && out.shotsAgainst > 0) out.savePctg = 1 - out.goalsAgainst / out.shotsAgainst;
+  if (out.goalsAgainstAvg != null) out.goalsAgainstAvg = perGame(r => Number(r.goalsAgainstAvg) || 0);
+  if (out.avgToi != null) {
+    const sec = Math.round(perGame(r => parseToiMinutes(r.avgToi)) * 60);
+    out.avgToi = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  }
+  return out;
 }
 
 /* ─── Tirs bloqués et mises en échec ─────────────────────────────────────────
@@ -84,9 +122,20 @@ export function pickSeasonRow(seasonTotals: any[]): { cur: any; statsSeason: str
  * et une seule réponse en cache sert TOUTES les équipes, là où un filtre par
  * club en demanderait trente-deux.
  *
- * ~1000 patineurs par réponse, gardés 30 minutes comme le reste.
+ * ~1000 patineurs, lus par pages de 100 (`REALTIME_PAGE`), gardés 30 minutes
+ * comme le reste.
  */
 const STATS_BASE = 'https://api.nhle.com/stats/rest/en';
+
+/**
+ * Taille de page du rapport. L'API plafonne TOUTE réponse à 100 lignes, même
+ * avec `limit=-1` (constaté le 2026-12-15 : 100 lignes reçues sur 826). Les
+ * autres patineurs n'avaient alors ni mises en échec ni tirs bloqués, et la
+ * grille affichait 1 % en mode règles. `total` donne le vrai nombre de lignes.
+ */
+const REALTIME_PAGE = 100;
+/** Garde-fou : jamais plus de 20 pages (2000 patineurs), quel que soit `total`. */
+const REALTIME_MAX_PAGES = 20;
 
 export interface RealtimeLine { blockedShots: number; hits: number }
 
@@ -127,11 +176,20 @@ async function realtimeForSeason(season: string): Promise<Map<string, RealtimeLi
   const out = new Map<string, RealtimeLine>();
   try {
     const cayenne = encodeURIComponent(`seasonId=${season} and gameTypeId=2`);
-    const data = await fetchStats<any>(
-      `${STATS_BASE}/skater/realtime?isAggregate=false&isGame=false&start=0&limit=-1&cayenneExp=${cayenne}`,
+    // Tri fixe par joueur : sans lui, l'ordre peut changer d'une page à l'autre
+    // et un patineur tomber entre deux pages.
+    const sort = encodeURIComponent(JSON.stringify([{ property: 'playerId', direction: 'ASC' }]));
+    const page = (start: number) => fetchStats<any>(
+      `${STATS_BASE}/skater/realtime?isAggregate=false&isGame=false&start=${start}&limit=${REALTIME_PAGE}&sort=${sort}&cayenneExp=${cayenne}`,
       'skater realtime',
     );
-    for (const r of data?.data ?? []) {
+    const first = await page(0);
+    const pages = Math.min(Math.ceil((Number(first?.total) || 0) / REALTIME_PAGE), REALTIME_MAX_PAGES);
+    const starts = Array.from({ length: Math.max(0, pages - 1) }, (_, i) => (i + 1) * REALTIME_PAGE);
+    // Une page en échec fait échouer le tout : une table partielle mise en
+    // cache priverait des joueurs de leurs chiffres pendant 30 minutes.
+    const rest = await mapLimit(starts, 4, page);
+    for (const r of [first, ...rest].flatMap(d => d?.data ?? [])) {
       if (r?.playerId == null) continue;
       out.set(String(r.playerId), {
         blockedShots: r.blockedShots ?? 0,
@@ -587,6 +645,20 @@ export async function fetchTeamRoster(abbr: string): Promise<any[]> {
     fetchSkaterRealtime(),
   ]);
 
+  // Un joueur sans match cette saison garde les totaux de sa DERNIÈRE saison
+  // (`pickSeasonRow`) : ses mises en échec et tirs bloqués doivent venir de la
+  // même, sinon ils manquent et la grille affiche 1 %.
+  const pastSeasons = new Set<string>();
+  for (const res of statsResults) {
+    if (res.status === 'rejected') continue;
+    const { cur, statsSeason } = pickSeasonRow((res.value as any).seasonTotals);
+    if ((cur.gamesPlayed ?? 0) > 0 && statsSeason !== currentSeason()) pastSeasons.add(statsSeason);
+  }
+  const pastRealtime = new Map<string, Map<string, RealtimeLine>>();
+  await mapLimit([...pastSeasons], 2, async (sid) => {
+    pastRealtime.set(sid, await fetchSkaterRealtime(sid));
+  });
+
   const out: any[] = [];
   for (let i = 0; i < allPlayers.length; i++) {
     const roster = allPlayers[i];
@@ -594,6 +666,7 @@ export async function fetchTeamRoster(abbr: string): Promise<any[]> {
     if (res.status === 'rejected') continue;
     const data = res.value as any;
     const { cur, statsSeason } = pickSeasonRow(data.seasonTotals);
+    const rt   = (pastRealtime.get(statsSeason) ?? realtime).get(String(roster.id));
     const pts  = cur.points ?? 0;
     const gp   = Math.max(cur.gamesPlayed ?? 1, 1);
     out.push({
@@ -606,8 +679,8 @@ export async function fetchTeamRoster(abbr: string): Promise<any[]> {
       ...seasonCounts(cur),
       // `undefined` et non `0` quand l'amont n'a rien dit : voir
       // `fetchSkaterRealtime`. Un zéro se lirait « n'a rien bloqué ».
-      blockedShots: realtime.get(String(roster.id))?.blockedShots,
-      hits:         realtime.get(String(roster.id))?.hits,
+      blockedShots: rt?.blockedShots,
+      hits:         rt?.hits,
       /** Saison de ces totaux — la grille de paris l'affiche en en-tête. */
       statsSeason,
       gamesPlayed: gp,

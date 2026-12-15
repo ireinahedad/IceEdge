@@ -461,3 +461,101 @@ describe('nhlApiClient — cache de fetchPlayerById', () => {
     }
   });
 });
+
+/**
+ * RAPPORT REALTIME — l'API NHL plafonne à 100 lignes, même avec `limit=-1`.
+ *
+ * 2026-12-15 : « Deslauriers 1+ mise en échec » affichait 1 % en règles contre
+ * 94 % en ML. Sa ligne n'était pas parmi les 100 reçues (sur 826).
+ */
+describe('nhlApiClient — mises en échec et tirs bloqués (skater/realtime)', () => {
+  beforeEach(() => { vi.unstubAllGlobals(); });
+
+  /** `total` patineurs (id 1…total, `hits` = id), servis par pages de 100 au plus. */
+  async function loadWithRealtime(total: number, opts: { failOnceAt?: number } = {}) {
+    vi.resetModules();
+    process.env.NHL_USE_MOCK = 'false';
+    const { currentSeason, previousSeason } = await import('./nhl/core');
+    const cur = currentSeason(), prev = previousSeason();
+
+    const calls: string[] = [];
+    let failed = false;
+    vi.stubGlobal('fetch', async (url: string) => {
+      const u = new URL(String(url));
+      calls.push(String(url));
+      let body: any = {};
+      if (u.pathname.includes('/skater/realtime')) {
+        const start = Number(u.searchParams.get('start'));
+        if (opts.failOnceAt === start && !failed) { failed = true; throw new Error('réseau coupé'); }
+        const past = u.searchParams.get('cayenneExp')!.includes(prev);
+        const asked = Number(u.searchParams.get('limit'));
+        const size = asked > 0 ? Math.min(asked, 100) : 100;
+        const rows = Array.from({ length: total }, (_, i) => ({
+          playerId: i + 1, hits: past ? 1000 + i + 1 : i + 1, blockedShots: 2,
+        }));
+        // Le joueur 999 n'a joué que la saison passée.
+        if (past) rows[0] = { playerId: 999, hits: 77, blockedShots: 5 };
+        body = { total, data: rows.slice(start, start + size) };
+      } else if (u.pathname.includes('/v1/roster/')) {
+        body = { forwards: [250, 999].map(id => ({ id, positionCode: 'L' })) };
+      } else if (u.pathname.includes('/landing')) {
+        const past = u.pathname.includes('/999/');
+        body = { seasonTotals: [{
+          leagueAbbrev: 'NHL', gameTypeId: 2, gamesPlayed: 18, season: Number(past ? prev : cur),
+        }] };
+      }
+      return { ok: true, status: 200, json: async () => body };
+    });
+    return { mod: await import('./nhl/players'), calls };
+  }
+
+  it('lit toutes les pages, pas seulement les 100 premières lignes', async () => {
+    const { mod, calls } = await loadWithRealtime(250);
+    const table = await mod.fetchSkaterRealtime();
+    expect(table.size).toBe(250);
+    expect(table.get('250')?.hits).toBe(250);
+    expect(calls.length).toBe(3);
+
+    await mod.fetchSkaterRealtime();       // servi par le cache
+    expect(calls.length).toBe(3);
+  });
+
+  it('ne garde pas une table partielle quand une page échoue', async () => {
+    const { currentSeason } = await import('./nhl/core');
+    const { mod } = await loadWithRealtime(250, { failOnceAt: 200 });
+    expect((await mod.fetchSkaterRealtime(currentSeason())).size).toBe(0);
+    expect((await mod.fetchSkaterRealtime(currentSeason())).size).toBe(250);
+  });
+
+  it("donne à l'effectif les mises en échec de la saison de ses autres totaux", async () => {
+    const { mod } = await loadWithRealtime(250);
+    const roster = await mod.fetchTeamRoster('CAR');
+    expect(roster.find(p => p.id === '250')?.hits).toBe(250);
+    expect(roster.find(p => p.id === '999')?.hits).toBe(77);
+  });
+});
+
+describe('pickSeasonRow — vraie forme de `seasonTotals` (champ `season`)', () => {
+  const row = (season: string, extra: object) =>
+    ({ leagueAbbrev: 'NHL', gameTypeId: 2, season: Number(season), ...extra });
+
+  it('date la saison en cours et additionne les clubs d\'un joueur échangé', async () => {
+    const { currentSeason, previousSeason } = await import('./nhl/core');
+    const { pickSeasonRow } = await import('./nhl/players');
+    const { cur, statsSeason } = pickSeasonRow([
+      row(previousSeason(), { gamesPlayed: 80, goals: 30 }),
+      row(currentSeason(), { gamesPlayed: 10, goals: 2, shots: 20, shootingPctg: 0.1, avgToi: '10:00' }),
+      row(currentSeason(), { gamesPlayed: 30, goals: 8, shots: 30, shootingPctg: 0.27, avgToi: '14:00' }),
+    ]);
+    expect(statsSeason).toBe(currentSeason());
+    expect(cur).toMatchObject({ gamesPlayed: 40, goals: 10, shots: 50, shootingPctg: 0.2, avgToi: '13:00' });
+  });
+
+  it('sans match cette saison : la dernière saison jouée, datée', async () => {
+    const { previousSeason } = await import('./nhl/core');
+    const { pickSeasonRow } = await import('./nhl/players');
+    const { cur, statsSeason } = pickSeasonRow([row(previousSeason(), { gamesPlayed: 80, goals: 30 })]);
+    expect(statsSeason).toBe(previousSeason());
+    expect(cur.goals).toBe(30);
+  });
+});
