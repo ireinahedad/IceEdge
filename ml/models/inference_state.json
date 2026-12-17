@@ -1,40 +1,40 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "teams": {
   "ANA": {
-   "gf_s": 3.6348,
-   "ga_s": 3.7496,
-   "xgf60_s": 2.8198,
-   "xga60_s": 3.021,
-   "sog_f_s": 27.6368,
-   "sog_a_s": 25.1409,
-   "finishing_s": 0.7978,
-   "win_s": 0.4727,
-   "ev_xgf60_s": 2.3685,
-   "ev_xga60_s": 2.7629,
-   "ev_hdxgf60_s": 0.4359,
-   "ev_hdxga60_s": 0.6734,
-   "ev_cf_pct_s": 0.5295,
-   "ev_xgf_pct_s": 0.4632,
-   "pp_xgf60_s": 6.3344,
-   "pk_xga60_s": 6.0329,
-   "gf_l": 3.542,
-   "ga_l": 3.7173,
-   "xgf60_l": 3.1291,
-   "xga60_l": 3.1922,
-   "sog_f_l": 28.3876,
-   "sog_a_l": 25.8897,
-   "finishing_l": 0.3872,
-   "win_l": 0.4466,
-   "ev_xgf60_l": 2.5434,
-   "ev_xga60_l": 2.7453,
-   "ev_hdxgf60_l": 0.5916,
-   "ev_hdxga60_l": 0.6509,
-   "ev_cf_pct_l": 0.5265,
-   "ev_xgf_pct_l": 0.482,
-   "pp_xgf60_l": 7.774,
-   "pk_xga60_l": 7.9097,
-   "last_game_date": "2026-12-13"
+   "gf_s": 3.6747,
+   "ga_s": 3.5587,
+   "xgf60_s": 2.8495,
+   "xga60_s": 2.8018,
+   "sog_f_s": 27.8947,
+   "sog_a_s": 24.4709,
+   "finishing_s": 0.8099,
+   "win_s": 0.5302,
+   "ev_xgf60_s": 2.3619,
+   "ev_xga60_s": 2.5756,
+   "ev_hdxgf60_s": 0.4417,
+   "ev_hdxga60_s": 0.5999,
+   "ev_cf_pct_s": 0.5314,
+   "ev_xgf_pct_s": 0.4878,
+   "pp_xgf60_s": 6.927,
+   "pk_xga60_s": 5.3739,
+   "gf_l": 3.5576,
+   "ga_l": 3.6588,
+   "xgf60_l": 3.1278,
+   "xga60_l": 3.118,
+   "sog_f_l": 28.4425,
+   "sog_a_l": 25.655,
+   "finishing_l": 0.4049,
+   "win_l": 0.4655,
+   "ev_xgf60_l": 2.5354,
+   "ev_xga60_l": 2.6874,
+   "ev_hdxgf60_l": 0.5881,
+   "ev_hdxga60_l": 0.6287,
+   "ev_cf_pct_l": 0.5272,
+   "ev_xgf_pct_l": 0.489,
+   "pp_xgf60_l": 7.9099,
+   "pk_xga60_l": 7.6358,
+   "last_game_date": "2026-12-16"
   },
   "BOS": {
    "gf_s": 3.3286,
@@ -247,39 +247,39 @@
    "last_game_date": "2026-12-12"
   },
   "COL": {
-   "gf_s": 3.0898,
-   "ga_s": 2.5124,
-   "xgf60_s": 3.419,
-   "xga60_s": 2.6245,
-   "sog_f_s": 31.3298,
-   "sog_a_s": 25.082,
-   "finishing_s": -0.3916,
-   "win_s": 0.4506,
-   "ev_xgf60_s": 2.7139,
-   "ev_xga60_s": 2.0557,
-   "ev_hdxgf60_s": 0.4968,
-   "ev_hdxga60_s": 0.4349,
-   "ev_cf_pct_s": 0.5597,
-   "ev_xgf_pct_s": 0.5582,
-   "pp_xgf60_s": 7.0009,
-   "pk_xga60_s": 7.9298,
-   "gf_l": 3.4846,
-   "ga_l": 2.6165,
-   "xgf60_l": 3.4993,
-   "xga60_l": 2.7577,
-   "sog_f_l": 31.6306,
-   "sog_a_l": 26.0164,
-   "finishing_l": -0.0604,
-   "win_l": 0.5394,
-   "ev_xgf60_l": 2.7889,
-   "ev_xga60_l": 2.2124,
-   "ev_hdxgf60_l": 0.5794,
-   "ev_hdxga60_l": 0.5268,
-   "ev_cf_pct_l": 0.5504,
-   "ev_xgf_pct_l": 0.552,
-   "pp_xgf60_l": 7.7579,
-   "pk_xga60_l": 7.5701,
-   "last_game_date": "2026-12-14"
+   "gf_s": 3.2982,
+   "ga_s": 2.5656,
+   "xgf60_s": 3.6492,
+   "xga60_s": 2.7176,
+   "sog_f_s": 32.4939,
+   "sog_a_s": 25.8367,
+   "finishing_s": -0.4066,
+   "win_s": 0.5106,
+   "ev_xgf60_s": 2.7617,
+   "ev_xga60_s": 2.1606,
+   "ev_hdxgf60_s": 0.5058,
+   "ev_hdxga60_s": 0.4973,
+   "ev_cf_pct_s": 0.5482,
+   "ev_xgf_pct_s": 0.5531,
+   "pp_xgf60_s": 8.3499,
+   "pk_xga60_s": 8.1555,
+   "gf_l": 3.5362,
+   "ga_l": 2.6296,
+   "xgf60_l": 3.5684,
+   "xga60_l": 2.7823,
+   "sog_f_l": 31.9838,
+   "sog_a_l": 26.2202,
+   "finishing_l": -0.0763,
+   "win_l": 0.5551,
+   "ev_xgf60_l": 2.8012,
+   "ev_xga60_l": 2.2398,
+   "ev_hdxgf60_l": 0.5795,
+   "ev_hdxga60_l": 0.5431,
+   "ev_cf_pct_l": 0.5471,
+   "ev_xgf_pct_l": 0.5506,
+   "pp_xgf60_l": 8.1542,
+   "pk_xga60_l": 7.6535,
+   "last_game_date": "2026-12-16"
   },
   "DAL": {
    "gf_s": 3.5211,
@@ -597,74 +597,74 @@
    "last_game_date": "2026-12-15"
   },
   "NYI": {
-   "gf_s": 2.4862,
-   "ga_s": 2.6912,
-   "xgf60_s": 2.8551,
-   "xga60_s": 3.4177,
-   "sog_f_s": 28.4984,
-   "sog_a_s": 29.7871,
-   "finishing_s": -0.4277,
-   "win_s": 0.3573,
-   "ev_xgf60_s": 2.5541,
-   "ev_xga60_s": 2.7847,
-   "ev_hdxgf60_s": 0.4179,
-   "ev_hdxga60_s": 0.6145,
-   "ev_cf_pct_s": 0.5193,
-   "ev_xgf_pct_s": 0.4784,
-   "pp_xgf60_s": 5.3615,
-   "pk_xga60_s": 8.2241,
-   "gf_l": 2.7014,
-   "ga_l": 2.8544,
-   "xgf60_l": 2.9604,
-   "xga60_l": 3.3809,
-   "sog_f_l": 27.6915,
-   "sog_a_l": 28.673,
-   "finishing_l": -0.3048,
-   "win_l": 0.4003,
-   "ev_xgf60_l": 2.6017,
-   "ev_xga60_l": 2.731,
-   "ev_hdxgf60_l": 0.5623,
-   "ev_hdxga60_l": 0.6322,
-   "ev_cf_pct_l": 0.5037,
-   "ev_xgf_pct_l": 0.4865,
-   "pp_xgf60_l": 6.1882,
-   "pk_xga60_l": 8.2667,
-   "last_game_date": "2026-12-15"
+   "gf_s": 2.5423,
+   "ga_s": 2.9431,
+   "xgf60_s": 2.923,
+   "xga60_s": 3.6481,
+   "sog_f_s": 28.8805,
+   "sog_a_s": 31.1196,
+   "finishing_s": -0.4332,
+   "win_s": 0.3183,
+   "ev_xgf60_s": 2.6047,
+   "ev_xga60_s": 2.8248,
+   "ev_hdxgf60_s": 0.4822,
+   "ev_hdxga60_s": 0.6108,
+   "ev_cf_pct_s": 0.5222,
+   "ev_xgf_pct_s": 0.4796,
+   "pp_xgf60_s": 5.8719,
+   "pk_xga60_s": 9.4686,
+   "gf_l": 2.7116,
+   "ga_l": 2.9275,
+   "xgf60_l": 2.978,
+   "xga60_l": 3.454,
+   "sog_f_l": 27.8383,
+   "sog_a_l": 29.1269,
+   "finishing_l": -0.3107,
+   "win_l": 0.3867,
+   "ev_xgf60_l": 2.6159,
+   "ev_xga60_l": 2.7453,
+   "ev_hdxgf60_l": 0.5775,
+   "ev_hdxga60_l": 0.6304,
+   "ev_cf_pct_l": 0.5051,
+   "ev_xgf_pct_l": 0.4866,
+   "pp_xgf60_l": 6.3203,
+   "pk_xga60_l": 8.6624,
+   "last_game_date": "2026-12-16"
   },
   "NYR": {
-   "gf_s": 2.7751,
-   "ga_s": 3.4156,
-   "xgf60_s": 2.9351,
-   "xga60_s": 3.373,
-   "sog_f_s": 26.0593,
-   "sog_a_s": 29.3259,
-   "finishing_s": -0.1771,
-   "win_s": 0.5498,
-   "ev_xgf60_s": 2.5165,
-   "ev_xga60_s": 2.5558,
-   "ev_hdxgf60_s": 0.5275,
-   "ev_hdxga60_s": 0.4702,
-   "ev_cf_pct_s": 0.4875,
-   "ev_xgf_pct_s": 0.5034,
-   "pp_xgf60_s": 8.1898,
-   "pk_xga60_s": 8.9637,
-   "gf_l": 2.9059,
-   "ga_l": 3.1485,
-   "xgf60_l": 3.0674,
-   "xga60_l": 3.2394,
-   "sog_f_l": 25.7585,
-   "sog_a_l": 28.5545,
-   "finishing_l": -0.1786,
-   "win_l": 0.4847,
-   "ev_xgf60_l": 2.487,
-   "ev_xga60_l": 2.4932,
-   "ev_hdxgf60_l": 0.6017,
-   "ev_hdxga60_l": 0.4912,
-   "ev_cf_pct_l": 0.487,
-   "ev_xgf_pct_l": 0.501,
-   "pp_xgf60_l": 9.2592,
-   "pk_xga60_l": 8.0293,
-   "last_game_date": "2026-12-15"
+   "gf_s": 2.6905,
+   "ga_s": 3.4793,
+   "xgf60_s": 2.8589,
+   "xga60_s": 3.5217,
+   "sog_f_s": 26.1619,
+   "sog_a_s": 29.3994,
+   "finishing_s": -0.1835,
+   "win_s": 0.4898,
+   "ev_xgf60_s": 2.4052,
+   "ev_xga60_s": 2.7053,
+   "ev_hdxgf60_s": 0.47,
+   "ev_hdxga60_s": 0.4939,
+   "ev_cf_pct_s": 0.493,
+   "ev_xgf_pct_s": 0.4786,
+   "pp_xgf60_s": 7.8122,
+   "pk_xga60_s": 8.6645,
+   "gf_l": 2.875,
+   "ga_l": 3.1775,
+   "xgf60_l": 3.0391,
+   "xga60_l": 3.2903,
+   "sog_f_l": 25.8008,
+   "sog_a_l": 28.6037,
+   "finishing_l": -0.1806,
+   "win_l": 0.4681,
+   "ev_xgf60_l": 2.4533,
+   "ev_xga60_l": 2.542,
+   "ev_hdxgf60_l": 0.5812,
+   "ev_hdxga60_l": 0.4979,
+   "ev_cf_pct_l": 0.4887,
+   "ev_xgf_pct_l": 0.4933,
+   "pp_xgf60_l": 9.1043,
+   "pk_xga60_l": 7.9677,
+   "last_game_date": "2026-12-16"
   },
   "OTT": {
    "gf_s": 3.1417,
@@ -702,39 +702,39 @@
    "last_game_date": "2026-12-14"
   },
   "PHI": {
-   "gf_s": 2.8865,
-   "ga_s": 2.9196,
-   "xgf60_s": 3.2204,
-   "xga60_s": 2.7621,
-   "sog_f_s": 26.3658,
-   "sog_a_s": 26.2037,
-   "finishing_s": -0.361,
-   "win_s": 0.3323,
-   "ev_xgf60_s": 2.6947,
-   "ev_xga60_s": 2.589,
-   "ev_hdxgf60_s": 0.612,
-   "ev_hdxga60_s": 0.4024,
-   "ev_cf_pct_s": 0.4866,
-   "ev_xgf_pct_s": 0.4994,
-   "pp_xgf60_s": 7.5295,
-   "pk_xga60_s": 6.629,
-   "gf_l": 2.7586,
-   "ga_l": 3.0134,
-   "xgf60_l": 2.9933,
-   "xga60_l": 2.9203,
-   "sog_f_l": 25.4946,
-   "sog_a_l": 26.5899,
-   "finishing_l": -0.2801,
-   "win_l": 0.3625,
-   "ev_xgf60_l": 2.3878,
-   "ev_xga60_l": 2.5094,
-   "ev_hdxgf60_l": 0.5743,
-   "ev_hdxga60_l": 0.4961,
-   "ev_cf_pct_l": 0.4722,
-   "ev_xgf_pct_l": 0.4826,
-   "pp_xgf60_l": 7.5635,
-   "pk_xga60_l": 8.5604,
-   "last_game_date": "2026-12-14"
+   "gf_s": 3.008,
+   "ga_s": 2.8192,
+   "xgf60_s": 3.3858,
+   "xga60_s": 2.7047,
+   "sog_f_s": 26.7623,
+   "sog_a_s": 26.2905,
+   "finishing_s": -0.402,
+   "win_s": 0.4051,
+   "ev_xgf60_s": 2.829,
+   "ev_xga60_s": 2.4697,
+   "ev_hdxgf60_s": 0.6203,
+   "ev_hdxga60_s": 0.3585,
+   "ev_cf_pct_s": 0.4839,
+   "ev_xgf_pct_s": 0.5239,
+   "pp_xgf60_s": 7.3867,
+   "pk_xga60_s": 6.4217,
+   "gf_l": 2.8009,
+   "ga_l": 2.9789,
+   "xgf60_l": 3.0526,
+   "xga60_l": 2.897,
+   "sog_f_l": 25.648,
+   "sog_a_l": 26.6039,
+   "finishing_l": -0.2956,
+   "win_l": 0.3842,
+   "ev_xgf60_l": 2.4402,
+   "ev_xga60_l": 2.4748,
+   "ev_hdxgf60_l": 0.5782,
+   "ev_hdxga60_l": 0.4792,
+   "ev_cf_pct_l": 0.4718,
+   "ev_xgf_pct_l": 0.4908,
+   "pp_xgf60_l": 7.5174,
+   "pk_xga60_l": 8.4297,
+   "last_game_date": "2026-12-16"
   },
   "PIT": {
    "gf_s": 3.028,
@@ -807,39 +807,39 @@
    "last_game_date": "2026-12-15"
   },
   "SJS": {
-   "gf_s": 3.3028,
-   "ga_s": 3.9239,
-   "xgf60_s": 3.0923,
-   "xga60_s": 3.0772,
-   "sog_f_s": 29.359,
-   "sog_a_s": 29.7596,
-   "finishing_s": 0.1672,
-   "win_s": 0.4625,
-   "ev_xgf60_s": 2.4097,
-   "ev_xga60_s": 2.3713,
-   "ev_hdxgf60_s": 0.3731,
-   "ev_hdxga60_s": 0.3398,
-   "ev_cf_pct_s": 0.5001,
-   "ev_xgf_pct_s": 0.5068,
-   "pp_xgf60_s": 7.6924,
-   "pk_xga60_s": 9.6555,
-   "gf_l": 2.9343,
-   "ga_l": 3.7993,
-   "xgf60_l": 2.9823,
-   "xga60_l": 3.2905,
-   "sog_f_l": 27.7595,
-   "sog_a_l": 29.7789,
-   "finishing_l": -0.0956,
-   "win_l": 0.3881,
-   "ev_xgf60_l": 2.3861,
-   "ev_xga60_l": 2.5401,
-   "ev_hdxgf60_l": 0.4884,
-   "ev_hdxga60_l": 0.4882,
-   "ev_cf_pct_l": 0.4918,
-   "ev_xgf_pct_l": 0.4865,
-   "pp_xgf60_l": 7.3482,
-   "pk_xga60_l": 9.6024,
-   "last_game_date": "2026-12-14"
+   "gf_s": 3.2698,
+   "ga_s": 3.8231,
+   "xgf60_s": 2.9386,
+   "xga60_s": 3.0643,
+   "sog_f_s": 28.1197,
+   "sog_a_s": 30.1131,
+   "finishing_s": 0.2772,
+   "win_s": 0.412,
+   "ev_xgf60_s": 2.3025,
+   "ev_xga60_s": 2.3506,
+   "ev_hdxgf60_s": 0.3612,
+   "ev_hdxga60_s": 0.3027,
+   "ev_cf_pct_s": 0.49,
+   "ev_xgf_pct_s": 0.4946,
+   "pp_xgf60_s": 6.8991,
+   "pk_xga60_s": 9.7131,
+   "gf_l": 2.9366,
+   "ga_l": 3.772,
+   "xgf60_l": 2.9381,
+   "xga60_l": 3.2792,
+   "sog_f_l": 27.427,
+   "sog_a_l": 29.8887,
+   "finishing_l": -0.0523,
+   "win_l": 0.3749,
+   "ev_xgf60_l": 2.3534,
+   "ev_xga60_l": 2.5279,
+   "ev_hdxgf60_l": 0.4808,
+   "ev_hdxga60_l": 0.4716,
+   "ev_cf_pct_l": 0.4889,
+   "ev_xgf_pct_l": 0.4834,
+   "pp_xgf60_l": 7.1103,
+   "pk_xga60_l": 9.6222,
+   "last_game_date": "2026-12-16"
   },
   "STL": {
    "gf_s": 3.0351,
@@ -982,74 +982,74 @@
    "last_game_date": "2026-12-15"
   },
   "VAN": {
-   "gf_s": 2.2409,
-   "ga_s": 4.2883,
-   "xgf60_s": 2.629,
-   "xga60_s": 3.3817,
-   "sog_f_s": 24.5911,
-   "sog_a_s": 27.4598,
-   "finishing_s": -0.4028,
-   "win_s": 0.1602,
-   "ev_xgf60_s": 2.0785,
-   "ev_xga60_s": 2.7206,
-   "ev_hdxgf60_s": 0.4137,
-   "ev_hdxga60_s": 0.603,
-   "ev_cf_pct_s": 0.504,
-   "ev_xgf_pct_s": 0.4318,
-   "pp_xgf60_s": 7.1004,
-   "pk_xga60_s": 9.9395,
-   "gf_l": 2.4705,
-   "ga_l": 4.2435,
-   "xgf60_l": 2.6169,
-   "xga60_l": 3.5445,
-   "sog_f_l": 24.0148,
-   "sog_a_l": 29.2719,
-   "finishing_l": -0.1728,
-   "win_l": 0.1771,
-   "ev_xgf60_l": 2.0696,
-   "ev_xga60_l": 2.8805,
-   "ev_hdxgf60_l": 0.4565,
-   "ev_hdxga60_l": 0.6255,
-   "ev_cf_pct_l": 0.4696,
-   "ev_xgf_pct_l": 0.4178,
-   "pp_xgf60_l": 7.4164,
-   "pk_xga60_l": 10.6723,
-   "last_game_date": "2026-12-14"
+   "gf_s": 2.2146,
+   "ga_s": 4.2568,
+   "xgf60_s": 2.4526,
+   "xga60_s": 3.3501,
+   "sog_f_s": 23.9811,
+   "sog_a_s": 27.7369,
+   "finishing_s": -0.251,
+   "win_s": 0.1427,
+   "ev_xgf60_s": 1.9659,
+   "ev_xga60_s": 2.6756,
+   "ev_hdxgf60_s": 0.3685,
+   "ev_hdxga60_s": 0.5906,
+   "ev_cf_pct_s": 0.4984,
+   "ev_xgf_pct_s": 0.4187,
+   "pp_xgf60_s": 6.3248,
+   "pk_xga60_s": 10.139,
+   "gf_l": 2.4545,
+   "ga_l": 4.2352,
+   "xgf60_l": 2.5622,
+   "xga60_l": 3.5291,
+   "sog_f_l": 23.8439,
+   "sog_a_l": 29.2967,
+   "finishing_l": -0.1332,
+   "win_l": 0.1711,
+   "ev_xgf60_l": 2.0348,
+   "ev_xga60_l": 2.861,
+   "ev_hdxgf60_l": 0.4409,
+   "ev_hdxga60_l": 0.6209,
+   "ev_cf_pct_l": 0.469,
+   "ev_xgf_pct_l": 0.4142,
+   "pp_xgf60_l": 7.1593,
+   "pk_xga60_l": 10.7101,
+   "last_game_date": "2026-12-16"
   },
   "VGK": {
-   "gf_s": 3.5028,
-   "ga_s": 3.1224,
-   "xgf60_s": 3.3308,
-   "xga60_s": 3.228,
-   "sog_f_s": 28.4386,
-   "sog_a_s": 25.6943,
-   "finishing_s": 0.0892,
-   "win_s": 0.4566,
-   "ev_xgf60_s": 2.2819,
-   "ev_xga60_s": 2.2757,
-   "ev_hdxgf60_s": 0.2743,
-   "ev_hdxga60_s": 0.4685,
-   "ev_cf_pct_s": 0.5205,
-   "ev_xgf_pct_s": 0.4968,
-   "pp_xgf60_s": 10.0103,
-   "pk_xga60_s": 9.1965,
-   "gf_l": 3.405,
-   "ga_l": 2.939,
-   "xgf60_l": 3.3149,
-   "xga60_l": 2.9349,
-   "sog_f_l": 28.4396,
-   "sog_a_l": 26.0701,
-   "finishing_l": 0.0079,
-   "win_l": 0.5058,
-   "ev_xgf60_l": 2.4542,
-   "ev_xga60_l": 2.28,
-   "ev_hdxgf60_l": 0.4521,
-   "ev_hdxga60_l": 0.5232,
-   "ev_cf_pct_l": 0.5073,
-   "ev_xgf_pct_l": 0.5183,
-   "pp_xgf60_l": 10.8172,
-   "pk_xga60_l": 8.6098,
-   "last_game_date": "2026-12-12"
+   "gf_s": 3.4479,
+   "ga_s": 3.109,
+   "xgf60_s": 3.2901,
+   "xga60_s": 3.0595,
+   "sog_f_s": 28.9363,
+   "sog_a_s": 24.8549,
+   "finishing_s": 0.0571,
+   "win_s": 0.4068,
+   "ev_xgf60_s": 2.271,
+   "ev_xga60_s": 2.1831,
+   "ev_hdxgf60_s": 0.2444,
+   "ev_hdxga60_s": 0.4463,
+   "ev_cf_pct_s": 0.5284,
+   "ev_xgf_pct_s": 0.5086,
+   "pp_xgf60_s": 10.0293,
+   "pk_xga60_s": 8.2396,
+   "gf_l": 3.3912,
+   "ga_l": 2.941,
+   "xgf60_l": 3.3027,
+   "xga60_l": 2.8923,
+   "sog_f_l": 28.595,
+   "sog_a_l": 25.7952,
+   "finishing_l": 0.0006,
+   "win_l": 0.4885,
+   "ev_xgf60_l": 2.4449,
+   "ev_xga60_l": 2.2509,
+   "ev_hdxgf60_l": 0.4367,
+   "ev_hdxga60_l": 0.5144,
+   "ev_cf_pct_l": 0.5102,
+   "ev_xgf_pct_l": 0.5213,
+   "pp_xgf60_l": 10.7953,
+   "pk_xga60_l": 8.3292,
+   "last_game_date": "2026-12-16"
   },
   "WPG": {
    "gf_s": 2.9339,
@@ -1128,10 +1128,10 @@
     "id": 8478024,
     "name": "Ville Husso",
     "recent_start_share": 0.4,
-    "gsax60": -0.0458,
-    "svpct": 0.8989,
-    "career_starts": 164,
-    "share_last10": 0.3
+    "gsax60": -0.0502,
+    "svpct": 0.8988,
+    "career_starts": 165,
+    "share_last10": 0.4
    },
    {
     "id": 8480843,
@@ -1265,15 +1265,6 @@
   ],
   "COL": [
    {
-    "id": 8478406,
-    "name": "Mackenzie Blackwood",
-    "recent_start_share": 0.4,
-    "gsax60": 0.0776,
-    "svpct": 0.9013,
-    "career_starts": 291,
-    "share_last10": 0.3
-   },
-   {
     "id": 8475809,
     "name": "Scott Wedgewood",
     "recent_start_share": 0.4,
@@ -1281,6 +1272,15 @@
     "svpct": 0.9071,
     "career_starts": 194,
     "share_last10": 0.4
+   },
+   {
+    "id": 8478406,
+    "name": "Mackenzie Blackwood",
+    "recent_start_share": 0.333,
+    "gsax60": 0.0776,
+    "svpct": 0.9013,
+    "career_starts": 291,
+    "share_last10": 0.2
    }
   ],
   "DAL": [
@@ -1471,23 +1471,23 @@
     "gsax60": 0.3247,
     "svpct": 0.9105,
     "career_starts": 325,
-    "share_last10": 0.7
+    "share_last10": 0.6
    },
    {
     "id": 8473575,
     "name": "Semyon Varlamov",
     "recent_start_share": 0.333,
-    "gsax60": 0.1452,
+    "gsax60": 0.1456,
     "svpct": 0.9118,
-    "career_starts": 605,
-    "share_last10": 0.3
+    "career_starts": 606,
+    "share_last10": 0.4
    }
   ],
   "NYR": [
    {
     "id": 8476914,
     "name": "Joonas Korpisalo",
-    "recent_start_share": 0.6,
+    "recent_start_share": 0.533,
     "gsax60": -0.1004,
     "svpct": 0.9,
     "career_starts": 317,
@@ -1496,10 +1496,10 @@
    {
     "id": 8482193,
     "name": "Dylan Garand",
-    "recent_start_share": 0.4,
-    "gsax60": 0.1601,
-    "svpct": 0.9077,
-    "career_starts": 22,
+    "recent_start_share": 0.467,
+    "gsax60": 0.1707,
+    "svpct": 0.9076,
+    "career_starts": 23,
     "share_last10": 0.4
    }
   ],
@@ -1527,20 +1527,20 @@
    {
     "id": 8479361,
     "name": "Joseph Woll",
-    "recent_start_share": 0.667,
-    "gsax60": 0.1543,
-    "svpct": 0.904,
-    "career_starts": 135,
-    "share_last10": 0.7
+    "recent_start_share": 0.733,
+    "gsax60": 0.1547,
+    "svpct": 0.9042,
+    "career_starts": 136,
+    "share_last10": 0.8
    },
    {
     "id": 8478435,
     "name": "Dan Vladar",
-    "recent_start_share": 0.333,
+    "recent_start_share": 0.267,
     "gsax60": -0.0302,
     "svpct": 0.8976,
     "career_starts": 162,
-    "share_last10": 0.3
+    "share_last10": 0.2
    }
   ],
   "PIT": [
@@ -1587,16 +1587,16 @@
    {
     "id": 8482137,
     "name": "Yaroslav Askarov",
-    "recent_start_share": 0.533,
-    "gsax60": -0.0429,
-    "svpct": 0.8931,
-    "career_starts": 79,
+    "recent_start_share": 0.6,
+    "gsax60": -0.0409,
+    "svpct": 0.8932,
+    "career_starts": 80,
     "share_last10": 0.6
    },
    {
     "id": 8477968,
     "name": "Alex Nedeljkovic",
-    "recent_start_share": 0.467,
+    "recent_start_share": 0.4,
     "gsax60": -0.0285,
     "svpct": 0.8972,
     "career_starts": 219,
@@ -1688,9 +1688,9 @@
     "id": 8482447,
     "name": "Leevi Merilinen",
     "recent_start_share": 0.533,
-    "gsax60": -0.1422,
+    "gsax60": -0.1448,
     "svpct": 0.8926,
-    "career_starts": 53,
+    "career_starts": 54,
     "share_last10": 0.5
    },
    {
@@ -1705,22 +1705,22 @@
   ],
   "VGK": [
    {
+    "id": 8478499,
+    "name": "Adin Hill",
+    "recent_start_share": 0.533,
+    "gsax60": 0.0715,
+    "svpct": 0.9037,
+    "career_starts": 211,
+    "share_last10": 0.5
+   },
+   {
     "id": 8479394,
     "name": "Carter Hart",
-    "recent_start_share": 0.533,
+    "recent_start_share": 0.467,
     "gsax60": 0.0466,
     "svpct": 0.902,
     "career_starts": 246,
-    "share_last10": 0.6
-   },
-   {
-    "id": 8478499,
-    "name": "Adin Hill",
-    "recent_start_share": 0.467,
-    "gsax60": 0.0764,
-    "svpct": 0.904,
-    "career_starts": 210,
-    "share_last10": 0.4
+    "share_last10": 0.5
    }
   ],
   "WPG": [
@@ -1769,58 +1769,58 @@
    {
     "id": 8481605,
     "name": "Jackson LaCombe",
-    "xg": 0.1245,
-    "pts": 0.9083,
-    "toi": 1482.5
+    "xg": 0.12337,
+    "pts": 0.9454,
+    "toi": 1486.7
    },
    {
     "id": 8475798,
     "name": "Mikael Granlund",
-    "xg": 0.27624,
-    "pts": 0.9956,
-    "toi": 1223.4
+    "xg": 0.27755,
+    "pts": 0.9617,
+    "toi": 1223.9
    },
    {
     "id": 8484859,
     "name": "Stian Solberg",
-    "xg": 0.10526,
-    "pts": 1.0256,
-    "toi": 1205.8
+    "xg": 0.10543,
+    "pts": 0.9293,
+    "toi": 1181.0
    },
    {
     "id": 8483482,
     "name": "Tristan Luneau",
-    "xg": 0.10382,
-    "pts": 0.6126,
-    "toi": 1187.9
+    "xg": 0.10054,
+    "pts": 0.587,
+    "toi": 1179.7
    },
    {
     "id": 8484762,
     "name": "Beckett Sennecke",
-    "xg": 0.4023,
-    "pts": 1.0293,
-    "toi": 1147.8
+    "xg": 0.40278,
+    "pts": 0.9935,
+    "toi": 1148.1
    },
    {
     "id": 8484153,
     "name": "Leo Carlsson",
-    "xg": 0.27903,
-    "pts": 0.9041,
-    "toi": 1144.6
+    "xg": 0.29008,
+    "pts": 0.9755,
+    "toi": 1145.3
    },
    {
     "id": 8483490,
     "name": "Pavel Mintyukov",
-    "xg": 0.0945,
-    "pts": 0.3378,
-    "toi": 1107.0
+    "xg": 0.09269,
+    "pts": 0.3263,
+    "toi": 1105.7
    },
    {
     "id": 8483445,
     "name": "Cutter Gauthier",
-    "xg": 0.4274,
-    "pts": 1.0817,
-    "toi": 1090.2
+    "xg": 0.43683,
+    "pts": 1.113,
+    "toi": 1093.2
    },
    {
     "id": 8475324,
@@ -1832,16 +1832,16 @@
    {
     "id": 8481563,
     "name": "Drew Helleson",
-    "xg": 0.04267,
-    "pts": 0.2659,
-    "toi": 1034.8
+    "xg": 0.04133,
+    "pts": 0.2568,
+    "toi": 1037.9
    },
    {
     "id": 8473986,
     "name": "Alex Killorn",
-    "xg": 0.19224,
-    "pts": 0.4768,
-    "toi": 1019.0
+    "xg": 0.19981,
+    "pts": 0.4606,
+    "toi": 1011.0
    },
    {
     "id": 8478873,
@@ -1860,9 +1860,16 @@
    {
     "id": 8480068,
     "name": "Ryan Poehling",
-    "xg": 0.19814,
-    "pts": 0.5576,
-    "toi": 924.8
+    "xg": 0.19434,
+    "pts": 0.5386,
+    "toi": 927.3
+   },
+   {
+    "id": 8482178,
+    "name": "Ian Moore",
+    "xg": 0.07479,
+    "pts": 0.2623,
+    "toi": 921.5
    },
    {
     "id": 8483521,
@@ -1872,25 +1879,11 @@
     "toi": 920.7
    },
    {
-    "id": 8482178,
-    "name": "Ian Moore",
-    "xg": 0.07615,
-    "pts": 0.2721,
-    "toi": 915.3
-   },
-   {
     "id": 8481538,
     "name": "Judd Caulfield",
-    "xg": 0.25204,
-    "pts": 0.4555,
-    "toi": 894.4
-   },
-   {
-    "id": 8484238,
-    "name": "Anton Wahlberg",
-    "xg": 0.15364,
-    "pts": 0.0,
-    "toi": 838.2
+    "xg": 0.25438,
+    "pts": 0.4827,
+    "toi": 899.1
    },
    {
     "id": 8485512,
@@ -1907,11 +1900,18 @@
     "toi": 796.8
    },
    {
+    "id": 8484238,
+    "name": "Anton Wahlberg",
+    "xg": 0.17453,
+    "pts": 0.0,
+    "toi": 767.4
+   },
+   {
     "id": 8478421,
     "name": "A.J. Greer",
-    "xg": 0.2057,
-    "pts": 0.4057,
-    "toi": 769.4
+    "xg": 0.1984,
+    "pts": 0.3919,
+    "toi": 766.2
    },
    {
     "id": 8485400,
@@ -1935,18 +1935,18 @@
     "toi": 692.7
    },
    {
-    "id": 8482118,
-    "name": "Sam Colangelo",
-    "xg": 0.1345,
-    "pts": 0.3121,
-    "toi": 664.6
-   },
-   {
     "id": 8481754,
     "name": "Nikita Nesterenko",
-    "xg": 0.14432,
-    "pts": 0.2729,
-    "toi": 663.9
+    "xg": 0.13904,
+    "pts": 0.2632,
+    "toi": 663.1
+   },
+   {
+    "id": 8482118,
+    "name": "Sam Colangelo",
+    "xg": 0.12907,
+    "pts": 0.3003,
+    "toi": 662.1
    }
   ],
   "BOS": [
@@ -3029,16 +3029,16 @@
    {
     "id": 8480069,
     "name": "Cale Makar",
-    "xg": 0.2304,
-    "pts": 1.0492,
-    "toi": 1454.3
+    "xg": 0.22968,
+    "pts": 1.0475,
+    "toi": 1460.7
    },
    {
     "id": 8478038,
     "name": "Devon Toews",
-    "xg": 0.13805,
-    "pts": 0.5861,
-    "toi": 1381.9
+    "xg": 0.1436,
+    "pts": 0.6002,
+    "toi": 1385.1
    },
    {
     "id": 8477492,
@@ -3050,44 +3050,44 @@
    {
     "id": 8480039,
     "name": "Martin Necas",
-    "xg": 0.32718,
-    "pts": 1.135,
-    "toi": 1226.1
+    "xg": 0.3247,
+    "pts": 1.0963,
+    "toi": 1228.6
    },
    {
     "id": 8476967,
     "name": "Brett Kulak",
-    "xg": 0.04478,
-    "pts": 0.1555,
-    "toi": 1159.6
-   },
-   {
-    "id": 8484258,
-    "name": "Sam Malinski",
-    "xg": 0.08229,
-    "pts": 0.5406,
-    "toi": 1149.8
+    "xg": 0.04346,
+    "pts": 0.1502,
+    "toi": 1156.2
    },
    {
     "id": 8475754,
     "name": "Brock Nelson",
-    "xg": 0.32547,
-    "pts": 0.8195,
-    "toi": 1145.7
+    "xg": 0.32123,
+    "pts": 0.8257,
+    "toi": 1150.5
+   },
+   {
+    "id": 8484258,
+    "name": "Sam Malinski",
+    "xg": 0.07893,
+    "pts": 0.5562,
+    "toi": 1141.7
    },
    {
     "id": 8477476,
     "name": "Artturi Lehkonen",
-    "xg": 0.41726,
-    "pts": 0.8228,
-    "toi": 1117.3
+    "xg": 0.41351,
+    "pts": 0.8288,
+    "toi": 1121.8
    },
    {
     "id": 8475172,
     "name": "Nazem Kadri",
-    "xg": 0.38954,
-    "pts": 0.7249,
-    "toi": 1088.9
+    "xg": 0.38025,
+    "pts": 0.7343,
+    "toi": 1090.7
    },
    {
     "id": 8476312,
@@ -3097,39 +3097,32 @@
     "toi": 1018.2
    },
    {
-    "id": 8470613,
-    "name": "Brent Burns",
-    "xg": 0.06005,
-    "pts": 0.3368,
-    "toi": 1005.8
-   },
-   {
     "id": 8476455,
     "name": "Gabriel Landeskog",
-    "xg": 0.29394,
-    "pts": 0.6694,
-    "toi": 1000.9
+    "xg": 0.28804,
+    "pts": 0.6466,
+    "toi": 1007.5
+   },
+   {
+    "id": 8470613,
+    "name": "Brent Burns",
+    "xg": 0.05838,
+    "pts": 0.3254,
+    "toi": 1002.7
    },
    {
     "id": 8486171,
     "name": "T.J. Hughes",
-    "xg": 0.29483,
-    "pts": 0.6882,
-    "toi": 940.0
+    "xg": 0.28001,
+    "pts": 0.6538,
+    "toi": 939.8
    },
    {
     "id": 8475768,
     "name": "Jaden Schwartz",
-    "xg": 0.20305,
-    "pts": 0.4536,
-    "toi": 895.8
-   },
-   {
-    "id": 8478462,
-    "name": "Nicolas Roy",
-    "xg": 0.2111,
-    "pts": 0.3701,
-    "toi": 837.9
+    "xg": 0.19533,
+    "pts": 0.4382,
+    "toi": 892.1
    },
    {
     "id": 8476422,
@@ -3139,18 +3132,25 @@
     "toi": 837.5
    },
    {
+    "id": 8478462,
+    "name": "Nicolas Roy",
+    "xg": 0.21066,
+    "pts": 0.3575,
+    "toi": 835.6
+   },
+   {
     "id": 8478454,
     "name": "Noah Juulsen",
-    "xg": 0.02352,
-    "pts": 0.1507,
-    "toi": 801.0
+    "xg": 0.0225,
+    "pts": 0.1456,
+    "toi": 793.6
    },
    {
     "id": 8480448,
     "name": "Parker Kelly",
-    "xg": 0.14713,
-    "pts": 0.4314,
-    "toi": 792.9
+    "xg": 0.14355,
+    "pts": 0.4167,
+    "toi": 790.1
    },
    {
     "id": 8481186,
@@ -3162,16 +3162,16 @@
    {
     "id": 8482742,
     "name": "Zachary L'Heureux",
-    "xg": 0.18169,
-    "pts": 0.2313,
-    "toi": 768.5
+    "xg": 0.18535,
+    "pts": 0.223,
+    "toi": 753.5
    },
    {
     "id": 8482768,
     "name": "Fedor Svechkov",
-    "xg": 0.0992,
-    "pts": 0.2808,
-    "toi": 710.0
+    "xg": 0.10127,
+    "pts": 0.2712,
+    "toi": 707.4
    },
    {
     "id": 8481550,
@@ -4729,30 +4729,30 @@
    {
     "id": 8485366,
     "name": "Matthew Schaefer",
-    "xg": 0.25351,
-    "pts": 0.7108,
-    "toi": 1599.0
+    "xg": 0.24807,
+    "pts": 0.7556,
+    "toi": 1600.1
    },
    {
     "id": 8477500,
     "name": "Bo Horvat",
-    "xg": 0.37202,
-    "pts": 0.7794,
-    "toi": 1245.0
+    "xg": 0.37119,
+    "pts": 0.821,
+    "toi": 1245.8
    },
    {
     "id": 8476917,
     "name": "Adam Pelech",
-    "xg": 0.05259,
-    "pts": 0.1794,
-    "toi": 1210.6
+    "xg": 0.05168,
+    "pts": 0.1733,
+    "toi": 1209.0
    },
    {
     "id": 8478445,
     "name": "Mathew Barzal",
-    "xg": 0.35348,
-    "pts": 0.7885,
-    "toi": 1166.3
+    "xg": 0.34046,
+    "pts": 0.7957,
+    "toi": 1163.0
    },
    {
     "id": 8477506,
@@ -4771,16 +4771,16 @@
    {
     "id": 8479378,
     "name": "Logan Stanley",
-    "xg": 0.05265,
-    "pts": 0.324,
-    "toi": 1145.2
+    "xg": 0.05121,
+    "pts": 0.313,
+    "toi": 1153.3
    },
    {
     "id": 8481601,
     "name": "Simon Holmstrom",
-    "xg": 0.23304,
-    "pts": 0.6264,
-    "toi": 1071.1
+    "xg": 0.24086,
+    "pts": 0.6051,
+    "toi": 1071.0
    },
    {
     "id": 8475151,
@@ -4792,58 +4792,58 @@
    {
     "id": 8475170,
     "name": "Brayden Schenn",
-    "xg": 0.24799,
-    "pts": 0.5571,
-    "toi": 991.8
-   },
-   {
-    "id": 8476419,
-    "name": "Jean-Gabriel Pageau",
-    "xg": 0.16796,
-    "pts": 0.3887,
-    "toi": 947.6
+    "xg": 0.24949,
+    "pts": 0.5722,
+    "toi": 992.5
    },
    {
     "id": 8482476,
     "name": "Emil Heineman",
-    "xg": 0.18127,
-    "pts": 0.3742,
-    "toi": 938.2
+    "xg": 0.18488,
+    "pts": 0.3955,
+    "toi": 945.8
    },
    {
-    "id": 8485388,
-    "name": "Victor Eklund",
-    "xg": 0.16453,
-    "pts": 0.4283,
-    "toi": 909.1
+    "id": 8476419,
+    "name": "Jean-Gabriel Pageau",
+    "xg": 0.1729,
+    "pts": 0.3755,
+    "toi": 943.1
    },
    {
     "id": 8477018,
     "name": "Ben Hutton",
-    "xg": 0.03935,
-    "pts": 0.2751,
-    "toi": 899.8
+    "xg": 0.03883,
+    "pts": 0.2657,
+    "toi": 904.3
+   },
+   {
+    "id": 8485388,
+    "name": "Victor Eklund",
+    "xg": 0.15819,
+    "pts": 0.4565,
+    "toi": 899.5
    },
    {
     "id": 8481711,
     "name": "Matias Maccelli",
-    "xg": 0.1475,
-    "pts": 0.5515,
-    "toi": 892.9
+    "xg": 0.14998,
+    "pts": 0.5327,
+    "toi": 889.6
    },
    {
     "id": 8476429,
     "name": "Scott Mayfield",
-    "xg": 0.03042,
-    "pts": 0.159,
-    "toi": 885.1
+    "xg": 0.02956,
+    "pts": 0.1536,
+    "toi": 887.7
    },
    {
     "id": 8482516,
     "name": "Matthew Kessel",
-    "xg": 0.03846,
-    "pts": 0.2152,
-    "toi": 841.6
+    "xg": 0.03714,
+    "pts": 0.2077,
+    "toi": 841.8
    },
    {
     "id": 8484221,
@@ -4862,9 +4862,9 @@
    {
     "id": 8476292,
     "name": "Ondrej Palat",
-    "xg": 0.14112,
-    "pts": 0.2192,
-    "toi": 774.2
+    "xg": 0.14254,
+    "pts": 0.2117,
+    "toi": 771.9
    },
    {
     "id": 8478115,
@@ -4876,16 +4876,23 @@
    {
     "id": 8475231,
     "name": "Casey Cizikas",
-    "xg": 0.14427,
-    "pts": 0.1874,
-    "toi": 730.5
+    "xg": 0.13952,
+    "pts": 0.181,
+    "toi": 731.4
+   },
+   {
+    "id": 8483441,
+    "name": "Quinn Finley",
+    "xg": 0.20277,
+    "pts": 0.0,
+    "toi": 726.0
    },
    {
     "id": 8482070,
     "name": "Mitchell Chaffee",
-    "xg": 0.15117,
-    "pts": 0.2182,
-    "toi": 637.1
+    "xg": 0.15125,
+    "pts": 0.2106,
+    "toi": 641.1
    },
    {
     "id": 8481237,
@@ -4899,44 +4906,44 @@
    {
     "id": 8479323,
     "name": "Adam Fox",
-    "xg": 0.16055,
+    "xg": 0.15494,
     "pts": 1.0006,
-    "toi": 1380.4
+    "toi": 1375.1
    },
    {
     "id": 8478882,
     "name": "Vladislav Gavrikov",
-    "xg": 0.08373,
-    "pts": 0.4065,
-    "toi": 1320.8
+    "xg": 0.09368,
+    "pts": 0.4267,
+    "toi": 1321.5
    },
    {
     "id": 8477969,
     "name": "Marcus Pettersson",
-    "xg": 0.03872,
-    "pts": 0.2328,
-    "toi": 1297.8
+    "xg": 0.03776,
+    "pts": 0.2249,
+    "toi": 1304.1
    },
    {
     "id": 8476459,
     "name": "Mika Zibanejad",
-    "xg": 0.27381,
-    "pts": 0.9381,
-    "toi": 1225.5
+    "xg": 0.28221,
+    "pts": 0.9743,
+    "toi": 1225.0
    },
    {
     "id": 8476468,
     "name": "J.T. Miller",
-    "xg": 0.34118,
-    "pts": 0.9867,
-    "toi": 1182.5
+    "xg": 0.33841,
+    "pts": 0.9531,
+    "toi": 1184.9
    },
    {
     "id": 8480434,
     "name": "Sean Durzi",
-    "xg": 0.05505,
-    "pts": 0.3281,
-    "toi": 1175.0
+    "xg": 0.05356,
+    "pts": 0.317,
+    "toi": 1179.7
    },
    {
     "id": 8482073,
@@ -4948,9 +4955,9 @@
    {
     "id": 8482109,
     "name": "Alexis Lafrenire",
-    "xg": 0.30472,
-    "pts": 0.859,
-    "toi": 1096.5
+    "xg": 0.31201,
+    "pts": 0.8979,
+    "toi": 1097.9
    },
    {
     "id": 8481604,
@@ -4962,16 +4969,16 @@
    {
     "id": 8482157,
     "name": "Will Cuylle",
-    "xg": 0.34428,
-    "pts": 0.5986,
-    "toi": 1020.8
+    "xg": 0.3329,
+    "pts": 0.6123,
+    "toi": 1018.2
    },
    {
     "id": 8481525,
     "name": "Matthew Robertson",
-    "xg": 0.04239,
-    "pts": 0.1992,
-    "toi": 995.3
+    "xg": 0.04558,
+    "pts": 0.192,
+    "toi": 989.9
    },
    {
     "id": 8484210,
@@ -4983,30 +4990,30 @@
    {
     "id": 8481789,
     "name": "Tye Kartye",
-    "xg": 0.22042,
-    "pts": 0.4538,
-    "toi": 961.7
+    "xg": 0.22837,
+    "pts": 0.4724,
+    "toi": 961.3
    },
    {
     "id": 8480802,
     "name": "Ryan McLeod",
-    "xg": 0.11912,
-    "pts": 0.4255,
-    "toi": 944.7
+    "xg": 0.11712,
+    "pts": 0.411,
+    "toi": 942.5
    },
    {
     "id": 8475765,
     "name": "Vladimir Tarasenko",
-    "xg": 0.2245,
-    "pts": 0.6596,
-    "toi": 911.2
+    "xg": 0.22279,
+    "pts": 0.6712,
+    "toi": 917.0
    },
    {
     "id": 8482666,
     "name": "Scott Morrow",
-    "xg": 0.04576,
-    "pts": 0.1988,
-    "toi": 907.1
+    "xg": 0.04971,
+    "pts": 0.1912,
+    "toi": 903.8
    },
    {
     "id": 8485957,
@@ -5018,9 +5025,9 @@
    {
     "id": 8483690,
     "name": "Noah Laba",
-    "xg": 0.19041,
-    "pts": 0.2988,
-    "toi": 844.0
+    "xg": 0.18196,
+    "pts": 0.2883,
+    "toi": 835.7
    },
    {
     "id": 8480009,
@@ -5039,16 +5046,16 @@
    {
     "id": 8484136,
     "name": "Max Sasson",
-    "xg": 0.12316,
-    "pts": 0.2722,
-    "toi": 721.3
+    "xg": 0.12533,
+    "pts": 0.2629,
+    "toi": 728.3
    },
    {
     "id": 8479390,
     "name": "Taylor Raddysh",
-    "xg": 0.1062,
-    "pts": 0.242,
-    "toi": 647.2
+    "xg": 0.10356,
+    "pts": 0.2338,
+    "toi": 641.7
    },
    {
     "id": 8476822,
@@ -5058,6 +5065,13 @@
     "toi": 635.4
    },
    {
+    "id": 8482877,
+    "name": "Jaroslav Chmelar",
+    "xg": 0.1228,
+    "pts": 0.1766,
+    "toi": 621.1
+   },
+   {
     "id": 8475413,
     "name": "Justin Dowling",
     "xg": 0.07918,
@@ -5065,18 +5079,11 @@
     "toi": 613.8
    },
    {
-    "id": 8482877,
-    "name": "Jaroslav Chmelar",
-    "xg": 0.12064,
-    "pts": 0.184,
-    "toi": 609.2
-   },
-   {
     "id": 8477320,
     "name": "Anton Blidh",
-    "xg": 0.07039,
-    "pts": 0.1263,
-    "toi": 524.1
+    "xg": 0.0737,
+    "pts": 0.1218,
+    "toi": 521.9
    }
   ],
   "OTT": [
@@ -5246,65 +5253,58 @@
    {
     "id": 8477948,
     "name": "Travis Sanheim",
-    "xg": 0.12801,
-    "pts": 0.3812,
-    "toi": 1435.5
+    "xg": 0.12486,
+    "pts": 0.3682,
+    "toi": 1441.7
    },
    {
     "id": 8482142,
     "name": "Jamie Drysdale",
-    "xg": 0.11034,
-    "pts": 0.547,
+    "xg": 0.10696,
+    "pts": 0.5624,
     "toi": 1333.4
    },
    {
     "id": 8481546,
     "name": "Cam York",
-    "xg": 0.08697,
-    "pts": 0.2423,
-    "toi": 1241.5
+    "xg": 0.08431,
+    "pts": 0.2341,
+    "toi": 1239.0
    },
    {
     "id": 8477499,
     "name": "Rasmus Ristolainen",
-    "xg": 0.09267,
-    "pts": 0.3342,
-    "toi": 1229.8
-   },
-   {
-    "id": 8478439,
-    "name": "Travis Konecny",
-    "xg": 0.29311,
-    "pts": 0.7602,
-    "toi": 1091.6
+    "xg": 0.09084,
+    "pts": 0.3228,
+    "toi": 1232.1
    },
    {
     "id": 8477989,
     "name": "Christian Dvorak",
-    "xg": 0.20965,
-    "pts": 0.574,
-    "toi": 1089.0
+    "xg": 0.21202,
+    "pts": 0.5544,
+    "toi": 1088.4
+   },
+   {
+    "id": 8478439,
+    "name": "Travis Konecny",
+    "xg": 0.28417,
+    "pts": 0.7343,
+    "toi": 1086.6
    },
    {
     "id": 8481533,
     "name": "Trevor Zegras",
-    "xg": 0.23439,
-    "pts": 0.5072,
-    "toi": 1069.5
+    "xg": 0.2444,
+    "pts": 0.524,
+    "toi": 1066.3
    },
    {
     "id": 8482159,
     "name": "Tyson Foerster",
-    "xg": 0.26901,
-    "pts": 0.6347,
-    "toi": 1030.2
-   },
-   {
-    "id": 8476372,
-    "name": "Nick Seeler",
-    "xg": 0.03799,
-    "pts": 0.2082,
-    "toi": 1003.3
+    "xg": 0.26389,
+    "pts": 0.6131,
+    "toi": 1031.4
    },
    {
     "id": 8484148,
@@ -5314,53 +5314,60 @@
     "toi": 997.0
    },
    {
-    "id": 8484387,
-    "name": "Matvei Michkov",
-    "xg": 0.22846,
-    "pts": 0.7772,
-    "toi": 957.5
+    "id": 8476372,
+    "name": "Nick Seeler",
+    "xg": 0.03737,
+    "pts": 0.2011,
+    "toi": 996.2
    },
    {
-    "id": 8476461,
-    "name": "Sean Couturier",
-    "xg": 0.22207,
-    "pts": 0.3611,
-    "toi": 951.4
+    "id": 8484387,
+    "name": "Matvei Michkov",
+    "xg": 0.22683,
+    "pts": 0.8189,
+    "toi": 960.3
    },
    {
     "id": 8480015,
     "name": "Owen Tippett",
-    "xg": 0.26323,
-    "pts": 0.5314,
-    "toi": 946.6
+    "xg": 0.26646,
+    "pts": 0.5474,
+    "toi": 953.8
+   },
+   {
+    "id": 8476461,
+    "name": "Sean Couturier",
+    "xg": 0.22039,
+    "pts": 0.3488,
+    "toi": 951.9
    },
    {
     "id": 8481122,
     "name": "Simon Benoit",
-    "xg": 0.03476,
-    "pts": 0.1483,
-    "toi": 935.8
+    "xg": 0.03378,
+    "pts": 0.1773,
+    "toi": 931.9
    },
    {
     "id": 8484142,
     "name": "Denver Barkey",
-    "xg": 0.17637,
-    "pts": 0.6084,
-    "toi": 890.5
-   },
-   {
-    "id": 8485406,
-    "name": "Porter Martone",
-    "xg": 0.22834,
-    "pts": 0.4457,
-    "toi": 884.1
+    "xg": 0.17271,
+    "pts": 0.586,
+    "toi": 888.7
    },
    {
     "id": 8480220,
     "name": "Noah Cates",
-    "xg": 0.2145,
-    "pts": 0.4374,
-    "toi": 874.7
+    "xg": 0.20756,
+    "pts": 0.4565,
+    "toi": 876.2
+   },
+   {
+    "id": 8485406,
+    "name": "Porter Martone",
+    "xg": 0.23661,
+    "pts": 0.4257,
+    "toi": 872.7
    },
    {
     "id": 8478569,
@@ -5370,18 +5377,18 @@
     "toi": 792.0
    },
    {
+    "id": 8478047,
+    "name": "Michael Bunting",
+    "xg": 0.23474,
+    "pts": 0.3113,
+    "toi": 789.7
+   },
+   {
     "id": 8483460,
     "name": "David Jiricek",
     "xg": 0.03048,
     "pts": 0.1205,
     "toi": 786.2
-   },
-   {
-    "id": 8478047,
-    "name": "Michael Bunting",
-    "xg": 0.24105,
-    "pts": 0.3223,
-    "toi": 783.3
    },
    {
     "id": 8483731,
@@ -5400,9 +5407,9 @@
    {
     "id": 8483787,
     "name": "Cole Knuble",
-    "xg": 0.23152,
-    "pts": 0.4974,
-    "toi": 723.4
+    "xg": 0.21661,
+    "pts": 0.4635,
+    "toi": 718.2
    },
    {
     "id": 8481848,
@@ -5784,79 +5791,86 @@
    {
     "id": 8476885,
     "name": "Jacob Trouba",
-    "xg": 0.0858,
-    "pts": 0.4083,
-    "toi": 1325.1
+    "xg": 0.08344,
+    "pts": 0.3944,
+    "toi": 1327.3
    },
    {
     "id": 8484801,
     "name": "Macklin Celebrini",
-    "xg": 0.44472,
-    "pts": 1.4327,
-    "toi": 1308.4
+    "xg": 0.44025,
+    "pts": 1.452,
+    "toi": 1300.8
    },
    {
     "id": 8477498,
     "name": "Darnell Nurse",
-    "xg": 0.07501,
-    "pts": 0.1906,
-    "toi": 1278.4
+    "xg": 0.07637,
+    "pts": 0.1841,
+    "toi": 1281.2
    },
    {
     "id": 8477505,
     "name": "Alexander Wennberg",
-    "xg": 0.28819,
-    "pts": 0.6181,
-    "toi": 1181.5
-   },
-   {
-    "id": 8475200,
-    "name": "Dmitry Orlov",
-    "xg": 0.07281,
-    "pts": 0.5276,
-    "toi": 1112.8
+    "xg": 0.28126,
+    "pts": 0.597,
+    "toi": 1177.4
    },
    {
     "id": 8484806,
     "name": "Sam Dickinson",
-    "xg": 0.06661,
-    "pts": 0.2681,
-    "toi": 1111.9
+    "xg": 0.06495,
+    "pts": 0.2587,
+    "toi": 1111.3
+   },
+   {
+    "id": 8475200,
+    "name": "Dmitry Orlov",
+    "xg": 0.07165,
+    "pts": 0.5437,
+    "toi": 1111.1
    },
    {
     "id": 8484227,
     "name": "Will Smith",
-    "xg": 0.30349,
-    "pts": 0.7956,
-    "toi": 1087.1
+    "xg": 0.31973,
+    "pts": 0.8367,
+    "toi": 1083.2
    },
    {
     "id": 8484152,
     "name": "Luca Cagnoni",
-    "xg": 0.09672,
-    "pts": 0.2139,
-    "toi": 1073.0
+    "xg": 0.10648,
+    "pts": 0.257,
+    "toi": 1064.7
    },
    {
     "id": 8480891,
     "name": "Michael Kesselring",
-    "xg": 0.07423,
-    "pts": 0.164,
-    "toi": 1049.8
+    "xg": 0.07233,
+    "pts": 0.1925,
+    "toi": 1054.1
    },
    {
     "id": 8486103,
     "name": "Ivar Stenberg",
-    "xg": 0.33023,
-    "pts": 0.8282,
-    "toi": 1039.1
+    "xg": 0.32961,
+    "pts": 0.8834,
+    "toi": 1038.5
    },
    {
     "id": 8478975,
     "name": "Mason Marchment",
-    "xg": 0.26937,
-    "pts": 0.5998,
-    "toi": 991.6
+    "xg": 0.26519,
+    "pts": 0.5793,
+    "toi": 988.7
+   },
+   {
+    "id": 8480748,
+    "name": "Kiefer Sherwood",
+    "xg": 0.2082,
+    "pts": 0.3909,
+    "toi": 977.5
    },
    {
     "id": 8484421,
@@ -5868,15 +5882,8 @@
    {
     "id": 8484911,
     "name": "Collin Graf",
-    "xg": 0.19354,
-    "pts": 0.4037,
-    "toi": 974.4
-   },
-   {
-    "id": 8480748,
-    "name": "Kiefer Sherwood",
-    "xg": 0.19811,
-    "pts": 0.3694,
+    "xg": 0.18702,
+    "pts": 0.3899,
     "toi": 974.0
    },
    {
@@ -5889,23 +5896,23 @@
    {
     "id": 8485402,
     "name": "Michael Misa",
-    "xg": 0.22512,
-    "pts": 0.4818,
-    "toi": 897.8
+    "xg": 0.21958,
+    "pts": 0.4643,
+    "toi": 897.1
    },
    {
     "id": 8475726,
     "name": "Tyler Toffoli",
-    "xg": 0.21692,
-    "pts": 0.5766,
-    "toi": 808.8
+    "xg": 0.20984,
+    "pts": 0.5569,
+    "toi": 805.2
    },
    {
     "id": 8480848,
     "name": "Ty Dellandrea",
-    "xg": 0.11381,
-    "pts": 0.1449,
-    "toi": 792.3
+    "xg": 0.10884,
+    "pts": 0.14,
+    "toi": 784.4
    },
    {
     "id": 8481517,
@@ -5917,9 +5924,9 @@
    {
     "id": 8476624,
     "name": "Barclay Goodrow",
-    "xg": 0.0858,
-    "pts": 0.1101,
-    "toi": 683.2
+    "xg": 0.0848,
+    "pts": 0.1064,
+    "toi": 682.9
    },
    {
     "id": 8483481,
@@ -5945,9 +5952,9 @@
    {
     "id": 8482859,
     "name": "Zack Ostapchuk",
-    "xg": 0.08323,
-    "pts": 0.1015,
-    "toi": 612.7
+    "xg": 0.08036,
+    "pts": 0.098,
+    "toi": 612.5
    }
   ],
   "STL": [
@@ -6669,9 +6676,9 @@
    {
     "id": 8479425,
     "name": "Filip Hronek",
-    "xg": 0.09356,
-    "pts": 0.677,
-    "toi": 1608.8
+    "xg": 0.09057,
+    "pts": 0.654,
+    "toi": 1612.3
    },
    {
     "id": 8484798,
@@ -6683,16 +6690,16 @@
    {
     "id": 8480012,
     "name": "Elias Pettersson",
-    "xg": 0.19727,
-    "pts": 0.8178,
-    "toi": 1191.6
+    "xg": 0.19491,
+    "pts": 0.824,
+    "toi": 1193.2
    },
    {
     "id": 8478444,
     "name": "Brock Boeser",
-    "xg": 0.25068,
-    "pts": 0.8228,
-    "toi": 1185.6
+    "xg": 0.25433,
+    "pts": 0.7947,
+    "toi": 1183.3
    },
    {
     "id": 8484240,
@@ -6702,25 +6709,25 @@
     "toi": 1162.8
    },
    {
-    "id": 8476467,
-    "name": "Jamie Oleksiak",
-    "xg": 0.03191,
-    "pts": 0.2564,
-    "toi": 1041.2
-   },
-   {
     "id": 8483678,
     "name": "Elias Pettersson",
-    "xg": 0.04616,
-    "pts": 0.131,
-    "toi": 1039.3
+    "xg": 0.04702,
+    "pts": 0.1265,
+    "toi": 1050.3
+   },
+   {
+    "id": 8476467,
+    "name": "Jamie Oleksiak",
+    "xg": 0.03187,
+    "pts": 0.2476,
+    "toi": 1040.6
    },
    {
     "id": 8482079,
     "name": "Marco Rossi",
-    "xg": 0.18643,
-    "pts": 0.6112,
-    "toi": 1031.4
+    "xg": 0.20116,
+    "pts": 0.6245,
+    "toi": 1034.4
    },
    {
     "id": 8478498,
@@ -6739,16 +6746,23 @@
    {
     "id": 8483467,
     "name": "Kirill Kudryavtsev",
-    "xg": 0.05321,
-    "pts": 0.1658,
-    "toi": 988.0
+    "xg": 0.05349,
+    "pts": 0.1492,
+    "toi": 985.8
    },
    {
     "id": 8482055,
     "name": "Drew O'Connor",
-    "xg": 0.21276,
-    "pts": 0.2499,
-    "toi": 924.0
+    "xg": 0.22502,
+    "pts": 0.2754,
+    "toi": 925.4
+   },
+   {
+    "id": 8483499,
+    "name": "Liam Ohgren",
+    "xg": 0.15808,
+    "pts": 0.4116,
+    "toi": 904.0
    },
    {
     "id": 8478465,
@@ -6758,25 +6772,18 @@
     "toi": 903.6
    },
    {
-    "id": 8483499,
-    "name": "Liam Ohgren",
-    "xg": 0.15677,
-    "pts": 0.4263,
-    "toi": 897.4
-   },
-   {
     "id": 8483476,
     "name": "Jonathan Lekkerimki",
-    "xg": 0.17674,
-    "pts": 0.5321,
-    "toi": 892.8
+    "xg": 0.1767,
+    "pts": 0.5124,
+    "toi": 896.9
    },
    {
     "id": 8481024,
     "name": "Linus Karlsson",
-    "xg": 0.22303,
-    "pts": 0.3388,
-    "toi": 852.3
+    "xg": 0.23337,
+    "pts": 0.3615,
+    "toi": 854.9
    },
    {
     "id": 8483768,
@@ -6788,23 +6795,23 @@
    {
     "id": 8484406,
     "name": "Ty Mueller",
-    "xg": 0.09698,
-    "pts": 0.3192,
-    "toi": 815.5
+    "xg": 0.10105,
+    "pts": 0.2974,
+    "toi": 822.1
    },
    {
     "id": 8474568,
     "name": "Luke Schenn",
-    "xg": 0.02216,
-    "pts": 0.1438,
-    "toi": 787.5
+    "xg": 0.02246,
+    "pts": 0.1729,
+    "toi": 787.6
    },
    {
     "id": 8481032,
     "name": "Paul Cotter",
-    "xg": 0.13939,
-    "pts": 0.2046,
-    "toi": 742.2
+    "xg": 0.14756,
+    "pts": 0.1977,
+    "toi": 744.3
    },
    {
     "id": 8485385,
@@ -6823,16 +6830,9 @@
    {
     "id": 8480075,
     "name": "Cameron Crotty",
-    "xg": 0.01548,
-    "pts": 0.0615,
-    "toi": 684.8
-   },
-   {
-    "id": 8484901,
-    "name": "Jacob Quillan",
-    "xg": 0.05065,
-    "pts": 0.1799,
-    "toi": 675.4
+    "xg": 0.01412,
+    "pts": 0.0566,
+    "toi": 679.1
    },
    {
     "id": 8481133,
@@ -6842,97 +6842,111 @@
     "toi": 672.7
    },
    {
+    "id": 8484901,
+    "name": "Jacob Quillan",
+    "xg": 0.04833,
+    "pts": 0.1716,
+    "toi": 672.7
+   },
+   {
     "id": 8475848,
     "name": "Brendan Gallagher",
-    "xg": 0.17516,
-    "pts": 0.2155,
-    "toi": 654.5
+    "xg": 0.17243,
+    "pts": 0.2082,
+    "toi": 654.4
    }
   ],
   "VGK": [
    {
     "id": 8477447,
     "name": "Shea Theodore",
-    "xg": 0.11891,
-    "pts": 0.4041,
-    "toi": 1334.5
+    "xg": 0.12146,
+    "pts": 0.3904,
+    "toi": 1331.7
    },
    {
     "id": 8478403,
     "name": "Jack Eichel",
-    "xg": 0.3072,
-    "pts": 1.182,
-    "toi": 1267.8
+    "xg": 0.30504,
+    "pts": 1.1758,
+    "toi": 1276.9
    },
    {
     "id": 8478396,
     "name": "Noah Hanifin",
-    "xg": 0.07296,
-    "pts": 0.3598,
-    "toi": 1255.2
+    "xg": 0.07376,
+    "pts": 0.3475,
+    "toi": 1249.2
    },
    {
     "id": 8478483,
     "name": "Mitch Marner",
-    "xg": 0.25789,
-    "pts": 1.1488,
-    "toi": 1242.5
+    "xg": 0.25997,
+    "pts": 1.1096,
+    "toi": 1248.5
    },
    {
     "id": 8478397,
     "name": "Rasmus Andersson",
-    "xg": 0.10513,
-    "pts": 0.4484,
-    "toi": 1238.1
+    "xg": 0.11261,
+    "pts": 0.4672,
+    "toi": 1246.9
    },
    {
     "id": 8475188,
     "name": "Brayden McNabb",
-    "xg": 0.08403,
-    "pts": 0.3437,
-    "toi": 1223.6
+    "xg": 0.08259,
+    "pts": 0.332,
+    "toi": 1226.0
    },
    {
     "id": 8475913,
     "name": "Mark Stone",
-    "xg": 0.34471,
-    "pts": 0.9487,
-    "toi": 1144.2
+    "xg": 0.34513,
+    "pts": 0.9845,
+    "toi": 1146.1
    },
    {
     "id": 8478450,
     "name": "Parker Wotherspoon",
-    "xg": 0.0417,
-    "pts": 0.2571,
-    "toi": 1128.5
+    "xg": 0.04302,
+    "pts": 0.2484,
+    "toi": 1120.7
    },
    {
     "id": 8476448,
     "name": "William Karlsson",
-    "xg": 0.31752,
-    "pts": 0.5895,
-    "toi": 1046.6
+    "xg": 0.31269,
+    "pts": 0.5694,
+    "toi": 1048.4
    },
    {
     "id": 8478468,
     "name": "Jeremy Lauzon",
-    "xg": 0.04586,
-    "pts": 0.1907,
-    "toi": 1045.2
+    "xg": 0.04764,
+    "pts": 0.1842,
+    "toi": 1037.5
    },
    {
     "id": 8476881,
     "name": "Tomas Hertl",
-    "xg": 0.40812,
-    "pts": 0.7028,
-    "toi": 951.7
+    "xg": 0.39821,
+    "pts": 0.7129,
+    "toi": 949.9
    },
    {
     "id": 8477964,
     "name": "Ivan Barbashev",
-    "xg": 0.21523,
-    "pts": 0.6673,
-    "toi": 935.2
+    "xg": 0.22822,
+    "pts": 0.6786,
+    "toi": 939.6
+   },
+   {
+    "id": 8484803,
+    "name": "Trevor Connelly",
+    "xg": 0.27083,
+    "pts": 0.6836,
+    "toi": 890.5
    },
    {
     "id": 8478109,
@@ -6940,13 +6954,6 @@
     "xg": 0.25936,
     "pts": 0.5951,
     "toi": 890.4
-   },
-   {
-    "id": 8484803,
-    "name": "Trevor Connelly",
-    "xg": 0.27185,
-    "pts": 0.719,
-    "toi": 886.4
    },
    {
     "id": 8479353,
@@ -6972,16 +6979,16 @@
    {
     "id": 8483890,
     "name": "Braeden Bowman",
-    "xg": 0.21383,
-    "pts": 0.2986,
-    "toi": 774.8
+    "xg": 0.20839,
+    "pts": 0.2879,
+    "toi": 772.5
    },
    {
     "id": 8475343,
     "name": "Nic Dowd",
-    "xg": 0.08836,
-    "pts": 0.1955,
-    "toi": 712.8
+    "xg": 0.11762,
+    "pts": 0.2229,
+    "toi": 709.1
    },
    {
     "id": 8482125,
@@ -6993,23 +7000,23 @@
    {
     "id": 8480007,
     "name": "Jonas Rondbjerg",
-    "xg": 0.10767,
-    "pts": 0.096,
-    "toi": 640.2
+    "xg": 0.10541,
+    "pts": 0.0925,
+    "toi": 641.0
    },
    {
     "id": 8483553,
     "name": "Marc Gatcomb",
-    "xg": 0.11355,
-    "pts": 0.178,
-    "toi": 605.0
+    "xg": 0.11019,
+    "pts": 0.1719,
+    "toi": 600.7
    },
    {
     "id": 8481534,
     "name": "Raphael Lavoie",
-    "xg": 0.11823,
-    "pts": 0.1875,
-    "toi": 580.1
+    "xg": 0.11848,
+    "pts": 0.1785,
+    "toi": 585.0
    }
   ],
   "WPG": [
@@ -8971,13 +8978,6 @@
    "pts": 0.0,
    "toi": 387.2
   },
-  "8480007": {
-   "id": 8480007,
-   "name": "Jonas Rondbjerg",
-   "xg": 0.10767,
-   "pts": 0.096,
-   "toi": 640.2
-  },
   "8484188": {
    "id": 8484188,
    "name": "Theo Lindstein",
@@ -9538,13 +9538,6 @@
    "pts": 0.2008,
    "toi": 884.2
   },
-  "8480075": {
-   "id": 8480075,
-   "name": "Cameron Crotty",
-   "xg": 0.01548,
-   "pts": 0.0615,
-   "toi": 684.8
-  },
   "8482213": {
    "id": 8482213,
    "name": "Riley Duran",
@@ -9734,13 +9727,6 @@
    "pts": 0.3103,
    "toi": 681.2
   },
-  "8485406": {
-   "id": 8485406,
-   "name": "Porter Martone",
-   "xg": 0.22834,
-   "pts": 0.4457,
-   "toi": 884.1
-  },
   "8477070": {
    "id": 8477070,
    "name": "Liam O'Brien",
@@ -9783,13 +9769,6 @@
    "pts": 0.2899,
    "toi": 672.7
   },
-  "8480848": {
-   "id": 8480848,
-   "name": "Ty Dellandrea",
-   "xg": 0.11381,
-   "pts": 0.1449,
-   "toi": 792.3
-  },
   "8482993": {
    "id": 8482993,
    "name": "Avery Hayes",
@@ -9810,13 +9789,6 @@
    "xg": 0.1528,
    "pts": 0.2311,
    "toi": 654.3
-  },
-  "8482516": {
-   "id": 8482516,
-   "name": "Matthew Kessel",
-   "xg": 0.03846,
-   "pts": 0.2152,
-   "toi": 841.6
   },
   "8484221": {
    "id": 8484221,
@@ -9909,13 +9881,6 @@
    "pts": 0.0,
    "toi": 403.9
   },
-  "8476372": {
-   "id": 8476372,
-   "name": "Nick Seeler",
-   "xg": 0.03799,
-   "pts": 0.2082,
-   "toi": 1003.3
-  },
   "8486189": {
    "id": 8486189,
    "name": "Vitali Pinchuk",
@@ -9978,13 +9943,6 @@
    "xg": 0.10128,
    "pts": 0.2241,
    "toi": 481.9
-  },
-  "8481534": {
-   "id": 8481534,
-   "name": "Raphael Lavoie",
-   "xg": 0.11823,
-   "pts": 0.1875,
-   "toi": 580.1
   },
   "8477507": {
    "id": 8477507,
@@ -10056,13 +10014,6 @@
    "pts": 0.2313,
    "toi": 632.3
   },
-  "8477320": {
-   "id": 8477320,
-   "name": "Anton Blidh",
-   "xg": 0.07039,
-   "pts": 0.1263,
-   "toi": 524.1
-  },
   "8477971": {
    "id": 8477971,
    "name": "Andreas Englund",
@@ -10104,13 +10055,6 @@
    "xg": 0.10798,
    "pts": 0.3755,
    "toi": 708.2
-  },
-  "8475726": {
-   "id": 8475726,
-   "name": "Tyler Toffoli",
-   "xg": 0.21692,
-   "pts": 0.5766,
-   "toi": 808.8
   },
   "8476879": {
    "id": 8476879,
@@ -10189,103 +10133,12 @@
    "pts": 0.1591,
    "toi": 658.9
   },
-  "8475188": {
-   "id": 8475188,
-   "name": "Brayden McNabb",
-   "xg": 0.08403,
-   "pts": 0.3437,
-   "toi": 1223.6
-  },
-  "8475343": {
-   "id": 8475343,
-   "name": "Nic Dowd",
-   "xg": 0.08836,
-   "pts": 0.1955,
-   "toi": 712.8
-  },
-  "8475913": {
-   "id": 8475913,
-   "name": "Mark Stone",
-   "xg": 0.34471,
-   "pts": 0.9487,
-   "toi": 1144.2
-  },
-  "8476448": {
-   "id": 8476448,
-   "name": "William Karlsson",
-   "xg": 0.31752,
-   "pts": 0.5895,
-   "toi": 1046.6
-  },
-  "8476881": {
-   "id": 8476881,
-   "name": "Tomas Hertl",
-   "xg": 0.40812,
-   "pts": 0.7028,
-   "toi": 951.7
-  },
-  "8477447": {
-   "id": 8477447,
-   "name": "Shea Theodore",
-   "xg": 0.11891,
-   "pts": 0.4041,
-   "toi": 1334.5
-  },
-  "8477964": {
-   "id": 8477964,
-   "name": "Ivan Barbashev",
-   "xg": 0.21523,
-   "pts": 0.6673,
-   "toi": 935.2
-  },
   "8478109": {
    "id": 8478109,
    "name": "Victor Olofsson",
    "xg": 0.25936,
    "pts": 0.5951,
    "toi": 890.4
-  },
-  "8478396": {
-   "id": 8478396,
-   "name": "Noah Hanifin",
-   "xg": 0.07296,
-   "pts": 0.3598,
-   "toi": 1255.2
-  },
-  "8478397": {
-   "id": 8478397,
-   "name": "Rasmus Andersson",
-   "xg": 0.10513,
-   "pts": 0.4484,
-   "toi": 1238.1
-  },
-  "8478403": {
-   "id": 8478403,
-   "name": "Jack Eichel",
-   "xg": 0.3072,
-   "pts": 1.182,
-   "toi": 1267.8
-  },
-  "8478450": {
-   "id": 8478450,
-   "name": "Parker Wotherspoon",
-   "xg": 0.0417,
-   "pts": 0.2571,
-   "toi": 1128.5
-  },
-  "8478468": {
-   "id": 8478468,
-   "name": "Jeremy Lauzon",
-   "xg": 0.04586,
-   "pts": 0.1907,
-   "toi": 1045.2
-  },
-  "8478483": {
-   "id": 8478483,
-   "name": "Mitch Marner",
-   "xg": 0.25789,
-   "pts": 1.1488,
-   "toi": 1242.5
   },
   "8479353": {
    "id": 8479353,
@@ -10294,33 +10147,12 @@
    "pts": 0.4406,
    "toi": 876.1
   },
-  "8483553": {
-   "id": 8483553,
-   "name": "Marc Gatcomb",
-   "xg": 0.11355,
-   "pts": 0.178,
-   "toi": 605.0
-  },
   "8483565": {
    "id": 8483565,
    "name": "Nick Blankenburg",
    "xg": 0.08122,
    "pts": 0.2697,
    "toi": 924.9
-  },
-  "8483890": {
-   "id": 8483890,
-   "name": "Braeden Bowman",
-   "xg": 0.21383,
-   "pts": 0.2986,
-   "toi": 774.8
-  },
-  "8484803": {
-   "id": 8484803,
-   "name": "Trevor Connelly",
-   "xg": 0.27185,
-   "pts": 0.719,
-   "toi": 886.4
   },
   "8479314": {
    "id": 8479314,
@@ -10469,13 +10301,6 @@
    "pts": 0.1022,
    "toi": 1022.5
   },
-  "8478454": {
-   "id": 8478454,
-   "name": "Noah Juulsen",
-   "xg": 0.02352,
-   "pts": 0.1507,
-   "toi": 801.0
-  },
   "8482726": {
    "id": 8482726,
    "name": "Samuel Helenius",
@@ -10525,138 +10350,12 @@
    "pts": 0.2104,
    "toi": 658.8
   },
-  "8473986": {
-   "id": 8473986,
-   "name": "Alex Killorn",
-   "xg": 0.19224,
-   "pts": 0.4768,
-   "toi": 1019.0
-  },
-  "8475798": {
-   "id": 8475798,
-   "name": "Mikael Granlund",
-   "xg": 0.27624,
-   "pts": 0.9956,
-   "toi": 1223.4
-  },
   "8477541": {
    "id": 8477541,
    "name": "Dakota Mermis",
    "xg": 0.0333,
    "pts": 0.1386,
    "toi": 825.2
-  },
-  "8478421": {
-   "id": 8478421,
-   "name": "A.J. Greer",
-   "xg": 0.2057,
-   "pts": 0.4057,
-   "toi": 769.4
-  },
-  "8480068": {
-   "id": 8480068,
-   "name": "Ryan Poehling",
-   "xg": 0.19814,
-   "pts": 0.5576,
-   "toi": 924.8
-  },
-  "8481538": {
-   "id": 8481538,
-   "name": "Judd Caulfield",
-   "xg": 0.25204,
-   "pts": 0.4555,
-   "toi": 894.4
-  },
-  "8481563": {
-   "id": 8481563,
-   "name": "Drew Helleson",
-   "xg": 0.04267,
-   "pts": 0.2659,
-   "toi": 1034.8
-  },
-  "8481605": {
-   "id": 8481605,
-   "name": "Jackson LaCombe",
-   "xg": 0.1245,
-   "pts": 0.9083,
-   "toi": 1482.5
-  },
-  "8481754": {
-   "id": 8481754,
-   "name": "Nikita Nesterenko",
-   "xg": 0.14432,
-   "pts": 0.2729,
-   "toi": 663.9
-  },
-  "8482118": {
-   "id": 8482118,
-   "name": "Sam Colangelo",
-   "xg": 0.1345,
-   "pts": 0.3121,
-   "toi": 664.6
-  },
-  "8482178": {
-   "id": 8482178,
-   "name": "Ian Moore",
-   "xg": 0.07615,
-   "pts": 0.2721,
-   "toi": 915.3
-  },
-  "8482408": {
-   "id": 8482408,
-   "name": "Jeff Malott",
-   "xg": 0.16486,
-   "pts": 0.2413,
-   "toi": 623.9
-  },
-  "8483445": {
-   "id": 8483445,
-   "name": "Cutter Gauthier",
-   "xg": 0.4274,
-   "pts": 1.0817,
-   "toi": 1090.2
-  },
-  "8483482": {
-   "id": 8483482,
-   "name": "Tristan Luneau",
-   "xg": 0.10382,
-   "pts": 0.6126,
-   "toi": 1187.9
-  },
-  "8483490": {
-   "id": 8483490,
-   "name": "Pavel Mintyukov",
-   "xg": 0.0945,
-   "pts": 0.3378,
-   "toi": 1107.0
-  },
-  "8484153": {
-   "id": 8484153,
-   "name": "Leo Carlsson",
-   "xg": 0.27903,
-   "pts": 0.9041,
-   "toi": 1144.6
-  },
-  "8484238": {
-   "id": 8484238,
-   "name": "Anton Wahlberg",
-   "xg": 0.15364,
-   "pts": 0.0,
-   "toi": 838.2
-  },
-  "8484762": {
-   "id": 8484762,
-   "name": "Beckett Sennecke",
-   "xg": 0.4023,
-   "pts": 1.0293,
-   "toi": 1147.8
-  },
-  "8484859": {
-   "id": 8484859,
-   "name": "Stian Solberg",
-   "xg": 0.10526,
-   "pts": 1.0256,
-   "toi": 1205.8
   },
   "8478424": {
    "id": 8478424,
@@ -10805,48 +10504,6 @@
    "pts": 0.1348,
    "toi": 923.2
   },
-  "8476461": {
-   "id": 8476461,
-   "name": "Sean Couturier",
-   "xg": 0.22207,
-   "pts": 0.3611,
-   "toi": 951.4
-  },
-  "8477499": {
-   "id": 8477499,
-   "name": "Rasmus Ristolainen",
-   "xg": 0.09267,
-   "pts": 0.3342,
-   "toi": 1229.8
-  },
-  "8477948": {
-   "id": 8477948,
-   "name": "Travis Sanheim",
-   "xg": 0.12801,
-   "pts": 0.3812,
-   "toi": 1435.5
-  },
-  "8477989": {
-   "id": 8477989,
-   "name": "Christian Dvorak",
-   "xg": 0.20965,
-   "pts": 0.574,
-   "toi": 1089.0
-  },
-  "8478047": {
-   "id": 8478047,
-   "name": "Michael Bunting",
-   "xg": 0.24105,
-   "pts": 0.3223,
-   "toi": 783.3
-  },
-  "8478439": {
-   "id": 8478439,
-   "name": "Travis Konecny",
-   "xg": 0.29311,
-   "pts": 0.7602,
-   "toi": 1091.6
-  },
   "8478569": {
    "id": 8478569,
    "name": "Noel Acciari",
@@ -10854,82 +10511,12 @@
    "pts": 0.2583,
    "toi": 792.0
   },
-  "8480015": {
-   "id": 8480015,
-   "name": "Owen Tippett",
-   "xg": 0.26323,
-   "pts": 0.5314,
-   "toi": 946.6
-  },
-  "8480220": {
-   "id": 8480220,
-   "name": "Noah Cates",
-   "xg": 0.2145,
-   "pts": 0.4374,
-   "toi": 874.7
-  },
-  "8481122": {
-   "id": 8481122,
-   "name": "Simon Benoit",
-   "xg": 0.03476,
-   "pts": 0.1483,
-   "toi": 935.8
-  },
-  "8481533": {
-   "id": 8481533,
-   "name": "Trevor Zegras",
-   "xg": 0.23439,
-   "pts": 0.5072,
-   "toi": 1069.5
-  },
-  "8481546": {
-   "id": 8481546,
-   "name": "Cam York",
-   "xg": 0.08697,
-   "pts": 0.2423,
-   "toi": 1241.5
-  },
-  "8482142": {
-   "id": 8482142,
-   "name": "Jamie Drysdale",
-   "xg": 0.11034,
-   "pts": 0.547,
-   "toi": 1333.4
-  },
-  "8482159": {
-   "id": 8482159,
-   "name": "Tyson Foerster",
-   "xg": 0.26901,
-   "pts": 0.6347,
-   "toi": 1030.2
-  },
-  "8483787": {
-   "id": 8483787,
-   "name": "Cole Knuble",
-   "xg": 0.23152,
-   "pts": 0.4974,
-   "toi": 723.4
-  },
-  "8484142": {
-   "id": 8484142,
-   "name": "Denver Barkey",
-   "xg": 0.17637,
-   "pts": 0.6084,
-   "toi": 890.5
-  },
   "8484148": {
    "id": 8484148,
    "name": "Oliver Bonk",
    "xg": 0.05361,
    "pts": 0.3194,
    "toi": 997.0
-  },
-  "8484387": {
-   "id": 8484387,
-   "name": "Matvei Michkov",
-   "xg": 0.22846,
-   "pts": 0.7772,
-   "toi": 957.5
   },
   "8475218": {
    "id": 8475218,
@@ -11183,96 +10770,12 @@
    "pts": 0.1038,
    "toi": 594.7
   },
-  "8470613": {
-   "id": 8470613,
-   "name": "Brent Burns",
-   "xg": 0.06005,
-   "pts": 0.3368,
-   "toi": 1005.8
-  },
-  "8475172": {
-   "id": 8475172,
-   "name": "Nazem Kadri",
-   "xg": 0.38954,
-   "pts": 0.7249,
-   "toi": 1088.9
-  },
-  "8475754": {
-   "id": 8475754,
-   "name": "Brock Nelson",
-   "xg": 0.32547,
-   "pts": 0.8195,
-   "toi": 1145.7
-  },
-  "8475768": {
-   "id": 8475768,
-   "name": "Jaden Schwartz",
-   "xg": 0.20305,
-   "pts": 0.4536,
-   "toi": 895.8
-  },
   "8476422": {
    "id": 8476422,
    "name": "Mike Reilly",
    "xg": 0.04761,
    "pts": 0.1721,
    "toi": 837.5
-  },
-  "8476455": {
-   "id": 8476455,
-   "name": "Gabriel Landeskog",
-   "xg": 0.29394,
-   "pts": 0.6694,
-   "toi": 1000.9
-  },
-  "8476967": {
-   "id": 8476967,
-   "name": "Brett Kulak",
-   "xg": 0.04478,
-   "pts": 0.1555,
-   "toi": 1159.6
-  },
-  "8477476": {
-   "id": 8477476,
-   "name": "Artturi Lehkonen",
-   "xg": 0.41726,
-   "pts": 0.8228,
-   "toi": 1117.3
-  },
-  "8478038": {
-   "id": 8478038,
-   "name": "Devon Toews",
-   "xg": 0.13805,
-   "pts": 0.5861,
-   "toi": 1381.9
-  },
-  "8478462": {
-   "id": 8478462,
-   "name": "Nicolas Roy",
-   "xg": 0.2111,
-   "pts": 0.3701,
-   "toi": 837.9
-  },
-  "8480039": {
-   "id": 8480039,
-   "name": "Martin Necas",
-   "xg": 0.32718,
-   "pts": 1.135,
-   "toi": 1226.1
-  },
-  "8480069": {
-   "id": 8480069,
-   "name": "Cale Makar",
-   "xg": 0.2304,
-   "pts": 1.0492,
-   "toi": 1454.3
-  },
-  "8480448": {
-   "id": 8480448,
-   "name": "Parker Kelly",
-   "xg": 0.14713,
-   "pts": 0.4314,
-   "toi": 792.9
   },
   "8481186": {
    "id": 8481186,
@@ -11281,194 +10784,12 @@
    "pts": 0.2638,
    "toi": 780.1
   },
-  "8482742": {
-   "id": 8482742,
-   "name": "Zachary L'Heureux",
-   "xg": 0.18169,
-   "pts": 0.2313,
-   "toi": 768.5
-  },
-  "8482768": {
-   "id": 8482768,
-   "name": "Fedor Svechkov",
-   "xg": 0.0992,
-   "pts": 0.2808,
-   "toi": 710.0
-  },
-  "8484258": {
-   "id": 8484258,
-   "name": "Sam Malinski",
-   "xg": 0.08229,
-   "pts": 0.5406,
-   "toi": 1149.8
-  },
-  "8486171": {
-   "id": 8486171,
-   "name": "T.J. Hughes",
-   "xg": 0.29483,
-   "pts": 0.6882,
-   "toi": 940.0
-  },
-  "8474568": {
-   "id": 8474568,
-   "name": "Luke Schenn",
-   "xg": 0.02216,
-   "pts": 0.1438,
-   "toi": 787.5
-  },
-  "8475200": {
-   "id": 8475200,
-   "name": "Dmitry Orlov",
-   "xg": 0.07281,
-   "pts": 0.5276,
-   "toi": 1112.8
-  },
-  "8475848": {
-   "id": 8475848,
-   "name": "Brendan Gallagher",
-   "xg": 0.17516,
-   "pts": 0.2155,
-   "toi": 654.5
-  },
-  "8476467": {
-   "id": 8476467,
-   "name": "Jamie Oleksiak",
-   "xg": 0.03191,
-   "pts": 0.2564,
-   "toi": 1041.2
-  },
-  "8476624": {
-   "id": 8476624,
-   "name": "Barclay Goodrow",
-   "xg": 0.0858,
-   "pts": 0.1101,
-   "toi": 683.2
-  },
-  "8476885": {
-   "id": 8476885,
-   "name": "Jacob Trouba",
-   "xg": 0.0858,
-   "pts": 0.4083,
-   "toi": 1325.1
-  },
-  "8477498": {
-   "id": 8477498,
-   "name": "Darnell Nurse",
-   "xg": 0.07501,
-   "pts": 0.1906,
-   "toi": 1278.4
-  },
-  "8477505": {
-   "id": 8477505,
-   "name": "Alexander Wennberg",
-   "xg": 0.28819,
-   "pts": 0.6181,
-   "toi": 1181.5
-  },
-  "8478444": {
-   "id": 8478444,
-   "name": "Brock Boeser",
-   "xg": 0.25068,
-   "pts": 0.8228,
-   "toi": 1185.6
-  },
   "8478874": {
    "id": 8478874,
    "name": "Adam Gaudette",
    "xg": 0.1508,
    "pts": 0.3068,
    "toi": 666.4
-  },
-  "8478975": {
-   "id": 8478975,
-   "name": "Mason Marchment",
-   "xg": 0.26937,
-   "pts": 0.5998,
-   "toi": 991.6
-  },
-  "8479425": {
-   "id": 8479425,
-   "name": "Filip Hronek",
-   "xg": 0.09356,
-   "pts": 0.677,
-   "toi": 1608.8
-  },
-  "8480012": {
-   "id": 8480012,
-   "name": "Elias Pettersson",
-   "xg": 0.19727,
-   "pts": 0.8178,
-   "toi": 1191.6
-  },
-  "8480748": {
-   "id": 8480748,
-   "name": "Kiefer Sherwood",
-   "xg": 0.19811,
-   "pts": 0.3694,
-   "toi": 974.0
-  },
-  "8480891": {
-   "id": 8480891,
-   "name": "Michael Kesselring",
-   "xg": 0.07423,
-   "pts": 0.164,
-   "toi": 1049.8
-  },
-  "8481024": {
-   "id": 8481024,
-   "name": "Linus Karlsson",
-   "xg": 0.22303,
-   "pts": 0.3388,
-   "toi": 852.3
-  },
-  "8481032": {
-   "id": 8481032,
-   "name": "Paul Cotter",
-   "xg": 0.13939,
-   "pts": 0.2046,
-   "toi": 742.2
-  },
-  "8481163": {
-   "id": 8481163,
-   "name": "Chase Wouters",
-   "xg": 0.04383,
-   "pts": 0.0,
-   "toi": 649.6
-  },
-  "8482055": {
-   "id": 8482055,
-   "name": "Drew O'Connor",
-   "xg": 0.21276,
-   "pts": 0.2499,
-   "toi": 924.0
-  },
-  "8482079": {
-   "id": 8482079,
-   "name": "Marco Rossi",
-   "xg": 0.18643,
-   "pts": 0.6112,
-   "toi": 1031.4
-  },
-  "8482859": {
-   "id": 8482859,
-   "name": "Zack Ostapchuk",
-   "xg": 0.08323,
-   "pts": 0.1015,
-   "toi": 612.7
-  },
-  "8483467": {
-   "id": 8483467,
-   "name": "Kirill Kudryavtsev",
-   "xg": 0.05321,
-   "pts": 0.1658,
-   "toi": 988.0
-  },
-  "8483476": {
-   "id": 8483476,
-   "name": "Jonathan Lekkerimki",
-   "xg": 0.17674,
-   "pts": 0.5321,
-   "toi": 892.8
   },
   "8483481": {
    "id": 8483481,
@@ -11477,89 +10798,12 @@
    "pts": 0.1486,
    "toi": 681.8
   },
-  "8483499": {
-   "id": 8483499,
-   "name": "Liam Ohgren",
-   "xg": 0.15677,
-   "pts": 0.4263,
-   "toi": 897.4
-  },
-  "8483678": {
-   "id": 8483678,
-   "name": "Elias Pettersson",
-   "xg": 0.04616,
-   "pts": 0.131,
-   "toi": 1039.3
-  },
-  "8484152": {
-   "id": 8484152,
-   "name": "Luca Cagnoni",
-   "xg": 0.09672,
-   "pts": 0.2139,
-   "toi": 1073.0
-  },
-  "8484227": {
-   "id": 8484227,
-   "name": "Will Smith",
-   "xg": 0.30349,
-   "pts": 0.7956,
-   "toi": 1087.1
-  },
   "8484240": {
    "id": 8484240,
    "name": "Tom Willander",
    "xg": 0.04462,
    "pts": 0.147,
    "toi": 1162.8
-  },
-  "8484406": {
-   "id": 8484406,
-   "name": "Ty Mueller",
-   "xg": 0.09698,
-   "pts": 0.3192,
-   "toi": 815.5
-  },
-  "8484801": {
-   "id": 8484801,
-   "name": "Macklin Celebrini",
-   "xg": 0.44472,
-   "pts": 1.4327,
-   "toi": 1308.4
-  },
-  "8484806": {
-   "id": 8484806,
-   "name": "Sam Dickinson",
-   "xg": 0.06661,
-   "pts": 0.2681,
-   "toi": 1111.9
-  },
-  "8484901": {
-   "id": 8484901,
-   "name": "Jacob Quillan",
-   "xg": 0.05065,
-   "pts": 0.1799,
-   "toi": 675.4
-  },
-  "8484911": {
-   "id": 8484911,
-   "name": "Collin Graf",
-   "xg": 0.19354,
-   "pts": 0.4037,
-   "toi": 974.4
-  },
-  "8485402": {
-   "id": 8485402,
-   "name": "Michael Misa",
-   "xg": 0.22512,
-   "pts": 0.4818,
-   "toi": 897.8
-  },
-  "8486103": {
-   "id": 8486103,
-   "name": "Ivar Stenberg",
-   "xg": 0.33023,
-   "pts": 0.8282,
-   "toi": 1039.1
   },
   "8473419": {
    "id": 8473419,
@@ -12324,33 +11568,12 @@
    "pts": 0.1167,
    "toi": 976.1
   },
-  "8475765": {
-   "id": 8475765,
-   "name": "Vladimir Tarasenko",
-   "xg": 0.2245,
-   "pts": 0.6596,
-   "toi": 911.2
-  },
-  "8476459": {
-   "id": 8476459,
-   "name": "Mika Zibanejad",
-   "xg": 0.27381,
-   "pts": 0.9381,
-   "toi": 1225.5
-  },
   "8476462": {
    "id": 8476462,
    "name": "Dougie Hamilton",
    "xg": 0.15812,
    "pts": 0.5235,
    "toi": 1247.5
-  },
-  "8476468": {
-   "id": 8476468,
-   "name": "J.T. Miller",
-   "xg": 0.34118,
-   "pts": 0.9867,
-   "toi": 1182.5
   },
   "8477015": {
    "id": 8477015,
@@ -12365,13 +11588,6 @@
    "xg": 0.1942,
    "pts": 0.7438,
    "toi": 868.0
-  },
-  "8477969": {
-   "id": 8477969,
-   "name": "Marcus Pettersson",
-   "xg": 0.03872,
-   "pts": 0.2328,
-   "toi": 1297.8
   },
   "8478399": {
    "id": 8478399,
@@ -12394,27 +11610,6 @@
    "pts": 0.4354,
    "toi": 967.8
   },
-  "8478882": {
-   "id": 8478882,
-   "name": "Vladislav Gavrikov",
-   "xg": 0.08373,
-   "pts": 0.4065,
-   "toi": 1320.8
-  },
-  "8479323": {
-   "id": 8479323,
-   "name": "Adam Fox",
-   "xg": 0.16055,
-   "pts": 1.0006,
-   "toi": 1380.4
-  },
-  "8479390": {
-   "id": 8479390,
-   "name": "Taylor Raddysh",
-   "xg": 0.1062,
-   "pts": 0.242,
-   "toi": 647.2
-  },
   "8479407": {
    "id": 8479407,
    "name": "Jesper Bratt",
@@ -12436,33 +11631,12 @@
    "pts": 0.3809,
    "toi": 711.8
   },
-  "8480434": {
-   "id": 8480434,
-   "name": "Sean Durzi",
-   "xg": 0.05505,
-   "pts": 0.3281,
-   "toi": 1175.0
-  },
-  "8480802": {
-   "id": 8480802,
-   "name": "Ryan McLeod",
-   "xg": 0.11912,
-   "pts": 0.4255,
-   "toi": 944.7
-  },
   "8480990": {
    "id": 8480990,
    "name": "Declan Chisholm",
    "xg": 0.02541,
    "pts": 0.1997,
    "toi": 863.4
-  },
-  "8481525": {
-   "id": 8481525,
-   "name": "Matthew Robertson",
-   "xg": 0.04239,
-   "pts": 0.1992,
-   "toi": 995.3
   },
   "8481559": {
    "id": 8481559,
@@ -12478,33 +11652,12 @@
    "pts": 0.8531,
    "toi": 938.4
   },
-  "8481789": {
-   "id": 8481789,
-   "name": "Tye Kartye",
-   "xg": 0.22042,
-   "pts": 0.4538,
-   "toi": 961.7
-  },
-  "8482109": {
-   "id": 8482109,
-   "name": "Alexis Lafrenire",
-   "xg": 0.30472,
-   "pts": 0.859,
-   "toi": 1096.5
-  },
   "8482146": {
    "id": 8482146,
    "name": "Luke Evangelista",
    "xg": 0.2578,
    "pts": 0.8061,
    "toi": 1002.9
-  },
-  "8482157": {
-   "id": 8482157,
-   "name": "Will Cuylle",
-   "xg": 0.34428,
-   "pts": 0.5986,
-   "toi": 1020.8
   },
   "8482460": {
    "id": 8482460,
@@ -12513,13 +11666,6 @@
    "pts": 0.055,
    "toi": 493.1
   },
-  "8482666": {
-   "id": 8482666,
-   "name": "Scott Morrow",
-   "xg": 0.04576,
-   "pts": 0.1988,
-   "toi": 907.1
-  },
   "8482684": {
    "id": 8482684,
    "name": "Luke Hughes",
@@ -12527,33 +11673,12 @@
    "pts": 0.7726,
    "toi": 1445.4
   },
-  "8482877": {
-   "id": 8482877,
-   "name": "Jaroslav Chmelar",
-   "xg": 0.12064,
-   "pts": 0.184,
-   "toi": 609.2
-  },
-  "8483690": {
-   "id": 8483690,
-   "name": "Noah Laba",
-   "xg": 0.19041,
-   "pts": 0.2988,
-   "toi": 844.0
-  },
   "8483695": {
    "id": 8483695,
    "name": "Amadeus Lombardi",
    "xg": 0.13129,
    "pts": 0.2675,
    "toi": 646.7
-  },
-  "8484136": {
-   "id": 8484136,
-   "name": "Max Sasson",
-   "xg": 0.12316,
-   "pts": 0.2722,
-   "toi": 721.3
   },
   "8484834": {
    "id": 8484834,
@@ -13822,20 +12947,6 @@
    "pts": 0.684,
    "toi": 875.0
   },
-  "8475170": {
-   "id": 8475170,
-   "name": "Brayden Schenn",
-   "xg": 0.24799,
-   "pts": 0.5571,
-   "toi": 991.8
-  },
-  "8475231": {
-   "id": 8475231,
-   "name": "Casey Cizikas",
-   "xg": 0.14427,
-   "pts": 0.1874,
-   "toi": 730.5
-  },
   "8475314": {
    "id": 8475314,
    "name": "Anders Lee",
@@ -13843,47 +12954,12 @@
    "pts": 0.5449,
    "toi": 876.9
   },
-  "8476292": {
-   "id": 8476292,
-   "name": "Ondrej Palat",
-   "xg": 0.14112,
-   "pts": 0.2192,
-   "toi": 774.2
-  },
   "8476389": {
    "id": 8476389,
    "name": "Vincent Trocheck",
    "xg": 0.26601,
    "pts": 0.6734,
    "toi": 1173.8
-  },
-  "8476419": {
-   "id": 8476419,
-   "name": "Jean-Gabriel Pageau",
-   "xg": 0.16796,
-   "pts": 0.3887,
-   "toi": 947.6
-  },
-  "8476429": {
-   "id": 8476429,
-   "name": "Scott Mayfield",
-   "xg": 0.03042,
-   "pts": 0.159,
-   "toi": 885.1
-  },
-  "8476917": {
-   "id": 8476917,
-   "name": "Adam Pelech",
-   "xg": 0.05259,
-   "pts": 0.1794,
-   "toi": 1210.6
-  },
-  "8477018": {
-   "id": 8477018,
-   "name": "Ben Hutton",
-   "xg": 0.03935,
-   "pts": 0.2751,
-   "toi": 899.8
   },
   "8477220": {
    "id": 8477220,
@@ -13899,13 +12975,6 @@
    "pts": 0.3952,
    "toi": 1320.9
   },
-  "8477500": {
-   "id": 8477500,
-   "name": "Bo Horvat",
-   "xg": 0.37202,
-   "pts": 0.7794,
-   "toi": 1245.0
-  },
   "8477950": {
    "id": 8477950,
    "name": "Tony DeAngelo",
@@ -13919,13 +12988,6 @@
    "xg": 0.34715,
    "pts": 0.9585,
    "toi": 1088.3
-  },
-  "8478445": {
-   "id": 8478445,
-   "name": "Mathew Barzal",
-   "xg": 0.35348,
-   "pts": 0.7885,
-   "toi": 1166.3
   },
   "8478474": {
    "id": 8478474,
@@ -13962,13 +13024,6 @@
    "pts": 0.2703,
    "toi": 1154.5
   },
-  "8479378": {
-   "id": 8479378,
-   "name": "Logan Stanley",
-   "xg": 0.05265,
-   "pts": 0.324,
-   "toi": 1145.2
-  },
   "8479977": {
    "id": 8479977,
    "name": "Kailer Yamamoto",
@@ -13990,40 +13045,12 @@
    "pts": 0.409,
    "toi": 792.4
   },
-  "8481601": {
-   "id": 8481601,
-   "name": "Simon Holmstrom",
-   "xg": 0.23304,
-   "pts": 0.6264,
-   "toi": 1071.1
-  },
   "8481708": {
    "id": 8481708,
    "name": "Zac Jones",
    "xg": 0.06882,
    "pts": 0.2125,
    "toi": 1010.7
-  },
-  "8481711": {
-   "id": 8481711,
-   "name": "Matias Maccelli",
-   "xg": 0.1475,
-   "pts": 0.5515,
-   "toi": 892.9
-  },
-  "8482070": {
-   "id": 8482070,
-   "name": "Mitchell Chaffee",
-   "xg": 0.15117,
-   "pts": 0.2182,
-   "toi": 637.1
-  },
-  "8482476": {
-   "id": 8482476,
-   "name": "Emil Heineman",
-   "xg": 0.18127,
-   "pts": 0.3742,
-   "toi": 938.2
   },
   "8482699": {
    "id": 8482699,
@@ -14045,20 +13072,6 @@
    "xg": 0.08453,
    "pts": 0.3348,
    "toi": 1116.0
-  },
-  "8485366": {
-   "id": 8485366,
-   "name": "Matthew Schaefer",
-   "xg": 0.25351,
-   "pts": 0.7108,
-   "toi": 1599.0
-  },
-  "8485388": {
-   "id": 8485388,
-   "name": "Victor Eklund",
-   "xg": 0.16453,
-   "pts": 0.4283,
-   "toi": 909.1
   },
   "8485594": {
    "id": 8485594,
@@ -14318,6 +13331,1007 @@
    "xg": 0.20352,
    "pts": 0.61,
    "toi": 811.8
+  },
+  "8475765": {
+   "id": 8475765,
+   "name": "Vladimir Tarasenko",
+   "xg": 0.22279,
+   "pts": 0.6712,
+   "toi": 917.0
+  },
+  "8476372": {
+   "id": 8476372,
+   "name": "Nick Seeler",
+   "xg": 0.03737,
+   "pts": 0.2011,
+   "toi": 996.2
+  },
+  "8476459": {
+   "id": 8476459,
+   "name": "Mika Zibanejad",
+   "xg": 0.28221,
+   "pts": 0.9743,
+   "toi": 1225.0
+  },
+  "8476461": {
+   "id": 8476461,
+   "name": "Sean Couturier",
+   "xg": 0.22039,
+   "pts": 0.3488,
+   "toi": 951.9
+  },
+  "8476468": {
+   "id": 8476468,
+   "name": "J.T. Miller",
+   "xg": 0.33841,
+   "pts": 0.9531,
+   "toi": 1184.9
+  },
+  "8477320": {
+   "id": 8477320,
+   "name": "Anton Blidh",
+   "xg": 0.0737,
+   "pts": 0.1218,
+   "toi": 521.9
+  },
+  "8477499": {
+   "id": 8477499,
+   "name": "Rasmus Ristolainen",
+   "xg": 0.09084,
+   "pts": 0.3228,
+   "toi": 1232.1
+  },
+  "8477948": {
+   "id": 8477948,
+   "name": "Travis Sanheim",
+   "xg": 0.12486,
+   "pts": 0.3682,
+   "toi": 1441.7
+  },
+  "8477969": {
+   "id": 8477969,
+   "name": "Marcus Pettersson",
+   "xg": 0.03776,
+   "pts": 0.2249,
+   "toi": 1304.1
+  },
+  "8477989": {
+   "id": 8477989,
+   "name": "Christian Dvorak",
+   "xg": 0.21202,
+   "pts": 0.5544,
+   "toi": 1088.4
+  },
+  "8478047": {
+   "id": 8478047,
+   "name": "Michael Bunting",
+   "xg": 0.23474,
+   "pts": 0.3113,
+   "toi": 789.7
+  },
+  "8478439": {
+   "id": 8478439,
+   "name": "Travis Konecny",
+   "xg": 0.28417,
+   "pts": 0.7343,
+   "toi": 1086.6
+  },
+  "8478882": {
+   "id": 8478882,
+   "name": "Vladislav Gavrikov",
+   "xg": 0.09368,
+   "pts": 0.4267,
+   "toi": 1321.5
+  },
+  "8479323": {
+   "id": 8479323,
+   "name": "Adam Fox",
+   "xg": 0.15494,
+   "pts": 1.0006,
+   "toi": 1375.1
+  },
+  "8479390": {
+   "id": 8479390,
+   "name": "Taylor Raddysh",
+   "xg": 0.10356,
+   "pts": 0.2338,
+   "toi": 641.7
+  },
+  "8480015": {
+   "id": 8480015,
+   "name": "Owen Tippett",
+   "xg": 0.26646,
+   "pts": 0.5474,
+   "toi": 953.8
+  },
+  "8480220": {
+   "id": 8480220,
+   "name": "Noah Cates",
+   "xg": 0.20756,
+   "pts": 0.4565,
+   "toi": 876.2
+  },
+  "8480434": {
+   "id": 8480434,
+   "name": "Sean Durzi",
+   "xg": 0.05356,
+   "pts": 0.317,
+   "toi": 1179.7
+  },
+  "8480802": {
+   "id": 8480802,
+   "name": "Ryan McLeod",
+   "xg": 0.11712,
+   "pts": 0.411,
+   "toi": 942.5
+  },
+  "8481122": {
+   "id": 8481122,
+   "name": "Simon Benoit",
+   "xg": 0.03378,
+   "pts": 0.1773,
+   "toi": 931.9
+  },
+  "8481525": {
+   "id": 8481525,
+   "name": "Matthew Robertson",
+   "xg": 0.04558,
+   "pts": 0.192,
+   "toi": 989.9
+  },
+  "8481533": {
+   "id": 8481533,
+   "name": "Trevor Zegras",
+   "xg": 0.2444,
+   "pts": 0.524,
+   "toi": 1066.3
+  },
+  "8481546": {
+   "id": 8481546,
+   "name": "Cam York",
+   "xg": 0.08431,
+   "pts": 0.2341,
+   "toi": 1239.0
+  },
+  "8481789": {
+   "id": 8481789,
+   "name": "Tye Kartye",
+   "xg": 0.22837,
+   "pts": 0.4724,
+   "toi": 961.3
+  },
+  "8482109": {
+   "id": 8482109,
+   "name": "Alexis Lafrenire",
+   "xg": 0.31201,
+   "pts": 0.8979,
+   "toi": 1097.9
+  },
+  "8482142": {
+   "id": 8482142,
+   "name": "Jamie Drysdale",
+   "xg": 0.10696,
+   "pts": 0.5624,
+   "toi": 1333.4
+  },
+  "8482157": {
+   "id": 8482157,
+   "name": "Will Cuylle",
+   "xg": 0.3329,
+   "pts": 0.6123,
+   "toi": 1018.2
+  },
+  "8482159": {
+   "id": 8482159,
+   "name": "Tyson Foerster",
+   "xg": 0.26389,
+   "pts": 0.6131,
+   "toi": 1031.4
+  },
+  "8482666": {
+   "id": 8482666,
+   "name": "Scott Morrow",
+   "xg": 0.04971,
+   "pts": 0.1912,
+   "toi": 903.8
+  },
+  "8482877": {
+   "id": 8482877,
+   "name": "Jaroslav Chmelar",
+   "xg": 0.1228,
+   "pts": 0.1766,
+   "toi": 621.1
+  },
+  "8483690": {
+   "id": 8483690,
+   "name": "Noah Laba",
+   "xg": 0.18196,
+   "pts": 0.2883,
+   "toi": 835.7
+  },
+  "8483787": {
+   "id": 8483787,
+   "name": "Cole Knuble",
+   "xg": 0.21661,
+   "pts": 0.4635,
+   "toi": 718.2
+  },
+  "8484136": {
+   "id": 8484136,
+   "name": "Max Sasson",
+   "xg": 0.12533,
+   "pts": 0.2629,
+   "toi": 728.3
+  },
+  "8484142": {
+   "id": 8484142,
+   "name": "Denver Barkey",
+   "xg": 0.17271,
+   "pts": 0.586,
+   "toi": 888.7
+  },
+  "8484387": {
+   "id": 8484387,
+   "name": "Matvei Michkov",
+   "xg": 0.22683,
+   "pts": 0.8189,
+   "toi": 960.3
+  },
+  "8485406": {
+   "id": 8485406,
+   "name": "Porter Martone",
+   "xg": 0.23661,
+   "pts": 0.4257,
+   "toi": 872.7
+  },
+  "8470613": {
+   "id": 8470613,
+   "name": "Brent Burns",
+   "xg": 0.05838,
+   "pts": 0.3254,
+   "toi": 1002.7
+  },
+  "8475170": {
+   "id": 8475170,
+   "name": "Brayden Schenn",
+   "xg": 0.24949,
+   "pts": 0.5722,
+   "toi": 992.5
+  },
+  "8475172": {
+   "id": 8475172,
+   "name": "Nazem Kadri",
+   "xg": 0.38025,
+   "pts": 0.7343,
+   "toi": 1090.7
+  },
+  "8475231": {
+   "id": 8475231,
+   "name": "Casey Cizikas",
+   "xg": 0.13952,
+   "pts": 0.181,
+   "toi": 731.4
+  },
+  "8475754": {
+   "id": 8475754,
+   "name": "Brock Nelson",
+   "xg": 0.32123,
+   "pts": 0.8257,
+   "toi": 1150.5
+  },
+  "8475768": {
+   "id": 8475768,
+   "name": "Jaden Schwartz",
+   "xg": 0.19533,
+   "pts": 0.4382,
+   "toi": 892.1
+  },
+  "8476292": {
+   "id": 8476292,
+   "name": "Ondrej Palat",
+   "xg": 0.14254,
+   "pts": 0.2117,
+   "toi": 771.9
+  },
+  "8476419": {
+   "id": 8476419,
+   "name": "Jean-Gabriel Pageau",
+   "xg": 0.1729,
+   "pts": 0.3755,
+   "toi": 943.1
+  },
+  "8476429": {
+   "id": 8476429,
+   "name": "Scott Mayfield",
+   "xg": 0.02956,
+   "pts": 0.1536,
+   "toi": 887.7
+  },
+  "8476455": {
+   "id": 8476455,
+   "name": "Gabriel Landeskog",
+   "xg": 0.28804,
+   "pts": 0.6466,
+   "toi": 1007.5
+  },
+  "8476917": {
+   "id": 8476917,
+   "name": "Adam Pelech",
+   "xg": 0.05168,
+   "pts": 0.1733,
+   "toi": 1209.0
+  },
+  "8476967": {
+   "id": 8476967,
+   "name": "Brett Kulak",
+   "xg": 0.04346,
+   "pts": 0.1502,
+   "toi": 1156.2
+  },
+  "8477018": {
+   "id": 8477018,
+   "name": "Ben Hutton",
+   "xg": 0.03883,
+   "pts": 0.2657,
+   "toi": 904.3
+  },
+  "8477476": {
+   "id": 8477476,
+   "name": "Artturi Lehkonen",
+   "xg": 0.41351,
+   "pts": 0.8288,
+   "toi": 1121.8
+  },
+  "8477500": {
+   "id": 8477500,
+   "name": "Bo Horvat",
+   "xg": 0.37119,
+   "pts": 0.821,
+   "toi": 1245.8
+  },
+  "8478038": {
+   "id": 8478038,
+   "name": "Devon Toews",
+   "xg": 0.1436,
+   "pts": 0.6002,
+   "toi": 1385.1
+  },
+  "8478445": {
+   "id": 8478445,
+   "name": "Mathew Barzal",
+   "xg": 0.34046,
+   "pts": 0.7957,
+   "toi": 1163.0
+  },
+  "8478454": {
+   "id": 8478454,
+   "name": "Noah Juulsen",
+   "xg": 0.0225,
+   "pts": 0.1456,
+   "toi": 793.6
+  },
+  "8478462": {
+   "id": 8478462,
+   "name": "Nicolas Roy",
+   "xg": 0.21066,
+   "pts": 0.3575,
+   "toi": 835.6
+  },
+  "8479378": {
+   "id": 8479378,
+   "name": "Logan Stanley",
+   "xg": 0.05121,
+   "pts": 0.313,
+   "toi": 1153.3
+  },
+  "8480039": {
+   "id": 8480039,
+   "name": "Martin Necas",
+   "xg": 0.3247,
+   "pts": 1.0963,
+   "toi": 1228.6
+  },
+  "8480069": {
+   "id": 8480069,
+   "name": "Cale Makar",
+   "xg": 0.22968,
+   "pts": 1.0475,
+   "toi": 1460.7
+  },
+  "8480448": {
+   "id": 8480448,
+   "name": "Parker Kelly",
+   "xg": 0.14355,
+   "pts": 0.4167,
+   "toi": 790.1
+  },
+  "8481601": {
+   "id": 8481601,
+   "name": "Simon Holmstrom",
+   "xg": 0.24086,
+   "pts": 0.6051,
+   "toi": 1071.0
+  },
+  "8481711": {
+   "id": 8481711,
+   "name": "Matias Maccelli",
+   "xg": 0.14998,
+   "pts": 0.5327,
+   "toi": 889.6
+  },
+  "8482070": {
+   "id": 8482070,
+   "name": "Mitchell Chaffee",
+   "xg": 0.15125,
+   "pts": 0.2106,
+   "toi": 641.1
+  },
+  "8482476": {
+   "id": 8482476,
+   "name": "Emil Heineman",
+   "xg": 0.18488,
+   "pts": 0.3955,
+   "toi": 945.8
+  },
+  "8482516": {
+   "id": 8482516,
+   "name": "Matthew Kessel",
+   "xg": 0.03714,
+   "pts": 0.2077,
+   "toi": 841.8
+  },
+  "8482742": {
+   "id": 8482742,
+   "name": "Zachary L'Heureux",
+   "xg": 0.18535,
+   "pts": 0.223,
+   "toi": 753.5
+  },
+  "8482768": {
+   "id": 8482768,
+   "name": "Fedor Svechkov",
+   "xg": 0.10127,
+   "pts": 0.2712,
+   "toi": 707.4
+  },
+  "8483441": {
+   "id": 8483441,
+   "name": "Quinn Finley",
+   "xg": 0.20277,
+   "pts": 0.0,
+   "toi": 726.0
+  },
+  "8484258": {
+   "id": 8484258,
+   "name": "Sam Malinski",
+   "xg": 0.07893,
+   "pts": 0.5562,
+   "toi": 1141.7
+  },
+  "8485366": {
+   "id": 8485366,
+   "name": "Matthew Schaefer",
+   "xg": 0.24807,
+   "pts": 0.7556,
+   "toi": 1600.1
+  },
+  "8485388": {
+   "id": 8485388,
+   "name": "Victor Eklund",
+   "xg": 0.15819,
+   "pts": 0.4565,
+   "toi": 899.5
+  },
+  "8486171": {
+   "id": 8486171,
+   "name": "T.J. Hughes",
+   "xg": 0.28001,
+   "pts": 0.6538,
+   "toi": 939.8
+  },
+  "8473986": {
+   "id": 8473986,
+   "name": "Alex Killorn",
+   "xg": 0.19981,
+   "pts": 0.4606,
+   "toi": 1011.0
+  },
+  "8474568": {
+   "id": 8474568,
+   "name": "Luke Schenn",
+   "xg": 0.02246,
+   "pts": 0.1729,
+   "toi": 787.6
+  },
+  "8475798": {
+   "id": 8475798,
+   "name": "Mikael Granlund",
+   "xg": 0.27755,
+   "pts": 0.9617,
+   "toi": 1223.9
+  },
+  "8475848": {
+   "id": 8475848,
+   "name": "Brendan Gallagher",
+   "xg": 0.17243,
+   "pts": 0.2082,
+   "toi": 654.4
+  },
+  "8476467": {
+   "id": 8476467,
+   "name": "Jamie Oleksiak",
+   "xg": 0.03187,
+   "pts": 0.2476,
+   "toi": 1040.6
+  },
+  "8478421": {
+   "id": 8478421,
+   "name": "A.J. Greer",
+   "xg": 0.1984,
+   "pts": 0.3919,
+   "toi": 766.2
+  },
+  "8478444": {
+   "id": 8478444,
+   "name": "Brock Boeser",
+   "xg": 0.25433,
+   "pts": 0.7947,
+   "toi": 1183.3
+  },
+  "8479425": {
+   "id": 8479425,
+   "name": "Filip Hronek",
+   "xg": 0.09057,
+   "pts": 0.654,
+   "toi": 1612.3
+  },
+  "8480012": {
+   "id": 8480012,
+   "name": "Elias Pettersson",
+   "xg": 0.19491,
+   "pts": 0.824,
+   "toi": 1193.2
+  },
+  "8480068": {
+   "id": 8480068,
+   "name": "Ryan Poehling",
+   "xg": 0.19434,
+   "pts": 0.5386,
+   "toi": 927.3
+  },
+  "8480075": {
+   "id": 8480075,
+   "name": "Cameron Crotty",
+   "xg": 0.01412,
+   "pts": 0.0566,
+   "toi": 679.1
+  },
+  "8481024": {
+   "id": 8481024,
+   "name": "Linus Karlsson",
+   "xg": 0.23337,
+   "pts": 0.3615,
+   "toi": 854.9
+  },
+  "8481032": {
+   "id": 8481032,
+   "name": "Paul Cotter",
+   "xg": 0.14756,
+   "pts": 0.1977,
+   "toi": 744.3
+  },
+  "8481163": {
+   "id": 8481163,
+   "name": "Chase Wouters",
+   "xg": 0.06741,
+   "pts": 0.0,
+   "toi": 645.6
+  },
+  "8481538": {
+   "id": 8481538,
+   "name": "Judd Caulfield",
+   "xg": 0.25438,
+   "pts": 0.4827,
+   "toi": 899.1
+  },
+  "8481563": {
+   "id": 8481563,
+   "name": "Drew Helleson",
+   "xg": 0.04133,
+   "pts": 0.2568,
+   "toi": 1037.9
+  },
+  "8481605": {
+   "id": 8481605,
+   "name": "Jackson LaCombe",
+   "xg": 0.12337,
+   "pts": 0.9454,
+   "toi": 1486.7
+  },
+  "8481754": {
+   "id": 8481754,
+   "name": "Nikita Nesterenko",
+   "xg": 0.13904,
+   "pts": 0.2632,
+   "toi": 663.1
+  },
+  "8482055": {
+   "id": 8482055,
+   "name": "Drew O'Connor",
+   "xg": 0.22502,
+   "pts": 0.2754,
+   "toi": 925.4
+  },
+  "8482079": {
+   "id": 8482079,
+   "name": "Marco Rossi",
+   "xg": 0.20116,
+   "pts": 0.6245,
+   "toi": 1034.4
+  },
+  "8482118": {
+   "id": 8482118,
+   "name": "Sam Colangelo",
+   "xg": 0.12907,
+   "pts": 0.3003,
+   "toi": 662.1
+  },
+  "8482178": {
+   "id": 8482178,
+   "name": "Ian Moore",
+   "xg": 0.07479,
+   "pts": 0.2623,
+   "toi": 921.5
+  },
+  "8482408": {
+   "id": 8482408,
+   "name": "Jeff Malott",
+   "xg": 0.16194,
+   "pts": 0.2329,
+   "toi": 633.2
+  },
+  "8483445": {
+   "id": 8483445,
+   "name": "Cutter Gauthier",
+   "xg": 0.43683,
+   "pts": 1.113,
+   "toi": 1093.2
+  },
+  "8483467": {
+   "id": 8483467,
+   "name": "Kirill Kudryavtsev",
+   "xg": 0.05349,
+   "pts": 0.1492,
+   "toi": 985.8
+  },
+  "8483476": {
+   "id": 8483476,
+   "name": "Jonathan Lekkerimki",
+   "xg": 0.1767,
+   "pts": 0.5124,
+   "toi": 896.9
+  },
+  "8483482": {
+   "id": 8483482,
+   "name": "Tristan Luneau",
+   "xg": 0.10054,
+   "pts": 0.587,
+   "toi": 1179.7
+  },
+  "8483490": {
+   "id": 8483490,
+   "name": "Pavel Mintyukov",
+   "xg": 0.09269,
+   "pts": 0.3263,
+   "toi": 1105.7
+  },
+  "8483499": {
+   "id": 8483499,
+   "name": "Liam Ohgren",
+   "xg": 0.15808,
+   "pts": 0.4116,
+   "toi": 904.0
+  },
+  "8483678": {
+   "id": 8483678,
+   "name": "Elias Pettersson",
+   "xg": 0.04702,
+   "pts": 0.1265,
+   "toi": 1050.3
+  },
+  "8484153": {
+   "id": 8484153,
+   "name": "Leo Carlsson",
+   "xg": 0.29008,
+   "pts": 0.9755,
+   "toi": 1145.3
+  },
+  "8484238": {
+   "id": 8484238,
+   "name": "Anton Wahlberg",
+   "xg": 0.17453,
+   "pts": 0.0,
+   "toi": 767.4
+  },
+  "8484406": {
+   "id": 8484406,
+   "name": "Ty Mueller",
+   "xg": 0.10105,
+   "pts": 0.2974,
+   "toi": 822.1
+  },
+  "8484762": {
+   "id": 8484762,
+   "name": "Beckett Sennecke",
+   "xg": 0.40278,
+   "pts": 0.9935,
+   "toi": 1148.1
+  },
+  "8484859": {
+   "id": 8484859,
+   "name": "Stian Solberg",
+   "xg": 0.10543,
+   "pts": 0.9293,
+   "toi": 1181.0
+  },
+  "8484901": {
+   "id": 8484901,
+   "name": "Jacob Quillan",
+   "xg": 0.04833,
+   "pts": 0.1716,
+   "toi": 672.7
+  },
+  "8475188": {
+   "id": 8475188,
+   "name": "Brayden McNabb",
+   "xg": 0.08259,
+   "pts": 0.332,
+   "toi": 1226.0
+  },
+  "8475200": {
+   "id": 8475200,
+   "name": "Dmitry Orlov",
+   "xg": 0.07165,
+   "pts": 0.5437,
+   "toi": 1111.1
+  },
+  "8475343": {
+   "id": 8475343,
+   "name": "Nic Dowd",
+   "xg": 0.11762,
+   "pts": 0.2229,
+   "toi": 709.1
+  },
+  "8475726": {
+   "id": 8475726,
+   "name": "Tyler Toffoli",
+   "xg": 0.20984,
+   "pts": 0.5569,
+   "toi": 805.2
+  },
+  "8475913": {
+   "id": 8475913,
+   "name": "Mark Stone",
+   "xg": 0.34513,
+   "pts": 0.9845,
+   "toi": 1146.1
+  },
+  "8476448": {
+   "id": 8476448,
+   "name": "William Karlsson",
+   "xg": 0.31269,
+   "pts": 0.5694,
+   "toi": 1048.4
+  },
+  "8476624": {
+   "id": 8476624,
+   "name": "Barclay Goodrow",
+   "xg": 0.0848,
+   "pts": 0.1064,
+   "toi": 682.9
+  },
+  "8476881": {
+   "id": 8476881,
+   "name": "Tomas Hertl",
+   "xg": 0.39821,
+   "pts": 0.7129,
+   "toi": 949.9
+  },
+  "8476885": {
+   "id": 8476885,
+   "name": "Jacob Trouba",
+   "xg": 0.08344,
+   "pts": 0.3944,
+   "toi": 1327.3
+  },
+  "8477447": {
+   "id": 8477447,
+   "name": "Shea Theodore",
+   "xg": 0.12146,
+   "pts": 0.3904,
+   "toi": 1331.7
+  },
+  "8477498": {
+   "id": 8477498,
+   "name": "Darnell Nurse",
+   "xg": 0.07637,
+   "pts": 0.1841,
+   "toi": 1281.2
+  },
+  "8477505": {
+   "id": 8477505,
+   "name": "Alexander Wennberg",
+   "xg": 0.28126,
+   "pts": 0.597,
+   "toi": 1177.4
+  },
+  "8477964": {
+   "id": 8477964,
+   "name": "Ivan Barbashev",
+   "xg": 0.22822,
+   "pts": 0.6786,
+   "toi": 939.6
+  },
+  "8478396": {
+   "id": 8478396,
+   "name": "Noah Hanifin",
+   "xg": 0.07376,
+   "pts": 0.3475,
+   "toi": 1249.2
+  },
+  "8478397": {
+   "id": 8478397,
+   "name": "Rasmus Andersson",
+   "xg": 0.11261,
+   "pts": 0.4672,
+   "toi": 1246.9
+  },
+  "8478403": {
+   "id": 8478403,
+   "name": "Jack Eichel",
+   "xg": 0.30504,
+   "pts": 1.1758,
+   "toi": 1276.9
+  },
+  "8478450": {
+   "id": 8478450,
+   "name": "Parker Wotherspoon",
+   "xg": 0.04302,
+   "pts": 0.2484,
+   "toi": 1120.7
+  },
+  "8478468": {
+   "id": 8478468,
+   "name": "Jeremy Lauzon",
+   "xg": 0.04764,
+   "pts": 0.1842,
+   "toi": 1037.5
+  },
+  "8478483": {
+   "id": 8478483,
+   "name": "Mitch Marner",
+   "xg": 0.25997,
+   "pts": 1.1096,
+   "toi": 1248.5
+  },
+  "8478975": {
+   "id": 8478975,
+   "name": "Mason Marchment",
+   "xg": 0.26519,
+   "pts": 0.5793,
+   "toi": 988.7
+  },
+  "8480007": {
+   "id": 8480007,
+   "name": "Jonas Rondbjerg",
+   "xg": 0.10541,
+   "pts": 0.0925,
+   "toi": 641.0
+  },
+  "8480748": {
+   "id": 8480748,
+   "name": "Kiefer Sherwood",
+   "xg": 0.2082,
+   "pts": 0.3909,
+   "toi": 977.5
+  },
+  "8480848": {
+   "id": 8480848,
+   "name": "Ty Dellandrea",
+   "xg": 0.10884,
+   "pts": 0.14,
+   "toi": 784.4
+  },
+  "8480891": {
+   "id": 8480891,
+   "name": "Michael Kesselring",
+   "xg": 0.07233,
+   "pts": 0.1925,
+   "toi": 1054.1
+  },
+  "8481534": {
+   "id": 8481534,
+   "name": "Raphael Lavoie",
+   "xg": 0.11848,
+   "pts": 0.1785,
+   "toi": 585.0
+  },
+  "8482859": {
+   "id": 8482859,
+   "name": "Zack Ostapchuk",
+   "xg": 0.08036,
+   "pts": 0.098,
+   "toi": 612.5
+  },
+  "8483553": {
+   "id": 8483553,
+   "name": "Marc Gatcomb",
+   "xg": 0.11019,
+   "pts": 0.1719,
+   "toi": 600.7
+  },
+  "8483890": {
+   "id": 8483890,
+   "name": "Braeden Bowman",
+   "xg": 0.20839,
+   "pts": 0.2879,
+   "toi": 772.5
+  },
+  "8484152": {
+   "id": 8484152,
+   "name": "Luca Cagnoni",
+   "xg": 0.10648,
+   "pts": 0.257,
+   "toi": 1064.7
+  },
+  "8484227": {
+   "id": 8484227,
+   "name": "Will Smith",
+   "xg": 0.31973,
+   "pts": 0.8367,
+   "toi": 1083.2
+  },
+  "8484801": {
+   "id": 8484801,
+   "name": "Macklin Celebrini",
+   "xg": 0.44025,
+   "pts": 1.452,
+   "toi": 1300.8
+  },
+  "8484803": {
+   "id": 8484803,
+   "name": "Trevor Connelly",
+   "xg": 0.27083,
+   "pts": 0.6836,
+   "toi": 890.5
+  },
+  "8484806": {
+   "id": 8484806,
+   "name": "Sam Dickinson",
+   "xg": 0.06495,
+   "pts": 0.2587,
+   "toi": 1111.3
+  },
+  "8484911": {
+   "id": 8484911,
+   "name": "Collin Graf",
+   "xg": 0.18702,
+   "pts": 0.3899,
+   "toi": 974.0
+  },
+  "8485402": {
+   "id": 8485402,
+   "name": "Michael Misa",
+   "xg": 0.21958,
+   "pts": 0.4643,
+   "toi": 897.1
+  },
+  "8486103": {
+   "id": 8486103,
+   "name": "Ivar Stenberg",
+   "xg": 0.32961,
+   "pts": 0.8834,
+   "toi": 1038.5
   }
  },
  "stars": {
@@ -14326,100 +14340,100 @@
     {
      "id": 8484801,
      "name": "Macklin Celebrini",
-     "ppg": 1.473
+     "ppg": 1.497
     },
     {
      "id": 8486103,
      "name": "Ivar Stenberg",
-     "ppg": 0.856
+     "ppg": 0.919
     },
     {
      "id": 8484227,
      "name": "Will Smith",
-     "ppg": 0.806
+     "ppg": 0.86
     },
     {
      "id": 8477505,
      "name": "Alexander Wennberg",
-     "ppg": 0.618
+     "ppg": 0.59
     },
     {
      "id": 8478975,
      "name": "Mason Marchment",
-     "ppg": 0.593
+     "ppg": 0.566
     }
    ],
-   "star_power_full": 3.1357,
+   "star_power_full": 3.2765,
    "keys": [
     {
      "id": 8484801,
      "name": "Macklin Celebrini",
-     "ppg": 1.473,
+     "ppg": 1.497,
      "pos": "F",
-     "w": 1.4734
+     "w": 1.4972
     },
     {
      "id": 8486103,
      "name": "Ivar Stenberg",
-     "ppg": 0.856,
+     "ppg": 0.919,
      "pos": "F",
-     "w": 0.8564
+     "w": 0.9194
     },
     {
      "id": 8484227,
      "name": "Will Smith",
-     "ppg": 0.806,
+     "ppg": 0.86,
      "pos": "F",
-     "w": 0.6851
+     "w": 0.7309
     },
     {
      "id": 8477505,
      "name": "Alexander Wennberg",
-     "ppg": 0.618,
+     "ppg": 0.59,
      "pos": "F",
-     "w": 0.5256
+     "w": 0.5019
     },
     {
      "id": 8478975,
      "name": "Mason Marchment",
-     "ppg": 0.593,
+     "ppg": 0.566,
      "pos": "F",
-     "w": 0.4148
+     "w": 0.3961
     },
     {
      "id": 8475726,
      "name": "Tyler Toffoli",
-     "ppg": 0.575,
+     "ppg": 0.549,
      "pos": "F",
-     "w": 0.4023
+     "w": 0.3841
     },
     {
      "id": 8475200,
      "name": "Dmitry Orlov",
-     "ppg": 0.538,
+     "ppg": 0.559,
      "pos": "D",
-     "w": 0.8604
+     "w": 0.8938
     },
     {
      "id": 8476885,
      "name": "Jacob Trouba",
-     "ppg": 0.411,
+     "ppg": 0.393,
      "pos": "D",
-     "w": 0.6578
+     "w": 0.6281
     },
     {
      "id": 8484806,
      "name": "Sam Dickinson",
-     "ppg": 0.291,
+     "ppg": 0.277,
      "pos": "D",
-     "w": 0.3488
+     "w": 0.3329
     },
     {
      "id": 8484152,
      "name": "Luca Cagnoni",
-     "ppg": 0.212,
+     "ppg": 0.261,
      "pos": "D",
-     "w": 0.2546
+     "w": 0.3134
     }
    ]
   },
@@ -15040,93 +15054,93 @@
     {
      "id": 8484387,
      "name": "Matvei Michkov",
-     "ppg": 0.79
+     "ppg": 0.844
     },
     {
      "id": 8478439,
      "name": "Travis Konecny",
-     "ppg": 0.74
+     "ppg": 0.706
     },
     {
      "id": 8482159,
      "name": "Tyson Foerster",
-     "ppg": 0.666
+     "ppg": 0.636
     },
     {
      "id": 8484142,
      "name": "Denver Barkey",
-     "ppg": 0.646
+     "ppg": 0.616
     },
     {
      "id": 8482142,
      "name": "Jamie Drysdale",
-     "ppg": 0.581
+     "ppg": 0.6
     }
    ],
-   "star_power_full": 2.1957,
+   "star_power_full": 2.1868,
    "keys": [
     {
      "id": 8484387,
      "name": "Matvei Michkov",
-     "ppg": 0.79,
+     "ppg": 0.844,
      "pos": "F",
-     "w": 0.7898
+     "w": 0.8445
     },
     {
      "id": 8478439,
      "name": "Travis Konecny",
-     "ppg": 0.74,
+     "ppg": 0.706,
      "pos": "F",
-     "w": 0.7395
+     "w": 0.7061
     },
     {
      "id": 8482159,
      "name": "Tyson Foerster",
-     "ppg": 0.666,
+     "ppg": 0.636,
      "pos": "F",
-     "w": 0.5664
+     "w": 0.5408
     },
     {
      "id": 8484142,
      "name": "Denver Barkey",
-     "ppg": 0.646,
+     "ppg": 0.616,
      "pos": "F",
-     "w": 0.5494
-    },
-    {
-     "id": 8477989,
-     "name": "Christian Dvorak",
-     "ppg": 0.566,
-     "pos": "F",
-     "w": 0.3962
+     "w": 0.5238
     },
     {
      "id": 8480015,
      "name": "Owen Tippett",
-     "ppg": 0.523,
+     "ppg": 0.544,
      "pos": "F",
-     "w": 0.3659
+     "w": 0.381
+    },
+    {
+     "id": 8477989,
+     "name": "Christian Dvorak",
+     "ppg": 0.54,
+     "pos": "F",
+     "w": 0.3783
     },
     {
      "id": 8482142,
      "name": "Jamie Drysdale",
-     "ppg": 0.581,
+     "ppg": 0.6,
      "pos": "D",
-     "w": 0.9303
+     "w": 0.9605
     },
     {
      "id": 8477948,
      "name": "Travis Sanheim",
-     "ppg": 0.367,
+     "ppg": 0.35,
      "pos": "D",
-     "w": 0.5869
+     "w": 0.5604
     },
     {
      "id": 8477499,
      "name": "Rasmus Ristolainen",
-     "ppg": 0.334,
+     "ppg": 0.319,
      "pos": "D",
-     "w": 0.4005
+     "w": 0.3824
     },
     {
      "id": 8484148,
@@ -15958,100 +15972,100 @@
     {
      "id": 8480039,
      "name": "Martin Necas",
-     "ppg": 1.108
+     "ppg": 1.058
     },
     {
      "id": 8480069,
      "name": "Cale Makar",
-     "ppg": 1.04
+     "ppg": 1.038
     },
     {
      "id": 8477476,
      "name": "Artturi Lehkonen",
-     "ppg": 0.847
+     "ppg": 0.854
     },
     {
      "id": 8475754,
      "name": "Brock Nelson",
-     "ppg": 0.83
+     "ppg": 0.838
     },
     {
      "id": 8475172,
      "name": "Nazem Kadri",
-     "ppg": 0.735
+     "ppg": 0.747
     }
    ],
-   "star_power_full": 2.9953,
+   "star_power_full": 2.9504,
    "keys": [
     {
      "id": 8480039,
      "name": "Martin Necas",
-     "ppg": 1.108,
+     "ppg": 1.058,
      "pos": "F",
-     "w": 1.1083
+     "w": 1.0582
     },
     {
      "id": 8477476,
      "name": "Artturi Lehkonen",
-     "ppg": 0.847,
+     "ppg": 0.854,
      "pos": "F",
-     "w": 0.8469
+     "w": 0.8538
     },
     {
      "id": 8475754,
      "name": "Brock Nelson",
-     "ppg": 0.83,
+     "ppg": 0.838,
      "pos": "F",
-     "w": 0.7054
+     "w": 0.712
     },
     {
      "id": 8475172,
      "name": "Nazem Kadri",
-     "ppg": 0.735,
+     "ppg": 0.747,
      "pos": "F",
-     "w": 0.6251
+     "w": 0.6353
     },
     {
      "id": 8486171,
      "name": "T.J. Hughes",
-     "ppg": 0.703,
+     "ppg": 0.663,
      "pos": "F",
-     "w": 0.4924
+     "w": 0.464
     },
     {
      "id": 8476455,
      "name": "Gabriel Landeskog",
-     "ppg": 0.663,
+     "ppg": 0.633,
      "pos": "F",
-     "w": 0.4641
+     "w": 0.4431
     },
     {
      "id": 8480069,
      "name": "Cale Makar",
-     "ppg": 1.04,
+     "ppg": 1.038,
      "pos": "D",
-     "w": 1.6643
+     "w": 1.6614
     },
     {
      "id": 8478038,
      "name": "Devon Toews",
-     "ppg": 0.588,
+     "ppg": 0.606,
      "pos": "D",
-     "w": 0.9401
+     "w": 0.9699
     },
     {
      "id": 8484258,
      "name": "Sam Malinski",
-     "ppg": 0.561,
+     "ppg": 0.581,
      "pos": "D",
-     "w": 0.6736
+     "w": 0.6974
     },
     {
      "id": 8470613,
      "name": "Brent Burns",
-     "ppg": 0.33,
+     "ppg": 0.315,
      "pos": "D",
-     "w": 0.3955
+     "w": 0.3776
     }
    ]
   },
@@ -16060,22 +16074,22 @@
     {
      "id": 8480012,
      "name": "Elias Pettersson",
-     "ppg": 0.835
+     "ppg": 0.842
     },
     {
      "id": 8478444,
      "name": "Brock Boeser",
-     "ppg": 0.828
+     "ppg": 0.791
     },
     {
      "id": 8479425,
      "name": "Filip Hronek",
-     "ppg": 0.692
+     "ppg": 0.66
     },
     {
      "id": 8482079,
      "name": "Marco Rossi",
-     "ppg": 0.62
+     "ppg": 0.638
     },
     {
      "id": 8478498,
@@ -16083,28 +16097,28 @@
      "ppg": 0.561
     }
    ],
-   "star_power_full": 2.3549,
+   "star_power_full": 2.2937,
    "keys": [
     {
      "id": 8480012,
      "name": "Elias Pettersson",
-     "ppg": 0.835,
+     "ppg": 0.842,
      "pos": "F",
-     "w": 0.835
+     "w": 0.8425
     },
     {
      "id": 8478444,
      "name": "Brock Boeser",
-     "ppg": 0.828,
+     "ppg": 0.791,
      "pos": "F",
-     "w": 0.8283
+     "w": 0.7909
     },
     {
      "id": 8482079,
      "name": "Marco Rossi",
-     "ppg": 0.62,
+     "ppg": 0.638,
      "pos": "F",
-     "w": 0.5273
+     "w": 0.5419
     },
     {
      "id": 8478498,
@@ -16116,23 +16130,23 @@
     {
      "id": 8483476,
      "name": "Jonathan Lekkerimki",
-     "ppg": 0.547,
+     "ppg": 0.521,
      "pos": "F",
-     "w": 0.3827
+     "w": 0.3648
     },
     {
      "id": 8483499,
      "name": "Liam Ohgren",
-     "ppg": 0.446,
+     "ppg": 0.426,
      "pos": "F",
-     "w": 0.3122
+     "w": 0.2981
     },
     {
      "id": 8479425,
      "name": "Filip Hronek",
-     "ppg": 0.692,
+     "ppg": 0.66,
      "pos": "D",
-     "w": 1.1064
+     "w": 1.0565
     },
     {
      "id": 8484798,
@@ -16144,16 +16158,16 @@
     {
      "id": 8476467,
      "name": "Jamie Oleksiak",
-     "ppg": 0.26,
+     "ppg": 0.248,
      "pos": "D",
-     "w": 0.3118
+     "w": 0.2977
     },
     {
-     "id": 8483467,
-     "name": "Kirill Kudryavtsev",
-     "ppg": 0.16,
+     "id": 8474568,
+     "name": "Luke Schenn",
+     "ppg": 0.182,
      "pos": "D",
-     "w": 0.1924
+     "w": 0.2187
     }
    ]
   },
@@ -16264,65 +16278,65 @@
     {
      "id": 8477500,
      "name": "Bo Horvat",
-     "ppg": 0.771
+     "ppg": 0.826
     },
     {
      "id": 8478445,
      "name": "Mathew Barzal",
-     "ppg": 0.759
+     "ppg": 0.77
     },
     {
      "id": 8485366,
      "name": "Matthew Schaefer",
-     "ppg": 0.675
+     "ppg": 0.735
     },
     {
      "id": 8481601,
      "name": "Simon Holmstrom",
-     "ppg": 0.632
-    },
-    {
-     "id": 8481711,
-     "name": "Matias Maccelli",
-     "ppg": 0.543
-    }
-   ],
-   "star_power_full": 2.2046,
-   "keys": [
-    {
-     "id": 8477500,
-     "name": "Bo Horvat",
-     "ppg": 0.771,
-     "pos": "F",
-     "w": 0.7707
-    },
-    {
-     "id": 8478445,
-     "name": "Mathew Barzal",
-     "ppg": 0.759,
-     "pos": "F",
-     "w": 0.7588
-    },
-    {
-     "id": 8481601,
-     "name": "Simon Holmstrom",
-     "ppg": 0.632,
-     "pos": "F",
-     "w": 0.5375
-    },
-    {
-     "id": 8481711,
-     "name": "Matias Maccelli",
-     "ppg": 0.543,
-     "pos": "F",
-     "w": 0.4613
+     "ppg": 0.604
     },
     {
      "id": 8475170,
      "name": "Brayden Schenn",
-     "ppg": 0.539,
+     "ppg": 0.56
+    }
+   ],
+   "star_power_full": 2.3311,
+   "keys": [
+    {
+     "id": 8477500,
+     "name": "Bo Horvat",
+     "ppg": 0.826,
      "pos": "F",
-     "w": 0.3775
+     "w": 0.8263
+    },
+    {
+     "id": 8478445,
+     "name": "Mathew Barzal",
+     "ppg": 0.77,
+     "pos": "F",
+     "w": 0.7697
+    },
+    {
+     "id": 8481601,
+     "name": "Simon Holmstrom",
+     "ppg": 0.604,
+     "pos": "F",
+     "w": 0.5132
+    },
+    {
+     "id": 8475170,
+     "name": "Brayden Schenn",
+     "ppg": 0.56,
+     "pos": "F",
+     "w": 0.476
+    },
+    {
+     "id": 8481711,
+     "name": "Matias Maccelli",
+     "ppg": 0.518,
+     "pos": "F",
+     "w": 0.3628
     },
     {
      "id": 8477407,
@@ -16334,9 +16348,9 @@
     {
      "id": 8485366,
      "name": "Matthew Schaefer",
-     "ppg": 0.675,
+     "ppg": 0.735,
      "pos": "D",
-     "w": 1.0802
+     "w": 1.1764
     },
     {
      "id": 8477950,
@@ -16348,16 +16362,16 @@
     {
      "id": 8479378,
      "name": "Logan Stanley",
-     "ppg": 0.33,
+     "ppg": 0.315,
      "pos": "D",
-     "w": 0.396
+     "w": 0.3781
     },
     {
      "id": 8477018,
      "name": "Ben Hutton",
-     "ppg": 0.278,
+     "ppg": 0.265,
      "pos": "D",
-     "w": 0.3331
+     "w": 0.318
     }
    ]
   },
@@ -16468,58 +16482,58 @@
     {
      "id": 8483445,
      "name": "Cutter Gauthier",
-     "ppg": 1.112
+     "ppg": 1.152
     },
     {
      "id": 8484762,
      "name": "Beckett Sennecke",
-     "ppg": 1.079
-    },
-    {
-     "id": 8484859,
-     "name": "Stian Solberg",
-     "ppg": 1.033
-    },
-    {
-     "id": 8475798,
-     "name": "Mikael Granlund",
      "ppg": 1.03
     },
     {
-     "id": 8481605,
-     "name": "Jackson LaCombe",
-     "ppg": 0.924
-    }
-   ],
-   "star_power_full": 3.2234,
-   "keys": [
-    {
-     "id": 8483445,
-     "name": "Cutter Gauthier",
-     "ppg": 1.112,
-     "pos": "F",
-     "w": 1.1118
-    },
-    {
-     "id": 8484762,
-     "name": "Beckett Sennecke",
-     "ppg": 1.079,
-     "pos": "F",
-     "w": 1.0789
-    },
-    {
      "id": 8475798,
      "name": "Mikael Granlund",
-     "ppg": 1.03,
-     "pos": "F",
-     "w": 0.8759
+     "ppg": 0.984
     },
     {
      "id": 8484153,
      "name": "Leo Carlsson",
-     "ppg": 0.886,
+     "ppg": 0.982
+    },
+    {
+     "id": 8481605,
+     "name": "Jackson LaCombe",
+     "ppg": 0.973
+    }
+   ],
+   "star_power_full": 3.1657,
+   "keys": [
+    {
+     "id": 8483445,
+     "name": "Cutter Gauthier",
+     "ppg": 1.152,
      "pos": "F",
-     "w": 0.7535
+     "w": 1.1519
+    },
+    {
+     "id": 8484762,
+     "name": "Beckett Sennecke",
+     "ppg": 1.03,
+     "pos": "F",
+     "w": 1.0299
+    },
+    {
+     "id": 8475798,
+     "name": "Mikael Granlund",
+     "ppg": 0.984,
+     "pos": "F",
+     "w": 0.8363
+    },
+    {
+     "id": 8484153,
+     "name": "Leo Carlsson",
+     "ppg": 0.982,
+     "pos": "F",
+     "w": 0.8346
     },
     {
      "id": 8478873,
@@ -16531,37 +16545,37 @@
     {
      "id": 8480068,
      "name": "Ryan Poehling",
-     "ppg": 0.572,
+     "ppg": 0.546,
      "pos": "F",
-     "w": 0.4005
-    },
-    {
-     "id": 8484859,
-     "name": "Stian Solberg",
-     "ppg": 1.033,
-     "pos": "D",
-     "w": 1.6523
+     "w": 0.3824
     },
     {
      "id": 8481605,
      "name": "Jackson LaCombe",
-     "ppg": 0.924,
+     "ppg": 0.973,
      "pos": "D",
-     "w": 1.4788
+     "w": 1.5566
+    },
+    {
+     "id": 8484859,
+     "name": "Stian Solberg",
+     "ppg": 0.929,
+     "pos": "D",
+     "w": 1.4871
     },
     {
      "id": 8483482,
      "name": "Tristan Luneau",
-     "ppg": 0.63,
+     "ppg": 0.598,
      "pos": "D",
-     "w": 0.756
+     "w": 0.7179
     },
     {
      "id": 8483490,
      "name": "Pavel Mintyukov",
-     "ppg": 0.336,
+     "ppg": 0.321,
      "pos": "D",
-     "w": 0.4035
+     "w": 0.3853
     }
    ]
   },
@@ -16772,60 +16786,67 @@
   "NYR": {
    "top5": [
     {
-     "id": 8476468,
-     "name": "J.T. Miller",
-     "ppg": 1.028
-    },
-    {
      "id": 8479323,
      "name": "Adam Fox",
      "ppg": 0.996
     },
     {
+     "id": 8476468,
+     "name": "J.T. Miller",
+     "ppg": 0.982
+    },
+    {
      "id": 8476459,
      "name": "Mika Zibanejad",
-     "ppg": 0.932
+     "ppg": 0.98
     },
     {
      "id": 8482109,
      "name": "Alexis Lafrenire",
-     "ppg": 0.871
+     "ppg": 0.922
     },
     {
      "id": 8475765,
      "name": "Vladimir Tarasenko",
-     "ppg": 0.679
+     "ppg": 0.693
     }
    ],
-   "star_power_full": 2.9561,
+   "star_power_full": 2.9581,
    "keys": [
     {
      "id": 8476468,
      "name": "J.T. Miller",
-     "ppg": 1.028,
+     "ppg": 0.982,
      "pos": "F",
-     "w": 1.0282
+     "w": 0.9818
     },
     {
      "id": 8476459,
      "name": "Mika Zibanejad",
-     "ppg": 0.932,
+     "ppg": 0.98,
      "pos": "F",
-     "w": 0.9322
+     "w": 0.9804
     },
     {
      "id": 8482109,
      "name": "Alexis Lafrenire",
-     "ppg": 0.871,
+     "ppg": 0.922,
      "pos": "F",
-     "w": 0.74
+     "w": 0.7833
     },
     {
      "id": 8475765,
      "name": "Vladimir Tarasenko",
-     "ppg": 0.679,
+     "ppg": 0.693,
      "pos": "F",
-     "w": 0.577
+     "w": 0.5893
+    },
+    {
+     "id": 8482157,
+     "name": "Will Cuylle",
+     "ppg": 0.657,
+     "pos": "F",
+     "w": 0.4598
     },
     {
      "id": 8481604,
@@ -16835,39 +16856,32 @@
      "w": 0.4535
     },
     {
-     "id": 8482157,
-     "name": "Will Cuylle",
-     "ppg": 0.641,
-     "pos": "F",
-     "w": 0.4485
-    },
-    {
      "id": 8479323,
      "name": "Adam Fox",
      "ppg": 0.996,
      "pos": "D",
-     "w": 1.5931
+     "w": 1.5934
     },
     {
      "id": 8478882,
      "name": "Vladislav Gavrikov",
-     "ppg": 0.407,
+     "ppg": 0.434,
      "pos": "D",
-     "w": 0.6514
+     "w": 0.6942
     },
     {
      "id": 8480434,
      "name": "Sean Durzi",
-     "ppg": 0.305,
+     "ppg": 0.291,
      "pos": "D",
-     "w": 0.3655
+     "w": 0.349
     },
     {
      "id": 8477969,
      "name": "Marcus Pettersson",
-     "ppg": 0.232,
+     "ppg": 0.221,
      "pos": "D",
-     "w": 0.2781
+     "w": 0.2655
     }
    ]
   },
@@ -17386,100 +17400,100 @@
     {
      "id": 8478403,
      "name": "Jack Eichel",
-     "ppg": 1.177
+     "ppg": 1.169
     },
     {
      "id": 8478483,
      "name": "Mitch Marner",
-     "ppg": 1.176
+     "ppg": 1.123
     },
     {
      "id": 8475913,
      "name": "Mark Stone",
-     "ppg": 0.922
-    },
-    {
-     "id": 8484803,
-     "name": "Trevor Connelly",
-     "ppg": 0.724
+     "ppg": 0.97
     },
     {
      "id": 8476881,
      "name": "Tomas Hertl",
-     "ppg": 0.708
+     "ppg": 0.721
+    },
+    {
+     "id": 8484803,
+     "name": "Trevor Connelly",
+     "ppg": 0.683
     }
    ],
-   "star_power_full": 3.2743,
+   "star_power_full": 3.2619,
    "keys": [
     {
      "id": 8478403,
      "name": "Jack Eichel",
-     "ppg": 1.177,
+     "ppg": 1.169,
      "pos": "F",
-     "w": 1.177
+     "w": 1.169
     },
     {
      "id": 8478483,
      "name": "Mitch Marner",
-     "ppg": 1.176,
+     "ppg": 1.123,
      "pos": "F",
-     "w": 1.1758
+     "w": 1.1227
     },
     {
      "id": 8475913,
      "name": "Mark Stone",
-     "ppg": 0.922,
+     "ppg": 0.97,
      "pos": "F",
-     "w": 0.7834
-    },
-    {
-     "id": 8484803,
-     "name": "Trevor Connelly",
-     "ppg": 0.724,
-     "pos": "F",
-     "w": 0.6158
+     "w": 0.8248
     },
     {
      "id": 8476881,
      "name": "Tomas Hertl",
-     "ppg": 0.708,
+     "ppg": 0.721,
      "pos": "F",
-     "w": 0.4956
+     "w": 0.613
+    },
+    {
+     "id": 8484803,
+     "name": "Trevor Connelly",
+     "ppg": 0.683,
+     "pos": "F",
+     "w": 0.4782
     },
     {
      "id": 8477964,
      "name": "Ivan Barbashev",
-     "ppg": 0.652,
+     "ppg": 0.668,
      "pos": "F",
-     "w": 0.4566
+     "w": 0.4676
     },
     {
      "id": 8478397,
      "name": "Rasmus Andersson",
-     "ppg": 0.44,
+     "ppg": 0.466,
      "pos": "D",
-     "w": 0.7046
+     "w": 0.7451
     },
     {
      "id": 8477447,
      "name": "Shea Theodore",
-     "ppg": 0.378,
+     "ppg": 0.361,
      "pos": "D",
-     "w": 0.6044
+     "w": 0.5771
     },
     {
      "id": 8475188,
      "name": "Brayden McNabb",
-     "ppg": 0.358,
+     "ppg": 0.342,
      "pos": "D",
-     "w": 0.4298
+     "w": 0.4104
     },
     {
      "id": 8478396,
      "name": "Noah Hanifin",
-     "ppg": 0.352,
+     "ppg": 0.336,
      "pos": "D",
-     "w": 0.4219
+     "w": 0.4028
     }
    ]
   },
