@@ -17,7 +17,7 @@
  * L'URL reste `/stats` (liens, pages SEO) ; le fichier garde son nom.
  */
 
-import { HelpCircle, Plus } from "lucide-react";
+import { HelpCircle, Plus, Trophy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNHLData, UITeam } from "../hooks/useNHLData";
 import { BottomNav } from "../components/BottomNav";
@@ -32,7 +32,7 @@ import { teamAccent } from "../data/teamEmoji";
 import { CONFERENCES, DIVISIONS, conferenceLabelKey, divisionLabelKey, divisionOf } from "../data/nhlDivisions";
 import { nhlApiService } from "../services/nhlApiService";
 import type { NHLPlayerInfo } from "../types/bet";
-import { Card, CardAction, EmptyState, IconButton, PageHeader, SearchField, SectionHeader, SegmentedControl } from "../ui";
+import { Button, Card, CardAction, EmptyState, IconButton, PageHeader, SearchField, SectionHeader, SegmentedControl } from "../ui";
 import { TwinModeTitle } from "../components/TwinMode";
 import { GamesBoard } from "./landing/GamesBoard";
 import { useGameSlate } from "./landing/useGameSlate";
@@ -181,7 +181,15 @@ export function StatsPage() {
 
       <div className="flex-1 px-4 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
         {/* ── Matchs : le bloc de l'accueil, filtré par la recherche ── */}
-        {filter === "game" && <GamesBoard slate={slate} foldKey="pred.games" query={search} bare />}
+        {filter === "game" && (
+          <>
+            {/* 2026-12-17 (demande du user) : même bouton que « Comparer » dans Stats. */}
+            <Button variant="secondary" size="sm" className="mb-3" icon={<Trophy size={14} aria-hidden />} to="/stats/top">
+              {t("top.title")}
+            </Button>
+            <GamesBoard slate={slate} foldKey="pred.games" query={search} bare />
+          </>
+        )}
 
         {/* ── Équipes ── */}
         {filter === "team" && (teamsState ?? (filteredTeams.length === 0 ? (

@@ -18,10 +18,13 @@
  * (« Comparer des équipes » sur Équipes, « Comparer des joueurs » sur Joueurs,
  * rien sur Matchs). Les deux boutons « Équipes · Joueurs » répétaient les mots
  * du sélecteur juste au-dessus.
+ *
+ * 2026-12-17 (demande du user) : sur Matchs, le même bouton mène à « Top
+ * prédictions » (`/stats/top`).
  */
 
 import { useState } from "react";
-import { GitCompare } from "lucide-react";
+import { GitCompare, Trophy } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Button, SegmentedControl } from "../../ui";
 import { AllGamesCharts } from "./AllGamesCharts";
@@ -64,7 +67,11 @@ export function ChartsHome() {
         ]}
       />
       {/* Comparer : la suite naturelle d'une liste, jamais l'entrée principale. */}
-      {view !== "games" && (
+      {view === "games" ? (
+        <Button variant="secondary" size="sm" className="self-start" icon={<Trophy size={14} aria-hidden />} to="/stats/top">
+          {t("top.title")}
+        </Button>
+      ) : (
         <Button
           variant="secondary"
           size="sm"

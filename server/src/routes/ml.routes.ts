@@ -945,6 +945,54 @@ router.get('/summary', predictLimiter, async (req: Request, res: Response) => {
   res.json({ games });
 });
 
+// GET /api/predict/game-markets?ids=2026020168,2026020169,…
+//
+// Page « Top prédictions » (2026-12-17) : les marchés de MATCH qu'elle classe,
+// pour plusieurs matchs en une requête. Même principe et mêmes gardes que
+// `/summary` (ids validés, 20 au plus, `predictLimiter`, 4 paquets à la fois,
+// lecture des paquets en cache) ; seule la liste des chiffres rendus change.
+// Liste FIXE : l'appelant ne peut pas demander autre chose au modèle.
+const TOP_MARKET_KEYS: string[] = [
+  ...[true, false].flatMap((home) => [
+    mlBundleKey('moneyline', null, null, home),
+    mlBundleKey('puck_line', -1.5, null, home),
+    mlBundleKey('puck_line', -1.5, 'no', home),
+  ]),
+  ...[4.5, 5.5, 6.5, 7.5].flatMap((line) => [
+    mlBundleKey('total_goals_over', line, null, true),
+    mlBundleKey('total_goals_under', line, null, true),
+  ]),
+  mlBundleKey('both_teams_score', null, 'yes', true),
+  mlBundleKey('game_to_ot', null, 'yes', true),
+];
+/** Probabilités 0–100, non arrondies quand le modèle donne sa valeur exacte (pour le tri). */
+function topMarkets(b: GameMlBundle): Record<string, number> | null {
+  const out: Record<string, number> = {};
+  for (const k of TOP_MARKET_KEYS) {
+    const r = b.byKey[k];
+    const exact = r?.probability_exact;
+    const v = typeof exact === 'number' && Number.isFinite(exact) ? exact * 100 : r?.probability;
+    if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.round(v * 1000) / 1000;
+  }
+  return Object.keys(out).length ? out : null;
+}
+router.get('/game-markets', predictLimiter, async (req: Request, res: Response) => {
+  const ids = [...new Set(String(req.query.ids ?? '').split(',').map(s => s.trim()).filter(Boolean))];
+  if (ids.length === 0 || ids.length > SUMMARY_MAX_IDS || !ids.every(id => GAME_ID_RE.test(id))) {
+    return res.status(400).json({ error: `ids: 1 à ${SUMMARY_MAX_IDS} identifiants de match, séparés par des virgules` });
+  }
+  const out = await mapLimit(ids, 4, async (id) => {
+    try { return [id, topMarkets(await getGameMlBundle(id))] as const; }
+    catch (err: any) {
+      logger.warn({ err: err?.message, gameId: id }, '[predict/game-markets] paquet indisponible');
+      return [id, null] as const;
+    }
+  });
+  if (out.every(([, v]) => v === null)) return res.status(503).json({ error: 'ML service unavailable' });
+  res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+  res.json({ games: Object.fromEntries(out) });
+});
+
 // GET /api/predict/game/:gameId/live
 //
 // PERF_PLAN.md P2.3 (2026-10-24). Pendant un match en cours, la page du match

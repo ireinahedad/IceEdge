@@ -55,6 +55,7 @@ import { HockeyLanding } from "./pages/HockeyLanding";
 const LeaguePage            = lazy(() => import("./pages/league/LeaguePage").then(m => ({ default: m.LeaguePage })));
 const ProfilePage           = lazy(() => import("./pages/profile/ProfilePage").then(m => ({ default: m.ProfilePage })));
 const StatsPage             = lazy(() => import("./pages/StatsPage").then(m => ({ default: m.StatsPage })));
+const TopPredictionsPage    = lazy(() => import("./pages/TopPredictionsPage").then(m => ({ default: m.TopPredictionsPage })));
 const SchedulePage          = lazy(() => import("./pages/SchedulePage").then(m => ({ default: m.SchedulePage })));
 const PredictionPage        = lazy(() => import("./pages/PredictionPage").then(m => ({ default: m.PredictionPage })));
 const ChartPage             = lazy(() => import("./pages/ChartPage").then(m => ({ default: m.ChartPage })));
@@ -265,6 +266,8 @@ export const router = createBrowserRouter([
       // exigent un compte, dans ces pages, passent par AuthGate.
       { path: "/",                                   element: <HomeRoute />                                  },
       { path: "/stats",                              element: withSuspense(<StatsPage />) },
+      // « Top prédictions » (2026-12-17) : ouverte à tous, décision du user.
+      { path: "/stats/top",                          element: withSuspense(<TopPredictionsPage />) },
       { path: "/schedule",                           element: withSuspense(<SchedulePage />) },
       { path: "/stats/prediction/:type/:id",         element: withSuspense(<PredictionPage />), loader: primeMatchPage,
         // Pas de nouvel amorçage quand seuls les paramètres d'URL changent (onglet,

@@ -20,6 +20,7 @@
  */
 import { env } from "../env";
 import { authedUrlFetch } from "./authService";
+import { apiErrorFromResponse } from "./errors";
 
 export interface GameMlSummary {
   /** P(victoire domicile), 0–100. */
@@ -79,4 +80,27 @@ export function fetchGameMlSummary(gameId: string): Promise<GameMlSummary | null
   });
   cache.set(gameId, entry);
   return entry.promise;
+}
+
+/** Probabilités 0–100 d'un match, par question (`mlBundleKey`). */
+export type MarketProbs = Record<string, number>;
+
+/**
+ * Vainqueur, totaux, handicap… de plusieurs matchs, pour la page « Top
+ * prédictions » (2026-12-17). `null` = ce match n'a pas de chiffre. Lève
+ * seulement si AUCUN lot ne répond : un lot en panne ne vide pas la page.
+ */
+export async function fetchGameMarkets(gameIds: string[]): Promise<Record<string, MarketProbs | null>> {
+  const chunks: string[][] = [];
+  for (let i = 0; i < gameIds.length; i += MAX_IDS) chunks.push(gameIds.slice(i, i + MAX_IDS));
+  const settled = await Promise.allSettled(chunks.map(async (ids) => {
+    const r = await authedUrlFetch(`${BASE}/game-markets?ids=${ids.join(",")}`);
+    if (!r.ok) throw await apiErrorFromResponse(r, "Predictions unavailable");
+    return ((await r.json()) as { games?: Record<string, MarketProbs | null> }).games ?? {};
+  }));
+  const failed = settled.find((s): s is PromiseRejectedResult => s.status === "rejected");
+  if (failed && settled.every((s) => s.status === "rejected")) throw failed.reason;
+  const out: Record<string, MarketProbs | null> = Object.fromEntries(gameIds.map((id) => [id, null]));
+  for (const s of settled) if (s.status === "fulfilled") Object.assign(out, s.value);
+  return out;
 }

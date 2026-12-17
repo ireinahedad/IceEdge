@@ -485,6 +485,48 @@ describe('GET /api/predict/summary', () => {
   });
 });
 
+// Page « Top prédictions » — plusieurs marchés, plusieurs matchs, une requête.
+describe('GET /api/predict/game-markets', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+  const withMl = (id: string) => ({
+    gameId: id, results: {}, playerRates: { '1': { goals: 0.4 } },
+    byKey: {
+      'moneyline|||h': { probability: 57, probability_exact: 0.57421 },
+      'total_goals_under|6.5||h': { probability: 61 },
+      'puck_line|-1.5|no|a': { probability: 71 },
+      'correct_score||3-2|h': { probability: 6 },
+    },
+  });
+
+  it('rend les seuls marchés classés, à leur valeur exacte', async () => {
+    getGameMlBundle.mockImplementation(async (id: string) => {
+      if (id === '2026020002') throw new Error('ML down');
+      return withMl(id);
+    });
+    const res = await request(await predictApp()).get('/api/predict/game-markets?ids=2026020001,2026020002');
+    expect(res.status).toBe(200);
+    expect(res.body.games).toEqual({
+      '2026020001': { 'moneyline|||h': 57.421, 'total_goals_under|6.5||h': 61, 'puck_line|-1.5|no|a': 71 },
+      '2026020002': null,
+    });
+  });
+
+  it('aucun ne répond : 503', async () => {
+    getGameMlBundle.mockRejectedValue(new Error('ML down'));
+    const res = await request(await predictApp()).get('/api/predict/game-markets?ids=2026020001');
+    expect(res.status).toBe(503);
+  });
+
+  it('refuse avant tout calcul : vide, trop d\'ids, id invalide', async () => {
+    const app = await predictApp();
+    const many = Array.from({ length: 21 }, (_, i) => String(2026020001 + i)).join(',');
+    for (const q of ['', `?ids=${many}`, '?ids=2026020001,abc']) {
+      expect((await request(app).get('/api/predict/game-markets' + q)).status).toBe(400);
+    }
+    expect(getGameMlBundle).not.toHaveBeenCalled();
+  });
+});
+
 // PERF_PLAN.md P2.3 — l'état en direct d'un match en UNE réponse.
 describe('GET /api/predict/game/:id/live', () => {
   beforeEach(() => { vi.clearAllMocks(); });

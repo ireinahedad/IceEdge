@@ -30,6 +30,17 @@ export function homeWeek(now = new Date()): { offset: number; d: Date; dateStr: 
   });
 }
 
+/**
+ * `YYYY-MM-DD` du jour NHL (heure de l'Est), décalé de `n` jours — la date que
+ * la LNH donne à ses matchs, où que soit le lecteur. Jumelle de `etDate` côté
+ * serveur (`bestBets.service.ts`).
+ */
+export function etDay(n = 0, now = new Date()): string {
+  const d = new Date(`${now.toLocaleDateString("en-CA", { timeZone: "America/New_York" })}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
 const locale = (lang: Lang) => (lang === "fr" ? "fr-CA" : "en-US");
 
 /** `YYYY-MM-DD…` → Date locale à midi ; `null` si illisible. */

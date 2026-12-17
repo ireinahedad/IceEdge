@@ -14,12 +14,16 @@ name: Horloge — lancements à heure fixe
 # ARRÊTER : annuler le run en cours ET désactiver ce workflow (« Disable
 # workflow »), sinon l'horaire de secours le relance.
 #
-# LA NUIT (01:40 → 10:30 UTC). Après le dernier rendez-vous de la liste, le job
+# LA NUIT (01:40 → 11:00 UTC). Après le dernier rendez-vous de la liste, le job
 # « nuit » passe par l'environnement GitHub `horloge-nuit`. Avec un « Wait
 # timer » de 480 min (Settings → Environments), les 8 h d'attente n'occupent
 # aucune machine. Sans ce réglage tout marche aussi, mais une machine GitHub
-# attend toute la nuit. Ne pas dépasser 500 min : la nuit dure 8 h 50, au-delà
+# attend toute la nuit. Ne pas dépasser 500 min : la nuit dure 9 h 20, au-delà
 # les rendez-vous du lendemain seraient sautés.
+#
+# RAFRAÎCHISSEMENT ML : pas avant 13:00. MoneyPuck a publié les matchs de la
+# veille à 11:51 UTC le 2026-12-16 ; le run de 10:30 les manquait. Il doit aussi
+# finir (~5 min, puis le redéploiement) avant le gel de 13:41.
 #
 # REELS. Le Reel sort au premier passage qui tombe moins de 30 min avant l'heure
 # visée (1er match − 2 h). Un passage toutes les 2 h suffit donc pour qu'il sorte
@@ -72,9 +76,9 @@ jobs:
       # minuit UTC : la DERNIÈRE LIGNE est celle qui déclenche la nuit.
       # New York = UTC-5 en hiver, UTC-4 en été ; Bali = UTC+8.
       RENDEZ_VOUS: |
-        10:30 refresh-ml.yml -f publier=true
         11:00 seo-gameday.yml
         11:20 content-parlays.yml
+        13:00 refresh-ml.yml -f publier=true
         13:41 predictions-morning.yml
         15:40 instagram-reel.yml -f action=publish
         17:40 instagram-reel.yml -f action=publish
