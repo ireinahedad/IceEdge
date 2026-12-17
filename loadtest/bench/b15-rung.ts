@@ -68,7 +68,7 @@ export async function main() {
         if (m) per.set(m[1], (per.get(m[1]) ?? 0) + 1);
       }
       const rate = (end: boolean) => {
-        const sel = ids.filter((id, i) => upstream.benchLiveEndgame(i) === end);
+        const sel = ids.filter((_id, i) => upstream.benchLiveEndgame(i) === end);
         const n = sel.reduce((a, id) => a + (per.get(id) ?? 0), 0);
         return sel.length ? +(n / sel.length / (seconds / 60)).toFixed(2) : 0;
       };

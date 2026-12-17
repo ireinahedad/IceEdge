@@ -75,7 +75,7 @@ class ShareRenderError extends Error {
 }
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
-// Reprise telle quelle des jetons de l'app (bet-theme.css / rink-theme.css).
+// Reprise telle quelle des jetons de l'app (rink-theme.css).
 // Aucune valeur n'est arrondie : ce sont les mêmes que celles de l'écran.
 
 const INK = {

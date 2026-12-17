@@ -43,14 +43,11 @@ function detectLang(): Lang {
 const DICT: Record<string, { en: string; fr: string }> = {
   // ── Textes autrefois écrits en dur dans les composants (2026-11-18) ──
   "common.homeAria":     { en: "ArakIce home",      fr: "Accueil ArakIce" },
-  "common.delete":       { en: "Delete",            fr: "Supprimer" },
   "common.prevMonth":    { en: "Previous month",    fr: "Mois précédent" },
   "common.nextMonth":    { en: "Next month",        fr: "Mois suivant" },
   "common.live":         { en: "LIVE",              fr: "EN DIRECT" },
-  "common.admin":        { en: "admin",             fr: "admin" },
   "common.et":           { en: "ET",                fr: "HE" },
   "common.moneyline":    { en: "Moneyline",         fr: "Vainqueur" },
-  "common.puckLine":     { en: "Handicap",          fr: "Handicap" },
   "login.showPwd":       { en: "Show password",     fr: "Afficher le mot de passe" },
   "login.hidePwd":       { en: "Hide password",     fr: "Masquer le mot de passe" },
   "login.guidesAria":    { en: "NHL prediction guides", fr: "Guides de prédictions LNH" },
@@ -81,11 +78,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chat.deleteFailed":   { en: "Could not delete message", fr: "Impossible de supprimer le message" },
   "chat.leaveFailed":    { en: "Could not leave room", fr: "Impossible de quitter le salon" },
   "chat.deleteRoomFailed": { en: "Could not delete room", fr: "Impossible de supprimer le salon" },
-  "mcat.match":          { en: "Game Lines",        fr: "Match" },
-  "mcat.team":           { en: "Team Props",        fr: "Équipe" },
-  "mcat.player":         { en: "Player Props",      fr: "Joueur" },
-  "mcat.period":         { en: "Period Betting",    fr: "Périodes" },
-  "mcat.special":        { en: "Specials",          fr: "Spéciaux" },
 
   // ── Navigation ──
   "nav.home":    { en: "Home",    fr: "Accueil" },
@@ -96,12 +88,9 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── Common ──
   "common.save":    { en: "Save Changes", fr: "Enregistrer" },
-  "common.saving":  { en: "Saving…",      fr: "Enregistrement…" },
-  "common.saved":   { en: "Saved!",       fr: "Enregistré !" },
   "common.cancel":  { en: "Cancel",       fr: "Annuler" },
   "common.close":   { en: "Close",        fr: "Fermer" },
   "common.back":    { en: "Back",         fr: "Retour" },
-  "common.loading": { en: "Loading…",     fr: "Chargement…" },
   "common.clear":   { en: "Clear",        fr: "Effacer" },
   "common.members": { en: "members",      fr: "membres" },
   "common.online":  { en: "online",       fr: "en ligne" },
@@ -163,8 +152,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "profile.changePhoto":  { en: "Change photo",  fr: "Changer la photo" },
   "profile.uploading":    { en: "Uploading…",    fr: "Envoi…" },
   "profile.photoHint":    { en: "JPG, PNG or WebP · large images are compressed automatically", fr: "JPG, PNG ou WebP · les grandes images sont compressées automatiquement" },
-  "profile.iceAvatar":    { en: "Or pick an ice avatar", fr: "Ou choisissez un avatar glacé" },
-  "profile.chooseEmoji":  { en: "Choose an emoji",   fr: "Choisir un emoji" },
   "profile.chooseFlag":   { en: "Choose a flag",     fr: "Choisir un drapeau" },
   "profile.flagHint":     { en: "Shown next to your name in the podium and chat", fr: "Affiché à côté de votre nom dans le podium et le chat" },
   "profile.username":     { en: "Username",      fr: "Nom d'utilisateur" },
@@ -235,11 +222,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "profile.perfByMarket": { en: "Performance by Market", fr: "Performance par marché" },
   "profile.noTrendYet":   { en: "No settled slips yet — the trend appears once your first bets are graded.", fr: "Aucun pari réglé — la tendance apparaît dès que vos premières sélections sont tranchées." },
   "profile.noMarketYet":  { en: "No settled slips yet — each market appears once you have a graded bet on it.", fr: "Aucun pari réglé — chaque marché apparaît dès qu'une sélection y a été tranchée." },
-  "profile.betHistory":   { en: "Bet History",    fr: "Historique des paris" },
-  "profile.filterAll":    { en: "All",            fr: "Tous" },
-  "profile.filterWins":   { en: "Wins",           fr: "Gagnés" },
-  "profile.filterLosses": { en: "Losses",         fr: "Perdus" },
-  "profile.filterLive":   { en: "Live",           fr: "En direct" },
 
   // ── League / leaderboard ──
   "league.rankings":   { en: "Rankings",             fr: "Classement" },
@@ -258,14 +240,9 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "league.player":     { en: "Player",               fr: "Joueur" },
   "league.you":        { en: "you",                  fr: "vous" },
   "league.bets":       { en: "Bets",                 fr: "Paris" },
-  "chat.noRoomsYet":   { en: "No rooms yet",         fr: "Aucun salon" },
-  "chat.noRoomsHint":  { en: "Join a public room from Discover, enter a join code above, or create your own.", fr: "Rejoignez un salon public depuis Découvrir, entrez un code d'accès ci-dessus, ou créez le vôtre." },
-  "chat.nothingDiscover": { en: "Nothing to discover", fr: "Rien à découvrir" },
   "chat.noPublicRooms":{ en: "No public rooms to join right now.", fr: "Aucun salon public à rejoindre pour le moment." },
 
   // ── Chat ──
-  "chat.myRooms":      { en: "My Rooms",             fr: "Mes salons" },
-  "chat.discover":     { en: "Discover",             fr: "Découvrir" },
   "chat.sectionPublic":  { en: "Public",             fr: "Public" },
   "chat.sectionPrivate": { en: "Private",            fr: "Privé" },
   "chat.noPrivateRooms": { en: "No private rooms yet — join one with a code.", fr: "Aucun salon privé — rejoignez-en un avec un code." },
@@ -327,21 +304,15 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chat.createTitle":  { en: "New Chat Room",        fr: "Nouveau salon" },
   "chat.roomName":     { en: "Room Name",            fr: "Nom du salon" },
   "chat.description":  { en: "Description",          fr: "Description" },
-  "chat.icon":         { en: "Icon",                 fr: "Icône" },
   "chat.create":       { en: "Create Room",          fr: "Créer le salon" },
-  "chat.creating":     { en: "Creating…",            fr: "Création…" },
   "chat.private":      { en: "Private room",      fr: "Salon privé" },
   "chat.publicRoom":   { en: "Public room",       fr: "Salon public" },
   "chat.privateHint":  { en: "Only people with the join code can enter", fr: "Seules les personnes avec le code peuvent entrer" },
   "chat.publicHint":   { en: "Anyone can find and join this room", fr: "Tout le monde peut trouver et rejoindre ce salon" },
   "chat.searchRooms":  { en: "Room or code…", fr: "Salon ou code…" },
   "chat.join":         { en: "Join",                 fr: "Rejoindre" },
-  "chat.joining":      { en: "Joining…",             fr: "Connexion…" },
   "chat.open":         { en: "Open",                 fr: "Ouvrir" },
   "chat.hide":         { en: "Hide",               fr: "Masquer" },
-  "chat.pinned":       { en: "Pinned",               fr: "Épinglés" },
-  "chat.rooms":        { en: "Rooms",                fr: "Salons" },
-  "chat.otherRooms":   { en: "Other Rooms",          fr: "Autres salons" },
   "chat.joinCode":     { en: "Join code",            fr: "Code d'accès" },
   "chat.pinRoom":      { en: "Pin room",             fr: "Épingler le salon" },
   "chat.unpinRoom":    { en: "Unpin room",           fr: "Désépingler le salon" },
@@ -431,7 +402,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "gate.searchPlayers":{ en: "search for a player",  fr: "rechercher un joueur" },
   "gate.openSlip":     { en: "open your slip",       fr: "ouvrir votre coupon" },
   "gate.openCommunity":{ en: "join the community",   fr: "accéder à la communauté" },
-  "gate.openProfile":  { en: "see your profile",     fr: "voir votre profil" },
   "gate.askAI":        { en: "ask the AI analysis",  fr: "demander l'analyse IA" },
 
   // ── Slips / builder ──
@@ -458,10 +428,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.cancelFailed":   { en: "Could not cancel the bet. Try again.", fr: "Impossible d'annuler le pari. Réessayez." },
   "slip.seeActive":    { en: "See my open bets", fr: "Voir mes paris en cours" },
   "slip.openGame":     { en: "Open the game for {bet}", fr: "Voir le match de {bet}" },
-  "slip.visibilityNotice": {
-    en: "Once settled, your slips are visible to Pro members — picks stay hidden until puck drop. You can hide them in Settings.",
-    fr: "Une fois réglés, vos paris sont visibles aux membres Pro — les sélections restent cachées jusqu'à la mise au jeu. Vous pouvez les masquer dans Paramètres.",
-  },
   "slip.pending":      { en: "Pending",         fr: "En attente" },
   "slip.won":          { en: "Won",             fr: "Gagné" },
   "slip.lost":         { en: "Lost",            fr: "Perdu" },
@@ -511,9 +477,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.browse":       { en: "Browse Markets",  fr: "Explorer les marchés" },
   "slip.signin":       { en: "Sign in to see your slips", fr: "Connectez-vous pour voir vos paris" },
   "slip.signinHint":   { en: "Your locked slips and history will appear here", fr: "Vos paris verrouillés et votre historique apparaîtront ici" },
-  "slip.placeBet365":  isIOS ? { en: "", fr: "" } : { en: "Place on Bet365 ↗", fr: "Parier sur Bet365 ↗" },
   "slip.placeBet":     isIOS ? { en: "", fr: "" } : { en: "Place on {book} ↗", fr: "Parier sur {book} ↗" },
-  "slip.bookCombined": { en: "Book parlay odds", fr: "Cote combinée du livre" },
   "slip.xpEarned":     { en: "XP earned",       fr: "XP gagnés" },
   "slip.sharePhoto":   { en: "Share",           fr: "Partager" },
 
@@ -550,7 +514,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.signinRequired":{ en: "Sign in required to submit", fr: "Connexion requise pour soumettre" },
   "slip.legsReady":    { en: "{n} legs ready to lock", fr: "{n} paris prêts à verrouiller" },
   "slip.combined":     { en: "Combined",        fr: "Combiné" },
-  "slip.addLeg":       { en: "Add Leg",         fr: "Ajouter un pari" },
   "slip.lockSlip":     { en: "Lock Slip",       fr: "Verrouiller le pari" },
   // Échec du verrouillage. Jusqu'au 2026-09-14 l'erreur était mise dans un état
   // que RIEN n'affichait : le bouton revenait de « Envoi… » et il ne se passait
@@ -558,7 +521,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.lockFailed":   { en: "Couldn't lock the slip — try again", fr: "Impossible de verrouiller le pari — réessayez" },
   "slip.lockTimeout":  { en: "The server took too long — your slip wasn't locked. Try again.", fr: "Le serveur a mis trop de temps — le pari n'a pas été verrouillé. Réessayez." },
   "slip.gameFinished": { en: "A game in your slip is already over — remove that bet to lock it.", fr: "Un match de votre coupon est déjà terminé — retirez ce pari pour le verrouiller." },
-  "slip.gameStarted":  { en: "A game in your slip has already started — remove those bets to lock it.", fr: "Un match de votre coupon a déjà commencé — retirez ces paris pour le verrouiller." },
   "slip.chance":      { en: "chance",          fr: "de chance" },
   "slip.oddsWord":    { en: "odds",            fr: "cote" },
   "slip.noBookOdds":  { en: "no book odds",    fr: "pas de cote" },
@@ -566,8 +528,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.liveTitle":   { en: "Game in progress", fr: "Match en cours" },
   "slip.liveBody":    { en: "A game in your slip has already started. You can still lock it: each bet keeps the probability shown when it was added.", fr: "Un match de votre coupon a déjà commencé. Vous pouvez quand même le verrouiller : chaque pari garde la probabilité affichée à l\u2019ajout." },
   "slip.legLive":     { en: "Game in progress", fr: "Match en cours" },
-  "slip.liveAdded":   { en: "This game has already started — the bet was added to your slip.", fr: "Ce match a déjà commencé — le pari est ajouté à votre coupon." },
-  "slip.liveBlocked": { en: "This game has already started — live betting isn't available.", fr: "Ce match a déjà commencé — les paris en direct ne sont pas disponibles." },
   "slip.individualProb":{ en: "Individual prediction probability", fr: "Probabilité de prédiction individuelle" },
   // Ce que la combinaison a changé — affiché par `SlipNotices`. Ces trois faits
   // étaient calculés par `parlay.ts` et jetés : un coupon impossible tombait à
@@ -579,12 +539,8 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "slip.sameGameApprox":  { en: "Several bets are on the same game. Their link couldn't be computed, so the combined probability treats them as independent — read it as an approximation.", fr: "Plusieurs paris portent sur le même match. Leur lien n'a pas pu être calculé : la probabilité combinée les traite comme indépendants — à lire comme une approximation." },
 
   // ── Stats ──
-  "stats.futures":     { en: "Season Futures",  fr: "Paris de saison" },
   "stats.statistics":  { en: "Statistics", fr: "Statistiques" },
   "stats.tabPrediction": { en: "Prediction", fr: "Prédiction" },
-  "stats.loadingStandings": { en: "Loading standings data...", fr: "Chargement du classement..." },
-  "stats.stanleyCup":  { en: "Stanley Cup", fr: "Coupe Stanley" },
-  "stats.conference":  { en: "Conference", fr: "Conférence" },
   // Conférences et divisions — voir data/nhlDivisions.ts.
   "conf.east":           { en: "Eastern Conference", fr: "Conférence de l'Est" },
   "conf.west":           { en: "Western Conference", fr: "Conférence de l'Ouest" },
@@ -598,30 +554,19 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "div.central.short":      { en: "CEN", fr: "CEN" },
   "div.pacific.short":      { en: "PAC", fr: "PAC" },
   "div.filter":          { en: "Division",     fr: "Division" },
-  "stats.futuresTag":  { en: "Futures",    fr: "Paris de saison" },
-  "stats.winCup":      { en: "Win Stanley Cup 2026", fr: "Gagner la Coupe Stanley 2026" },
 
   // ── Home / landing ──
   "home.bestBets":       { en: "Best Bets",         fr: "Meilleurs paris" },
   "home.show":           { en: "Show",              fr: "Afficher" },
   "home.hide":           { en: "Hide",              fr: "Masquer" },
-  "home.rules":          { en: "Rules",             fr: "Règles" },
-  "home.ai":             { en: "AI",                fr: "IA" },
-  "home.vsRules":        { en: "rules {pct} %",     fr: "règles {pct} %" },
-  "home.vsAi":           { en: "AI {pct} %",        fr: "IA {pct} %" },
   "home.aiUnavailable":  { en: "The AI model isn't answering right now, so there's no AI score to show.", fr: "Le modèle IA ne répond pas pour le moment, il n'y a donc aucun score IA à afficher." },
-  "home.showRules":      { en: "See the rules picks", fr: "Voir les paris des règles" },
   "home.noBetsTier":     { en: "No “{tier}” bets right now — try another tab.", fr: "Aucun pari « {tier} » pour le moment — essaie un autre onglet." },
   "home.bbExplainMl":    { en: "Ranked by win chance according to our AI model.", fr: "Classés selon leur chance de passer d'après notre modèle IA." },
-  "home.bbExplainRules": { en: "Ranked by win chance according to our analysis rules.", fr: "Classés selon leur chance de passer d'après nos règles d'analyse." },
   "home.chance":         { en: "chance",            fr: "de chance" },
   "home.odds":           { en: "odds {odds}",       fr: "cote {odds}" },
   "home.noBets":         { en: "No bets right now — the list covers games in the next 48 hours", fr: "Aucun pari pour le moment — la liste couvre les matchs des 48 prochaines heures" },
   "home.liveNow":        { en: "Live Now",          fr: "En direct" },
-  "home.live":           { en: "Live",              fr: "En direct" },
   "home.noGames":        { en: "No games scheduled", fr: "Aucun match prévu" },
-  "home.upcomingMatches":{ en: "Upcoming Matches",  fr: "Matchs à venir" },
-  "home.noMatches":      { en: "No matches scheduled", fr: "Aucun match prévu" },
   "home.final":          { en: "Final",             fr: "Terminé" },
   "home.proTopTitle": { en: "Tonight's best bets", fr: "Les meilleurs paris de ce soir" },
   "home.proTopSub":   { en: "The model's top picks and value bets, with Pro.", fr: "Les meilleurs choix du modèle et les paris à valeur, avec Pro." },
@@ -635,7 +580,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // `home.add` / `home.added` / `home.addToSlip` / `home.addedSlip` retirés le
   // 2026-09-20 avec l'ajout rapide des cartes de l'accueil : on ajoute une
   // sélection depuis « Plus de paris », qui montre ce qu'on choisit.
-  "home.moreBets":       { en: "More bets",         fr: "Plus de paris" },
   "home.game":           { en: "Game",              fr: "Match" },
   "home.nhlGame":        { en: "NHL Game",          fr: "Match LNH" },
   "pred.fairOdds":       { en: "Fair odds (ML model)", fr: "Cote juste (modèle ML)" },
@@ -649,10 +593,8 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── Best bets labels ──
   "bb.teamWin":   { en: "{abbr} to win",    fr: "Victoire de {abbr}" },
-  "bb.playerWin": { en: "{name} to win",    fr: "Victoire de {name}" },
   "bb.over":      { en: "Over {line} goals", fr: "Plus de {line} buts" },
   "bb.under":     { en: "Under {line} goals", fr: "Moins de {line} buts" },
-  "bb.vs":        { en: "vs {opp}",         fr: "contre {opp}" },
   "bb.puckLine":      { en: "{abbr} wins by 2+ goals",       fr: "{abbr} gagne par 2 buts ou plus" },
   "bb.anytimeGoal":   { en: "{name} scores a goal",          fr: "{name} marque un but" },
   "bb.shotsAtLeast":  { en: "{name}: {n}+ shots on goal",    fr: "{name} : au moins {n} tirs au but" },
@@ -676,10 +618,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
 
   // ── Prediction page ──
   "pred.title":          { en: "Prediction",            fr: "Prédiction" },
-  "pred.calcPredictions":{ en: "Calculated Predictions", fr: "Prédictions calculées" },
-  "pred.base":           { en: "Base: {n}%",            fr: "Base : {n} %" },
-  "pred.aiPrediction":   { en: "AI Prediction",         fr: "Prédiction IA" },
-  "pred.liveModel":      { en: "Live Model",            fr: "Modèle en direct" },
   "pred.rules":          { en: "Rules",                 fr: "Règles" },
   "pred.copy":           { en: "Copy",                  fr: "Copier" },
   "pred.copied":         { en: "Copied",                fr: "Copié" },
@@ -701,17 +639,11 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "rules.saved":         { en: "Weighting saved for this bet type.", fr: "Pondération enregistrée pour ce type de pari." },
   "rules.resetDone":     { en: "Weighting reset.",      fr: "Pondération réinitialisée." },
   "rules.syncFailed":    { en: "Saved on this device; account sync failed.", fr: "Enregistré sur cet appareil ; la synchro du compte a échoué." },
-  // ── Jour des matchs affichés (page Stats, `gamesLabelText`) ──
-  "stats.day.today":         { en: "Today",              fr: "Aujourd'hui" },
-  "stats.day.tomorrow":      { en: "Tomorrow",           fr: "Demain" },
-  "stats.day.todayTomorrow": { en: "Today and tomorrow", fr: "Aujourd'hui et demain" },
-  "stats.day.none":          { en: "No games",           fr: "Aucun match" },
   "pred.liveNote":       {
     en: "Game in progress: figures in solid white are updated in real time. Paler ones — including bookmaker odds — were calculated before the game.",
     fr: "Partie en cours : les chiffres en blanc opaque sont mis à jour en temps réel. Les plus pâles, dont les cotes du bookmaker, ont été calculés avant le match.",
   },
   "pred.prematchValue":  { en: "Calculated before the game", fr: "Calculé avant le match" },
-  "pred.chart":          { en: "Chart",                 fr: "Graphique" },
   // ── Charts page ──
   "chart.title":         { en: "Statistics",            fr: "Statistiques" },
   "chart.skaters":       { en: "Skaters",               fr: "Patineurs" },
@@ -744,9 +676,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chart.col.total":     { en: "Total",                 fr: "Total" },
   "chart.col.perGame":   { en: "Average / game",        fr: "Moyenne / match" },
   "chart.avgSuffix":     { en: "(avg / game)",          fr: "(moy. / match)" },
-  "chart.col.vsTeam":    { en: "vs {team}",             fr: "c. {team}" },
-  "chart.opponent":      { en: "Opponent",              fr: "Adversaire" },
-  "chart.allOpponents":  { en: "Choose team",           fr: "Choisir équipe" },
   "chart.season":        { en: "Season",                fr: "Saison" },
   "chart.tm.goalsFor":     { en: "Goals For",           fr: "Buts pour" },
   "chart.tm.goalsAgainst": { en: "Goals Against",       fr: "Buts contre" },
@@ -783,7 +712,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   // Charts — line graph + pie breakdowns
   "chart.byGame":        { en: "by game",               fr: "par match" },
   "chart.cumNote":       { en: "Cumulative · top {n} players", fr: "Cumulé · {n} meilleurs joueurs" },
-  "chart.game":          { en: "Game",                  fr: "Match" },
   "chart.breakdowns":    { en: "Breakdowns",            fr: "Répartitions" },
   "chart.pie.results":   { en: "Results (Home / Away)",  fr: "Résultats (dom. / ext.)" },
   "chart.pie.pointShare":{ en: "Points share by player", fr: "Part des points par joueur" },
@@ -870,7 +798,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "chart.gm.teamStats":      { en: "Game Stats",        fr: "Stats du match" },
   "chart.gm.summary":        { en: "Scoring Summary",   fr: "Résumé du pointage" },
   "chart.gm.stars":          { en: "Three Stars",       fr: "Trois étoiles" },
-  "chart.gm.skaters":        { en: "Skaters",           fr: "Patineurs" },
   "chart.gm.goalies":        { en: "Goalies",           fr: "Gardiens" },
   "chart.gm.seasonForm":     { en: "Season Comparison", fr: "Comparaison de saison" },
   "chart.gm.notStarted":     { en: "Stats available once the game starts.", fr: "Stats disponibles au début du match." },
@@ -971,15 +898,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.top90Loading":   { en: "Loading predictions…",  fr: "Chargement des prédictions…" },
   "pred.foldAll":        { en: "Collapse all",          fr: "Tout plier" },
   "pred.unfoldAll":      { en: "Expand all",            fr: "Tout déplier" },
-  "pred.hideAll":        { en: "Hide all",           fr: "Masquer tout" },
-  "pred.revealAll":      { en: "Reveal all",         fr: "Révéler tout" },
-  "pred.showingRules":   { en: "Rules — all",        fr: "Règles — tout" },
-  "pred.showingMl":      { en: "ML — all",           fr: "ML — tout" },
-  "pred.tap":            { en: "Tap",                   fr: "Toucher" },
   "pred.today":          { en: "Today",                 fr: "Aujourd'hui" },
-  "pred.recommendedBet": { en: "Recommended Bet",       fr: "Pari recommandé" },
-  "pred.goToBuilder":    { en: "Go to Bet Builder →",   fr: "Aller au créateur de pari →" },
-  "pred.recentForm":     { en: "Recent Form",           fr: "Forme récente" },
   // 2026-12-06 : « Face-à-face » — « Confrontations directes » ne tenait pas
   // en titre de section (majuscules) à côté du bilan, sur téléphone.
   "pred.h2hTitle":       { en: "Head-to-head",          fr: "Face-à-face" },
@@ -992,48 +911,24 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pred.h2hPlayoffs":    { en: "Playoffs",              fr: "Séries" },
   "pred.h2hOT":          { en: "OT",                    fr: "Prol." },
   "pred.h2hSO":          { en: "SO",                    fr: "TB" },
-  "pred.win":            { en: "Win",                   fr: "Victoire" },
-  "pred.loss":           { en: "Loss",                  fr: "Défaite" },
-  "pred.ranking":        { en: "Ranking",               fr: "Classement" },
-  "pred.points":         { en: "Points",                fr: "Points" },
-  "pred.predFactors":    { en: "Prediction Factors",    fr: "Facteurs de prédiction" },
   "pred.notFound":       { en: "Not Found",             fr: "Introuvable" },
   "pred.notExist":       { en: "This prediction doesn't exist.", fr: "Cette prédiction n'existe pas." },
   "pred.goBack":         { en: "Go Back",               fr: "Retour" },
   "pred.slipShort":      { en: "In slip",             fr: "Dans le coupon" },
   "pred.slipAddShort":   { en: "+ Slip",                fr: "+ Pari" },
-  "pred.addToSlip":      { en: "+ Add to slip",         fr: "+ Ajouter au pari" },
-  "pred.addedToSlip":    { en: "Added to slip",       fr: "Ajouté au pari" },
   // Question de suivi après l'Analyse LLM (tâche serveur `ask_followup`, 2026-09-29).
   "pred.followupPlaceholder": { en: "Ask the AI another question…", fr: "Posez une autre question à l'IA…" },
   "pred.followupSend":   { en: "Ask",                   fr: "Envoyer" },
-  "pred.lastN":          { en: "Last {n}",              fr: "{n} derniers" },
-  "pred.formOverLast":   { en: "Form over last {n} games · {wl}", fr: "Forme sur les {n} derniers matchs · {wl}" },
-  "pred.winRateL":       { en: "Win Rate (L{n})",       fr: "Taux de victoire (L{n})" },
-  "pred.confHigh":       { en: "High Confidence",       fr: "Confiance élevée" },
-  "pred.confModerate":   { en: "Moderate",              fr: "Modérée" },
-  "pred.confEven":       { en: "Even Match",            fr: "Match serré" },
-  "pred.confUnderdog":   { en: "Underdog Pick",         fr: "Choix outsider" },
-  "pred.chooseTeam":     { en: "Which team are you betting on?", fr: "Sur quelle équipe pariez-vous ?" },
-  "pred.bettingOn":      { en: "Betting on",            fr: "Pari sur" },
-  "pred.change":         { en: "Change",                fr: "Changer" },
-  "pred.odds":           { en: "Odds",                  fr: "Cote" },
   "pred.unavailable":               { en: "Model prediction unavailable",                       fr: "Prédiction du modèle indisponible" },
   "pred.rulesUnavailable":          { en: "Predictions unavailable",                            fr: "Prédictions indisponibles" },
-  "pred.unavailableNotConfigured":  { en: "Prediction service not configured",                  fr: "Service de prédiction non configuré" },
-  "pred.unavailableOffline":        { en: "Prediction service unreachable",                     fr: "Service de prédiction injoignable" },
   "pred.unavailableHint":           { en: "No estimate is shown rather than a made-up one. Try again shortly.", fr: "Aucune estimation n'est affichée plutôt qu'un chiffre inventé. Réessayez dans un instant." },
   "pred.unavailableLeg":            { en: "Can't add this leg — no model probability right now.", fr: "Impossible d'ajouter cette jambe — pas de probabilité du modèle pour l'instant." },
   "pred.unavailableParlay":         { en: "Combined probability unavailable",                   fr: "Probabilité combinée indisponible" },
-  "lastn.noData":                   { en: "No data",                                            fr: "Pas de données" },
-  "pred.viewPlayers":    { en: "View players",       fr: "Voir les joueurs" },
   // Game picker (player & team pages) + players table (game page)
   "pred.forGame":        { en: "Bets for game",         fr: "Paris pour le match" },
   "pred.chooseGame":     { en: "Choose a game",         fr: "Choisir un match" },
   "pred.viewGame":       { en: "View game →",           fr: "Voir le match →" },
   "pred.noUpcoming":     { en: "No game scheduled in the next 14 days", fr: "Aucun match prévu dans les 14 prochains jours" },
-  "pred.playersTable":   { en: "Players",               fr: "Joueurs" },
-  "pred.seasonStats":    { en: "Season stats",          fr: "Stats de la saison" },
   // 2026-12-06 : titre et badge raccourcis — ils se coupaient en titre de
   // section (majuscules) sur téléphone.
   "news.title":         { en: "News",                  fr: "Nouvelles" },
@@ -1125,10 +1020,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
     en: "Poisson model: {name} averages {rate} {metric}/game ({total} in {gp} games) → probability of {k}+ in a single game.",
     fr: "Modèle de Poisson : {name} tourne à {rate} {metric}/match ({total} en {gp} matchs) → probabilité de {k}+ sur un match.",
   },
-  "pred.playerCharts":   { en: "Stats",                 fr: "Stats" },
-  "pred.playerTeam":     { en: "Team",                  fr: "Équipe" },
-  "pred.playerPreds":    { en: "Predictions",           fr: "Prédictions" },
-  "pred.playerBackToStats": { en: "Back to his stats",  fr: "Revoir ses stats" },
   "pro.back":            { en: "Back",                  fr: "Retour" },
   // ── Market selector sheet ──
   "mkt.addPrediction": { en: "Add Prediction",   fr: "Ajouter une prédiction" },
@@ -1187,7 +1078,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "scan.open":         { en: "Scan a slip", fr: "Scanner un ticket" },
   "scan.title":        { en: "Scan a slip", fr: "Scanner un ticket" },
   "scan.hint":         { en: "Import a screenshot of your bet slip. Each leg gets the model's probability.", fr: "Importez une capture d'écran de votre ticket. Chaque jambe reçoit la probabilité du modèle." },
-  "scan.boostUnread":  { en: "Boosted odds: the boosted price wasn't read, so the whole slip isn't priced.", fr: "Cote boostée : le prix boosté n'a pas été lu, le ticket entier n'est donc pas chiffré." },
   "scan.pick":         { en: "Choose a screenshot", fr: "Choisir une capture" },
   "scan.privacy":      { en: "The image is read on your device and never uploaded. Stake and balance are ignored.", fr: "L'image est lue sur votre appareil et n'est jamais envoyée. La mise et le solde sont ignorés." },
   "scan.reading":      { en: "Reading the slip…", fr: "Lecture du ticket…" },
@@ -1253,7 +1143,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "ml.conf":         { en: "{n}% conf.",      fr: "{n} % conf." },
   "ml.confidence":   { en: "{n}% confidence", fr: "{n} % de confiance" },
   "ml.probability":  { en: "probability",     fr: "probabilité" },
-  "ml.vsRules":      { en: "{d}% vs rules",   fr: "{d} % vs règles" },
   "ml.rules":        { en: "Rules",           fr: "Règles" },
   "ml.rulesColon":   { en: "Rules:",          fr: "Règles :" },
   "ml.sameSignal":   { en: "≈ same signal",   fr: "≈ même signal" },
@@ -1301,15 +1190,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
     fr: "Suppose les trois périodes équivalentes — l'application n'a pas encore de données par période et ne peut donc pas modéliser un 3e plus prolifique.",
   },
 
-  // ── Last N games section ──
-  "lastn.selectTeam":  { en: "Select a team",     fr: "Choisissez une équipe" },
-  "lastn.chooseTeam":  { en: "Choose a team…",    fr: "Choisissez une équipe…" },
-  "lastn.searchTeam":  { en: "Search team…",      fr: "Cherchez une équipe…" },
-  "lastn.selectSpan":  { en: "Select span",       fr: "Choisissez une période" },
-  "lastn.lastGames":   { en: "Last {n} Games",    fr: "{n} derniers matchs" },
-  "lastn.loading":     { en: "Loading…",          fr: "Chargement…" },
-  "lastn.explore":     { en: "Select a team above to explore their recent form", fr: "Choisissez une équipe ci-dessus pour explorer sa forme récente" },
-
   // ── Players tab ──
   "players.selectTeam":  { en: "Select a team",     fr: "Choisissez une équipe" },
   "players.loading":     { en: "loading…",          fr: "chargement…" },
@@ -1323,7 +1203,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "share.goHome":     { en: "Go to Home",         fr: "Aller à l'accueil" },
 
   // ── Login ──
-  "login.title":     { en: "Welcome back",     fr: "Bon retour" },
   "login.continueGuest": { en: "Browse without signing in →", fr: "Parcourir sans se connecter →" },
   "login.email":     { en: "Email",            fr: "Courriel" },
   "login.password":  { en: "Password",         fr: "Mot de passe" },
@@ -1359,7 +1238,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "login.feat3Body": { en: "Combine legs, lock slips and follow your results.", fr: "Combinez vos sélections, verrouillez et suivez vos résultats." },
 
   // ── Pro / subscription ──
-  "pro.title":        { en: "Go ArakIce Pro",  fr: "Passez à ArakIce Pro" },
   // « illimitée » retiré ici aussi le 2026-09-08 : ce sous-titre s'affiche sur
   // /pro ET dans la carte Abonnement des Réglages, donc corriger seulement le
   // bloc d'avantages aurait laissé la promesse fausse à deux endroits.
@@ -1380,10 +1258,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pro.yearlyNote":   { en: "That's $5/mo — 2 months free vs monthly.", fr: "Soit 5 $/mois — 2 mois offerts par rapport au mensuel." },
   "pro.cta":          { en: "Upgrade to Pro",  fr: "Passer à Pro" },
   "pro.startTrial":   { en: "Start 7-day free trial", fr: "Commencer l'essai gratuit 7 jours" },
-  // 2026-11-18 : l'essai est activé par le serveur SANS carte et ne se
-  // transforme pas en abonnement payant (subscription.service.ts, startTrial).
-  "pro.trialNote":    { en: "7 days free, no credit card. Nothing is charged when it ends.", fr: "7 jours gratuits, sans carte bancaire. Aucun prélèvement à la fin." },
-  "pro.trialNoteYearly": { en: "7 days free, no credit card. Nothing is charged when it ends.", fr: "7 jours gratuits, sans carte bancaire. Aucun prélèvement à la fin." },
   // ProMoment (2026-12-15) : l'offre Pro dans le contexte. Rien de promis que
   // l'app ne fait pas : on ne dit pas qu'il Y A un pari à valeur dans ce match.
   "proMoment.game.t":  { en: "Is the price worth it?", fr: "La cote vaut-elle le coup ?" },
@@ -1414,9 +1288,7 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "pro.successBody":  { en: "Your Pro access is active. Enjoy every prediction, alert and market — no limits.", fr: "Votre accès Pro est activé. Profitez de toutes les prédictions, alertes et marchés — sans limite." },
   "pro.successHome":  { en: "Back to home",    fr: "Retour à l'accueil" },
   "pro.getPro":       { en: "Get ArakIce Pro", fr: "Passer à ArakIce Pro" },
-  "pro.manage":       { en: "Manage subscription", fr: "Gérer l'abonnement" },
   "pro.settingsCancel": { en: "Cancel subscription", fr: "Annuler l'abonnement" },
-  "pro.canceling":    { en: "Canceling…",      fr: "Annulation…" },
   // Ce que « annuler » veut dire ici : on coupe le RENOUVELLEMENT, on ne coupe
   // pas l'accès. Le serveur pose `cancel_at_period_end` chez Stripe et en base
   // (`subscription.service.cancel`), donc le Pro court jusqu'à la fin de la
@@ -1688,24 +1560,15 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "error.ai":           { en: "The AI analysis is unavailable right now. Please try again later.", fr: "L'analyse IA est indisponible pour le moment. Réessayez plus tard." },
   "error.rateLimited":  { en: "Too many requests. Wait a moment, then try again.", fr: "Trop de requêtes. Patientez un instant, puis réessayez." },
 
-  // ── League: Pro lock on other players' bets ──
-
-  // ── Home: rink layout (jersey carousel + centre-ice live zone) ──
-  "home.allTeams":     { en: "All Teams",   fr: "Toutes les équipes" },
+  // ── Home: rink layout (centre-ice live zone) ──
   "home.teamStats":    { en: "Stats",       fr: "Stats" },
   "home.teamPrediction": { en: "Prediction", fr: "Prédiction" },
-  "home.teamOptions":  { en: "Open {team}", fr: "Ouvrir {team}" },
-  "home.noLiveGames":  { en: "No game in progress", fr: "Aucun match en cours" },
 
   // ── Home: refonte du 2026-09-27 (carrousel, tableau des matchs, Pro) ──
-  "home.teamsPrev":    { en: "Previous teams", fr: "Équipes précédentes" },
-  "home.teamsNext":    { en: "Next teams",     fr: "Équipes suivantes" },
   "home.livePrev":     { en: "Previous live game", fr: "Match en direct précédent" },
   "home.liveNext":     { en: "Next live game",     fr: "Match en direct suivant" },
   "home.colSpread":    { en: "Handicap",       fr: "Handicap" },
   "home.colWinner":    { en: "Winner",         fr: "Vainqueur" },
-  "home.plPlus":       { en: "{abbr} +1.5 (doesn't lose by 2+)", fr: "{abbr} +1,5 (ne perd pas par 2 buts ou plus)" },
-  "home.pickHint":     { en: "Tap to add to your slip, tap again to remove", fr: "Touchez pour ajouter au coupon, touchez encore pour retirer" },
   "home.homeTeam":     { en: "Home team", fr: "Équipe à domicile" },
   // Audit UX de l'accueil (2026-12-06).
   "home.pageTitle":    { en: "ArakIce — NHL games and predictions", fr: "ArakIce — matchs et prédictions NHL" },
@@ -1807,10 +1670,6 @@ const DICT: Record<string, { en: string; fr: string }> = {
   "intro.tonight.none": { en: "No NHL game scheduled this week.", fr: "Aucun match de la LNH prévu cette semaine." },
   "intro.tonight.error":{ en: "Tonight's predictions couldn't load.", fr: "Les prédictions de ce soir n'ont pas pu se charger." },
   "intro.tonight.cta":  { en: "See tonight's games", fr: "Voir les matchs de ce soir" },
-  "intro.pick.win":     { en: "{team} to win", fr: "Victoire {team}" },
-  "intro.pick.over":    { en: "Over {n} goals", fr: "Plus de {n} buts" },
-  "intro.pick.under":   { en: "Under {n} goals", fr: "Moins de {n} buts" },
-  "intro.mkt.total":    { en: "Total goals", fr: "Total de buts" },
   "intro.disclaimer":   isIOS ? { en: "ArakIce is an analytics tool. No real-money betting in this app. Bet responsibly.", fr: "ArakIce est un outil d'analyse. Aucun pari en argent réel dans cette application. Pariez de façon responsable." } : { en: "ArakIce is an analytics tool, not a sportsbook. No real-money betting on this site. Bet responsibly.", fr: "ArakIce est un outil d'analyse, pas un site de paris. Aucun pari en argent réel sur ce site. Pariez de façon responsable." },
 };
 

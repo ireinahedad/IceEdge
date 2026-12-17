@@ -164,8 +164,7 @@ function shiftDate(dateStr: string, days: number): string {
  * Le repli reste, et il est nécessaire : de juin à septembre ces deux jours
  * sont vides, et rendre une liste vide viderait aussi la feuille « Plus de
  * paris », qui se sert de la même donnée. On montre alors la PROCHAINE journée
- * qui a des matchs dans les sept jours, avec sa date en étiquette — jamais
- * plus d'une journée à la fois.
+ * qui a des matchs dans les sept jours — jamais plus d'une journée à la fois.
  *
  * Avant le 2026-09-16 : `/games?date=` jour par jour — aujourd'hui, demain, puis
  * six appels pour J+2…J+7. Hors saison (l'état réel de septembre) chaque visite
@@ -176,7 +175,7 @@ function shiftDate(dateStr: string, days: number): string {
  * ⚠️ Une erreur REMONTE désormais : elle fait échouer le chargement, et l'écran
  * affiche son erreur et son bouton au lieu d'un état vide mensonger.
  */
-async function fetchGamesWithFallback(): Promise<{ games: UIGame[]; label: string }> {
+async function fetchGamesWithFallback(): Promise<UIGame[]> {
   const today = new Date().toISOString().split('T')[0];
   const raw = await nhlApiService.getGamesRange(today, shiftDate(today, 7));
 
@@ -203,12 +202,7 @@ async function fetchGamesWithFallback(): Promise<{ games: UIGame[]; label: strin
   const twoDays       = [...todayGames, ...tomorrowGames].sort(byFaceoff);
 
   if (twoDays.length > 0) {
-    // Jeton, pas texte : la page le traduit (`gamesLabelText`, StatsPage).
-    const label =
-      todayGames.length > 0 && tomorrowGames.length > 0 ? "@todayTomorrow"
-      : todayGames.length > 0                           ? "@today"
-      :                                                   "@tomorrow";
-    return { games: twoDays.map(toUIGame), label };
+    return twoDays.map(toUIGame);
   }
 
   // Hors-saison : la prochaine journée qui a des matchs, elle seule.
@@ -216,18 +210,16 @@ async function fetchGamesWithFallback(): Promise<{ games: UIGame[]; label: strin
     const day   = shiftDate(today, n);
     const games = byDay.get(day) ?? [];
     if (games.length === 0) continue;
-    // La date brute (AAAA-MM-JJ) : formatée dans la langue de l'app par la page.
-    return { games: [...games].sort(byFaceoff).map(toUIGame), label: day };
+    return [...games].sort(byFaceoff).map(toUIGame);
   }
 
-  return { games: [], label: "@none" };
+  return [];
 }
 
 interface SharedData {
   teams:      UITeam[];
   games:      UIGame[];
   players:    UIPlayer[];
-  gamesLabel: string;
 }
 
 /**
@@ -261,12 +253,11 @@ function loadShared(force: boolean): Promise<SharedData> {
     fetchGamesWithFallback(),
     nhlApiService.getAllPlayers(),
   ]).then(
-    ([rawTeams, { games, label }, rawPlayers]) => {
+    ([rawTeams, games, rawPlayers]) => {
       const value: SharedData = {
         teams:      rawTeams.map(toUITeam),
         games,
         players:    rawPlayers.map(toUIPlayer),
-        gamesLabel: label,
       };
       entry.value = value;
       return value;
@@ -286,11 +277,6 @@ interface NHLData {
   teams:       UITeam[];
   games:       UIGame[];
   players:     UIPlayer[];
-  /**
-   * Jeton du jour affiché : "@today" | "@tomorrow" | "@todayTomorrow" | "@none",
-   * ou une date AAAA-MM-JJ. À passer par `gamesLabelText` pour l'afficher.
-   */
-  gamesLabel:  string;
   loading:     boolean;
   error:       string | null;
   /**
@@ -310,7 +296,6 @@ export function useNHLData(): NHLData {
   const [initial] = useState(freshShared);
   const [teams,      setTeams]      = useState<UITeam[]>(initial?.teams ?? []);
   const [games,      setGames]      = useState<UIGame[]>(initial?.games ?? []);
-  const [gamesLabel, setGamesLabel] = useState<string>(initial?.gamesLabel ?? "@today");
   const [players,    setPlayers]    = useState<UIPlayer[]>(initial?.players ?? []);
   const [loading,    setLoading]    = useState(!initial);
   const [error,      setError]      = useState<string | null>(null);
@@ -329,7 +314,6 @@ export function useNHLData(): NHLData {
         // pas, et `getTeamById` garde son identité.
         setTeams(data.teams);
         setGames(data.games);
-        setGamesLabel(data.gamesLabel);
         setPlayers(data.players);
         setError(null);
       })
@@ -356,20 +340,6 @@ export function useNHLData(): NHLData {
 
   const reload = useCallback(() => setReloadKey(k => k + 1), []);
 
-  return { teams, games, players, gamesLabel, loading, error, reload, getTeamById, getGameById, getPlayerById };
+  return { teams, games, players, loading, error, reload, getTeamById, getGameById, getPlayerById };
 }
 
-/** Texte affichable d'un `gamesLabel`, dans la langue de l'app. */
-export function gamesLabelText(label: string, t: (k: string) => string, lang: "en" | "fr"): string {
-  switch (label) {
-    case "@today":         return t("stats.day.today");
-    case "@tomorrow":      return t("stats.day.tomorrow");
-    case "@todayTomorrow": return t("stats.day.todayTomorrow");
-    case "@none":          return t("stats.day.none");
-  }
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(label);
-  if (!m) return label;
-  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(lang === "fr" ? "fr-CA" : "en-US", {
-    weekday: "short", month: "short", day: "numeric",
-  });
-}

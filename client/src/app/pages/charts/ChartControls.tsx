@@ -155,44 +155,6 @@ export function SeasonSelect({ season, onChange }: { season: number; onChange: (
   );
 }
 
-/* ── Pastilles de tri au-dessus d'un tableau ──────────────── */
-export function MetricChips({
-  metrics,
-  activeKey,
-  dir,
-  onToggle,
-  accent,
-}: {
-  metrics: { key: string; label: ReactNode }[];
-  activeKey: string;
-  dir: SortDir;
-  onToggle: (key: string) => void;
-  accent: string;
-}) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {metrics.map((m) => {
-        const isActive = m.key === activeKey;
-        return (
-          <button
-            key={m.key}
-            onClick={() => onToggle(m.key)}
-            className="px-3 py-1 rounded-full text-caption font-semibold transition-colors"
-            style={
-              isActive
-                ? { background: accent + "22", color: accent, border: `1px solid ${accent}66` }
-                : { background: BG_CELL, color: "var(--ui-fg-3)", border: "1px solid transparent" }
-            }
-          >
-            {m.label}
-            {isActive && <span className="ml-1 text-caption">{dir === "asc" ? "▲" : "▼"}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 /* ── Squelettes de chargement ─────────────────────────────── */
 export function RowsSkeleton({ count }: { count: number }) {
   return (
@@ -289,8 +251,6 @@ export function DivisionFilter({
 }: {
   value: Division | null;
   onChange: (d: Division | null) => void;
-  /** Plus utilisé (couleurs du système) ; gardé pour les appelants. */
-  accent?: string;
 }) {
   // 2026-12-07 : `ui/ChipTabs` (flèches du clavier, aria-checked), le même
   // sélecteur que la bande de dates de l'accueil, au lieu de puces maison.

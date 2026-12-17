@@ -56,7 +56,7 @@ sys.path.insert(0, HERE)
 
 import m1_melange as M1                       # noqa: E402  (chdir vers ml/python)
 from m1_melange import BW, TS, ll, fit_logistic, apply_logistic, season_stats  # noqa: E402
-from m2_clv_matin import sort_games, game_keys, keys_match, npz_keys  # noqa: E402
+from m2_clv_matin import sort_games, keys_match, npz_keys  # noqa: E402
 from bootstrap_blocs import block_bootstrap   # noqa: E402
 from measure_level import refresh_cutoff      # noqa: E402
 import build_dataset as BD                    # noqa: E402

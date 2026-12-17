@@ -26,7 +26,7 @@ cloture n'a pas ? Si oui, l'ajouter a la cloture doit ameliorer la cloture.
 
     python explore_marche/m1_melange.py        # -> ml/models/melange_marche_report.json
 """
-import json, os, sys, time
+import os, sys, time
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))

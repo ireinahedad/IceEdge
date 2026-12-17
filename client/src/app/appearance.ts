@@ -5,9 +5,10 @@
  * Le mode clair est retiré de l'INTERFACE le 2026-09-18, pas du code. Il
  * n'était posé qu'à moitié — seuls le profil et le constructeur de coupon le
  * lisaient, tous les autres écrans restaient sombres — et un thème appliqué à
- * moitié se lit comme un bogue d'affichage, pas comme un réglage. Le CSS
- * (`profile-light`, `bet-light`, `home-light`, `league-light`) reste en place :
- * le remettre un jour est un booléen, pas une fouille archéologique.
+ * moitié se lit comme un bogue d'affichage, pas comme un réglage. Les feuilles
+ * claires par page (`.profile-light`, `.bet-light`, `.home-light`,
+ * `.league-light`), que plus aucune page ne posait, ont été supprimées le
+ * 2026-12-16 : un futur mode clair passe par `data-theme` et `ui/tokens.css`.
  *
  * ⚠️ Tant que `LIGHT_MODE_ENABLED` est `false`, `readMode()` renvoie "dark"
  * QUOI QU'IL Y AIT dans localStorage. C'est volontaire : quelqu'un qui avait

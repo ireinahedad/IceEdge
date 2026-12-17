@@ -31,10 +31,6 @@ let loading: Promise<PH | null> | null = null;
 const queue: Array<(p: PH) => void> = [];
 let identifiedAs: string | null = null;
 
-export function posthogConfigured(): boolean {
-  return !!env.posthogKey;
-}
-
 /** Charge PostHog (une fois). Appelé par analytics.ts quand la mesure est permise. */
 export function startPosthog(superProps: Record<string, string>): void {
   if (!env.posthogKey) return;

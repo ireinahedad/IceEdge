@@ -81,7 +81,7 @@ export async function run(silencieux = false): Promise<{ lignes: string[]; mesur
   const lectures: Reply[] = [];
   const connexions: Reply[] = [];
 
-  const lecturesEnCours = sustain(VUS, DUREE_MS, async (vu) => {
+  const lecturesEnCours = sustain(VUS, DUREE_MS, async () => {
     const out = await landing();
     lectures.push(...out);
     return out;

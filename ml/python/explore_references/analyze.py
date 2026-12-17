@@ -4,7 +4,6 @@ Règle d'adoption (fixée avant lecture, celle du projet) : log-loss moneyline
 OU puck line à z <= -2 (apparié par match) ET gain sur >= 70 % des saisons,
 l'autre marché à z < +2. Saisons 2012-2025 (2026 en cours : 83 matchs, exclue).
 """
-import glob
 import json
 import os
 import pickle

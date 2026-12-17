@@ -101,10 +101,6 @@ export function setLeague(next: Partial<LeagueSize>): void {
   league = { ...league, ...next };
 }
 
-export function getLeague(): LeagueSize {
-  return { ...league };
-}
-
 // ── Latences simulées ───────────────────────────────────────────────────────
 
 export interface Latencies { nhl: number; odds: number; ml: number }
@@ -579,7 +575,6 @@ function hash(s: string): string {
 }
 
 let installed = false;
-let realFetch: typeof globalThis.fetch;
 
 /**
  * Remplace `globalThis.fetch`. À appeler AVANT le premier import de l'app :
@@ -589,7 +584,6 @@ let realFetch: typeof globalThis.fetch;
 export function install(): void {
   if (installed) return;
   installed = true;
-  realFetch = globalThis.fetch;
 
   (globalThis as any).fetch = async (input: any, init?: any) => {
     const url = typeof input === 'string' ? input : String(input?.url ?? input);
@@ -613,8 +607,3 @@ export function install(): void {
   };
 }
 
-export function uninstall(): void {
-  if (!installed) return;
-  (globalThis as any).fetch = realFetch;
-  installed = false;
-}

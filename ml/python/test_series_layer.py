@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import ast
 import json
-import math
 import os
 
 import ml_service as svc

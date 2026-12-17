@@ -454,7 +454,7 @@ export function MarketSelectorSheet({ onClose, preselectedSubject }: Props) {
                   ))}
                   {/* Team selections for moneyline etc. */}
                   {!selectedMarket.selectionOptions && selectedSubject.type === "game" && (
-                    <TeamSelectionsForGame gameId={selectedSubject.id} selected={selectedSelection} onSelect={setSelectedSelection} getTeamById={getTeamById} getGameById={getGameById} />
+                    <TeamSelectionsForGame gameId={selectedSubject.id} onSelect={setSelectedSelection} getTeamById={getTeamById} getGameById={getGameById} />
                   )}
                 </div>
               </div>
@@ -529,9 +529,8 @@ function GamePickerRow({ games, loading, selectedId, onSelect, label, empty, mat
   );
 }
 
-function TeamSelectionsForGame({ gameId, selected, onSelect, getTeamById, getGameById }: {
+function TeamSelectionsForGame({ gameId, onSelect, getTeamById, getGameById }: {
   gameId: string;
-  selected: string | null;
   onSelect: (v: string) => void;
   getTeamById: (id: string) => { id: string; name: string; logo: string } | undefined;
   getGameById: (id: string) => { team1Id: string; team2Id: string } | undefined;

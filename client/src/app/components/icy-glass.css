@@ -1,8 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
    Verre givré « icy » — partagé par l'accueil, le coupon, la ligue et le
-   profil. Ces deux classes étaient recopiées à l'identique dans
-   home-theme.css, bet-theme.css, league-theme.css et profile-settings.css ;
-   chacun de ces fichiers l'importe maintenant.
+   profil. Importé par HockeyLanding.tsx et league-theme.css.
    ───────────────────────────────────────────────────────────── */
 
 /* ── ICY CARD — translucent frosted-glass look ────────────────── */

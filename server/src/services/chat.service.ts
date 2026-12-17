@@ -33,8 +33,6 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
  * migration 032 bougent ensemble.
  */
 export const REVIEW_DECISIONS = ['actioned', 'dismissed'] as const;
-export type ReviewDecision = (typeof REVIEW_DECISIONS)[number];
-
 /** Longueur maximale de la note libre jointe à un signalement. */
 const MAX_NOTE_LENGTH = 500;
 

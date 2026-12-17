@@ -27,7 +27,7 @@ test comprises : elle se juge en walk-forward (echantillon 2).
 
     python explore_marche/m6_echantillons.py   # -> ml/models/echantillons_report.json
 """
-import json, os, sys
+import os, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))

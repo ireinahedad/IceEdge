@@ -4,98 +4,31 @@ Tenu à jour à CHAQUE page migrée (étape « Nettoyage » du skill de refonte)
 Une ligne ne quitte cette liste que quand le code est réellement supprimé
 ET que `grep` le confirme (commande donnée à chaque fois).
 
-## 1. Supprimable dès maintenant (mort depuis l'accueil minimaliste, 2026-12-06)
+## 1. Supprimable dès maintenant
 
-Plus aucun import ni classe utilisée. Vérifié par `grep` le 2026-12-06.
+Vide depuis le nettoyage du 2026-12-16 : tout ce qui était listé ici (carrousel
+des équipes, `bet-theme.css`, `profile-settings.css`, `home-theme.css`, mobilier
+d'aréna du chat, rondelles et panneaux de `rink-theme.css`, composants et clés
+i18n sans lecteur) a été supprimé, après `grep` et comparaison du CSS bâti.
 
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Carrousel des 32 équipes | `pages/landing/TeamCarousel.tsx` (fichier entier) | `grep -rn "TeamCarousel" src --include=*.tsx` → aucun import |
-| Classes du carrousel | `components/rink-theme.css` : `.jersey-carousel`, `.jersey-viewport`, `.jersey-track`, `.jersey-tile`, `.jersey-img`, `.jersey-img--logo`, `.jersey-abbr`, `.jersey-fallback`, `.jersey-overlay`, `.jersey-choice` et les variables `--jersey-*` | ⚠️ GARDER `.jersey-arrow*` (flèches de `LiveGamesRow` et `ParlayRow`) |
-| Lignes et cercle de patinoire | `components/rink-theme.css` : `.rink-line`, `.rink-line--blue`, `.rink-line--red`, `.rink-faceoff`, `.rink-faceoff-dot` | ⚠️ GARDER `.rink-puck` (StatsPage), `.rink-boards*`, `.rink-ice`, `.rink-signboard` (StatsPage) |
-| Panneau Prédictions sombre | `components/rink-theme.css` : `.rink-signboard--dark` | `.rink-signboard` reste |
-| Traductions du carrousel | `i18n/index.tsx` : `home.allTeams`, `home.teamsPrev`, `home.teamsNext` | à retirer EN MÊME TEMPS que `TeamCarousel.tsx` |
-| Fond « encre noire » jamais utilisé | `components/home-theme.css` : `.home-ink-black` | aucune page ne pose la classe |
-
-Ajouts du 2026-12-06 (onglets Prédiction et Stats) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Rondelles « Par match / équipe / joueur » | `components/rink-theme.css` : `.rink-puck`, `.rink-puck-label`, `.rink-puck.is-active` | `grep -rn "rink-puck" src --include=*.tsx` → rien |
-| Panneaux de bande (Calendrier, Prédictions) | `components/rink-theme.css` : tout le bloc `.rink-signboard*` (dont `-icon`, `-text`, `-kicker`, `-label`, `-cta`, `--dark`) | `grep -rn "rink-signboard" src --include=*.tsx` → rien. ⚠️ `league-theme.css` cite la classe dans un COMMENTAIRE seulement |
-| Libellé du jour de l'ancienne page Stats | `hooks/useNHLData.ts` : `gamesLabelText` et le champ `gamesLabel` ; `i18n` : `stats.day.today`, `stats.day.tomorrow`, `stats.day.todayTomorrow`, `stats.day.none` | `grep -rn "gamesLabel" src --include=*.tsx` → rien (seul `useNHLData.ts` le produit) |
-| Couleurs de club du carrousel | `TeamCarousel.tsx` est le dernier lecteur de `teamColors` HORS `data/` et des pages qui l'utilisent encore (PlayersTab ne l'utilise plus) | re-vérifier `grep -rn "teamColors(" src` après la suppression de `TeamCarousel.tsx` : `StatsPage` ne l'utilise plus, `slipShareCanvas.ts` et `teamContrast.ts` OUI → GARDER la fonction |
-
-Ajouts du 2026-12-06 (pages de détail de prédiction) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| O/U factice de l'accueil | `pages/landing/landingTypes.ts` : champ `overUnder` et sa valeur `overUnder: 5.5` | `grep -rn "\.overUnder" src/app/pages` → aucun lecteur. ⚠️ GARDER `overUnder` de `hooks/useNHLData.ts` (vient de l'API) |
-| Paramètre `accent` de `MatchNews` et `MatchPickem` | `pages/prediction/MatchNews.tsx`, `MatchPickem.tsx` (props optionnelles, plus lues) | retirer la prop ET l'argument aux appelants (`grep -rn "<MatchNews\|<MatchPickem" src`) |
-| Ancienne préférence de repli des nouvelles | clé `localStorage` `pred.news` (remplacée par `pred.news2`, nouveau défaut « déplié ») | rien à supprimer dans le code ; la clé reste orpheline chez les utilisateurs |
-
-Ajouts du 2026-12-06 (pages de détail des statistiques) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Pastilles et identité de l'ancien en-tête d'un club | `pages/charts/teamSpace.tsx` : `TeamSpaceNav`, `TeamSpaceIdentity` | `grep -rn "TeamSpaceNav\|TeamSpaceIdentity" src --include=*.tsx` → seulement leur définition. ⚠️ GARDER dans ce fichier `toTeamSection`, `teamSectionPath`, `useTeamName`, `loadTeamDirectory`, `useTeamRecords`, `formatRecord` |
-| `teamAccent` n'a plus d'appelant dans les pages de stats | `data/teamEmoji.ts` | re-vérifier `grep -rn "teamAccent(" src` avant d'y toucher : d'autres pages l'utilisent |
-
-Ajouts du 2026-12-07 (bouton Statistiques des pages Prédiction, hub Stats) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Bannière « Statistiques » des pages Prédiction | `pages/prediction/predictionShared.tsx` : `StatsBanner` | `grep -rn "StatsBanner" src --include=*.tsx` → seulement sa définition |
-| Variante bannière et variante lien du cadre animé | `components/brand/FramedLabel.css` : `.framed-label--banner` ; `components/brand/FramedLabel.tsx` : la prop `to` (ajoutée le 2026-12-06 pour la bannière) | `grep -rn "framed-label--banner\|<FramedLabel[^>]*to=" src` → rien. ⚠️ GARDER `FramedLabel` (« ML » dans MLPredictionCard, RuleFactorEditor) |
-| Puces de tri des listes | `pages/charts/ChartControls.tsx` : `MetricChips` | `grep -rn "MetricChips" src --include=*.tsx` → seulement sa définition |
-| Paramètre `accent` de `DivisionFilter` | `pages/charts/ChartControls.tsx` (optionnel, plus lu) | retirer la prop et l'argument dans `AllTeamsCharts.tsx` |
-
-Ajouts du 2026-12-07 (Calendrier) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Forme « trait fin » de la barre du vainqueur | `pages/landing/LandingCards.tsx` : dans `MoneylineBar`, la branche `band = false` (`relative h-[3px] rounded-full`) et le défaut `band = false` — seul le Calendrier l'utilisait | `grep -rn "<MoneylineBar" src --include=*.tsx` → un seul appel, avec `band`. Rendre la prop implicite ou garder `band` obligatoire |
-
-Déjà retirés dans le même lot (rien à faire) : `GameRow`, `TeamLine`, `insightFor`, `streakValue`, `record`, la constante `ACCENT` et l'export `ScheduleContent` (+ sa prop `accent`) de `SchedulePage.tsx` ; la clé i18n `schedule.loading` (0 lecteur).
-
-Ajouts du 2026-12-07 (Coupon) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Thème de la page Coupon (filet de but, mode clair, encre) | `pages/bet-theme.css` (fichier entier : `.bet-net`, `.rink-boards--goal`, `.bet-ink-black`, `.bet-light*`, `.bet-dark`) | `grep -rn "bet-theme\|bet-net\|bet-ink-black\|bet-light\|rink-boards--goal" src --include=*.tsx` → seulement un commentaire de `BetBuilderPage.tsx`. ⚠️ `components/icy-glass.css` et `services/slipShareCanvas.ts` le citent en COMMENTAIRE : les retoucher |
-| Clés i18n déjà mortes avant la refonte | `i18n/index.tsx` : `slip.addLeg`, `slip.placeBet365`, `slip.bookCombined` | `grep -rn '"slip.addLeg"\|"slip.placeBet365"\|"slip.bookCombined"' src` → seulement `i18n/index.tsx` |
-
-Déjà retirés dans le même lot : `PROB_COLOR`, `ODDS_COLOR` (`bet/betParts.tsx`), la carte « Comment fonctionne la probabilité », le libellé « ARAKICE » des coupons, le bandeau `TIER_UP:` de `MySlipsTab`, les clés `slip.legsCombined`, `slip.oneLegCombined`, `slip.howProbTitle`, `slip.howProbBody`, `slip.submitting`.
-
-Ajouts du 2026-12-08 (Communauté, lot B — le chat) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Mobilier d'aréna du chat (décision du user : `Card tone="plain"`) | `pages/league/league-theme.css` : `.arena-adboard*`, `.arena-locker*`, `.arena-nameplate`, `.arena-doorway*`, `.arena-doors*`, `.arena-glow`, `.arena-glow--live`, `.arena-section-title*`, `.arena-section-count` | `grep -rn "arena-adboard\|arena-locker\|arena-nameplate\|arena-doorway\|arena-doors\|arena-glow\|arena-section" src --include=*.tsx` → rien. ⚠️ GARDER `.arena-stage` (LeaguePage), `.arena-scoreboard*` (classement), `.chat-tile` (encore lu par `ModerationQueuePage.tsx`) |
-| Déjà morts AVANT le lot B (0 lecteur dans l'arbre d'avant) | `league-theme.css` : `.arena-bank*`, `.arena-stands`, `.league-ink-black`, `.scoreboard-digit--live` | même `grep` → rien |
-| Clés i18n sans lecteur (déjà mortes avant le lot B) | `i18n/index.tsx` : `chat.noRoomsYet`, `chat.noRoomsHint`, `chat.nothingDiscover`, `chat.myRooms`, `chat.discover`, `chat.icon`, `chat.creating`, `chat.joining`, `chat.pinned`, `chat.rooms`, `chat.otherRooms` | `grep -rn '"chat.noRoomsYet"' src` (etc.) → seulement `i18n/index.tsx`. ⚠️ `chat.tag.*` et `report.reason.*` sont lues par gabarit (`` t(`chat.tag.${tag}`) ``) : NE PAS les retirer |
-
-Déjà retirés dans le même lot : la liste déroulante de résultats de `PlayerSearchBar` et sa prop `showResults` (la barre ne vit plus que sur Classement), `TAG_STYLE` / `TAG_LABEL` en double (RoomChat + MessageBubble → `chat/chatFormat.ts`), `timeAgo` de RoomList, `probabilityColor` de MessageBubble, le libellé « ARAKICE » du coupon partagé, l'animation des portes de vestiaire, les clés `chat.roomsAvailable`, `chat.createRoom`, `chat.tagged`, `league.noPlayerFound`.
-
-Ajouts du 2026-12-09 (Profil) :
-
-| Quoi | Où | Vérifier avant de supprimer |
-|---|---|---|
-| Feuille de style du Profil (interrupteur, champ flottant et chargeur Uiverse, thème clair de la page) | `pages/profile/profile-settings.css` (fichier entier : `.switch`, `.slider`, `.inputbox*`, `.loader*`, `.profile-light`, `.profile-dark`, `.profile-ink-black`) | `grep -rn "profile-settings.css\|className=\"switch\|inputbox\|\"loader\"\|profile-light\|profile-dark\|profile-ink-black" src --include=*.tsx` → rien (le fichier n'est plus importé). ⚠️ `appearance.ts`, `components/icy-glass.css` et `ProfilePage.tsx` le citent en COMMENTAIRE : les retoucher |
-| Clés i18n sans lecteur (déjà mortes avant la refonte) | `i18n/index.tsx` : `profile.iceAvatar`, `profile.chooseEmoji`, `profile.betHistory`, `profile.filterAll`, `profile.filterWins`, `profile.filterLosses`, `profile.filterLive` | `grep -rn '"profile.betHistory"' src` (etc.) → seulement `i18n/index.tsx`. ⚠️ `profile.oddsFormat.*` est lue par gabarit : la garder |
-
-Déjà retirés dans le même lot : `ToggleSwitch`, `InputBox`, `DotLoader` (`ProfileParts.tsx`), le « Enregistrer » global et son message « Saved! » / « Failed to save », la cible morte `focus=weights` (section `rules-weights` disparue, aucun lien ne la demandait), les props `mode` / `setMode` passées à `SettingsTab`, les clés `profile.security`, `profile.photo`, `profile.choosePhoto`, `profile.info`, `profile.privacy` ; `profile.st.bets` perd son « › » (le chevron est dessiné par le lien).
+Pièges à garder en tête pour la prochaine passe :
+- `.jersey-arrow*` (`rink-theme.css`) RESTE : flèches de `LiveGamesRow` et de
+  `BestParlaySection`.
+- Clés i18n lues par gabarit, invisibles à un `grep` du nom complet :
+  `chat.tag.*`, `report.reason.*`, `profile.oddsFormat.*`, `ml.factor.*`,
+  `ml.caveat.*`, `pred.an.tag.*`, `pred.an.sol.*`, `scan.state.*`, `conf.*`,
+  `div.*`, `proMoment.*`, `parlays.kind.*`, `market.*`, `intro.f*`.
+- La clé `localStorage` `pred.news` (remplacée par `pred.news2`) reste orpheline
+  chez les utilisateurs : rien à supprimer dans le code.
 
 ## 2. À supprimer quand toutes les pages auront migré
 
 | Quoi | Pourquoi | Condition |
 |---|---|---|
 | `components/AppButton.tsx` | adaptateur vers `ui/Button` | 0 résultat pour `grep -rn "<AppButton" src` (5 fichiers au 2026-12-08 : LoginPage, ProPage, AppleProSection, ErrorState, AuthGateContext — le chat n'en a plus) |
-| Thème clair par page : `.home-light`, `.league-light` et `readMode()` dans les pages (`.bet-light` quitte le Coupon le 2026-12-07 et `.profile-light` le Profil le 2026-12-09, voir section 1) | remplacé par `data-theme` + tokens (`ui/tokens.css`) | les pages n'utilisent plus que des tokens ; couleurs claires décidées |
 | `useSport().theme.accent` et `style={{ color: accent }}` | le bleu d'action est le token `action` (`text-action`, `var(--ui-action)`) | 0 fichier avec `theme.accent` (17 → 15 au 2026-12-06) |
-| Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_PAGE`, `BG_CARD`, `BG_CELL`, `selectCls`) | depuis le 2026-12-06 ce ne sont plus que des ALIAS des tokens (fond commun, décision du user) ; `BG_HEADER` est supprimé | remplacer les ~110 `style={{ background: BG_… }}` par des classes (`bg-page`, et un token opaque pour les colonnes collantes), puis supprimer (`grep -rn "BG_CARD\|BG_CELL\|BG_PAGE" src`) |
+| Palette propre aux graphiques `pages/charts/chartsTheme.ts` (`BG_CARD`, `BG_CELL`, `selectCls`) | depuis le 2026-12-06 ce ne sont plus que des ALIAS des tokens (fond commun, décision du user) ; `BG_HEADER` est supprimé | remplacer les ~110 `style={{ background: BG_… }}` par des classes (`bg-page`, et un token opaque pour les colonnes collantes), puis supprimer (`grep -rn "BG_CARD\|BG_CELL" src`) |
 | `SearchInput` (`pages/charts/ChartControls.tsx`) | enveloppe de `ui/SearchField`, gardée pour ses appelants | remplacer chaque `<SearchInput` par `<SearchField` puis supprimer |
-| Tokens shadcn de `styles/theme.css` (`--primary`, `--card`, `--sidebar*`, `--chart-*`…) | jamais utilisés par l'app (0 classe `bg-primary`, `text-muted-foreground`… au 2026-12-06) | re-vérifier, puis retirer `:root`, `.dark` et leur `@theme inline` (GARDER le bloc `.tap-44` et les règles 16 px hors couche) |
 | `onClick={() => navigate(...)}` pour aller sur une page | remplacé par `<Button to>`, `<Card to>`, `<Link>` | ne garder `navigate()` que pour les redirections après une action (connexion, paiement…) |
 | Prop `accent` des tuiles de prédiction (`BetOption`, `MarketGroup`, `PlayerPropGrid`, `TopBetsSection`, `PredictionSheet`) | encore passée partout dans `pages/prediction/*`, presque plus lue | quand l'intérieur de la fiche (`PredictionSheet`, cartes ML / Règles / LLM : ~30 hex restants) aura migré |
 

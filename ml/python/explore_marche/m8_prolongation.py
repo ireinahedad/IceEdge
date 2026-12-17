@@ -19,7 +19,7 @@ Trois mesures, sur l'ECHANTILLON 1 (tranche de test, modeles servis) :
 
     python explore_marche/m8_prolongation.py   # -> ml/models/prolongation_report.json
 """
-import json, os, sys
+import os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))

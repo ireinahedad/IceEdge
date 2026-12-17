@@ -8,7 +8,7 @@ DATA, MODELS, OUT = ML / "data", ML / "models", HERE / "out"
 OUT.mkdir(exist_ok=True)
 _os.chdir(OUT)          # toutes les sorties intermédiaires vont dans explore_score/out/
 sys.path.insert(0, str(HERE.parent))
-import numpy as np, pandas as pd, xgboost as xgb
+import pandas as pd, xgboost as xgb
 import train_score as T
 df = pd.read_csv(str(DATA) + "/nhl_games_v4.csv", low_memory=False)
 df = df.dropna(subset=["home_reg_score","away_reg_score","went_to_ot","total_goals","home_win","date"]).reset_index(drop=True)

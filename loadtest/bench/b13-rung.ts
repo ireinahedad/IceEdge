@@ -65,7 +65,6 @@ export async function main() {
   await iteration(0);
   await sleep(300);
 
-  const echantillons: Echantillon = [] as any;
   const releves: Echantillon[] = [];
   const debut = Date.now();
   const fin = debut + dureeMs;

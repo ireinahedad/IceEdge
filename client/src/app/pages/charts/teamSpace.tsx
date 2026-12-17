@@ -18,10 +18,7 @@
  * WPG — qui disparaîtraient sinon sur le fond de glace de nuit.
  */
 
-import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
-import { useI18n } from "../../i18n";
-import { nhlLogoUrl, teamAccent } from "../../data/teamEmoji";
 import { nhlApiService } from "../../services/nhlApiService";
 import type { NHLTeamInfo } from "../../types/bet";
 import type { TeamSeasonRow } from "../../services/nhlApiService";
@@ -113,57 +110,3 @@ export function formatRecord(records: Map<string, TeamSeasonRow> | null, abbr: s
   return r ? `${r.wins}-${r.losses}-${r.otLosses}` : "0-0-0";
 }
 
-/* ── Les trois pastilles, aux couleurs du club ─────────────
- * Même forme et même position que `ChartNav` (ChartPage) : seules les couleurs
- * et les destinations changent. Inactives, elles gardent une teinte du club —
- * sinon la barre ne se distinguerait de celle de la ligue qu'au moment où une
- * pastille est sélectionnée.
- */
-export function TeamSpaceNav({ abbr, section }: { abbr: string; section: TeamSection }) {
-  const navigate = useNavigate();
-  const { t } = useI18n();
-  const accent = teamAccent(abbr);
-
-  const items: { key: TeamSection; label: string }[] = [
-    { key: "overview", label: t("chart.team") },
-    { key: "games",    label: t("chart.game") },
-    { key: "players",  label: t("chart.player") },
-  ];
-
-  return (
-    <nav className="flex items-center gap-1 ml-auto shrink-0">
-      {items.map((it) => {
-        const active = section === it.key;
-        return (
-          <button
-            key={it.key}
-            onClick={() => navigate(teamSectionPath(abbr, it.key))}
-            aria-current={active ? "page" : undefined}
-            className="px-2.5 py-1 rounded-md text-caption font-bold uppercase tracking-wider transition-colors"
-            style={
-              active
-                ? { background: accent, color: "var(--ui-on-action)" }
-                : { background: `${accent}24`, color: accent }
-            }
-          >
-            {it.label}
-          </button>
-        );
-      })}
-    </nav>
-  );
-}
-
-/** Logo + nom du club, posés sous le titre : à qui appartient cet espace. */
-export function TeamSpaceIdentity({ abbr }: { abbr: string }) {
-  const accent = teamAccent(abbr);
-  const name = useTeamName(abbr);
-  return (
-    <span className="flex items-center gap-1.5 min-w-0">
-      <img src={nhlLogoUrl(abbr)} alt="" className="w-4 h-4 object-contain shrink-0" aria-hidden />
-      <span className="text-caption font-bold uppercase tracking-wider truncate" style={{ color: accent }}>
-        {name}
-      </span>
-    </span>
-  );
-}

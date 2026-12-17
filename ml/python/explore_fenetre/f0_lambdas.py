@@ -5,7 +5,7 @@ import json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import numpy as np, pandas as pd, xgboost as xgb
+import pandas as pd, xgboost as xgb
 import train_score as T
 mdir, out_csv = Path(sys.argv[1]), sys.argv[2]
 df = pd.read_csv(HERE.parents[1] / "data" / "nhl_games_v4.csv", low_memory=False)

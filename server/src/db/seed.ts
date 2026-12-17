@@ -20,7 +20,7 @@ export async function seedAll(): Promise<void> {
     await seedNHLPlayers(client);
     await seedNHLPlayerStats(client);
     await seedUserProfiles(client);
-    await seedUserBets(client);
+    await seedUserBets();
     // Chat is NOT seeded: rooms, messages and members are real user data only.
 
     await client.query('COMMIT');
@@ -291,7 +291,7 @@ async function seedUserProfiles(client: any): Promise<void> {
 //  USER BETS
 // ============================================================
 
-async function seedUserBets(client: any): Promise<void> {
+async function seedUserBets(): Promise<void> {
   const user = await pool.query('SELECT id FROM users WHERE username = $1', ['jdupont']);
   if (!user.rows[0]) return;
   const userId = user.rows[0].id;

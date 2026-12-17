@@ -23,7 +23,7 @@ réels, inconnus à l'ouverture. La comparaison équitable est le modèle « mat
 
     python explore_marche/m10_references.py   # -> ml/models/references_report.json
 """
-import glob, json, os, sys
+import glob, os, sys
 import numpy as np
 import pandas as pd
 

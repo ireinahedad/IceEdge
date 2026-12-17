@@ -115,7 +115,7 @@ export function AllTeamsCharts() {
 
         {/* All 32 teams are already loaded, so this filters locally. */}
         <SearchField value={query} onChange={setQuery} placeholder={t("chart.searchTeam")} clearLabel={t("search.clear")} />
-        <DivisionFilter value={division} onChange={setDivision} accent={accent} />
+        <DivisionFilter value={division} onChange={setDivision} />
       </div>
 
       {/* Diagramme à gauche, tableau à droite sur ordinateur (2026-12-07) ;

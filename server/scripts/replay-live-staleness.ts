@@ -19,11 +19,10 @@
 import fs from 'fs';
 import path from 'path';
 import {
-  computeLiveModelGroups, liveCtxFromDetail, MEASURED_LIVE_EFFECTS, LiveGameCtx, MarketGroup,
+  computeLiveModelGroups, liveCtxFromDetail, MEASURED_LIVE_EFFECTS, MarketGroup,
 } from '../src/services/nhlPredictions';
 
 const ML = path.resolve(__dirname, '..', '..', 'ml');
-const OUT_DIR = path.join(ML, 'models', 'live');
 
 // ── Données ──────────────────────────────────────────────────────────────────
 

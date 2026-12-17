@@ -25,7 +25,6 @@ import {
 import { evolveLiveScore } from '../src/services/prediction/finalScore';
 
 const ML = path.resolve(__dirname, '..', '..', 'ml');
-const OUT_DIR = path.join(ML, 'models', 'live');
 
 // ── Données ──────────────────────────────────────────────────────────────────
 
@@ -124,12 +123,6 @@ function pctById(groups: MarketGroup[]): Map<string, number> {
   for (const gr of groups) for (const o of gr.options) m.set(o.id, o.rulePct / 100);
   return m;
 }
-
-const EPS = 1e-4;
-const logLoss = (p: number, y: boolean) => -Math.log(y ? Math.max(EPS, p) : Math.max(EPS, 1 - p));
-
-
-
 
 const MOMENTS_T: Array<{ id: string; label: string; elapsed: number }> = [
   { id: 'endP2', label: 'fin de la 2e',     elapsed: 2400 },

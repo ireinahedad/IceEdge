@@ -28,8 +28,7 @@ import { sideColors } from "../../data/teamContrast";
 import { fetchPickem, castPickem, PickemError, type PickemState } from "../../services/pickemService";
 import { PredSection } from "./predictionShared";
 
-/** `accent` n'est plus utilisé (couleurs des clubs à la place) ; gardé pour l'appelant. */
-interface Props { gameId: string; home: string; away: string; accent?: string }
+interface Props { gameId: string; home: string; away: string }
 
 export function MatchPickem({ gameId, home, away }: Props) {
   const { t } = useI18n();

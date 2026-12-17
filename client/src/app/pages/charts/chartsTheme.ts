@@ -22,7 +22,6 @@ export const SERIES_COLORS = [
  * `BG_CARD` reste OPAQUE (mélange de `surface` sur `page`) : les colonnes
  * collantes des tableaux doivent masquer ce qui défile sous elles.
  */
-export const BG_PAGE = "var(--ui-page)";
 export const BG_CARD = "color-mix(in srgb, var(--ui-fg) 4%, var(--ui-page))";
 export const BG_CELL = "var(--ui-page)";
 

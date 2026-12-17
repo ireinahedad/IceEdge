@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd, json
 from scipy.optimize import minimize_scalar
-from scipy.special import gammaln, logsumexp
+from scipy.special import gammaln
 from harness import *
 import sys as _sys; _sys.path.insert(0, str(HERE))
 X = load()

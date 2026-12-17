@@ -21,7 +21,7 @@ Descriptif, pas pre-enregistre : aucune regle de mise n'a ete figee avant.
 
     python explore_marche/m5_bandes_matin.py   # -> ml/models/bandes_matin_report.json
 """
-import json, os, sys
+import os, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))

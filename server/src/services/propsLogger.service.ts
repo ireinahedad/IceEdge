@@ -334,8 +334,6 @@ export function nextPropsSlot(now: Date): { delayMs: number; kind: PropsPassKind
   return best ?? { delayMs: 60 * 60_000, kind: 'open' };
 }
 
-let timer: NodeJS.Timeout | null = null;
-
 export function startPropsLogger(): void {
   if (process.env.ODDS_PROPS_ENABLED !== 'true') {
     // Ligne bruyante, pas un `return` muet — même raison que pour
@@ -359,7 +357,7 @@ export function startPropsLogger(): void {
 
   const schedule = () => {
     const { delayMs, kind } = nextPropsSlot(new Date());
-    timer = setTimeout(() => {
+    const timer = setTimeout(() => {
       schedule();                           // replanifié AVANT d'attendre la passe
       void run(kind);
     }, delayMs);
@@ -383,10 +381,6 @@ export function startPropsLogger(): void {
       }
     })
     .catch(() => { /* base indisponible au démarrage : le job le dira à la première passe */ });
-}
-
-export function stopPropsLogger(): void {
-  if (timer) { clearTimeout(timer); timer = null; }
 }
 
 /**

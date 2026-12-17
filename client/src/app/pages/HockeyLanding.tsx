@@ -27,7 +27,7 @@ import { SectionHeader } from "../ui";
 import { useSport } from "../context/SportContext";
 import { useSubscription } from "../context/SubscriptionContext";
 import { useI18n } from "../i18n";
-import "../components/home-theme.css";
+import "../components/icy-glass.css";
 import "../components/rink-theme.css";
 import { BestBetsSection } from "./landing/BestBetsSection";
 import { BestParlaySection } from "./landing/BestParlaySection";

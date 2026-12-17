@@ -25,7 +25,7 @@ m1_melange.py et refait la couche de correction en walk-forward.
 
     python explore_marche/m4_desaccord_roi.py   # -> ml/models/desaccord_roi_report.json
 """
-import json, os, sys
+import os, sys
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,8 +33,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 os.chdir(os.path.dirname(HERE))
 
 import backtest_walkforward as BW
-import train_score as TS
-from m2_clv_matin import sort_games, game_keys, keys_match, npz_keys
+from m2_clv_matin import sort_games, keys_match, npz_keys
 
 OUT = os.path.join(HERE, "out")
 REPORT = f"{BW.MODELS}/desaccord_roi_report.json"

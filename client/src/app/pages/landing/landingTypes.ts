@@ -39,7 +39,6 @@ export interface DisplayGame {
    * « EN DIRECT », la période et le score au lieu de l'heure et du « + ».
    */
   live?: boolean;
-  overUnder?: number;
   totalPct?: number | null;
   // Vrais prix moneyline (décimaux) du livre relayé par le serveur — DraftKings,
   // PAS Bet365 (The Odds API ne le cote pas sur la NHL). La source est
@@ -97,20 +96,10 @@ export function toDisplayGameBase(game: NHLGame, homePct?: number | null): Displ
     startTimeUTC: game.startTimeUTC ?? null,
     final: game.status === "final",
     live: game.status === "live",
-    overUnder: 5.5,
     totalPct,
     team1: { id: game.homeTeam.abbreviation.toLowerCase(), abbr: game.homeTeam.abbreviation, name: game.homeTeam.name, score: game.homeTeam.score, logo: nhlLogoUrl(game.homeTeam.abbreviation), winPct: homePct },
     team2: { id: game.awayTeam.abbreviation.toLowerCase(), abbr: game.awayTeam.abbreviation, name: game.awayTeam.name, score: game.awayTeam.score, logo: nhlLogoUrl(game.awayTeam.abbreviation), winPct: homePct == null ? homePct : 100 - homePct },
   };
-}
-
-export interface AddSheetState {
-  open: boolean;
-  /** Match d'où la feuille a été ouverte. `HockeyLanding` l'écrivait et le
-   *  relisait sans qu'il soit déclaré ici : ça marchait en JS, mais le type
-   *  mentait sur la forme réelle de l'état. */
-  gameId?: string;
-  subject?: { id: string; type: "team" | "player" | "game"; name: string; logo: string; subtitle: string };
 }
 
 // ─── Handicap (puck line ±1.5) du livre ──────────────────────────────────────

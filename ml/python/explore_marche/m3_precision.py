@@ -13,7 +13,7 @@ MEMES matchs, la log-loss moneyline des deux variantes, puis le test apparie.
     python explore_marche/m3_precision.py pml matin
     python explore_marche/m3_precision.py compare       # -> ml/models/clv_matin_precision.json
 """
-import json, os, pickle, sys, time
+import os, pickle, sys, time
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))

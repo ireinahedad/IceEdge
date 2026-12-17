@@ -353,48 +353,42 @@ function MlPct({ value, loading }: { value: number | null; loading: boolean }) {
 const ML_BAR_BLUE = "var(--ui-action)";
 
 /**
- * Le vainqueur prédit, en un trait. Une ligne fine, sans chiffre : seule la
- * part de la FAVORITE est peinte en bleu pâle, et elle part de son côté —
+ * Le vainqueur prédit, en un bandeau sans chiffre : seule la part de la FAVORITE est peinte en bleu pâle, et elle part de son côté —
  * à gauche pour le visiteur (l'équipe du haut), à droite pour le domicile.
  * Décisions du user (2026-09-29) : pas les couleurs des clubs, pas de % aux
  * bouts — les chiffres sont déjà dans le tableau.
  *
- * Deux formes :
- *   - trait fin (défaut), glissé sous l'heure dans le calendrier ;
- *   - `band` (2026-09-30) : bandeau pleine largeur en haut de la carte d'un
- *     match de l'accueil, posé DERRIÈRE la rangée d'en-tête du tableau
- *     (« Handicap · Vainqueur ») — la carte ne grandit pas. Sans arrondi : la
- *     carte, en `overflow-hidden`, lui donne ses coins. Son fond non rempli
- *     est un gris clair et non sombre, pour que les libellés foncés posés
- *     dessus se lisent aussi bien sur le gris que sur le bleu.
+ * Bandeau pleine largeur en haut de la carte d'un match (2026-09-30), posé
+ * DERRIÈRE la rangée d'en-tête du tableau (« Handicap · Vainqueur ») — la carte
+ * ne grandit pas. Sans arrondi : la carte, en `overflow-hidden`, lui donne ses
+ * coins. Son fond non rempli est un gris clair et non sombre, pour que les
+ * libellés foncés posés dessus se lisent aussi bien sur le gris que sur le bleu.
  *
  * `awayPct` est une probabilité du modèle ML (0–100). Sans elle (modèle
  * indisponible), rien — jamais de 50/50 de repli.
  */
-export function MoneylineBar({ awayPct, loading, awayAbbr, homeAbbr, band = false, className = "" }: {
+export function MoneylineBar({ awayPct, loading, awayAbbr, homeAbbr }: {
   awayPct: number | null;
   loading: boolean;
   awayAbbr: string;
   homeAbbr: string;
-  band?: boolean;
-  className?: string;
 }) {
   // Sans probabilité : rien — jamais de 50/50 de repli. Le bandeau garde
   // pourtant son fond, sur lequel sont écrits les libellés de l'en-tête.
-  if (!loading && awayPct == null) return band ? <div className="absolute inset-x-0 top-0 h-5 bg-white/40" aria-hidden /> : null;
+  if (!loading && awayPct == null) return <div className="absolute inset-x-0 top-0 h-5 bg-white/40" aria-hidden />;
   const away = awayPct ?? 50;
   const awayFav = away > 50;
   const fav = awayFav ? away : 100 - away;
   return (
     <div
-      className={`${band ? "absolute inset-x-0 top-0 h-5 bg-white/40" : "relative h-[3px] rounded-full bg-white/10"} overflow-hidden${loading ? " animate-pulse" : ""} ${className}`}
+      className={`absolute inset-x-0 top-0 h-5 bg-white/40 overflow-hidden${loading ? " animate-pulse" : ""}`}
       role={loading ? undefined : "img"}
       aria-label={loading ? undefined : `ML : ${awayAbbr} ${away}% – ${homeAbbr} ${100 - away}%`}
       title={loading ? undefined : `${awayAbbr} ${away}% · ${homeAbbr} ${100 - away}%`}
     >
       {!loading && (
         <div
-          className={`absolute inset-y-0 transition-[width] duration-500${band ? "" : " rounded-full"}`}
+          className="absolute inset-y-0 transition-[width] duration-500"
           style={{ width: `${fav}%`, background: ML_BAR_BLUE, [awayFav ? "left" : "right"]: 0 }}
         />
       )}
@@ -521,7 +515,7 @@ export function UpcomingGameRow({ game, onOpenSheet, showOdds = true, market = "
       {/* Le vainqueur prédit : bandeau pleine largeur derrière la rangée
           d'en-tête du tableau (demande du user, 2026-09-30), visiteur à
           gauche, domicile à droite — le même ordre que le tableau. */}
-      <MoneylineBar band awayPct={winAway} loading={mlLoading} awayAbbr={game.team2.abbr} homeAbbr={game.team1.abbr} />
+      <MoneylineBar awayPct={winAway} loading={mlLoading} awayAbbr={game.team2.abbr} homeAbbr={game.team1.abbr} />
 
       <div className="relative flex items-stretch gap-3 px-3.5 pb-3.5">
 

@@ -49,8 +49,7 @@ export function pickShown(items: NewsItem[], max = 6, perAuthor = 2): NewsItem[]
   return out;
 }
 
-/** `accent` n'est plus utilisé (tokens à la place) ; gardé pour l'appelant. */
-export function MatchNews({ home, away }: { home: string; away: string; accent?: string }) {
+export function MatchNews({ home, away }: { home: string; away: string }) {
   const { t, lang } = useI18n();
   const [items, setItems] = useState<NewsItem[] | null>(null);
   // Clé `news2` : la préférence « pliée » enregistrée sous `news` venait de

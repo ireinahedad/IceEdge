@@ -96,10 +96,6 @@ function cleanProps(props?: Record<string, unknown>): Record<string, string | nu
   return out;
 }
 
-export function isAllowedEvent(name: string): name is EventName {
-  return ALLOWED.has(name);
-}
-
 // ── PostHog (2026-11-22) ───────────────────────────────────────────────────
 //
 // Les étapes SERVEUR (signup, trial_started, checkout_started,
@@ -151,16 +147,6 @@ export async function trackEvent(
   }
 }
 
-/** A-t-on déjà journalisé cet événement pour ce compte ? (dédoublonnage des courriels) */
-export async function hasEvent(userId: string, name: EventName, since?: Date): Promise<boolean> {
-  const { rowCount } = await pool.query(
-    `SELECT 1 FROM product_events WHERE user_id = $1 AND name = $2
-        AND ($3::timestamptz IS NULL OR created_at >= $3) LIMIT 1`,
-    [userId, name, since ?? null],
-  );
-  return (rowCount ?? 0) > 0;
-}
-
 // ── Activité quotidienne ──────────────────────────────────────────────────
 
 /** Jour civil UTC : la rétention se lit en semaines, le fuseau n'y change rien. */
@@ -194,12 +180,6 @@ export function touchActivity(userId: string): void {
       seenToday.delete(key);
       onWriteError(err, 'touchActivity');
     });
-}
-
-/** Pour les tests. */
-export function _resetActivityCache(): void {
-  seenToday.clear();
-  seenDay = utcDay();
 }
 
 // ── Provenance à l'inscription ─────────────────────────────────────────────

@@ -44,7 +44,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 os.chdir(os.path.dirname(HERE))
 
 from g1_melange_matin import (DATA_DIR, DATA, MODELS, OUT, CAND, NEED, SEASONS, TOTAL_LINE,
-                              norm_team, mp_date, season_of, _ll, _paired, _load_df, _fold_paths)
+                              norm_team, mp_date, _ll, _paired, _load_df, _fold_paths)
 
 PROJ = os.path.join(OUT, "alignement_projete.csv")
 REPORT = f"{MODELS}/matin_projete_report.json"

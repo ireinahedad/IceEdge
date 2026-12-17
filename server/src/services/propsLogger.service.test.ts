@@ -26,7 +26,7 @@ vi.mock('./jobLock', () => ({
 }));
 
 import { collectProps, flattenEventProps, rotate, nextPropsSlot,
-         __resetPropsBudgetForTests, propsBudgetState } from './propsLogger.service';
+         __resetPropsBudgetForTests } from './propsLogger.service';
 
 const EVENTS = [
   { id: 'e1', home_team: 'Toronto Maple Leafs', away_team: 'Montreal Canadiens',
